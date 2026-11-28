@@ -10,7 +10,7 @@ describe('ZaloOaSettingsController', () => {
 
   beforeEach(() => {
     req = {
-      user: { id: 1 },
+      user: { id: 1, role: 'admin' },
       params: {},
       body: {},
     };

@@ -75,6 +75,32 @@ describe('resolveChannelAvailability — bảng 4 trạng thái × 4 kênh', () 
     }
   });
 
+  it('Zalo OA: gói tháng hoặc không có gói năm (entitlements.zalo_oa === false) -> not_in_plan/yearly_only', () => {
+    const result = resolveChannelAvailability({
+      adapterChannels: ADAPTERS,
+      entitlements: { zalo_oa: false },
+    });
+    expect(result.zalo_oa).toMatchObject({
+      visible: true,
+      available: false,
+      reason: 'not_in_plan',
+      detail: 'yearly_only',
+    });
+  });
+
+  it('Zalo OA: admin luôn dùng được dù entitlements.zalo_oa === false', () => {
+    const result = resolveChannelAvailability({
+      adapterChannels: ADAPTERS,
+      entitlements: { zalo_oa: false },
+      isAdmin: true,
+    });
+    expect(result.zalo_oa).toMatchObject({
+      visible: true,
+      available: true,
+      reason: null,
+    });
+  });
+
   it.each(CHANNELS)('hạn mức tin/kỳ của %s bằng 0 dù có quyền kênh -> not_in_plan/messages (mua slot không mở được)', (channel) => {
     const sendUsage = emptyUsage();
     sendUsage[USAGE_KEY[channel]] = meter(0, 0);

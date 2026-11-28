@@ -108,7 +108,7 @@ describe('ChatbotController — Studio Webhook URL format (/api/webhooks/chatbot
     try {
       const req = {
         params: { chatbotId: '99' },
-        user: { id: 1, id_user: 1 },
+        user: { id: 1, id_user: 1, role: 'admin' },
         body: {
           zalo_app_id: 'app_123',
           zalo_app_secret: 'secret_456',

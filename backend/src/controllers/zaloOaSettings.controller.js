@@ -2,6 +2,7 @@ import axios from 'axios';
 import channelConnectionsRepository from '../repositories/ai/channelConnections.repository.js';
 import chatbotZaloOaRepository from '../repositories/chatbot/chatbotZaloOa.repository.js';
 import { resolveWorkspaceOwnerId } from '../utils/workspaceContext.util.js';
+import { assertChannelEntitled } from '../services/campaign/channelEntitlement.service.js';
 
 const ZALO_OA_API_BASE = 'https://openapi.zalo.me/v3.0';
 
@@ -45,6 +46,7 @@ class ZaloOaSettingsController {
   async connectAccount(req, res) {
     try {
       const userId = resolveWorkspaceOwnerId(req.user);
+      await assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: userId, roleCode: req.user?.role });
       const {
         access_token,
         refresh_token,
@@ -130,7 +132,8 @@ class ZaloOaSettingsController {
       });
     } catch (err) {
       console.error('[ZaloOaSettings] Connect account error:', err);
-      return res.status(500).json({ success: false, message: err.message });
+      const status = err.statusCode || err.status || 500;
+      return res.status(status).json({ success: false, message: err.message, code: err.code });
     }
   }
 
@@ -196,6 +199,10 @@ class ZaloOaSettingsController {
 
       if (isNaN(chatbotId) || isNaN(connectionId)) {
         return res.status(400).json({ success: false, message: 'ID không hợp lệ' });
+      }
+
+      if (is_active) {
+        await assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: userId, roleCode: req.user?.role });
       }
 
       const result = await chatbotZaloOaRepository.toggleAccountForChatbot({

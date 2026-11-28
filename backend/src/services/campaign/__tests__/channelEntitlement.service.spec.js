@@ -7,6 +7,7 @@ import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 
 const mockCheckLimit = jest.fn();
 const mockDbQuery = jest.fn();
+const mockFindCurrentPlanActivation = jest.fn();
 
 jest.unstable_mockModule('../../../utils/userResourceLimit.util.js', () => ({
   checkUserResourceLimit: mockCheckLimit,
@@ -14,12 +15,16 @@ jest.unstable_mockModule('../../../utils/userResourceLimit.util.js', () => ({
 jest.unstable_mockModule('../../../config/database.js', () => ({
   default: { query: mockDbQuery },
 }));
+jest.unstable_mockModule('../../../utils/billingCycle.util.js', () => ({
+  findCurrentPlanActivation: mockFindCurrentPlanActivation,
+}));
 
 const {
   getChannelEntitlements,
   assertChannelEntitled,
   filterChannelsByEntitlement,
   limitGrantsChannel,
+  isZaloOaEntitledForOwner,
 } = await import('../channelEntitlement.service.js');
 
 function limitFor(map) {
@@ -52,7 +57,8 @@ describe('getChannelEntitlements', () => {
       telegram: false,
       whatsapp: true,
       zalo: true,
-      limits: { telegram: 0, whatsapp: 2, zalo: null },
+      zalo_oa: false,
+      limits: { telegram: 0, whatsapp: 2, zalo: null, zalo_oa: 0 },
     });
 
     limitFor({});
@@ -60,7 +66,8 @@ describe('getChannelEntitlements', () => {
       telegram: true,
       whatsapp: true,
       zalo: true,
-      limits: { telegram: null, whatsapp: null, zalo: null },
+      zalo_oa: false,
+      limits: { telegram: null, whatsapp: null, zalo: null, zalo_oa: 0 },
     });
   });
 
@@ -134,7 +141,7 @@ describe('getChannelEntitlements', () => {
     mockCheckLimit.mockRejectedValue(new Error('db down'));
     const result = await getChannelEntitlements({ id: 7, role: 'user' });
     expect(result).toEqual({
-      telegram: true, whatsapp: true, zalo: true, limits: { telegram: null, whatsapp: null, zalo: null },
+      telegram: true, whatsapp: true, zalo: true, zalo_oa: false, limits: { telegram: null, whatsapp: null, zalo: null, zalo_oa: 0 },
     });
     spy.mockRestore();
   });
@@ -165,6 +172,53 @@ describe('assertChannelEntitled', () => {
     await expect(assertChannelEntitled({ channel: 'telegram', ownerUserId: 5 })).resolves.toBeUndefined();
     limitFor({});
     await expect(assertChannelEntitled({ channel: 'whatsapp', ownerUserId: 5 })).resolves.toBeUndefined();
+  });
+
+  describe('Zalo OA quyền gói năm', () => {
+    it('admin luôn có quyền Zalo OA', async () => {
+      mockDbQuery.mockResolvedValue({ rows: [{ role: 'admin' }] });
+      await expect(assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: 1, roleCode: 'admin' })).resolves.toBeUndefined();
+      expect(await isZaloOaEntitledForOwner(1, 'admin')).toBe(true);
+    });
+
+    it('khách gói tháng -> 403 ZALO_OA_YEARLY_ONLY', async () => {
+      mockDbQuery.mockImplementation(async (sql) => {
+        if (sql.includes('SELECT role')) return { rows: [{ role: 'user' }] };
+        return { rows: [{ active_plan_id: 2, subscription_expires_at: new Date(Date.now() + 86400000).toISOString() }] };
+      });
+      mockFindCurrentPlanActivation.mockResolvedValue({ billing_period: 'monthly' });
+
+      await expect(assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: 5, roleCode: 'user' }))
+        .rejects.toMatchObject({
+          status: 403,
+          code: 'ZALO_OA_YEARLY_ONLY',
+          message: expect.stringMatching(/chỉ áp dụng cho khách hàng mua gói năm/),
+        });
+      expect(await isZaloOaEntitledForOwner(5, 'user')).toBe(false);
+    });
+
+    it('khách gói năm còn hiệu lực -> có quyền', async () => {
+      mockDbQuery.mockImplementation(async (sql) => {
+        if (sql.includes('SELECT role')) return { rows: [{ role: 'user' }] };
+        return { rows: [{ active_plan_id: 2, subscription_expires_at: new Date(Date.now() + 86400000).toISOString() }] };
+      });
+      mockFindCurrentPlanActivation.mockResolvedValue({ billing_period: 'yearly' });
+
+      await expect(assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: 5, roleCode: 'user' })).resolves.toBeUndefined();
+      expect(await isZaloOaEntitledForOwner(5, 'user')).toBe(true);
+    });
+
+    it('khách gói năm nhưng subscription_expires_at đã hết hạn -> không có quyền', async () => {
+      mockDbQuery.mockImplementation(async (sql) => {
+        if (sql.includes('SELECT role')) return { rows: [{ role: 'user' }] };
+        return { rows: [{ active_plan_id: 2, subscription_expires_at: new Date(Date.now() - 86400000).toISOString() }] };
+      });
+      mockFindCurrentPlanActivation.mockResolvedValue({ billing_period: 'yearly' });
+
+      await expect(assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: 5, roleCode: 'user' }))
+        .rejects.toMatchObject({ status: 403, code: 'ZALO_OA_YEARLY_ONLY' });
+      expect(await isZaloOaEntitledForOwner(5, 'user')).toBe(false);
+    });
   });
 });
 

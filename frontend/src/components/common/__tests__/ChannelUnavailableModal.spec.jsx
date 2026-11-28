@@ -53,6 +53,18 @@ describe('ChannelUnavailableModal', () => {
     expect(navigateMock).toHaveBeenLastCalledWith('/app/billing');
   });
 
+  it('not_in_plan/yearly_only (Zalo OA): tiêu đề "Mở khoá Zalo OA", thẻ "Nâng cấp gói năm" -> /app/billing', () => {
+    const onClose = renderModal({ channel: 'zalo_oa', info: { reason: 'not_in_plan', detail: 'yearly_only' } });
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-reason', 'not_in_plan');
+    expect(screen.getByRole('heading', { name: 'Mở khoá Zalo OA' })).toBeInTheDocument();
+    expect(screen.getByText(/chỉ áp dụng cho khách hàng mua gói năm/)).toBeInTheDocument();
+    const upgradeYearly = screen.getByTestId('channel-unavailable-action-upgradeYearly');
+    expect(upgradeYearly).toHaveTextContent('Nâng cấp gói năm');
+    fireEvent.click(upgradeYearly);
+    expect(navigateMock).toHaveBeenCalledWith('/app/billing');
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('not_in_plan/messages: hạn mức tin của gói bằng 0 -> CHỈ có thẻ "Nâng gói" (mua tài khoản không mở được kênh)', () => {
     renderModal({ channel: 'whatsapp', info: { reason: 'not_in_plan', detail: 'messages' } });
     expect(screen.queryByTestId('channel-unavailable-action-buySlot')).toBeNull();

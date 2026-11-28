@@ -13,8 +13,13 @@ import {
 } from 'react-icons/hi';
 import toast from 'react-hot-toast';
 import chatbotApi from '../services/chatbotApi.service';
+import { useChannelAvailability } from '../../../hooks/queries/useChannelAvailability';
 
 export default function ZaloOaChannelModal({ open, onClose, chatbotId }) {
+  const channelAvailability = useChannelAvailability();
+  const zaloOaAvailability = channelAvailability?.zalo_oa;
+  const isLocked = zaloOaAvailability ? !zaloOaAvailability.available : false;
+
   const [loading, setLoading] = useState(true);
   const [accounts, setAccounts] = useState([]);
   const [togglingId, setTogglingId] = useState(null);
@@ -103,6 +108,10 @@ export default function ZaloOaChannelModal({ open, onClose, chatbotId }) {
 
   const handleToggleAccount = async (account) => {
     const nextState = !account.is_active;
+    if (isLocked && nextState) {
+      toast.error('Kênh Zalo OA chỉ áp dụng cho khách hàng mua gói năm. Vui lòng nâng cấp gói năm.');
+      return;
+    }
     setTogglingId(account.channel_connection_id);
     try {
       await chatbotApi.toggleZaloOaAccountForChatbot(
@@ -125,6 +134,10 @@ export default function ZaloOaChannelModal({ open, onClose, chatbotId }) {
 
   const handleConnectNewAccount = async (e) => {
     e?.preventDefault();
+    if (isLocked) {
+      toast.error('Kênh Zalo OA chỉ áp dụng cho khách hàng mua gói năm. Vui lòng nâng cấp gói năm.');
+      return;
+    }
     if (!formData.access_token.trim()) {
       toast.error('Vui lòng nhập Access Token từ Zalo API Explorer');
       return;
@@ -201,6 +214,26 @@ export default function ZaloOaChannelModal({ open, onClose, chatbotId }) {
 
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1 text-sm">
+          {isLocked && (
+            <div className="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
+              <span className="text-base shrink-0">🔒</span>
+              <div className="flex-1">
+                <p className="font-semibold text-amber-900 dark:text-amber-100">
+                  Kênh Zalo OA chỉ áp dụng cho khách hàng mua gói năm
+                </p>
+                <p className="mt-0.5 text-amber-700 dark:text-amber-300">
+                  Tài khoản của bạn hiện chưa đăng ký gói năm. Vui lòng nâng cấp lên gói năm để kết nối và kích hoạt Zalo OA cho chatbot.
+                </p>
+                <a
+                  href="/app/billing"
+                  className="mt-2 inline-flex items-center gap-1 font-semibold text-primary-600 dark:text-primary-400 hover:underline"
+                >
+                  Nâng cấp gói năm ngay &rarr;
+                </a>
+              </div>
+            </div>
+          )}
+
           {/* Section 1: Hướng dẫn cấu hình Zalo Developers (Webhook & Domain Verify) */}
           <div className="bg-slate-50 dark:bg-dk-raised/50 rounded-xl p-4 border border-slate-200/80 dark:border-dk-border/80 space-y-3">
             <div className="flex items-center justify-between">

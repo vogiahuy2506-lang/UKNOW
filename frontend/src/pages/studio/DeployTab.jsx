@@ -59,6 +59,7 @@ const CHANNEL_TILES = [
     icon: 'OA',
     iconClass: 'bg-blue-600 text-white shadow-sm',
     countField: 'zalo_oa_count',
+    availabilityKey: 'zalo_oa',
   },
   {
     key: 'facebook',

@@ -17,6 +17,11 @@ vi.mock('../../services/chatbotApi.service', () => ({
 }));
 vi.mock('react-hot-toast', () => ({ default: { success: vi.fn(), error: vi.fn() } }));
 
+let mockAvailability = { zalo_oa: { available: true, reason: null } };
+vi.mock('../../../../hooks/queries/useChannelAvailability', () => ({
+  useChannelAvailability: () => mockAvailability,
+}));
+
 const sampleAccount = {
   channel_connection_id: 101,
   zalo_oa_id: '9988776655',
@@ -30,6 +35,7 @@ const sampleAccount = {
 describe('ZaloOaChannelModal', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockAvailability = { zalo_oa: { available: true, reason: null } };
     chatbotApi.getZaloOaAccountsForChatbot.mockResolvedValue({ data: [sampleAccount] });
     chatbotApi.getZaloDomainVerification.mockResolvedValue({
       data: { verification_code: 'code123', file_name: 'zalo-platform-site-verification-code123.html' },
@@ -76,5 +82,13 @@ describe('ZaloOaChannelModal', () => {
     await user.click(saveButton);
 
     expect(chatbotApi.saveZaloDomainVerification).toHaveBeenCalledWith('new_code_999');
+  });
+
+  it('hiện banner cảnh báo nâng cấp gói năm khi kênh Zalo OA bị khoá', async () => {
+    mockAvailability = { zalo_oa: { available: false, reason: 'not_in_plan', detail: 'yearly_only' } };
+    render(<ZaloOaChannelModal open onClose={() => {}} chatbotId={7} />);
+    expect(await screen.findByText('Kênh Zalo OA chỉ áp dụng cho khách hàng mua gói năm')).toBeTruthy();
+    expect(screen.getByText(/Tài khoản của bạn hiện chưa đăng ký gói năm/)).toBeTruthy();
+    expect(screen.getByText(/Nâng cấp gói năm ngay/)).toBeTruthy();
   });
 });

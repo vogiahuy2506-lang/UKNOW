@@ -46,6 +46,7 @@ const emptyUsage = () => ({
 describe('DeployTab — P12 quyền kênh Zalo', () => {
   beforeEach(() => {
     entitlementsState.zalo = true;
+    entitlementsState.zalo_oa = true;
     entitlementsState.telegram = true;
     entitlementsState.whatsapp = true;
     entitlementsState.limits = {};
@@ -70,6 +71,23 @@ describe('DeployTab — P12 quyền kênh Zalo', () => {
     expect(screen.getByTestId('deploy-channel-telegram_personal')).not.toHaveAttribute('aria-disabled');
     expect(screen.getByTestId('deploy-channel-whatsapp')).not.toHaveAttribute('aria-disabled');
     expect(screen.getByTestId('deploy-channel-facebook')).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('zalo_oa:false (gói tháng) -> ô "Zalo OA" VẪN hiện nhưng khoá, bấm mở modal có nút Nâng cấp gói năm', () => {
+    entitlementsState.zalo_oa = false;
+    renderTab();
+    const oaTile = screen.getByTestId('deploy-channel-zalo_oa');
+    expect(oaTile).toHaveAttribute('aria-disabled', 'true');
+    expect(oaTile.className).toContain('opacity-60');
+    expect(within(oaTile).getByText('Chưa dùng được')).toBeTruthy();
+    expect(within(oaTile).getByTestId('channel-lock-badge')).toBeTruthy();
+
+    fireEvent.click(oaTile);
+    const modal = screen.getByTestId('channel-unavailable-modal');
+    expect(modal).toHaveAttribute('data-channel', 'zalo_oa');
+    expect(modal).toHaveAttribute('data-reason', 'not_in_plan');
+    expect(within(modal).getByText('Mở khoá Zalo OA')).toBeTruthy();
+    expect(within(modal).getByTestId('channel-unavailable-action-upgradeYearly')).toBeTruthy();
   });
 
   it('bấm ô bị khoá mở modal "Mở khoá Telegram" có nút mua slot, KHÔNG mở hộp cấu hình kênh', () => {

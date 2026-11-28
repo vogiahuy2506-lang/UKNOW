@@ -6,6 +6,8 @@ import whatsappOAuthService, {
 } from '../services/chatbot/whatsappOAuth.service.js';
 import channelConnectionsRepository from '../repositories/ai/channelConnections.repository.js';
 import facebookAdapter from '../services/chatbot/channelAdapters/facebook.adapter.js';
+import { resolveWorkspaceOwnerId } from '../utils/workspaceContext.util.js';
+import { assertChannelEntitled, isZaloOaEntitledForOwner } from '../services/campaign/channelEntitlement.service.js';
 
 const FB_GRAPH_BASE = 'https://graph.facebook.com/v18.0';
 const FB_OAUTH_BASE = 'https://www.facebook.com/v18.0/dialog/oauth';
@@ -272,6 +274,9 @@ class OAuthController {
    */
   async initZaloOAuth(req, res) {
     try {
+      const ownerId = resolveWorkspaceOwnerId(req.user);
+      await assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: ownerId, roleCode: req.user?.role });
+
       const { user_id } = req.user;
       const { chatbot_id, redirect_to } = req.query;
       
@@ -289,6 +294,7 @@ class OAuthController {
       const state = signState({
         flow: ZALO_OA_STATE_FLOW,
         user_id,
+        role: req.user?.role,
         chatbot_id,
         redirect_to,
         nonce: crypto.randomBytes(8).toString('hex'),
@@ -306,7 +312,8 @@ class OAuthController {
       });
     } catch (err) {
       console.error('[OAuth] Zalo init error:', err);
-      return res.status(500).json({ success: false, message: err.message });
+      const status = err.statusCode || err.status || 500;
+      return res.status(status).json({ success: false, message: err.message, code: err.code });
     }
   }
 
@@ -335,7 +342,14 @@ class OAuthController {
         return res.redirect(`${frontendUrl}/app/chatbot-studio?error=invalid_state`);
       }
 
-      const { chatbot_id, redirect_to } = stateData;
+      const { chatbot_id, redirect_to, user_id, role } = stateData;
+
+      if (user_id) {
+        const entitled = await isZaloOaEntitledForOwner(user_id, role);
+        if (!entitled) {
+          return res.redirect(`${frontendUrl}/studio/chatbot/${chatbot_id}?tab=deploy&deployTab=zalo&error=yearly_plan_required`);
+        }
+      }
 
       // Khóa chặt: bắt buộc phải có chatbot_id (Studio là đường duy nhất)
       if (!chatbot_id || redirect_to !== 'studio') {

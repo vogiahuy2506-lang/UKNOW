@@ -15,7 +15,7 @@ import { useAuthStore } from '../../stores/authStore';
  * - `used`/`limit` : số đo của đồng hồ làm kênh hết lượt (chỉ khi `quota_exhausted`).
  */
 
-export const CHANNEL_KEYS = Object.freeze(['email', 'zalo', 'telegram', 'whatsapp']);
+export const CHANNEL_KEYS = Object.freeze(['email', 'zalo', 'zalo_oa', 'telegram', 'whatsapp']);
 export const ADAPTER_CHANNEL_KEYS = Object.freeze(['telegram', 'whatsapp']);
 
 export const CHANNEL_UNAVAILABLE_REASONS = Object.freeze({
@@ -66,6 +66,19 @@ function resolveReason(channel, { entitlements, billingStatus, sendUsage, addons
   // cron đã thu hồi gói sau khi hết hạn. Đang trong ân hạn thì VẪN dùng được -> không khoá.
   if (billingStatus?.isFullyExpired || billingStatus?.planRevokedAfterExpiry) {
     return { reason: CHANNEL_UNAVAILABLE_REASONS.PLAN_EXPIRED, detail: null, used: null, limit: null };
+  }
+
+  // Zalo OA: kênh chỉ áp dụng cho khách hàng mua gói năm.
+  if (channel === 'zalo_oa') {
+    if (entitlements?.zalo_oa === false) {
+      return {
+        reason: CHANNEL_UNAVAILABLE_REASONS.NOT_IN_PLAN,
+        detail: 'yearly_only',
+        used: null,
+        limit: null,
+      };
+    }
+    return NO_REASON;
   }
 
   const own = readMeter(sendUsage?.[SEND_USAGE_KEY[channel]]);
@@ -200,9 +213,15 @@ export function useChannelAvailability({ fetchAdapterChannels, ignoreQuota = fal
   const entitlementTelegram = entitlements.telegram;
   const entitlementWhatsapp = entitlements.whatsapp;
   const entitlementZalo = entitlements.zalo;
+  const entitlementZaloOa = entitlements.zalo_oa;
   const availability = useMemo(
     () => resolveChannelAvailability({
-      entitlements: { telegram: entitlementTelegram, whatsapp: entitlementWhatsapp, zalo: entitlementZalo },
+      entitlements: {
+        telegram: entitlementTelegram,
+        whatsapp: entitlementWhatsapp,
+        zalo: entitlementZalo,
+        zalo_oa: entitlementZaloOa,
+      },
       adapterChannels,
       billingStatus,
       sendUsage,
@@ -210,7 +229,7 @@ export function useChannelAvailability({ fetchAdapterChannels, ignoreQuota = fal
       isAdmin: role === 'admin',
       ignoreQuota,
     }),
-    [entitlementTelegram, entitlementWhatsapp, entitlementZalo, adapterChannels, billingStatus, sendUsage, addons, role, ignoreQuota]
+    [entitlementTelegram, entitlementWhatsapp, entitlementZalo, entitlementZaloOa, adapterChannels, billingStatus, sendUsage, addons, role, ignoreQuota]
   );
 
   return { ...availability, adapterChannels, isLoading };

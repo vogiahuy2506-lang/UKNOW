@@ -10,6 +10,7 @@ import { CHANNEL_UNAVAILABLE_REASONS } from '../../hooks/queries/useChannelAvail
 const CHANNEL_NAMES = Object.freeze({
   email: 'Email',
   zalo: 'Zalo',
+  zalo_oa: 'Zalo OA',
   telegram: 'Telegram',
   whatsapp: 'WhatsApp',
 });
@@ -18,6 +19,7 @@ const CHANNEL_NAMES = Object.freeze({
 const CHANNEL_VISUALS = Object.freeze({
   email: { Icon: HiOutlineMail, tint: 'border-blue-100 bg-blue-50 text-blue-600 dark:border-dk-border dark:bg-dk-raised dark:text-blue-400' },
   zalo: { Icon: HiOutlineChat, tint: 'border-sky-100 bg-sky-50 text-sky-600 dark:border-dk-border dark:bg-dk-raised dark:text-sky-400' },
+  zalo_oa: { Icon: HiOutlineChat, tint: 'border-blue-100 bg-blue-50 text-blue-600 dark:border-dk-border dark:bg-dk-raised dark:text-blue-400' },
   telegram: { Icon: FaTelegramPlane, tint: 'border-sky-100 bg-sky-50 text-sky-500 dark:border-dk-border dark:bg-dk-raised dark:text-sky-400' },
   whatsapp: { Icon: FaWhatsapp, tint: 'border-emerald-100 bg-emerald-50 text-emerald-600 dark:border-dk-border dark:bg-dk-raised dark:text-emerald-400' },
 });
@@ -140,7 +142,16 @@ export default function ChannelUnavailableModal({ channel, info, onClose }) {
     // not_in_plan (và mặc định an toàn nếu ai đó mở modal khi kênh thực ra dùng được: vẫn nói được "gói chưa có kênh").
     title = t('channelUnavailable.unlockTitle', { channel: name });
     keepHistory = true;
-    if (detail === 'messages') {
+    if (detail === 'yearly_only') {
+      hint = t(isEmployee ? 'channelUnavailable.yearlyOnlyHintEmployee' : 'channelUnavailable.yearlyOnlyHint', { channel: name });
+      options.push({
+        key: 'upgradeYearly',
+        title: t('channelUnavailable.upgradeYearlyTitle'),
+        desc: t('channelUnavailable.upgradeYearlyDesc'),
+        to: BILLING_PATH,
+        primary: true,
+      });
+    } else if (detail === 'messages') {
       hint = t('channelUnavailable.noMessagesHint', { channel: name });
       options.push({ ...upgradeOption('channelUnavailable.upgradeDescChannel'), primary: true });
     } else {

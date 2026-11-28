@@ -8,6 +8,7 @@ describe('ZaloDomainVerifyController', () => {
 
   beforeEach(() => {
     req = {
+      user: { id: 1, role: 'admin' },
       body: {},
       query: {},
       get: jest.fn().mockReturnValue('crm.example.com'),

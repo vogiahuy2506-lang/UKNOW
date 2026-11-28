@@ -50,6 +50,7 @@ import { normalizeChatbotActiveHours } from '../utils/chatbotActiveHours.util.js
 import chatbotActiveHoursService from '../services/chatbot/chatbotActiveHours.service.js';
 import { consumeWidgetUploadBytes } from '../services/storage/widgetUploadCap.service.js';
 import { resolveWorkspaceOwnerId } from '../services/storage/storageQuota.service.js';
+import { assertChannelEntitled } from '../services/campaign/channelEntitlement.service.js';
 import { getWorkspaceContext } from '../utils/workspaceContext.util.js';
 import { respondIfChannelNotAssigned } from '../utils/channelAccountHttp.util.js';
 import {
@@ -1011,6 +1012,9 @@ class ChatbotController {
 
   async testZaloOAConnection(req, res) {
     try {
+      const ownerId = resolveWorkspaceOwnerId(req.user);
+      await assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: ownerId, roleCode: req.user?.role });
+
       const { zalo_app_id, zalo_app_secret } = req.body;
       if (!zalo_app_id || !zalo_app_secret) {
         return res.status(400).json({ success: false, message: 'App ID và App Secret là bắt buộc' });
@@ -1059,7 +1063,8 @@ class ChatbotController {
         },
       });
     } catch (err) {
-      return res.status(500).json({ success: false, message: err.message });
+      const status = err.statusCode || err.status || 500;
+      return res.status(status).json({ success: false, message: err.message, code: err.code });
     }
   }
 
@@ -2551,7 +2556,10 @@ class ChatbotController {
         return res.status(400).json({ success: false, message: 'Invalid chatbot ID' });
       }
 
-      const chatbot = await chatbotRepository.findChatbotById(id, resolveWorkspaceOwnerId(req.user));
+      const ownerId = resolveWorkspaceOwnerId(req.user);
+      await assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: ownerId, roleCode: req.user?.role });
+
+      const chatbot = await chatbotRepository.findChatbotById(id, ownerId);
       if (!chatbot) {
         return res.status(404).json({ success: false, message: 'Chatbot not found' });
       }
@@ -2616,7 +2624,8 @@ class ChatbotController {
       });
     } catch (err) {
       console.error('[ChatbotChannel] Connect Zalo error:', err);
-      return res.status(500).json({ success: false, message: err.message });
+      const status = err.statusCode || err.status || 500;
+      return res.status(status).json({ success: false, message: err.message, code: err.code });
     }
   }
 

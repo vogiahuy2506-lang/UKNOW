@@ -95,7 +95,8 @@ describe('GET /users/channel-entitlements (P9)', () => {
         telegram: false,
         whatsapp: true,
         zalo: true,
-        limits: { telegram: 0, whatsapp: 5, zalo: null },
+        zalo_oa: false,
+        limits: { telegram: 0, whatsapp: 5, zalo: null, zalo_oa: 0 },
         enabledAdapterChannels: [
           { key: 'telegram', label: 'Telegram' },
           { key: 'whatsapp', label: 'WhatsApp' },

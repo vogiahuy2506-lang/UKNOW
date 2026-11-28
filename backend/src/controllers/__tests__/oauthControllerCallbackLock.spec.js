@@ -379,7 +379,7 @@ describe('OAuthController — Chốt chặn OAuth callback (bắt buộc chatbot
 
   describe('initZaloOAuth', () => {
     it('2.6 auth_url mang state ĐÃ KÝ, callback kiểm được', async () => {
-      const req = { user: { id: 7 }, query: { chatbot_id: '66', redirect_to: 'studio' } };
+      const req = { user: { id: 7, role: 'admin' }, query: { chatbot_id: '66', redirect_to: 'studio' } };
       const res = createMockRes();
 
       await oauthController.initZaloOAuth(req, res);

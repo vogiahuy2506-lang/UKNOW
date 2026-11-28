@@ -1,4 +1,6 @@
 import domainVerificationRepository from '../repositories/domainVerification.repository.js';
+import { resolveWorkspaceOwnerId } from '../utils/workspaceContext.util.js';
+import { assertChannelEntitled } from '../services/campaign/channelEntitlement.service.js';
 
 class ZaloDomainVerifyController {
   /**
@@ -7,6 +9,9 @@ class ZaloDomainVerifyController {
    */
   async saveVerificationCode(req, res) {
     try {
+      const userId = resolveWorkspaceOwnerId(req.user);
+      await assertChannelEntitled({ channel: 'zalo_oa', ownerUserId: userId, roleCode: req.user?.role });
+
       const rawInput = String(req.body?.verification_code || req.body?.code || '').trim();
       if (!rawInput) {
         return res.status(400).json({ success: false, message: 'Vui lòng cung cấp mã xác thực tên miền' });
@@ -41,7 +46,8 @@ class ZaloDomainVerifyController {
       });
     } catch (err) {
       console.error('[ZaloDomainVerify] Save error:', err);
-      return res.status(500).json({ success: false, message: err.message });
+      const status = err.statusCode || err.status || 500;
+      return res.status(status).json({ success: false, message: err.message, code: err.code });
     }
   }
 

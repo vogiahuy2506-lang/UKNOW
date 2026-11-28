@@ -10,6 +10,7 @@ import unifiedInboxRepository from '../repositories/ai/unifiedInbox.repository.j
 import inboundReplyDebounceService from '../services/chatbot/inboundReplyDebounce.service.js';
 import { formatBatchedContent } from '../utils/chatbotReplyBatch.util.js';
 import { unavailableMetadata } from '../utils/aiUnavailable.util.js';
+import { isZaloOaEntitledForOwner } from '../services/campaign/channelEntitlement.service.js';
 import {
   FACEBOOK_VERIFY_TOKEN_ENV_NAMES,
   ZALO_OA_VERIFY_TOKEN_ENV_NAMES,
@@ -185,6 +186,14 @@ class ChatbotChannelWebhookController {
       if (!chatbot || !chatbot.is_active) {
         console.warn(`[ChatbotChannel] Chatbot ${chatbotId} not found or inactive — skipping`);
         return;
+      }
+
+      if (chatbot.user_id) {
+        const entitled = await isZaloOaEntitledForOwner(chatbot.user_id);
+        if (!entitled) {
+          console.warn(`[ChatbotChannel] Chatbot ${chatbotId} owner ${chatbot.user_id} does not have active yearly plan for Zalo OA — skipping`);
+          return;
+        }
       }
 
       // Create conversation

@@ -42,6 +42,38 @@ async function lookupRoleCode(userId) {
 }
 
 /**
+ * Quyền dùng Zalo OA theo chu kỳ thanh toán gói: CHỈ áp dụng cho khách hàng mua gói năm (`billing_period === 'yearly'`).
+ * Admin luôn có quyền. Gói hết hạn hoặc gói tháng/dùng thử -> false.
+ * @param {number|string} ownerUserId
+ * @param {string|null} [roleCode]
+ * @returns {Promise<boolean>}
+ */
+export async function isZaloOaEntitledForOwner(ownerUserId, roleCode) {
+  try {
+    const role = roleCode === undefined ? await lookupRoleCode(ownerUserId) : roleCode;
+    if (role === 'admin') return true;
+
+    const { rows } = await db.query(
+      'SELECT active_plan_id, subscription_expires_at FROM users WHERE id = $1 LIMIT 1',
+      [ownerUserId]
+    );
+    const user = rows[0];
+    if (!user || !user.active_plan_id) return false;
+
+    if (user.subscription_expires_at && new Date(user.subscription_expires_at).getTime() < Date.now()) {
+      return false;
+    }
+
+    const { findCurrentPlanActivation } = await import('../../utils/billingCycle.util.js');
+    const activation = await findCurrentPlanActivation(ownerUserId);
+    return activation?.billing_period === 'yearly';
+  } catch (err) {
+    console.error('[ChannelEntitlement] zalo_oa entitlement read failed:', err.message);
+    return false;
+  }
+}
+
+/**
  * Trần kênh của MỘT chủ workspace.
  * @param {number|string} ownerUserId
  * @param {'telegram'|'whatsapp'|'zalo'} channel
@@ -64,30 +96,46 @@ export async function getChannelLimitForOwner(ownerUserId, channel, roleCode) {
 
 /**
  * @param {object} authUser `req.user`
- * @returns {Promise<{telegram: boolean, whatsapp: boolean, zalo: boolean, limits: {telegram: number|null, whatsapp: number|null, zalo: number|null}}>}
+ * @returns {Promise<{telegram: boolean, whatsapp: boolean, zalo: boolean, zalo_oa: boolean, limits: {telegram: number|null, whatsapp: number|null, zalo: number|null, zalo_oa: number|null}}>}
  */
 export async function getChannelEntitlements(authUser) {
   const { workspaceOwnerId, contextType, roleCode } = getWorkspaceContext(authUser);
   // Nhân viên: role của CHÍNH nhân viên không nói gì về chủ -> để trống cho hàm tự tra role chủ.
   const ownerRole = contextType === 'self' ? roleCode : undefined;
-  const [telegram, whatsapp, zalo] = await Promise.all([
+  const [telegram, whatsapp, zalo, zaloOa] = await Promise.all([
     getChannelLimitForOwner(workspaceOwnerId, 'telegram', ownerRole),
     getChannelLimitForOwner(workspaceOwnerId, 'whatsapp', ownerRole),
     getChannelLimitForOwner(workspaceOwnerId, 'zalo', ownerRole),
+    isZaloOaEntitledForOwner(workspaceOwnerId, ownerRole),
   ]);
   return {
     telegram: telegram.entitled,
     whatsapp: whatsapp.entitled,
     zalo: zalo.entitled,
-    limits: { telegram: telegram.limit, whatsapp: whatsapp.limit, zalo: zalo.limit },
+    zalo_oa: zaloOa,
+    limits: {
+      telegram: telegram.limit,
+      whatsapp: whatsapp.limit,
+      zalo: zalo.limit,
+      zalo_oa: zaloOa ? null : 0,
+    },
   };
 }
 
 /**
- * Chặn (403 CHANNEL_NOT_IN_PLAN) khi gói của chủ workspace không có kênh.
- * @param {{channel: 'telegram'|'whatsapp'|'zalo', ownerUserId: number|string, roleCode?: string|null}} input
+ * Chặn (403 CHANNEL_NOT_IN_PLAN hoặc ZALO_OA_YEARLY_ONLY) khi gói của chủ workspace không có kênh.
+ * @param {{channel: 'telegram'|'whatsapp'|'zalo'|'zalo_oa', ownerUserId: number|string, roleCode?: string|null}} input
  */
 export async function assertChannelEntitled({ channel, ownerUserId, roleCode }) {
+  if (channel === 'zalo_oa') {
+    const entitled = await isZaloOaEntitledForOwner(ownerUserId, roleCode);
+    if (entitled) return;
+    const err = new Error('Kênh Zalo OA chỉ áp dụng cho khách hàng mua gói năm — vui lòng nâng cấp lên gói năm để kích hoạt.');
+    err.status = 403;
+    err.statusCode = 403;
+    err.code = 'ZALO_OA_YEARLY_ONLY';
+    throw err;
+  }
   const { entitled } = await getChannelLimitForOwner(ownerUserId, channel, roleCode);
   if (entitled) return;
   const err = new Error(buildChannelNotInPlanMessage(channel));
@@ -105,6 +153,7 @@ export function filterChannelsByEntitlement(channels, entitlements) {
 export default {
   getChannelEntitlements,
   getChannelLimitForOwner,
+  isZaloOaEntitledForOwner,
   assertChannelEntitled,
   filterChannelsByEntitlement,
   limitGrantsChannel,
