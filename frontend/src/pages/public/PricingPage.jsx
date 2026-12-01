@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { useI18n } from '../../i18n';
 import { usePublicLandingOverrides } from '../../features/landing-customizer';
 import PublicFooter from './components/PublicFooter';
@@ -7,7 +8,10 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  BubbleBackground,
+  HighlightText,
 } from '../../components/animate-ui';
+import { EASE_OUT_EXPO } from '../../lib/motion';
 import PricingSection from './components/PricingSection';
 import HeroChatWidget from '../../features/hero/components/HeroChatWidget';
 import { FaCheck } from 'react-icons/fa';
@@ -43,83 +47,74 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-dk-bg text-slate-900 dark:text-dk-text transition-colors">
-      {/* ── Hero Section ── */}
-      <section className="relative px-6 pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden bg-white dark:bg-dk-bg">
-        {/* Background dots */}
-        <div className="absolute inset-0 opacity-[0.3] pointer-events-none" style={{
-          backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
-        }} />
+      {/* ── Compact Header (đẩy PricingSection lên ngay màn hình đầu tiên) ── */}
+      <BubbleBackground className="bg-white dark:bg-dk-bg">
+        <section className="relative px-6 pt-8 pb-6 md:pt-10 md:pb-8 overflow-hidden">
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={EASE_OUT_EXPO}
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50/90 dark:bg-dk-raised border border-orange-200/70 dark:border-dk-border text-slate-700 dark:text-dk-text2 text-xs font-medium mb-4 shadow-2xs"
+            >
+              <span className="w-2 h-2 rounded-full bg-orange-500" />
+              <span data-edit="pricing.badge">{getValue('pricing.badge', t('pricingPage.badge'))}</span>
+            </motion.div>
 
-        {/* Decorative shapes */}
-        <div className="absolute top-20 left-12 w-20 h-20 border border-orange-200 dark:border-orange-800 rounded-full opacity-40" />
-        <div className="absolute top-40 left-24 w-12 h-12 border border-blue-200 dark:border-blue-800 rounded-2xl rotate-12 opacity-40" />
-        <div className="absolute bottom-16 right-20 w-16 h-16 border border-purple-200 dark:border-purple-800 rounded-full opacity-40" />
-        <div className="absolute bottom-32 right-32 w-8 h-8 bg-orange-100 dark:bg-orange-950/40 rounded-lg rotate-45 opacity-30" />
+            <motion.h1
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...EASE_OUT_EXPO, delay: 0.04 }}
+              className="text-slate-900 dark:text-dk-text mb-3 tracking-tight"
+              style={{ fontSize: 'clamp(28px, 4.5vw, 44px)', lineHeight: 1.12, fontWeight: 700 }}
+              data-edit="pricing.title"
+            >
+              {t('pricingPage.titlePrefix')}{' '}
+              <HighlightText className="text-orange-600 dark:text-orange-400">
+                {t('pricingPage.titleHighlight')}
+              </HighlightText>
+            </motion.h1>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-dk-raised text-slate-700 dark:text-dk-text2 text-sm font-medium mb-8 border border-transparent">
-            <span className="w-2 h-2 rounded-full bg-orange-500" />
-            <span data-edit="pricing.badge">{getValue('pricing.badge', t('pricingPage.badge'))}</span>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...EASE_OUT_EXPO, delay: 0.08 }}
+              className="text-slate-600 dark:text-dk-text2 text-sm sm:text-base max-w-2xl mx-auto mb-5 leading-relaxed"
+              data-edit="pricing.subtitle"
+            >
+              {t('pricingPage.subtitle')}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ ...EASE_OUT_EXPO, delay: 0.14 }}
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-dk-muted"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <FaCheck className="w-3.5 h-3.5 text-emerald-500" />
+                {t('pricingPage.trust1')}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaCheck className="w-3.5 h-3.5 text-emerald-500" />
+                {t('pricingPage.trust2')}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaCheck className="w-3.5 h-3.5 text-emerald-500" />
+                {t('pricingPage.trust3')}
+              </span>
+            </motion.div>
           </div>
-
-          {/* Title */}
-          <h1
-            className="text-slate-900 dark:text-dk-text mb-6"
-            style={{ fontSize: 'clamp(32px, 6vw, 56px)', lineHeight: 1.15, fontWeight: 600 }}
-            data-edit="pricing.title"
-          >
-            {t('pricingPage.titlePrefix')}{' '}
-            <span className="text-orange-500">{t('pricingPage.titleHighlight')}</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p
-            className="text-slate-600 dark:text-dk-text2 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
-            data-edit="pricing.subtitle"
-          >
-            {t('pricingPage.subtitle')}
-          </p>
-
-          {/* Trust indicators */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 dark:text-dk-muted">
-            <span className="flex items-center gap-2">
-              <FaCheck className="w-4 h-4 text-green-500" />
-              {t('pricingPage.trust1')}
-            </span>
-            <span className="flex items-center gap-2">
-              <FaCheck className="w-4 h-4 text-green-500" />
-              {t('pricingPage.trust2')}
-            </span>
-            <span className="flex items-center gap-2">
-              <FaCheck className="w-4 h-4 text-green-500" />
-              {t('pricingPage.trust3')}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Divider ── */}
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-dk-border-strong to-transparent" />
-      </div>
+        </section>
+      </BubbleBackground>
 
       {/* ── Pricing Cards (fetched from /api/plans) ── */}
-      <PricingSection embedded />
-
-      {/* ── Divider ── */}
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-dk-border-strong to-transparent" />
+      <div className="border-t border-slate-200/60 dark:border-dk-border/60">
+        <PricingSection embedded />
       </div>
 
       {/* ── FAQ ── */}
-      <section className="py-20 md:py-28 bg-white dark:bg-dk-bg relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.3] pointer-events-none" style={{
-          backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
-        }} />
-
+      <section className="py-20 md:py-24 bg-slate-50/70 dark:bg-dk-surface/40 border-t border-slate-200/60 dark:border-dk-border/60">
         <div className="max-w-3xl mx-auto px-6 relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-dk-text mb-4">

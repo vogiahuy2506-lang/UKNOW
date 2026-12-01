@@ -2,6 +2,7 @@ import {
   HiOutlinePlay, HiOutlineTable, HiOutlineMail, HiOutlineChatAlt2, HiOutlineUserGroup,
   HiOutlineUserAdd, HiOutlineCheckCircle, HiOutlineGlobe, HiOutlineUsers,
 } from 'react-icons/hi';
+import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 
 /**
  * Dữ liệu màn "Xem chiến dịch chạy thế nào" của trang chủ (CampaignFlowModal + CampaignFlowLauncher).
@@ -186,6 +187,100 @@ export const FLOWS = {
     stats: [
       { label: 'Đã gửi', value: '24' },
       { label: 'Chưa gửi được', value: '1' },
+    ],
+  },
+  telegram: {
+    type: 'telegram',
+    title: 'Chiến dịch Telegram',
+    subtitle: 'Gửi tin nhắn đến hội thoại Telegram từ danh sách khách hàng',
+    color: 'sky',
+    bgClass: 'bg-sky-50 dark:bg-sky-950/40',
+    borderClass: 'border-sky-200 dark:border-sky-800',
+    textClass: 'text-sky-700 dark:text-sky-300',
+    barClass: 'bg-sky-500',
+    iconBg: 'bg-sky-100 dark:bg-sky-950/40',
+    iconColor: 'text-sky-600 dark:text-sky-400',
+    nodes: [
+      TRIGGER_NODE,
+      {
+        id: 'data',
+        type: 'data',
+        subtypes: ['read_sheet', 'read_landing_leads', 'read_form_submissions', 'read_interested_customers'],
+        label: 'Đọc danh sách khách',
+        icon: HiOutlineTable,
+        desc: 'Lấy danh sách khách từ Google Sheet, landing page, biểu mẫu hoặc khách có sẵn',
+        color: 'amber',
+      },
+      {
+        id: 'action',
+        type: 'action',
+        subtypes: ['send_telegram'],
+        label: 'Gửi tin nhắn Telegram',
+        icon: FaTelegramPlane,
+        desc: 'Gửi tin nhắn theo mẫu tới hội thoại Telegram qua tài khoản đã kết nối',
+        color: 'blue',
+      },
+      {
+        id: 'save',
+        type: 'data',
+        subtypes: ['save_customer'],
+        label: 'Lưu khách (tuỳ chọn)',
+        icon: HiOutlineUserAdd,
+        desc: 'Lưu thông tin người nhận vào danh sách khách hàng',
+        color: 'indigo',
+      },
+      END_NODE,
+    ],
+    stats: [
+      { label: 'Đã gửi', value: '380' },
+      { label: 'Chưa gửi được', value: '6' },
+    ],
+  },
+  whatsapp: {
+    type: 'whatsapp',
+    title: 'Chiến dịch WhatsApp',
+    subtitle: 'Gửi tin nhắn đến số WhatsApp của khách hàng theo mẫu',
+    color: 'green',
+    bgClass: 'bg-green-50 dark:bg-green-950/40',
+    borderClass: 'border-green-200 dark:border-green-800',
+    textClass: 'text-green-700 dark:text-green-300',
+    barClass: 'bg-green-500',
+    iconBg: 'bg-green-100 dark:bg-green-950/40',
+    iconColor: 'text-green-600 dark:text-green-400',
+    nodes: [
+      TRIGGER_NODE,
+      {
+        id: 'data',
+        type: 'data',
+        subtypes: ['read_sheet', 'read_landing_leads', 'read_form_submissions', 'read_interested_customers'],
+        label: 'Đọc danh sách khách',
+        icon: HiOutlineTable,
+        desc: 'Lấy số điện thoại từ Google Sheet, landing page, biểu mẫu hoặc khách có sẵn',
+        color: 'amber',
+      },
+      {
+        id: 'action',
+        type: 'action',
+        subtypes: ['send_whatsapp'],
+        label: 'Gửi tin nhắn WhatsApp',
+        icon: FaWhatsapp,
+        desc: 'Gửi tin nhắn cá nhân hoá tới số WhatsApp đã xác thực qua phiên kết nối',
+        color: 'green',
+      },
+      {
+        id: 'save',
+        type: 'data',
+        subtypes: ['save_customer'],
+        label: 'Lưu khách (tuỳ chọn)',
+        icon: HiOutlineUserAdd,
+        desc: 'Lưu thông tin người nhận vào danh sách khách hàng',
+        color: 'blue',
+      },
+      END_NODE,
+    ],
+    stats: [
+      { label: 'Đã gửi', value: '295' },
+      { label: 'Chưa gửi được', value: '4' },
     ],
   },
 };

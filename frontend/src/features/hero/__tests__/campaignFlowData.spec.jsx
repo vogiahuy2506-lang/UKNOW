@@ -64,8 +64,8 @@ const flowText = (flow) => JSON.stringify({
 });
 
 describe('campaignFlowData — luồng chỉ gồm node có thật', () => {
-  it('có đúng 3 luồng: email, zalo, zalo_group', () => {
-    expect(FLOW_KEYS).toEqual(['email', 'zalo', 'zalo_group']);
+  it('có đúng 5 luồng: email, zalo, zalo_group, telegram, whatsapp', () => {
+    expect(FLOW_KEYS).toEqual(['email', 'zalo', 'zalo_group', 'telegram', 'whatsapp']);
   });
 
   it.each(FLOW_KEYS)('luồng %s: mọi thẻ là node có trong palette thật, không có node chạy không logic', (key) => {
@@ -171,9 +171,15 @@ describe('CampaignFlowModal — hiện nhãn "Số liệu minh hoạ" và không
 
   it('chuyển tab không làm mất nhãn: mỗi luồng đều có nhãn ở khối số liệu', () => {
     renderModal('email');
-    for (const tab of ['Zalo cá nhân', 'Zalo nhóm', 'Email']) {
+    for (const tab of ['Zalo cá nhân', 'Zalo nhóm', 'Telegram', 'WhatsApp', 'Email']) {
       act(() => { screen.getAllByText(tab)[0].closest('button').click(); });
-      const key = { 'Zalo cá nhân': 'zalo', 'Zalo nhóm': 'zalo_group', Email: 'email' }[tab];
+      const key = {
+        'Zalo cá nhân': 'zalo',
+        'Zalo nhóm': 'zalo_group',
+        Telegram: 'telegram',
+        WhatsApp: 'whatsapp',
+        Email: 'email',
+      }[tab];
       finishAnimation(key);
       expect(screen.getByTestId('campaign-flow-sample-badge')).toBeTruthy();
     }

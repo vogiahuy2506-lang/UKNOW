@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker,
   HiOutlineCheckCircle, HiOutlineArrowRight,
   HiOutlineClock, HiOutlineIdentification,
 } from 'react-icons/hi';
 import PublicFooter from './components/PublicFooter';
+import { BubbleBackground, CopyButton, HighlightText } from '../../components/animate-ui';
+import { EASE_OUT_EXPO, SPRING_SMOOTH } from '../../lib/motion';
 import { submitContactForm } from '../../services/contactApi.service';
 import { useI18n } from '../../i18n';
 import { usePublicLandingOverrides } from '../../features/landing-customizer';
@@ -143,61 +146,44 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-dk-bg text-slate-900 dark:text-dk-text transition-colors">
 
-      {/* ── Hero Section ── */}
-      <section className="relative px-6 pt-12 pb-16 md:pt-16 md:pb-20 overflow-hidden bg-white dark:bg-dk-bg">
-        {/* Background dots */}
-        <div className="absolute inset-0 opacity-[0.3] pointer-events-none" style={{
-          backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
-        }} />
-
-        {/* Decorative shapes */}
-        <div className="absolute top-16 left-10 w-24 h-24 border border-orange-200 dark:border-orange-800 rounded-full opacity-40" />
-        <div className="absolute top-40 right-16 w-16 h-16 border border-blue-200 dark:border-blue-800 rounded-2xl rotate-12 opacity-40" />
-        <div className="absolute bottom-20 left-20 w-12 h-12 border border-purple-200 dark:border-purple-800 rounded-full opacity-40" />
-        <div className="absolute bottom-32 right-32 w-8 h-8 bg-orange-100 dark:bg-orange-950/40 rounded-lg rotate-45 opacity-30" />
-
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-dk-raised text-slate-700 dark:text-dk-text2 text-sm font-medium mb-8 border border-transparent">
-            <span className="w-2 h-2 rounded-full bg-orange-500" />
-            <span data-edit="contact.tagline">{getValue('contact.tagline', t('contact.tagline'))}</span>
+      {/* ── DIRECT SPLIT LAYOUT (Không còn Hero Section thừa ở trên) ── */}
+      <BubbleBackground className="bg-slate-50/60 dark:bg-dk-bg">
+      <section className="pt-8 pb-14 md:pt-12 md:pb-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={EASE_OUT_EXPO}
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50/90 dark:bg-dk-raised border border-orange-200/70 dark:border-dk-border text-slate-700 dark:text-dk-text2 text-xs font-medium mb-4 shadow-2xs"
+            >
+              <span className="w-2 h-2 rounded-full bg-orange-500" />
+              <span data-edit="contact.tagline">{getValue('contact.tagline', t('contact.tagline'))}</span>
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...EASE_OUT_EXPO, delay: 0.04 }}
+              className="text-slate-900 dark:text-dk-text mb-3 tracking-tight"
+              style={{ fontSize: 'clamp(28px, 4.5vw, 44px)', lineHeight: 1.12, fontWeight: 700 }}
+              data-edit="contact.title"
+            >
+              {t('contact.title')}{' '}
+              <HighlightText className="text-orange-600 dark:text-orange-400">
+                {t('contact.titleHighlight')}
+              </HighlightText>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...EASE_OUT_EXPO, delay: 0.08 }}
+              className="text-slate-600 dark:text-dk-text2 text-sm sm:text-base leading-relaxed"
+              data-edit="contact.subtitle"
+            >
+              {t('contact.subtitle')}
+            </motion.p>
           </div>
 
-          {/* Title */}
-          <h1
-            className="text-slate-900 dark:text-dk-text mb-6 whitespace-nowrap"
-            style={{ fontSize: 'clamp(32px, 6vw, 56px)', lineHeight: 1.15, fontWeight: 600 }}
-            data-edit="contact.title"
-          >
-            {t('contact.title')}{' '}
-            <span className="text-orange-500">{t('contact.titleHighlight')}</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p
-            className="text-slate-600 dark:text-dk-text2 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
-            data-edit="contact.subtitle"
-          >
-            {t('contact.subtitle')}
-          </p>
-        </div>
-      </section>
-
-      {/* ── DIVIDER ── */}
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-dk-border-strong to-transparent" />
-      </div>
-
-      {/* ── CONTACT SECTION ── */}
-      <section className="pt-12 pb-10 md:pt-14 md:pb-24 bg-white dark:bg-dk-bg relative overflow-hidden">
-        {/* Grid background */}
-        <div className="absolute inset-0 opacity-[0.3] pointer-events-none" style={{
-          backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
-        }} />
-
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-6 lg:gap-8 items-stretch">
 
             {/* ── Left Panel — Contact Hub ── */}
@@ -256,16 +242,19 @@ export default function ContactPage() {
                       {ch.href ? (
                         <HiOutlineArrowRight className="w-4 h-4 text-slate-300 dark:text-dk-border-strong group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                       ) : (
-                        <div className="w-4 h-4 shrink-0" />
+                        <CopyButton
+                          value={ch.value}
+                          onCopy={() => toast.success(t('common.copied') || 'Đã sao chép')}
+                          size="sm"
+                        />
                       )}
                     </>
                   );
 
-                  const cardClass = `group flex items-center gap-3.5 p-3 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-raised/40 transition-all ${
-                    ch.href
-                      ? 'hover:border-orange-300 dark:hover:border-orange-700 hover:shadow-sm cursor-pointer'
-                      : 'cursor-default'
-                  }`;
+                  const cardClass = `group flex items-center gap-3.5 p-3 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-raised/40 transition-all ${ch.href
+                    ? 'hover:border-orange-300 dark:hover:border-orange-700 hover:shadow-sm cursor-pointer'
+                    : 'cursor-default'
+                    }`;
 
                   return ch.href ? (
                     <a
@@ -304,8 +293,16 @@ export default function ContactPage() {
                 </div>
               </div>
 
+              <AnimatePresence mode="wait">
               {submitted ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-center py-6">
+                <motion.div
+                  key="submitted"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={SPRING_SMOOTH}
+                  className="flex-1 flex flex-col items-center justify-center text-center py-6"
+                >
                   <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 dark:bg-green-950/40 mb-3">
                     <HiOutlineCheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
                   </div>
@@ -322,7 +319,7 @@ export default function ContactPage() {
                   >
                     {t('contact.sendAnother')}
                   </button>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 flex-1 flex flex-col" noValidate>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -376,11 +373,10 @@ export default function ContactPage() {
                       rows={4}
                       placeholder={t('contact.messagePlaceholder')}
                       aria-invalid={!!errors.message}
-                      className={`w-full px-3.5 py-2.5 rounded-lg border bg-white dark:bg-dk-inset text-slate-900 dark:text-dk-text placeholder:text-slate-400 dark:placeholder:text-dk-muted outline-none transition-colors resize-none text-sm flex-1 ${
-                        errors.message
-                          ? 'border-red-400 focus:border-red-500'
-                          : 'border-slate-200 dark:border-dk-border focus:border-orange-400'
-                      }`}
+                      className={`w-full px-3.5 py-2.5 rounded-lg border bg-white dark:bg-dk-inset text-slate-900 dark:text-dk-text placeholder:text-slate-400 dark:placeholder:text-dk-muted outline-none transition-colors resize-none text-sm flex-1 ${errors.message
+                        ? 'border-red-400 focus:border-red-500'
+                        : 'border-slate-200 dark:border-dk-border focus:border-orange-400'
+                        }`}
                     />
                     {errors.message ? (
                       <p className="mt-1 text-xs text-red-500">{errors.message}</p>
@@ -409,10 +405,12 @@ export default function ContactPage() {
                   </p>
                 </form>
               )}
+              </AnimatePresence>
             </div>
           </div>
         </div>
       </section>
+      </BubbleBackground>
 
       <PublicFooter />
       <HeroChatWidget />
@@ -434,11 +432,10 @@ function FormField({ label, required, type = 'text', name, value, onChange, plac
         onChange={onChange}
         placeholder={placeholder}
         aria-invalid={!!error}
-        className={`w-full px-3.5 py-2.5 rounded-lg border bg-white dark:bg-dk-inset text-slate-900 dark:text-dk-text placeholder:text-slate-400 dark:placeholder:text-dk-muted outline-none transition-colors text-sm ${
-          error
-            ? 'border-red-400 focus:border-red-500'
-            : 'border-slate-200 dark:border-dk-border focus:border-orange-400'
-        }`}
+        className={`w-full px-3.5 py-2.5 rounded-lg border bg-white dark:bg-dk-inset text-slate-900 dark:text-dk-text placeholder:text-slate-400 dark:placeholder:text-dk-muted outline-none transition-colors text-sm ${error
+          ? 'border-red-400 focus:border-red-500'
+          : 'border-slate-200 dark:border-dk-border focus:border-orange-400'
+          }`}
       />
       {error && (
         <p className="mt-1 text-xs text-red-500">{error}</p>
