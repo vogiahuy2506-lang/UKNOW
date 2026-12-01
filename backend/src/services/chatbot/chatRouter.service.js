@@ -285,12 +285,20 @@ class ChatRouterService {
     // Map DB role to Gemini role:
     // - 'visitor' (user message) → 'user'
     // - 'bot' or 'agent' (AI/bot response) → 'model'
-    const chatHistory = history.map(m => ({
-      role: (m.role === 'bot' || m.role === 'agent') ? 'model' : 'user',
-      parts: [{ text: m.content }],
-    }));
+    const chatHistory = (history || [])
+      .map(m => {
+        const text = typeof m?.content === 'string'
+          ? m.content
+          : (typeof m?.message === 'string' ? m.message : '');
+        return {
+          role: (m.role === 'bot' || m.role === 'agent') ? 'model' : 'user',
+          parts: [{ text }],
+        };
+      })
+      .filter(m => m.parts[0].text.trim() !== '');
 
-    chatHistory.push({ role: 'user', parts: [{ text: message }] });
+    const safeMessage = typeof message === 'string' ? message : String(message ?? '');
+    chatHistory.push({ role: 'user', parts: [{ text: safeMessage || ' ' }] });
 
     console.log(`[ChatRouter] _callAI: sending ${chatHistory.length} messages (${chatHistory.filter(m => m.role === 'model').length} from model, ${chatHistory.filter(m => m.role === 'user').length} from user)`);
 
