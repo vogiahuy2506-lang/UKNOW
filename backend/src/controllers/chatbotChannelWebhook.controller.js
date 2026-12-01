@@ -188,10 +188,11 @@ class ChatbotChannelWebhookController {
         return;
       }
 
-      if (chatbot.user_id) {
-        const entitled = await isZaloOaEntitledForOwner(chatbot.user_id);
+      const ownerId = chatbot.id_user ?? chatbot.user_id;
+      if (ownerId) {
+        const entitled = await isZaloOaEntitledForOwner(ownerId);
         if (!entitled) {
-          console.warn(`[ChatbotChannel] Chatbot ${chatbotId} owner ${chatbot.user_id} does not have active yearly plan for Zalo OA — skipping`);
+          console.warn(`[ChatbotChannel] Chatbot ${chatbotId} owner ${ownerId} does not have active yearly plan for Zalo OA — skipping`);
           return;
         }
       }

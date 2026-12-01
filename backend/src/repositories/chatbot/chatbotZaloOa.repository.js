@@ -114,7 +114,7 @@ class ChatbotZaloOaRepository {
              (id_chatbot, channel_type, credentials, webhook_token, display_name,
               external_channel_id, settings, is_active, connected_at, updated_at)
            VALUES ($1, 'zalo_oa', $2, $3, $4, $5, '{}'::jsonb, true, NOW(), NOW())
-           ON CONFLICT (id_chatbot, channel_type, external_channel_id) DO UPDATE SET
+           ON CONFLICT (id_chatbot, channel_type, external_channel_id) WHERE channel_type = 'zalo_oa' DO UPDATE SET
              credentials = EXCLUDED.credentials,
              display_name = EXCLUDED.display_name,
              is_active = true,

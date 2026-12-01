@@ -49,6 +49,10 @@ jest.unstable_mockModule('../../repositories/ai/chatbot.repository.js', () => ({
   },
 }));
 
+jest.unstable_mockModule('../../services/campaign/channelEntitlement.service.js', () => ({
+  isZaloOaEntitledForOwner: jest.fn().mockResolvedValue(true),
+}));
+
 jest.unstable_mockModule('../../repositories/ai/unifiedInbox.repository.js', () => ({
   default: {
     isAiPaused: mockIsAiPaused,

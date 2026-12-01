@@ -32,11 +32,11 @@ class ZaloOAAdapter {
         throw new Error('Zalo OA channel not found or missing access token');
       }
 
-      // Send text message
-      await axios.post(
+      // Send text message (Zalo OA v3.0 /oa/message/cs requires recipient.user_id)
+      const resp = await axios.post(
         `${ZALO_OA_API_BASE}/oa/message/cs`,
         {
-          recipient: { openid: externalId },
+          recipient: { user_id: externalId },
           message: {
             text: message.slice(0, 4000),
           },
@@ -49,6 +49,10 @@ class ZaloOAAdapter {
           timeout: 10000,
         }
       );
+
+      if (resp?.data?.error && resp.data.error !== 0) {
+        throw new Error(`Zalo OA API error ${resp.data.error}: ${resp.data.message || 'Unknown error'}`);
+      }
 
       console.log(`[ZaloOA] Sent reply to user ${externalId}`);
       return { success: true };
@@ -128,12 +132,16 @@ class ZaloOAAdapter {
     if (event === 'sendmsg' || event === 'user_send_text') {
       const message = body?.message?.text || '';
       const senderId = body?.sender?.id || body?.user_id_byoa || '';
+      const rawTs = Number(body?.timestamp);
+      const timestamp = Number.isFinite(rawTs) && rawTs > 0
+        ? new Date(rawTs > 1e12 ? rawTs : rawTs * 1000)
+        : new Date();
       return {
         event,
         message,
         senderId,
-        messageId: body?.message_id || '',
-        timestamp: body?.timestamp ? new Date(body.timestamp * 1000) : new Date(),
+        messageId: body?.message?.msg_id || body?.message_id || '',
+        timestamp,
       };
     }
 

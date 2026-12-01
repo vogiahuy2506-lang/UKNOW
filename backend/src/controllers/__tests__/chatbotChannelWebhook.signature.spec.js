@@ -53,6 +53,9 @@ jest.unstable_mockModule('../../services/chatbot/whatsappBaileys.service.js', ()
 jest.unstable_mockModule('../../services/campaign/campaignZaloSender.service.js', () => ({
   default: { prepareZaloAttachmentSources: jest.fn() },
 }));
+jest.unstable_mockModule('../../services/campaign/channelEntitlement.service.js', () => ({
+  isZaloOaEntitledForOwner: jest.fn().mockResolvedValue(true),
+}));
 
 const { default: controller } = await import('../chatbotChannelWebhook.controller.js');
 const { _resetWarnOnceForTests } = await import('../../utils/webhookVerification.util.js');
