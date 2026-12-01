@@ -1044,11 +1044,12 @@ class ChatbotController {
       // Lấy thông tin OA Profile
       let oaInfo = {};
       try {
-        const profileResponse = await fetch(`${ZALO_OA_API_BASE}/oa/getprofile`, {
+        const profileResponse = await fetch('https://openapi.zalo.me/v2.0/oa/getoa', {
           method: 'GET',
           headers: { access_token: data.access_token },
         });
-        oaInfo = await profileResponse.json();
+        const profileJson = await profileResponse.json();
+        oaInfo = profileJson?.data || profileJson || {};
       } catch (e) {
         console.warn('[ZaloOA] Could not fetch profile:', e.message);
       }

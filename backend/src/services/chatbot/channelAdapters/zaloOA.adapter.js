@@ -146,8 +146,8 @@ class ZaloOAAdapter {
    */
   async getAccessTokenInfo(accessToken) {
     try {
-      const resp = await axios.get(`${ZALO_OA_API_BASE}/oa/getprofile`, {
-        params: { access_token: accessToken },
+      const resp = await axios.get('https://openapi.zalo.me/v2.0/oa/getoa', {
+        headers: { access_token: accessToken },
         timeout: 10000,
       });
       return resp.data;

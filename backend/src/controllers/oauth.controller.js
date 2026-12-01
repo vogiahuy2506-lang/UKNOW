@@ -385,10 +385,11 @@ class OAuthController {
       // Get OA info
       let oaInfo = {};
       try {
-        const profileResponse = await fetch('https://openapi.zalo.me/v3.0/oa/getprofile', {
+        const profileResponse = await fetch('https://openapi.zalo.me/v2.0/oa/getoa', {
           headers: { access_token },
         });
-        oaInfo = await profileResponse.json();
+        const profileJson = await profileResponse.json();
+        oaInfo = profileJson?.data || profileJson || {};
       } catch (e) {
         console.warn('[OAuth] Zalo profile fetch error:', e.message);
       }

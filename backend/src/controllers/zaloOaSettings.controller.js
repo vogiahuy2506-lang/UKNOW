@@ -4,7 +4,7 @@ import chatbotZaloOaRepository from '../repositories/chatbot/chatbotZaloOa.repos
 import { resolveWorkspaceOwnerId } from '../utils/workspaceContext.util.js';
 import { assertChannelEntitled } from '../services/campaign/channelEntitlement.service.js';
 
-const ZALO_OA_API_BASE = 'https://openapi.zalo.me/v3.0';
+const ZALO_OA_PROFILE_URL = 'https://openapi.zalo.me/v2.0/oa/getoa';
 
 class ZaloOaSettingsController {
   /**
@@ -66,10 +66,10 @@ class ZaloOaSettingsController {
         return res.status(400).json({ success: false, message: 'Access Token không được để trống' });
       }
 
-      // 1. Kiểm tra tính hợp lệ của Access Token bằng cách gọi API /oa/getprofile của Zalo
+      // 1. Kiểm tra tính hợp lệ của Access Token bằng cách gọi API /v2.0/oa/getoa của Zalo
       let oaProfile = {};
       try {
-        const profileResp = await axios.get(`${ZALO_OA_API_BASE}/oa/getprofile`, {
+        const profileResp = await axios.get(ZALO_OA_PROFILE_URL, {
           headers: { access_token: cleanAccessToken },
           timeout: 10000,
         });
