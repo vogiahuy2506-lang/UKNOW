@@ -1,208 +1,133 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { FaCheckCircle } from 'react-icons/fa';
+import { HiOutlineArrowLeft } from 'react-icons/hi';
 import founderaiLogo from '../assets/icons/founderai-logo.png';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import ThemeToggleButton from '../components/common/ThemeToggleButton';
 import { useI18n } from '../i18n';
+import { FADE_UP_ITEM, STAGGER_CONTAINER } from '../lib/motion';
 
 /**
- * Auth Layout - Refactored với Impeccable design principles:
- * - Strong visual hierarchy
- * - Strategic color usage
- * - Purposeful motion (no bounce/elastic)
- * - Generous whitespace
- * - Clear typography scale
+ * Auth Layout — Full-Viewport Responsive Split Layout:
+ * - Desktop (lg+): 5/7 split (Left: Dark Editorial Branding, Right: Clean Form)
+ * - Tablet (sm–md): Centered elevated card + compact legal footer
+ * - Mobile (<640px): Edge-to-edge clean form + sticky-feeling topbar + safe padding
  */
 const AuthLayout = ({ children }) => {
   const { t } = useI18n();
   const features = t('authLayout.features');
 
   return (
-    <div className="min-h-screen relative overflow-hidden font-sans selection:bg-orange-500 selection:text-white">
-      {/* Video background */}
-      <video
-        className="fixed inset-0 w-full h-full object-cover pointer-events-none"
-        style={{ zIndex: 0 }}
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
-        autoPlay loop muted playsInline preload="auto"
-      />
-      
-      {/* Dark overlay */}
-      <div 
-        className="fixed inset-0"
-        style={{
-          background: 'linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.75) 50%, rgba(15,23,42,0.85) 100%)',
-          zIndex: 1
-        }}
-      />
-      
-      {/* Subtle grid pattern overlay */}
-      <div 
-        className="fixed inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-          zIndex: 2
-        }}
-      />
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-slate-50 sm:bg-slate-50 lg:bg-white dark:bg-dk-bg text-slate-900 dark:text-dk-text font-sans selection:bg-orange-500 selection:text-white transition-colors">
+      {/* Left Panel: Editorial Branding (Desktop lg+) */}
+      <aside className="hidden lg:flex lg:col-span-5 xl:col-span-5 relative flex-col justify-between p-8 lg:p-10 xl:p-14 bg-slate-950 text-white overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(238,117,24,0.18)_0%,transparent_70%)]"
+        />
 
-      {/* Ambient glow orbs - subtle, not overwhelming */}
-      <div 
-        className="fixed w-[600px] h-[600px] rounded-full opacity-20 blur-[120px] pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(249,115,22,0.4) 0%, transparent 70%)',
-          top: '-200px',
-          right: '-100px',
-          zIndex: 3
-        }}
-      />
-      <div 
-        className="fixed w-[500px] h-[500px] rounded-full opacity-15 blur-[100px] pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(239,68,68,0.3) 0%, transparent 70%)',
-          bottom: '-150px',
-          left: '-100px',
-          zIndex: 3
-        }}
-      />
+        {/* Brand */}
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <Link to="/" className="inline-flex items-center gap-3 hover:opacity-85 transition-opacity">
+            <img src={founderaiLogo} alt="FounderAI" className="w-10 h-10 object-contain" />
+            <span className="text-white font-bold text-xl tracking-tight">FounderAI</span>
+          </Link>
+          <ThemeToggleButton className="!text-slate-300 hover:!text-white hover:!bg-white/10" />
+        </div>
 
-      {/* Main container */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
-        <div className="flex w-full max-w-[1000px] items-stretch shadow-2xl rounded-2xl overflow-hidden border border-white/10">
+        {/* Headline + Value Props */}
+        <div className="relative z-10 my-auto py-8 xl:py-10 max-w-md">
+          <h2 className="text-2xl xl:text-4xl font-bold text-white leading-[1.15] tracking-tight mb-4">
+            {t('authLayout.headline')}
+            <span className="block mt-2 text-orange-400">
+              {t('authLayout.subheadline')}
+            </span>
+          </h2>
 
-          {/* Left panel: Branding (desktop only) */}
-          <div
-            className="hidden lg:flex flex-1 flex-col justify-between p-10 xl:p-12"
-            style={{
-              background: 'linear-gradient(180deg, rgba(15,23,42,0.75) 0%, rgba(15,23,42,0.85) 100%)',
-              backdropFilter: 'blur(20px)',
-              borderRight: '1px solid rgba(255,255,255,0.08)'
-            }}
+          <p className="text-sm xl:text-base text-slate-400 leading-relaxed mb-7 xl:mb-8">
+            {t('authLayout.description')}
+          </p>
+
+          <motion.div
+            variants={STAGGER_CONTAINER}
+            initial="hidden"
+            animate="visible"
+            className="space-y-3.5"
           >
-            {/* Logo + language + theme toggle */}
-            <div className="flex items-center justify-between">
-              <Link 
-                to="/" 
-                className="flex items-center gap-3 hover:opacity-80 transition-opacity duration-200 w-fit"
-              >
-                <img 
-                  src={founderaiLogo} 
-                  alt="Founder AI" 
-                  className="w-10 h-10 object-contain" 
-                />
-                <span className="text-white font-bold text-xl tracking-tight">Founder AI</span>
-              </Link>
-              <div className="flex items-center gap-2">
-                <LanguageSwitcher variant="dark" />
-                <ThemeToggleButton variant="onDark" />
-              </div>
-            </div>
+            {(Array.isArray(features) ? features : []).map((text, i) => (
+              <motion.div key={i} variants={FADE_UP_ITEM} className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/20 flex items-center justify-center shrink-0">
+                  <FaCheckCircle className="text-orange-400 w-4 h-4" />
+                </div>
+                <span className="text-sm text-slate-200 font-medium">{text}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
 
-            {/* Headline & features */}
-            <div className="my-auto py-8">
-              <h2 className="text-3xl xl:text-4xl font-bold text-white leading-[1.15] tracking-tight mb-4">
-                {t('authLayout.headline')}
-                <br />
-                <span 
-                  className="block mt-2 text-3xl xl:text-4xl font-bold"
-                  style={{
-                    background: 'linear-gradient(135deg, #f97316 0%, #ef4444 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text'
-                  }}
-                >
-                  {t('authLayout.subheadline')}
-                </span>
-              </h2>
-              
-              <p className="text-base text-slate-400 leading-relaxed mb-8 max-w-md">
-                {t('authLayout.description')}
-              </p>
-
-              {/* Feature bullets */}
-              <div className="space-y-4">
-                {(Array.isArray(features) ? features : []).map((text, i) => (
-                  <div 
-                    key={i} 
-                    className="flex items-center gap-3 opacity-0 animate-fadeInUp"
-                    style={{ 
-                      animationDelay: `${0.3 + i * 0.1}s`,
-                      animation: 'fadeInUp 0.5s ease forwards'
-                    }}
-                  >
-                    <div 
-                      className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ background: 'rgba(249,115,22,0.15)' }}
-                    >
-                      <FaCheckCircle className="text-orange-400 w-4 h-4" />
-                    </div>
-                    <span className="text-sm text-slate-300 font-medium">{text}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Stats row */}
-              <div className="flex items-center gap-1 mt-10 pt-1 border-t border-white/10">
-                
-              </div>
-            </div>
-
-            {/* Footer */}
-            <div className="flex items-center gap-6 text-xs font-medium text-slate-500">
-              <span>© 2026 Founder AI Marketing</span>
-              <div className="flex items-center gap-4">
-                <Link to="/privacy-policy" className="hover:text-orange-400 transition-colors duration-200">{t('authLayout.footer.privacy')}</Link>
-                <a href="mailto:info@digiso.vn" className="hover:text-orange-400 transition-colors duration-200">{t('authLayout.footer.support')}</a>
-              </div>
-            </div>
+        {/* Legal Footer */}
+        <div className="relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-slate-400">
+          <span>© 2026 FounderAI</span>
+          <div className="flex items-center gap-5">
+            <Link to="/privacy-policy" className="hover:text-orange-400 transition-colors">
+              {t('authLayout.footer.privacy')}
+            </Link>
+            <a href="mailto:info@digiso.vn" className="hover:text-orange-400 transition-colors">
+              {t('authLayout.footer.support')}
+            </a>
           </div>
+        </div>
+      </aside>
 
-          {/* Right panel: Form */}
-          <div
-            className="flex-1 p-8 sm:p-10 xl:p-12 flex flex-col justify-center overflow-y-auto max-h-[calc(100vh-3rem)] bg-white/95 dark:bg-dk-surface/95 text-slate-900 dark:text-dk-text backdrop-blur-2xl transition-colors duration-200"
-            style={{
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none'
-            }}
+      {/* Right Panel: Responsive Form Area */}
+      <div className="lg:col-span-7 flex flex-col min-h-screen bg-white sm:bg-slate-50/70 lg:bg-white dark:bg-dk-bg">
+        {/* Top Utility Bar */}
+        <header className="px-4 sm:px-8 lg:px-10 pt-4 sm:pt-5 pb-2 flex items-center justify-between gap-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text transition-colors"
           >
-            <div className="lg:hidden flex items-center justify-between mb-8">
-              <Link 
-                to="/" 
-                className="flex items-center gap-2.5 hover:opacity-70 transition-opacity duration-200 w-fit"
-              >
-                <img 
-                  src={founderaiLogo} 
-                  alt="Founder AI" 
-                  className="w-10 h-10 object-contain drop-shadow-sm" 
-                />
-                <span className="text-slate-800 dark:text-dk-text font-extrabold text-[18px] tracking-tight">Founder AI</span>
-              </Link>
-              <div className="flex items-center gap-2">
-                <LanguageSwitcher />
-                <ThemeToggleButton />
-              </div>
-            </div>
+            <img src={founderaiLogo} alt="FounderAI" className="w-8 h-8 object-contain lg:hidden" />
+            <HiOutlineArrowLeft className="w-4 h-4 hidden lg:block" />
+            <span className="lg:hidden font-bold text-base text-slate-900 dark:text-dk-text">FounderAI</span>
+            <span className="hidden lg:inline">{t('navbar.home') || 'Trang chủ'}</span>
+          </Link>
 
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LanguageSwitcher />
+            <ThemeToggleButton />
+          </div>
+        </header>
+
+        {/* Centered Form Content (card trên Tablet, phẳng thoáng trên Mobile & Desktop) */}
+        <main className="flex-1 flex items-center justify-center px-4 py-6 sm:px-8 sm:py-10">
+          <div className="w-full max-w-md sm:bg-white sm:dark:bg-dk-surface sm:border sm:border-slate-200/80 sm:dark:border-dk-border sm:rounded-2xl sm:p-8 sm:shadow-sm lg:max-w-md lg:bg-transparent lg:dark:bg-transparent lg:border-0 lg:rounded-none lg:p-0 lg:shadow-none">
             {children}
           </div>
+        </main>
 
-        </div>
+        {/* Compact Footer cho Mobile & Tablet (< lg) */}
+        <footer className="lg:hidden px-4 sm:px-8 py-4 border-t border-slate-200/60 dark:border-dk-border/60 flex items-center justify-between gap-4 text-xs text-slate-400 dark:text-dk-muted">
+          <span>© 2026 FounderAI</span>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-slate-700 dark:hover:text-dk-text transition-colors">
+              {t('authLayout.footer.privacy')}
+            </Link>
+            <a href="mailto:info@digiso.vn" className="hover:text-slate-700 dark:hover:text-dk-text transition-colors">
+              {t('authLayout.footer.support')}
+            </a>
+          </div>
+        </footer>
       </div>
-
-      {/* Keyframe animations - subtle, purposeful */}
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(12px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 };

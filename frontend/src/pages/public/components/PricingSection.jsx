@@ -27,36 +27,36 @@ import {
 // Tất cả card cùng style border trắng, không có "phổ biến nhất" nổi bật riêng.
 const CARD_STYLES = [
   {
-    wrapper: 'bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border hover:border-orange-300 dark:hover:border-orange-700',
+    wrapper: 'bg-white dark:bg-dk-surface border border-slate-200/90 dark:border-dk-border hover:border-orange-300/90 dark:hover:border-orange-500/50 shadow-sm hover:shadow-xl',
     title: 'text-slate-900 dark:text-dk-text',
     price: 'text-slate-900 dark:text-dk-text',
     unit: 'text-slate-500 dark:text-dk-muted',
     feature: 'text-slate-600 dark:text-dk-text2',
-    featureIcon: 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400',
-    button: 'bg-slate-900 dark:bg-dk-strong text-white hover:bg-slate-800 dark:hover:bg-dk-border-strong',
-    iconBg: 'bg-slate-50 dark:bg-dk-inset',
+    featureIcon: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400',
+    button: 'bg-slate-900 dark:bg-dk-strong text-white hover:bg-orange-600 dark:hover:bg-orange-600 shadow-sm hover:shadow-md hover:shadow-orange-500/20',
+    iconBg: 'bg-orange-50 dark:bg-orange-950/40 border border-orange-100 dark:border-orange-900/40',
     icon: FaRocket,
   },
   {
-    wrapper: 'bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border hover:border-orange-300 dark:hover:border-orange-700',
+    wrapper: 'bg-white dark:bg-dk-surface border border-slate-200/90 dark:border-dk-border hover:border-orange-300/90 dark:hover:border-orange-500/50 shadow-sm hover:shadow-xl',
     title: 'text-slate-900 dark:text-dk-text',
     price: 'text-slate-900 dark:text-dk-text',
     unit: 'text-slate-500 dark:text-dk-muted',
     feature: 'text-slate-600 dark:text-dk-text2',
-    featureIcon: 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400',
-    button: 'bg-slate-900 dark:bg-dk-strong text-white hover:bg-slate-800 dark:hover:bg-dk-border-strong',
-    iconBg: 'bg-slate-50 dark:bg-dk-inset',
+    featureIcon: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400',
+    button: 'bg-slate-900 dark:bg-dk-strong text-white hover:bg-orange-600 dark:hover:bg-orange-600 shadow-sm hover:shadow-md hover:shadow-orange-500/20',
+    iconBg: 'bg-orange-50 dark:bg-orange-950/40 border border-orange-100 dark:border-orange-900/40',
     icon: FaCrown,
   },
   {
-    wrapper: 'bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border hover:border-orange-300 dark:hover:border-orange-700',
+    wrapper: 'bg-white dark:bg-dk-surface border border-slate-200/90 dark:border-dk-border hover:border-orange-300/90 dark:hover:border-orange-500/50 shadow-sm hover:shadow-xl',
     title: 'text-slate-900 dark:text-dk-text',
     price: 'text-slate-900 dark:text-dk-text',
     unit: 'text-slate-500 dark:text-dk-muted',
     feature: 'text-slate-600 dark:text-dk-text2',
-    featureIcon: 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400',
-    button: 'bg-slate-900 dark:bg-dk-strong text-white hover:bg-slate-800 dark:hover:bg-dk-border-strong',
-    iconBg: 'bg-slate-50 dark:bg-dk-inset',
+    featureIcon: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400',
+    button: 'bg-slate-900 dark:bg-dk-strong text-white hover:bg-orange-600 dark:hover:bg-orange-600 shadow-sm hover:shadow-md hover:shadow-orange-500/20',
+    iconBg: 'bg-orange-50 dark:bg-orange-950/40 border border-orange-100 dark:border-orange-900/40',
     icon: FaBolt,
   },
 ];
@@ -516,10 +516,11 @@ export default function PricingSection({ embedded = false, compact = false, glas
           {t('pricing.taxNoteKct')}
         </p>
 
-        {/* Layout giống ContactPage grid: 1/2/3 cột responsive */}
+        {/* Layout responsive: 1/2/3/4 cột tự cân đối để không bị lẻ card */}
         <div className={`grid ${compact ? 'gap-4' : 'gap-5'} mx-auto items-stretch ${
           plans.length === 1 ? 'grid-cols-1 max-w-md' :
           plans.length === 2 ? 'grid-cols-1 md:grid-cols-2 max-w-4xl' :
+          plans.length === 4 ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 max-w-7xl' :
           'grid-cols-1 md:grid-cols-3 max-w-6xl'
         }`}>
           {plans.map((plan, index) => {
@@ -611,147 +612,166 @@ export default function PricingSection({ embedded = false, compact = false, glas
               : null;
 
             return (
-              <AnimatedSection key={plan.id} delay={index * 100}>
-                <div className={`relative h-full rounded-xl p-5 flex flex-col transition-all hover:shadow-lg ${
+              <AnimatedSection key={plan.id} delay={index * 80}>
+                <div className={`group relative h-full rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 ${
                   isCurrentPlanCard
-                    ? 'bg-gradient-to-br from-emerald-50 dark:from-emerald-950/40 via-white dark:via-dk-surface to-emerald-50/40 dark:to-emerald-950/40 border-2 border-emerald-400 shadow-md ring-1 ring-emerald-200 dark:ring-emerald-800'
+                    ? 'bg-gradient-to-b from-emerald-50/80 via-white to-white dark:from-emerald-950/30 dark:via-dk-surface dark:to-dk-surface border-2 border-emerald-500/80 dark:border-emerald-500/60 shadow-lg shadow-emerald-500/10'
                     : style.wrapper
                 }`}>
-                  {/* Current plan badge */}
-                  {isCurrentPlanCard && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-md whitespace-nowrap">
-                      <FaCheck className="w-3 h-3" />
-                      <span>{t('pricing.currentPlanBadge')}</span>
-                    </div>
-                  )}
+                  {/* Top accent strip */}
+                  <div className={`h-1 w-full ${
+                    isCurrentPlanCard
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                      : 'bg-gradient-to-r from-orange-500/70 via-amber-400/70 to-orange-500/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200'
+                  }`} />
 
-                  {/* Plan name + icon */}
-                  <div className="mb-4">
-                    <div className="flex items-center justify-between mb-1">
-                      <h3 className={`text-base font-bold ${style.title}`}>{planName}</h3>
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${style.iconBg}`}>
-                        <PlanIcon className="w-4 h-4 text-orange-500" />
+                  <div className="p-6 flex-1 flex flex-col">
+                    {/* Current plan inline badge */}
+                    {isCurrentPlanCard && (
+                      <div className="mb-3">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-[11px] font-bold uppercase tracking-wider">
+                          <FaCheck className="w-2.5 h-2.5" />
+                          <span>{t('pricing.currentPlanBadge')}</span>
+                        </span>
                       </div>
-                    </div>
-                    <p className={`text-xs leading-relaxed min-h-[32px] ${style.unit}`}>{planDescription}</p>
-                    {isCurrentPlanCard && currentPlanExpiryText && (
-                      <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
-                        {t('pricing.currentPlanMeta', { date: currentPlanExpiryText })}
-                      </p>
                     )}
-                    {isCurrentPlanCard && !currentPlanExpiryText && (
-                      <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
-                        {t('pricing.currentPlanNoExpiry')}
-                      </p>
-                    )}
-                  </div>
 
-                  {/* Price */}
-                  <div className="mb-5 pb-5 border-b border-slate-200/30 dark:border-dk-border">
-                    {isCustom ? (
-                      activePlanIsCustom ? (
-                        <div>
-                          {billingPeriod === 'yearly' && myCustomPlan?.priceYearly ? (
-                            <div>
-                              <div className="flex items-baseline gap-0.5">
-                                <span className={`text-3xl font-black ${style.price}`}>
-                                  {fmtVnd(myCustomPlan.priceYearly)}
-                                </span>
+                    {/* Plan name + icon */}
+                    <div className="mb-4">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 className={`text-lg font-bold tracking-tight ${style.title}`}>{planName}</h3>
+                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                          isCurrentPlanCard
+                            ? 'bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/50'
+                            : style.iconBg
+                        }`}>
+                          <PlanIcon className={`w-4 h-4 ${isCurrentPlanCard ? 'text-emerald-600 dark:text-emerald-400' : 'text-orange-500'}`} />
+                        </div>
+                      </div>
+                      <p className={`text-xs leading-relaxed min-h-[36px] ${style.unit}`}>{planDescription}</p>
+                      {isCurrentPlanCard && currentPlanExpiryText && (
+                        <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-1.5">
+                          {t('pricing.currentPlanMeta', { date: currentPlanExpiryText })}
+                        </p>
+                      )}
+                      {isCurrentPlanCard && !currentPlanExpiryText && (
+                        <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-1.5">
+                          {t('pricing.currentPlanNoExpiry')}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Price */}
+                    <div className="mb-5 pb-5 border-b border-slate-100 dark:border-dk-border">
+                      {isCustom ? (
+                        activePlanIsCustom ? (
+                          <div>
+                            {billingPeriod === 'yearly' && myCustomPlan?.priceYearly ? (
+                              <div>
+                                <div className="flex items-baseline gap-1">
+                                  <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${style.price}`}>
+                                    {fmtVnd(myCustomPlan.priceYearly)}
+                                  </span>
+                                </div>
+                                <div className={`text-xs mt-0.5 ${style.unit}`}>{t('pricing.perYear')}</div>
+                                <div className="flex items-center gap-1.5 mt-1">
+                                  <span className={`text-xs ${style.unit}`}>
+                                    ≈ {fmtVnd(Math.round(Number(myCustomPlan.priceYearly) / 12))} / tháng
+                                  </span>
+                                </div>
                               </div>
-                              <div className={`text-xs ${style.unit}`}>{t('pricing.perYear')}</div>
-                              <div className="flex items-center gap-1.5 mt-1">
-                                <span className={`text-xs ${style.unit}`}>
-                                  ≈ {fmtVnd(Math.round(Number(myCustomPlan.priceYearly) / 12))} / tháng
-                                </span>
-                              </div>
-                            </div>
-                          ) : (
-                            <div>
-                              <div className="flex items-baseline gap-0.5">
-                                <span className={`text-3xl font-black ${style.price}`}>
+                            ) : (
+                              <div className="flex items-baseline gap-1">
+                                <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${style.price}`}>
                                   {fmtVnd(activePlanPrice || myCustomPlan?.price || 0)}
                                 </span>
-                                <span className={`text-xs ml-1 ${style.unit}`}>{t('pricing.perMonth')}</span>
+                                <span className={`text-xs font-medium ${style.unit}`}>{t('pricing.perMonth')}</span>
                               </div>
-                            </div>
-                          )}
+                            )}
+                          </div>
+                        ) : (
+                          <div className={`text-2xl font-extrabold tracking-tight ${style.price}`}>
+                            {t('customPlan.priceLabel')}
+                          </div>
+                        )
+                      ) : hasPromotion ? (
+                        <div>
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <span className={`text-xs line-through ${style.unit}`}>{fmtVnd(rawPlanPrice)}</span>
+                            <span className="bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                              -{fmtVnd(promotion.discountAmount)}
+                            </span>
+                          </div>
+                          <div className="flex items-baseline gap-1">
+                            <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${style.price}`}>
+                              {fmtVnd(promotedPrice)}
+                            </span>
+                            <span className={`text-xs font-medium ${style.unit}`}>
+                              {billingPeriod === 'yearly' ? t('pricing.perYear') : t('pricing.perMonth')}
+                            </span>
+                          </div>
+                        </div>
+                      ) : billingPeriod === 'yearly' && plan.price_yearly ? (
+                        <div>
+                          <div className="flex items-baseline gap-1">
+                            <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${style.price}`}>
+                              {fmtVnd(plan.price_yearly)}
+                            </span>
+                          </div>
+                          <div className={`text-xs mt-0.5 ${style.unit}`}>{t('pricing.perYear')}</div>
+                          <div className="flex items-center gap-1.5 mt-1">
+                            <span className={`text-xs ${style.unit}`}>
+                              ≈ {fmtVnd(Math.round(Number(plan.price_yearly) / 12))} / tháng
+                            </span>
+                            {calcSavings(plan.price, plan.price_yearly) > 0 && (
+                              <span className="bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                                -{calcSavings(plan.price, plan.price_yearly)}%
+                              </span>
+                            )}
+                          </div>
                         </div>
                       ) : (
-                        <div className={`text-2xl font-black ${style.price}`}>
-                          {t('customPlan.priceLabel')}
-                        </div>
-                      )
-                    ) : hasPromotion ? (
-                      <div>
-                        <div className="flex items-center gap-1.5 mb-1">
-                          <span className={`text-xs line-through ${style.unit}`}>{fmtVnd(rawPlanPrice)}</span>
-                          <span className="bg-emerald-500 text-white text-[9px] font-black px-1 py-0.5 rounded-full leading-none">
-                            -{fmtVnd(promotion.discountAmount)}
+                        <div className="flex items-baseline gap-1">
+                          <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${style.price}`}>
+                            {fmtVnd(plan.price)}
                           </span>
+                          <span className={`text-xs font-medium ${style.unit}`}>{t('pricing.perMonth')}</span>
                         </div>
-                        <div className="flex items-baseline gap-0.5">
-                          <span className={`text-3xl font-black ${style.price}`}>{fmtVnd(promotedPrice)}</span>
-                        </div>
-                        <div className={`text-xs ${style.unit}`}>
-                          {billingPeriod === 'yearly' ? t('pricing.perYear') : t('pricing.perMonth')}
-                        </div>
-                      </div>
-                    ) : billingPeriod === 'yearly' && plan.price_yearly ? (
-                      <div>
-                        <div className="flex items-baseline gap-0.5">
-                          <span className={`text-3xl font-black ${style.price}`}>{fmtVnd(plan.price_yearly)}</span>
-                        </div>
-                        <div className={`text-xs ${style.unit}`}>{t('pricing.perYear')}</div>
-                        <div className="flex items-center gap-1.5 mt-1">
-                          <span className={`text-xs ${style.unit}`}>
-                            ≈ {fmtVnd(Math.round(Number(plan.price_yearly) / 12))} / tháng
-                          </span>
-                          {calcSavings(plan.price, plan.price_yearly) > 0 && (
-                            <span className="bg-emerald-500 text-white text-[9px] font-black px-1 py-0.5 rounded-full leading-none">
-                              -{calcSavings(plan.price, plan.price_yearly)}%
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-baseline gap-0.5">
-                        <span className={`text-3xl font-black ${style.price}`}>{fmtVnd(plan.price)}</span>
-                        <span className={`text-xs ml-1 ${style.unit}`}>{t('pricing.perMonth')}</span>
-                      </div>
-                    )}
+                      )}
+                    </div>
+
+                    {/* Features */}
+                    <ul className="space-y-2.5 flex-1 mb-6">
+                      {features.map((feature, i) => {
+                        const featureText = (typeof feature === 'object' && feature !== null)
+                          ? (feature[locale] || getTranslatedFeature(feature.vi || feature.en || '', t, locale))
+                          : getTranslatedFeature(feature, t, locale);
+                        return (
+                          <li key={i} className="flex items-start gap-2.5">
+                            <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${style.featureIcon}`}>
+                              <FaCheckCircle className="w-2.5 h-2.5" />
+                            </div>
+                            <span className={`text-[13px] leading-snug ${style.feature}`}>{featureText}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    {/* CTA */}
+                    <button
+                      onClick={ctaButtonAction}
+                      disabled={ctaButtonDisabled}
+                      title={ctaButtonTitle}
+                      className={`w-full h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl font-semibold text-sm transition-all duration-150 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed ${
+                        isCurrentPlanCard
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md shadow-emerald-500/20'
+                          : style.button
+                      }`}
+                    >
+                      <span>{activatingPlanId === plan.id ? t('pricing.activating') : ctaButtonText}</span>
+                      <FaArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
                   </div>
-
-                  {/* Features */}
-                  <ul className="space-y-2 flex-1 mb-5">
-                    {features.map((feature, i) => {
-                      const featureText = (typeof feature === 'object' && feature !== null)
-                        ? (feature[locale] || getTranslatedFeature(feature.vi || feature.en || '', t, locale))
-                        : getTranslatedFeature(feature, t, locale);
-                      return (
-                        <li key={i} className="flex items-start gap-2">
-                          <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${style.featureIcon}`}>
-                            <FaCheckCircle className="w-2.5 h-2.5" />
-                          </div>
-                          <span className={`text-xs leading-relaxed ${style.feature}`}>{featureText}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  {/* CTA */}
-                  <button
-                    onClick={ctaButtonAction}
-                    disabled={ctaButtonDisabled}
-                    title={ctaButtonTitle}
-                    className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-semibold text-xs transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
-                      isCurrentPlanCard
-                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                        : style.button
-                    }`}
-                  >
-                    {activatingPlanId === plan.id ? t('pricing.activating') : ctaButtonText}
-                    <FaArrowRight className="w-3.5 h-3.5" />
-                  </button>
                 </div>
               </AnimatedSection>
             );

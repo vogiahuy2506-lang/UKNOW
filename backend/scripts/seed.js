@@ -82,7 +82,7 @@ const CAMPAIGN_NAMES = [
 
 const CAMPAIGN_TYPES = ['email', 'zalo', 'zalo_group', 'mixed'];
 const CAMPAIGN_STATUSES = ['active', 'active', 'completed', 'completed', 'draft'];
-const ORDER_STATUSES = ['completed', 'completed', 'completed', 'pending', 'failed'];
+const ORDER_STATUSES = ['success', 'success', 'success', 'pending', 'failed'];
 
 // ─── Main seed function ──────────────────────────────────────────────────────
 

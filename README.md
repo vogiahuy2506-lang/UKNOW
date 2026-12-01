@@ -1,201 +1,81 @@
 <div align="center">
 
-<h1>🚀 FounderAI</h1>
+<img src="./frontend/public/logo.png" alt="FounderAI Logo" width="72" />
 
-<p>
-  <strong>Nền tảng Marketing Automation đa kênh, AI Chatbot &amp; Bán hàng tích hợp cho thị trường Việt Nam</strong>
-</p>
+# FounderAI
 
-<p>
-  Email &amp; Zalo Automation • Customer Segmentation • AI Chatbot Studio • Landing Page CMS • Course &amp; Marketplace • PayOS
-</p>
+**Nền tảng Marketing Automation đa kênh, AI Chatbot & Bán hàng tích hợp cho thị trường Việt Nam**
 
-<p>
-  <a href="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/test-backend.yml">
-    <img src="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/test-backend.yml/badge.svg?branch=main" alt="CI Backend Tests" />
-  </a>
-  <a href="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/lint.yml">
-    <img src="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/lint.yml/badge.svg?branch=main" alt="Lint" />
-  </a>
-  <a href="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-backend.yml">
-    <img src="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-backend.yml/badge.svg?branch=main" alt="Deploy Backend" />
-  </a>
-  <a href="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-frontend.yml">
-    <img src="https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-frontend.yml/badge.svg?branch=main" alt="Deploy Frontend" />
-  </a>
-</p>
+Email • Zalo cá nhân &amp; Nhóm • WhatsApp • Telegram • AI Chatbot Studio • Landing Page CMS • Course &amp; Marketplace • PayOS
 
-<p>
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-kiến-trúc--tech-stack">Kiến trúc</a> •
-  <a href="#-testing">Testing</a> •
-  <a href="#-cicd--deploy">CI/CD</a> •
-  <a href="#-tài-liệu-hệ-thống">Tài liệu</a> •
-  <a href="#-landing-page-cms--luồng-lead-v20">Landing CMS</a>
-</p>
+[![CI Backend Tests](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/test-backend.yml/badge.svg?branch=main)](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/test-backend.yml)
+[![Lint](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/lint.yml)
+[![Deploy Backend](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-backend.yml/badge.svg?branch=main)](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-backend.yml)
+[![Deploy Frontend](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-frontend.yml/badge.svg?branch=main)](https://github.com/vogiahuy2506-lang/UKNOW/actions/workflows/deploy-frontend.yml)
+
+![Node.js 20](https://img.shields.io/badge/Node.js-20_ESM-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite 5](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
+
+[Quick Start](#quick-start) · [Kiến trúc](#kiến-trúc--tech-stack) · [Testing](#testing) · [CI/CD](#cicd--deploy) · [Landing CMS](#landing-page-cms--luồng-lead-v20) · [Tài liệu](#tài-liệu-hệ-thống)
 
 </div>
 
-<hr />
+---
 
-## 🧭 Tổng quan &amp; Tài liệu Hệ thống
+## Quick Start
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Tài liệu</th>
-      <th align="left">Vai trò</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="./AGENTS.md"><strong><code>AGENTS.md</code></strong></a></td>
-      <td>Nguồn chuẩn cho AI Agent &amp; Kỹ sư: tech stack, lệnh dev/test, guardrails Tailwind 3, quy tắc nghiệp vụ.</td>
-    </tr>
-    <tr>
-      <td><a href="./DESIGN.md"><strong><code>DESIGN.md</code></strong></a></td>
-      <td>Design System, bảng màu Light/Dark (<code>dk-*</code>), quy chuẩn tích hợp <strong>Animate UI</strong> (<code>imskyleen/animate-ui</code>).</td>
-    </tr>
-    <tr>
-      <td><a href="./PRODUCT.md"><strong><code>PRODUCT.md</code></strong></a></td>
-      <td>Đặc tả sản phẩm, vai trò người dùng &amp; bản đồ toàn bộ module tính năng.</td>
-    </tr>
-    <tr>
-      <td><a href="./docs/plan/animate-ui-redesign-plan.md"><strong><code>docs/plan/animate-ui-redesign-plan.md</code></strong></a></td>
-      <td>Kế hoạch nâng cấp toàn bộ giao diện hệ thống lên <strong>Animate UI</strong> (5 Phases).</td>
-    </tr>
-    <tr>
-      <td><a href="./docs/quyet-dinh-san-pham.md"><strong><code>docs/quyet-dinh-san-pham.md</code></strong></a></td>
-      <td>Sổ quyết định sản phẩm: những chốt đã ra, vì sao và cái gì đã bị bác bỏ.</td>
-    </tr>
-    <tr>
-      <td><a href="./docs/bay-ky-thuat.md"><strong><code>docs/bay-ky-thuat.md</code></strong></a></td>
-      <td>Tổng hợp bẫy kỹ thuật thực tế &amp; dấu hiệu nhận biết.</td>
-    </tr>
-    <tr>
-      <td><a href="./docs/lich-su-tinh-nang-2026-09.md"><strong><code>docs/lich-su-tinh-nang-2026-09.md</code></strong></a></td>
-      <td>Nhật ký tính năng theo tháng kèm commit.</td>
-    </tr>
-    <tr>
-      <td><a href="./backend/tests/integration/README.md"><strong><code>backend/tests/integration/README.md</code></strong></a></td>
-      <td>Hướng dẫn chạy Integration Test với PostgreSQL.</td>
-    </tr>
-    <tr>
-      <td><a href="./backend/ARCHITECTURE_REFACTOR_MAP.md"><strong><code>backend/ARCHITECTURE_REFACTOR_MAP.md</code></strong></a></td>
-      <td>Bản đồ cấu trúc &amp; refactor backend.</td>
-    </tr>
-  </tbody>
-</table>
+| Dịch vụ | Thư mục | Port | Lệnh khởi chạy |
+| :--- | :--- | :--- | :--- |
+| **Backend API** | `backend/` | `5001` | `cd backend && npm install && npm run dev` |
+| **Frontend Web** | `frontend/` | `5174` | `cd frontend && npm install && npm run dev` |
 
-> 💡 `CLAUDE.md` (nếu dùng cục bộ) là file local gitignored — liên hệ team để lấy bản mới nhất nếu cần.
+### Cài đặt Git Hooks (Khuyến nghị)
+
+Chạy lệnh sau ở thư mục gốc để tự động kích hoạt Husky `pre-push` hook (chạy backend unit test ~1s trước khi push):
+
+```bash
+npm install
+```
+
+*(Chỉ dùng `git push --no-verify` trong trường hợp hotfix khẩn cấp được yêu cầu rõ ràng.)*
 
 ---
 
-## ⚡ Quick Start
+## Kiến trúc & Tech Stack
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Dịch vụ</th>
-      <th align="left">Thư mục</th>
-      <th align="left">Port</th>
-      <th align="left">Lệnh khởi chạy</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Backend API</strong></td>
-      <td><code>backend/</code></td>
-      <td><code>5001</code></td>
-      <td><code>cd backend &amp;&amp; npm install &amp;&amp; npm run dev</code></td>
-    </tr>
-    <tr>
-      <td><strong>Frontend Web</strong></td>
-      <td><code>frontend/</code></td>
-      <td><code>5174</code></td>
-      <td><code>cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code></td>
-    </tr>
-  </tbody>
-</table>
+| Tầng | Công nghệ thực tế |
+| :--- | :--- |
+| **Backend** | Node.js 20 (ESM), Express 4, PostgreSQL 16, BullMQ + Redis, JWT, `node-cron`, Google Gemini, PayOS, Nodemailer / SendGrid, `zca-js` (Zalo), Baileys (WhatsApp), `mtcute` (Telegram) |
+| **Frontend** | React 18, Vite 5, JavaScript (`.js`/`.jsx`), React Router v6, Zustand, TanStack Query v5, React Hook Form + Zod, Tailwind CSS 3 (`3.3.6`), Recharts, Reactflow, Tiptap, Monaco Editor, Animate UI (`motion`) |
+| **Testing** | Backend: Jest 29 (ESM) + Supertest + PostgreSQL 16 • Frontend: Vitest + Testing Library + jsdom • E2E: Playwright |
+| **DevOps** | GitHub Actions, Docker, VPS SSH Deploy |
+
+> [!WARNING]
+> **Lưu ý vận hành Campaign Engine:** Backend giữ state trong RAM (`activeRunIds`, rate-limit Zalo, mutex tài khoản). **Chỉ chạy 1 container/replica backend** cho luồng campaign; chạy nhiều replica khi chưa chuyển guard sang Redis/DB lock sẽ gây gửi trùng và nhân đôi hạn mức Zalo.
+
+> [!IMPORTANT]
+> **Tailwind CSS v3 Guardrail:** Frontend sử dụng Tailwind `3.3.6` (`darkMode: 'class'`). Không dùng utility chỉ có ở Tailwind v4 (`backdrop-blur-xs`, `bg-linear-*`, `outline-hidden`, `size-*`, ...). Test `tailwindClassesExist.spec.js` sẽ chặn build/CI nếu phát hiện class không hợp lệ.
 
 ---
 
-## 🧱 Kiến trúc &amp; Tech Stack
+## Testing
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Tầng</th>
-      <th align="left">Công nghệ sử dụng</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Backend</strong></td>
-      <td>Node.js 20 (ESM) • Express 4 • PostgreSQL 16 • BullMQ + Redis • JWT • node-cron • Google Gemini • PayOS • Nodemailer / SendGrid • <code>zca-js</code> (Zalo) • Baileys (WhatsApp) • mtcute (Telegram)</td>
-    </tr>
-    <tr>
-      <td><strong>Frontend</strong></td>
-      <td>React 18 • Vite 5 • JavaScript (<code>.js</code>/<code>.jsx</code>) • React Router v6 • Zustand • TanStack Query v5 • React Hook Form + Zod • Tailwind CSS 3 • Recharts • Reactflow • Tiptap • Monaco Editor • <em>Nâng cấp Animate UI (<code>motion</code>)</em></td>
-    </tr>
-    <tr>
-      <td><strong>Testing</strong></td>
-      <td>Backend: Jest 29 (ESM) + Supertest + PostgreSQL 16 • Frontend: Vitest + Testing Library + jsdom • E2E: Playwright</td>
-    </tr>
-    <tr>
-      <td><strong>DevOps</strong></td>
-      <td>GitHub Actions • Docker • VPS SSH Deploy</td>
-    </tr>
-  </tbody>
-</table>
+Backend có 2 tầng test bắt buộc trước khi merge PR hoặc deploy production:
 
-> ⚠️ **Lưu ý vận hành Campaign Engine:** Backend giữ state trong RAM (`activeRunIds`, rate-limit Zalo, mutex tài khoản). **Chỉ chạy 1 container/replica backend** cho luồng chạy campaign. Thêm replica thứ 2 khi chưa chuyển guard sang Redis/DB lock sẽ gây gửi trùng và nhân đôi hạn mức Zalo.
-
----
-
-## 🧪 Testing
-
-Backend có 2 layer test, **gating mọi PR và deploy lên production**:
-
-<table>
-  <thead>
-    <tr>
-      <th align="left">Loại test</th>
-      <th align="left">Lệnh chạy</th>
-      <th align="center">Số lượng</th>
-      <th align="center">Thời gian</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Unit</strong></td>
-      <td><code>cd backend &amp;&amp; npm run test:unit</code></td>
-      <td align="center">147</td>
-      <td align="center">~1s</td>
-    </tr>
-    <tr>
-      <td><strong>Integration</strong></td>
-      <td><code>cd backend &amp;&amp; npm run test:integration</code></td>
-      <td align="center">403</td>
-      <td align="center">~30s</td>
-    </tr>
-    <tr>
-      <td><strong>Tất cả Backend</strong></td>
-      <td><code>cd backend &amp;&amp; npm run test:all</code></td>
-      <td align="center">550</td>
-      <td align="center">~45s</td>
-    </tr>
-    <tr>
-      <td><strong>Frontend</strong></td>
-      <td><code>cd frontend &amp;&amp; npm test</code></td>
-      <td align="center">—</td>
-      <td align="center">Vitest + Guardrails</td>
-    </tr>
-  </tbody>
-</table>
+| Loại test | Lệnh chạy | Ghi chú |
+| :--- | :--- | :--- |
+| **Backend Unit** | `cd backend && npm run test:unit` | ~1s, không cần DB |
+| **Backend Integration** | `cd backend && npm run test:integration` | ~30s, cần PostgreSQL test (port `5433`) |
+| **Toàn bộ Backend** | `cd backend && npm run test:all` | Chạy cả unit + integration |
+| **Schema & Migration** | `cd backend && npm run check:schema` | Kiểm tra khớp schema & bootstrap |
+| **Frontend Test** | `cd frontend && npm test` | Vitest + `tailwindClassesExist.spec.js` |
+| **Frontend Lint & Build** | `cd frontend && npm run lint && npm run build` | ESLint (tối đa 5 warnings) + Vite build |
 
 <details>
-<summary><strong>🐳 Hướng dẫn chạy PostgreSQL Test Container (port 5433) cho Integration Test</strong></summary>
+<summary><strong>Hướng dẫn chạy PostgreSQL Test Container (port 5433) cho Integration Test</strong></summary>
 
 ```bash
 # 1. Khởi chạy container Postgres riêng cho test (port 5433)
@@ -211,87 +91,46 @@ DB_HOST=localhost DB_PORT=5433 DB_NAME=uknow_campaign_test \
 
 </details>
 
+---
+
+## CI/CD & Deploy
+
+```mermaid
+flowchart LR
+  A["Push / Pull Request"] --> B["test-backend.yml (Unit + 4-shard Integration)"]
+  A --> C["lint.yml & test-frontend.yml"]
+  B -->|Merge main| D["deploy-backend.yml"]
+  C -->|Merge main| E["deploy-frontend.yml"]
+  D --> F["Build Docker & SSH Deploy VPS"]
+  E --> F
+```
+
+- **Matrix 4 shard song song:** Integration test backend chạy song song trên 4 runner với PostgreSQL service riêng để rút ngắn thời gian CI.
+- **Fast-path hotfix:** `deploy-backend.yml` hỗ trợ input `skip_integration: true` khi chạy tay (`workflow_dispatch`) để chỉ đợi schema-sync + unit + lint.
+- **Migration Production:** Migration PostgreSQL trên production được **chạy thủ công** sau khi merge vào `main` — CI không tự apply migration lên VPS.
+- **VPS Setup:** Docker network (ví dụ `docker network create uknow_network`), file `.env` và volume tại `/root/uknow/...` phải khớp cấu hình deploy.
+
 <details>
-<summary><strong>🪝 Git Hooks (Husky pre-push)</strong></summary>
+<summary><strong>Danh sách GitHub Secrets (Settings → Secrets and variables → Actions)</strong></summary>
 
-Repo cấu hình sẵn `pre-push` hook chạy unit test (~1s) trước mỗi `git push`. Tự kích hoạt sau khi chạy `npm install` ở thư mục gốc:
-
-```bash
-npm install   # tự cài husky qua script prepare
-```
-
-Bypass khẩn cấp (chỉ dùng khi thực sự cần):
-
-```bash
-git push --no-verify
-```
+| Secret | Mục đích |
+| :--- | :--- |
+| `DOCKERHUB_USERNAME` | User/namespace Docker Hub để login, tag image (`$USER/uknow-backend`, `$USER/uknow-frontend`) và `docker pull` trên VPS |
+| `DOCKERHUB_TOKEN` | Access token Docker Hub (quyền Read & Write) |
+| `VPS_HOST` | IP hoặc hostname của VPS |
+| `VPS_USER` | User SSH (thường là `root`) |
+| `VPS_SSH_KEY` | Private key PEM (full multiline) |
 
 </details>
 
 ---
 
-## 🚀 CI/CD &amp; Deploy
+## Landing Page CMS — Luồng Lead (v2.0)
 
-```text
-Push branch ──► test-backend.yml ──► CI run: unit + integration (4 shard song song)
-Mở PR       ──► test-backend.yml ──► CI run: unit + integration (4 shard song song)
-                                     │
-                                     └► Block merge nếu fail (branch protection)
-
-Push main   ──► deploy-backend.yml ──► unit + integration ──► Build Docker ──► SSH Deploy VPS
-```
-
-<ul>
-  <li><strong>Matrix 4 shard song song:</strong> Integration test chạy song song trên 4 VM + Postgres service riêng để rút ngắn thời gian chờ.</li>
-  <li><strong>Fast-path hotfix:</strong> Workflow <code>Deploy Backend</code> hỗ trợ input <code>skip_integration: true</code> (mặc định <code>false</code>) khi chạy tay để chỉ đợi schema-sync + unit + lint (~1–2 phút).</li>
-  <li><strong>Migration Production:</strong> Sau khi merge vào <code>main</code>, cần <strong>chạy migration thủ công</strong> trên DB production — CI không tự apply migration lên VPS.</li>
-  <li><strong>VPS Setup:</strong> Docker network phải tồn tại (ví dụ <code>docker network create uknow_network</code>); đường dẫn <code>.env</code> và volume trong <code>/root/uknow/...</code> phải khớp thực tế.</li>
-</ul>
-
-<details>
-<summary><strong>🔐 Danh sách GitHub Secrets (Settings → Secrets and variables → Actions)</strong></summary>
-
-<table>
-  <thead>
-    <tr>
-      <th align="left">Secret</th>
-      <th align="left">Mục đích</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>DOCKERHUB_USERNAME</code></td>
-      <td>Docker Hub user/namespace để login, tag image (<code>$USER/uknow-backend</code>, <code>$USER/uknow-frontend</code>) và <code>docker pull</code> trên VPS</td>
-    </tr>
-    <tr>
-      <td><code>DOCKERHUB_TOKEN</code></td>
-      <td>Access token Docker Hub (quyền Read &amp; Write)</td>
-    </tr>
-    <tr>
-      <td><code>VPS_HOST</code></td>
-      <td>IP hoặc hostname của VPS</td>
-    </tr>
-    <tr>
-      <td><code>VPS_USER</code></td>
-      <td>User SSH (thường là <code>root</code>)</td>
-    </tr>
-    <tr>
-      <td><code>VPS_SSH_KEY</code></td>
-      <td>Private key PEM (full multiline)</td>
-    </tr>
-  </tbody>
-</table>
-
-</details>
-
----
-
-## 📄 Landing Page CMS — Luồng Lead (v2.0)
-
-Từ 09/2026, hệ thống **KHÔNG còn tự động chèn `<iframe>` form** mỗi khi lưu landing page. Admin tự thiết kế form đăng ký trong HTML, script `founderai-capture.js` sẽ tự động bắt dữ liệu:
+Từ 09/2026, hệ thống **không còn tự động chèn `<iframe>` form** mỗi khi lưu landing page. Form được thiết kế trực tiếp trong HTML và tự động bắt dữ liệu qua `founderai-capture.js`:
 
 ```html
-<!-- Ví dụ: form admin tự thiết kế trong landing page -->
+<!-- Ví dụ: form thiết kế trong landing page -->
 <form data-founderai-capture>
   <input type="text"  name="name"  placeholder="Họ tên" required />
   <input type="email" name="email" placeholder="Email"  required />
@@ -300,24 +139,36 @@ Từ 09/2026, hệ thống **KHÔNG còn tự động chèn `<iframe>` form** m�
 </form>
 ```
 
-<ol>
-  <li>Mỗi lần lưu landing page, hệ thống tự động chèn 2 script trước <code>&lt;/body&gt;</code>:
-    <ul>
-      <li><code>lp-track.js</code> — ghi lượt xem &amp; tracking click trên <code>&lt;a href&gt;</code></li>
-      <li><code>founderai-capture.js</code> — tự nhận diện form <code>data-founderai-capture</code> (hoặc form đầu tiên có trường email/phone) và bắt sự kiện submit</li>
-    </ul>
-  </li>
-  <li>Khi khách submit form, script gọi <code>POST /api/public/leads</code> với payload <code>{ name, email, phone, landingPageSlug, customFields }</code>.</li>
-  <li>Lead được lưu vào bảng <code>leads</code> (<code>id_user = chủ landing page</code>) và hiển thị tại <code>/app/landing-leads</code>.</li>
-</ol>
+1. Mỗi lần lưu landing page, hệ thống tự động chèn 2 script trước `</body>`:
+   - `lp-track.js` — ghi lượt xem & tracking click trên `<a href>`
+   - `founderai-capture.js` — tự nhận diện form `data-founderai-capture` (hoặc form đầu tiên có trường email/phone) và bắt sự kiện submit
+2. Khi khách submit form, script gọi `POST /api/public/leads` với payload `{ name, email, phone, landingPageSlug, customFields }`.
+3. Lead được lưu vào bảng `leads` (`id_user` là chủ landing page) và hiển thị tại `/app/landing-leads`.
 
 <details>
-<summary><strong>⚙️ Tùy chọn nâng cao &amp; Lưu ý cho Landing Page cũ</strong></summary>
+<summary><strong>Tùy chọn nâng cao & Lưu ý cho Landing Page cũ</strong></summary>
 
-<ul>
-  <li><strong>Trường tùy chỉnh (<code>occupation</code>, <code>interestArea</code>, <code>cf_xxx</code>):</strong> Khai báo trong panel <em>"Form đăng ký"</em> (Canvas Editor → <code>LeadFormConfigPanel</code>). Các khóa <code>cf_*</code> không có trong khai báo sẽ bị bỏ qua lúc submit (có log cảnh báo) mà không làm mất <code>name</code>/<code>email</code>/<code>phone</code>.</li>
-  <li><strong>Tắt auto-capture:</strong> Thêm <code>data-auto="0"</code> vào thẻ <code>&lt;script src=".../founderai-capture.js"&gt;</code>.</li>
-  <li><strong>Landing page cũ có iframe:</strong> Nếu trang cũ đang chứa <code>&lt;iframe src="/embed/lead-form"&gt;</code> hoặc <code>&lt;section data-founder-lp-embed&gt;</code>, admin cần xóa thủ công 1 lần rồi bấm Lưu.</li>
-</ul>
+- **Trường tùy chỉnh (`occupation`, `interestArea`, `cf_xxx`):** Khai báo trong panel *Form đăng ký* (Canvas Editor → `LeadFormConfigPanel`). Các khóa `cf_*` không nằm trong khai báo sẽ bị bỏ qua lúc submit (có log cảnh báo) mà không làm mất `name` / `email` / `phone`.
+- **Tắt auto-capture:** Thêm `data-auto="0"` vào thẻ `<script src=".../founderai-capture.js">`.
+- **Landing page cũ có iframe:** Nếu trang cũ đang chứa `<iframe src="/embed/lead-form">` hoặc `<section data-founder-lp-embed>`, cần xóa thủ công 1 lần rồi bấm Lưu.
 
 </details>
+
+---
+
+## Tài liệu hệ thống
+
+| Tài liệu | Vai trò |
+| :--- | :--- |
+| [`AGENTS.md`](./AGENTS.md) | Nguồn chuẩn cho AI Agent & Kỹ sư: tech stack, lệnh dev/test, guardrails Tailwind 3, quy tắc nghiệp vụ |
+| [`DESIGN.md`](./DESIGN.md) | Design System, bảng màu Light/Dark (`dk-*`), quy chuẩn tích hợp Animate UI (`imskyleen/animate-ui`) |
+| [`PRODUCT.md`](./PRODUCT.md) | Đặc tả sản phẩm, vai trò người dùng & bản đồ toàn bộ module tính năng |
+| [`docs/plan/animate-ui-redesign-plan.md`](./docs/plan/animate-ui-redesign-plan.md) | Kế hoạch nâng cấp toàn bộ giao diện hệ thống lên Animate UI |
+| [`docs/quyet-dinh-san-pham.md`](./docs/quyet-dinh-san-pham.md) | Sổ quyết định sản phẩm: những chốt đã ra, lý do và phương án đã bác bỏ |
+| [`docs/bay-ky-thuat.md`](./docs/bay-ky-thuat.md) | Tổng hợp bẫy kỹ thuật thực tế & dấu hiệu nhận biết |
+| [`docs/lich-su-tinh-nang-2026-09.md`](./docs/lich-su-tinh-nang-2026-09.md) | Nhật ký tính năng theo tháng kèm commit |
+| [`backend/tests/integration/README.md`](./backend/tests/integration/README.md) | Hướng dẫn chạy Integration Test với PostgreSQL |
+| [`backend/ARCHITECTURE_REFACTOR_MAP.md`](./backend/ARCHITECTURE_REFACTOR_MAP.md) | Bản đồ cấu trúc & refactor backend |
+
+> [!NOTE]
+> `CLAUDE.md` (nếu dùng cục bộ) là file local gitignored — liên hệ team để lấy bản mới nhất nếu cần.

@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { HiOutlineMail, HiOutlineArrowLeft } from 'react-icons/hi';
 import { useI18n } from '../../i18n';
 import { requestPasswordReset } from '../../features/auth/services/authApi.service';
+import { RippleButton } from '../../components/animate-ui';
+import { EASE_OUT_EXPO, SPRING_SMOOTH } from '../../lib/motion';
 
 /**
  * ForgotPasswordPage - Refactored với Impeccable design principles
@@ -34,7 +37,12 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto opacity-0 animate-fadeIn" style={{ animation: 'fadeIn 0.5s ease forwards' }}>
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={EASE_OUT_EXPO}
+      className="w-full max-w-md mx-auto"
+    >
       {/* Back link */}
       <Link 
         to="/login" 
@@ -45,11 +53,18 @@ const ForgotPasswordPage = () => {
       </Link>
 
       {/* Success state */}
+      <AnimatePresence mode="wait">
       {submitted ? (
-        <div className="space-y-6">
+        <motion.div
+          key="submitted"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.96 }}
+          transition={SPRING_SMOOTH}
+          className="space-y-6"
+        >
           <div 
             className="p-8 rounded-2xl bg-gradient-to-br from-emerald-50 dark:from-emerald-950/40 to-green-50 dark:to-green-950/40 border border-emerald-200 dark:border-emerald-800 text-center space-y-4"
-            style={{ animation: 'scaleIn 0.4s ease' }}
           >
             <div 
               className="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center"
@@ -72,16 +87,13 @@ const ForgotPasswordPage = () => {
           
           <Link 
             to="/login" 
-            className="block w-full py-4 text-center font-semibold rounded-xl text-white transition-all hover:shadow-lg hover:shadow-orange-500/25"
-            style={{
-              background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)'
-            }}
+            className="block w-full py-3.5 text-center font-semibold rounded-xl text-white bg-primary-500 hover:bg-primary-600 transition-colors shadow-md shadow-orange-500/20"
           >
             {t('forgotPassword.backToLogin')}
           </Link>
-        </div>
+        </motion.div>
       ) : (
-        <>
+        <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           {/* Header */}
           <div className="mb-8">
             <div 
@@ -135,13 +147,10 @@ const ForgotPasswordPage = () => {
               )}
             </div>
 
-            <button
+            <RippleButton
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 text-white font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-orange-500/25 active:scale-[0.99] disabled:opacity-60"
-              style={{
-                background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)'
-              }}
+              className="w-full py-3.5 text-white font-semibold rounded-xl shadow-md shadow-orange-500/20 disabled:opacity-60"
             >
               {isLoading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -149,7 +158,7 @@ const ForgotPasswordPage = () => {
                   {t('forgotPassword.sending')}
                 </span>
               ) : t('forgotPassword.submitButton')}
-            </button>
+            </RippleButton>
 
             <p className="text-center text-sm text-slate-500 dark:text-dk-text2">
               Nhớ mật khẩu?{' '}
@@ -158,20 +167,10 @@ const ForgotPasswordPage = () => {
               </Link>
             </p>
           </form>
-        </>
+        </motion.div>
       )}
-
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes scaleIn {
-          from { opacity: 0; transform: scale(0.95); }
-          to { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
-    </div>
+      </AnimatePresence>
+    </motion.div>
   );
 };
 

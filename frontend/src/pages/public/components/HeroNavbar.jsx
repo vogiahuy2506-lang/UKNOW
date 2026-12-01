@@ -122,8 +122,8 @@ export default function HeroNavbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-6 relative">
         {/* Logo + Brand */}
         <Link to="/" className="shrink-0 flex items-center gap-2.5 group">
-          <img src={founderaiLogo} alt="FounderAI" className="w-10 h-10 object-contain drop-shadow-sm" />
-          <span className="font-bold text-lg tracking-tight text-slate-900 dark:text-dk-text group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+          <img src={founderaiLogo} alt="FounderAI" className="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-105" />
+          <span className="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-dk-text group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
             FounderAI
           </span>
         </Link>

@@ -54,36 +54,31 @@ export default function PublicFooter() {
             </div>
           </div>
 
-          {/* Cột 2: Pháp lý & Bảo mật */}
-          <div className="md:col-span-3">
+          {/* Cột 2: Toàn bộ 11 Chính sách (chia 2 cột con cho cân đối) */}
+          <div className="md:col-span-7">
             <h4 className="font-semibold text-sm uppercase tracking-wider text-white mb-4">
               {t('footer.policies')}
             </h4>
-            <ul className="space-y-3 text-sm text-slate-300">
-              {legalLinks.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="hover:text-orange-400 transition-colors leading-relaxed block">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Cột 3: Giao dịch & Hỗ trợ */}
-          <div className="md:col-span-4">
-            <h4 className="font-semibold text-sm uppercase tracking-wider text-white mb-4">
-              {t('footer.quickLinks')}
-            </h4>
-            <ul className="space-y-3 text-sm text-slate-300">
-              {commerceLinks.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="hover:text-orange-400 transition-colors leading-relaxed block">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+              <ul className="space-y-3 text-sm text-slate-300">
+                {legalLinks.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="hover:text-orange-400 transition-colors leading-relaxed block">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <ul className="space-y-3 text-sm text-slate-300">
+                {commerceLinks.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="hover:text-orange-400 transition-colors leading-relaxed block">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

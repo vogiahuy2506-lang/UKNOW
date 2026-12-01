@@ -6,6 +6,7 @@ import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
 import { EASE_OUT_EXPO } from '../../lib/motion';
+import { RippleButton } from '../../components/animate-ui';
 import { useAuthStore } from '../../stores/authStore';
 import { useI18n } from '../../i18n';
 import { sendVerificationCode, getInvitationInfo } from '../../features/auth/services/authApi.service';
@@ -688,13 +689,10 @@ const Register = () => {
         </div>
 
         {/* Submit button */}
-        <button 
-          type="submit" 
+        <RippleButton
+          type="submit"
           disabled={isSendingCode}
-          className="w-full py-4 text-white font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-orange-500/25 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-sm relative overflow-hidden mt-2"
-          style={{
-            background: 'linear-gradient(135deg, #f97316 0%, #ea580c 50%, #dc2626 100%)',
-          }}
+          className="w-full py-3.5 text-white font-semibold rounded-xl shadow-md shadow-orange-500/20 disabled:opacity-60 disabled:cursor-not-allowed text-sm mt-2"
         >
           {isSendingCode ? (
             <span className="flex items-center justify-center gap-2">
@@ -704,7 +702,7 @@ const Register = () => {
           ) : (
             isInvite ? 'Hoàn tất đăng ký & Kích hoạt' : t('register.registerButton')
           )}
-        </button>
+        </RippleButton>
       </form>
 
       {import.meta.env.VITE_GOOGLE_CLIENT_ID && (

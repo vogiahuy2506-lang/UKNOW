@@ -359,9 +359,9 @@ export default function HeroPage() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-3 shrink-0">
-              <Link to="/app">
-                <RippleButton className="px-7 py-3.5 text-sm sm:text-base font-semibold rounded-xl shadow-md shadow-orange-500/20 whitespace-nowrap">
+            <div className="flex flex-col items-stretch gap-3 shrink-0 w-full sm:w-auto">
+              <Link to="/app" className="w-full">
+                <RippleButton className="w-full px-7 py-3.5 text-sm sm:text-base font-semibold rounded-xl shadow-md shadow-orange-500/20 whitespace-nowrap justify-center">
                   <span>{t('heroPage.heroCtaPrimary')}</span>
                   <FaArrowRight className="w-4 h-4" />
                 </RippleButton>
@@ -370,14 +370,10 @@ export default function HeroPage() {
                 href="https://digiso.vn"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-xs font-medium text-slate-500 dark:text-dk-muted hover:text-slate-800 dark:hover:text-dk-text transition-colors"
+                className="group w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-200/90 dark:border-dk-border bg-slate-50/80 dark:bg-dk-raised/60 hover:bg-white dark:hover:bg-dk-raised hover:border-orange-300 dark:hover:border-orange-500/50 text-sm font-semibold text-slate-700 dark:text-dk-text shadow-sm transition-all duration-200 whitespace-nowrap"
               >
-                <img
-                  src="/logo-digiso.png"
-                  alt="DIGISO Logo"
-                  className="h-6 w-auto dark:bg-dk-text dark:rounded-md dark:px-1"
-                />
-                <span>{t('heroPage.section4Button')} →</span>
+                <span>{t('heroPage.section4Button')}</span>
+                <FaArrowRight className="w-3.5 h-3.5 text-slate-400 dark:text-dk-muted group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all duration-200" />
               </a>
             </div>
           </div>

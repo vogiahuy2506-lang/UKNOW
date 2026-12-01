@@ -146,7 +146,7 @@ export default function CampaignFlowLauncher({ t }) {
       <div className="rounded-3xl border border-slate-200/90 dark:border-dk-border bg-white dark:bg-dk-surface shadow-xl overflow-hidden">
         {/* Top Toolbar: 1 hàng tab gọn + nút chạy mô phỏng */}
         <div className="px-4 sm:px-5 py-3 border-b border-slate-200/80 dark:border-dk-border bg-slate-50/80 dark:bg-dk-raised/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0">
             {CHANNEL_TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeChannel === tab.key;
@@ -237,7 +237,7 @@ export default function CampaignFlowLauncher({ t }) {
             />
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 items-stretch">
             {nodes.map((node, i) => {
               const Icon = node.icon;
               const style = NODE_STYLE[node.color] || NODE_STYLE.indigo;
