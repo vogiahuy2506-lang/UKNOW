@@ -245,7 +245,7 @@ class ChannelConnectionsRepository {
          (id_user, channel, zalo_oa_id, zalo_oa_name, zalo_oa_avatar,
           external_channel_id, credentials, is_active, display_name)
        VALUES ($1, 'zalo_oa', $2, $3, $4, $2, $5, true, $3)
-       ON CONFLICT ON CONSTRAINT uq_channel_user_zalo_oa DO UPDATE SET
+       ON CONFLICT (id_user, channel, zalo_oa_id) WHERE channel = 'zalo_oa' DO UPDATE SET
          zalo_oa_name = EXCLUDED.zalo_oa_name,
          zalo_oa_avatar = COALESCE(EXCLUDED.zalo_oa_avatar, channel_connections.zalo_oa_avatar),
          display_name = EXCLUDED.display_name,
