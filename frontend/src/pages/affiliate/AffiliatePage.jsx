@@ -1,6 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import toast from 'react-hot-toast';
 import { HiOutlineCurrencyDollar } from 'react-icons/hi';
+import { motion } from 'motion/react';
+import { SPRING_SMOOTH } from '../../lib/motion';
+import { CopyButton } from '../../components/animate-ui';
 import { useI18n } from '../../i18n';
 import affiliateService from '../../services/affiliate.service';
 import WithdrawalModal from './WithdrawalModal';
@@ -55,11 +58,13 @@ function TierLadder({ tiers, currentTier, currentMonthGross }) {
         return (
           <div key={tier.level} className="flex-1 min-w-0">
             <div className="h-1.5 rounded-full bg-gray-100 dark:bg-dk-raised overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${fillPercent}%` }}
+                transition={SPRING_SMOOTH}
+                className={`h-full rounded-full ${
                   isPast || isCurrent ? 'bg-orange-500' : 'bg-gray-100 dark:bg-dk-raised'
                 }`}
-                style={{ width: `${fillPercent}%` }}
               />
             </div>
             <div className={`mt-1 text-[10px] leading-tight ${isCurrent ? 'font-bold text-orange-600 dark:text-orange-400' : 'text-gray-400 dark:text-dk-muted'}`}>
@@ -189,13 +194,12 @@ export default function AffiliatePage() {
                 <div className="mt-1 flex items-center justify-between p-2.5 bg-gray-50 dark:bg-dk-bg rounded-lg border border-gray-200 dark:border-dk-border/80 font-mono font-bold text-gray-800 dark:text-dk-text">
                   <span className="tracking-wide text-sm">{referralCode || '—'}</span>
                   {referralCode && (
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(referralCode, 'affiliate.copiedSuccess')}
-                      className="text-xs font-sans text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 font-semibold px-2.5 py-1 rounded-md bg-orange-50 dark:bg-orange-500/10 hover:bg-orange-100 dark:hover:bg-orange-500/20 border border-orange-200/60 dark:border-orange-500/30 transition-all shrink-0"
-                    >
-                      {t('affiliate.copyCode')}
-                    </button>
+                    <CopyButton
+                      value={referralCode}
+                      onCopy={() => toast.success(t('affiliate.copiedSuccess'))}
+                      label={t('affiliate.copyCode')}
+                      size="sm"
+                    />
                   )}
                 </div>
               </div>
@@ -205,13 +209,12 @@ export default function AffiliatePage() {
                 <div className="mt-1 flex items-center justify-between p-2.5 bg-gray-50 dark:bg-dk-bg rounded-lg border border-gray-200 dark:border-dk-border/80 text-xs text-gray-700 dark:text-dk-text min-w-0">
                   <span className="truncate mr-2 font-mono">{referralLink || '—'}</span>
                   {referralLink && (
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(referralLink, 'affiliate.copiedSuccess')}
-                      className="text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 font-semibold px-2.5 py-1 rounded-md bg-orange-50 dark:bg-orange-500/10 hover:bg-orange-100 dark:hover:bg-orange-500/20 border border-orange-200/60 dark:border-orange-500/30 transition-all shrink-0"
-                    >
-                      {t('affiliate.copyLink')}
-                    </button>
+                    <CopyButton
+                      value={referralLink}
+                      onCopy={() => toast.success(t('affiliate.copiedSuccess'))}
+                      label={t('affiliate.copyLink')}
+                      size="sm"
+                    />
                   )}
                 </div>
               </div>

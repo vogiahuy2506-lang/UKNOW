@@ -4,6 +4,7 @@ import { useAuthStore } from './stores/authStore';
 import { useThemeStore, applyThemeToDocument } from './stores/themeStore';
 import { Suspense, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { MotionConfig } from 'motion/react';
 
 import { isPrimaryAppHostname } from './utils/isPrimaryAppHost.js';
 import { lazyWithRetry } from './utils/lazyWithRetry.js';
@@ -537,9 +538,11 @@ function AppContent() {
 
 function App() {
   return (
-    <I18nProvider>
-      <AppContent />
-    </I18nProvider>
+    <MotionConfig reducedMotion="user">
+      <I18nProvider>
+        <AppContent />
+      </I18nProvider>
+    </MotionConfig>
   );
 }
 

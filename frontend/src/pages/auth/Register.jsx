@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import toast from 'react-hot-toast';
+import { motion } from 'motion/react';
+import { EASE_OUT_EXPO } from '../../lib/motion';
 import { useAuthStore } from '../../stores/authStore';
 import { useI18n } from '../../i18n';
 import { sendVerificationCode, getInvitationInfo } from '../../features/auth/services/authApi.service';
@@ -174,7 +176,12 @@ const OtpStep = ({ email, formData, onBack }) => {
   const code = digits.join('');
 
   return (
-    <div className="w-full max-w-md mx-auto opacity-0 animate-fadeIn" style={{ animation: 'fadeIn 0.5s ease forwards' }}>
+    <motion.div
+      initial={{ opacity: 0, x: 16 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={EASE_OUT_EXPO}
+      className="w-full max-w-md mx-auto"
+    >
       <button 
         type="button" 
         onClick={onBack}
@@ -249,7 +256,7 @@ const OtpStep = ({ email, formData, onBack }) => {
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -430,7 +437,12 @@ const Register = () => {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto opacity-0 animate-fadeIn" style={{ animation: 'fadeIn 0.5s ease forwards' }}>
+    <motion.div
+      initial={{ opacity: 0, x: 16 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={EASE_OUT_EXPO}
+      className="w-full max-w-md mx-auto"
+    >
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-dk-text tracking-tight">{t('register.registerTitle')}</h1>
@@ -722,7 +734,7 @@ const Register = () => {
         </Link>
       </p>
 
-    </div>
+    </motion.div>
   );
 };
 

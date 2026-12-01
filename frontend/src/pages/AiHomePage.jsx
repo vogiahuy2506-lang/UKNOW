@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+import { EASE_OUT_EXPO } from '../lib/motion';
 import AiChatbot from '../features/ai/AiChatbot';
 import WorkspaceNoPermissionsCard from '../components/layout/WorkspaceNoPermissionsCard';
 import WorkspaceNoAiAssistantCard from '../components/layout/WorkspaceNoAiAssistantCard';
@@ -37,10 +39,15 @@ const AiHomePage = () => {
   }
 
   return (
-    <div className="h-full min-h-0 flex flex-col bg-gray-50 dark:bg-dk-surface">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={EASE_OUT_EXPO}
+      className="h-full min-h-0 flex flex-col bg-gray-50 dark:bg-dk-surface"
+    >
       {!isEmployeeWorkspace(activeContext) && <GettingStartedCard />}
       <AiChatbot variant="fullscreen" isOpen />
-    </div>
+    </motion.div>
   );
 };
 

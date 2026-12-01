@@ -4,6 +4,8 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import toast from 'react-hot-toast';
+import { motion } from 'motion/react';
+import { EASE_OUT_EXPO } from '../../lib/motion';
 import { useAuthStore } from '../../stores/authStore';
 import { useI18n } from '../../i18n';
 import { HiOutlineUser, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineShieldCheck, HiOutlineInformationCircle } from 'react-icons/hi';
@@ -112,7 +114,12 @@ const Login = () => {
 
   if (twoFactor) {
     return (
-      <div className="w-full max-w-md mx-auto">
+      <motion.div
+        initial={{ opacity: 0, x: 16 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={EASE_OUT_EXPO}
+        className="w-full max-w-md mx-auto"
+      >
         <TwoFactorLoginStep
           challengeToken={twoFactor.challengeToken}
           rememberMe={twoFactor.rememberMe}
@@ -122,12 +129,17 @@ const Login = () => {
           }}
           onBack={() => setTwoFactor(null)}
         />
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="w-full max-w-md mx-auto opacity-0 animate-fadeIn" style={{ animation: 'fadeIn 0.5s ease forwards' }}>
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={EASE_OUT_EXPO}
+      className="w-full max-w-md mx-auto"
+    >
       {/* PLAN_SUA_SAU_NGHIEM_THU_2026-09-29 mục 1.F — initialize() gặp lỗi tạm thời (429/5xx/mất
           mạng) khi kiểm tra phiên cũ; token vẫn còn, không phải bị đăng xuất thật. */}
       {sessionCheckFailed && (
@@ -340,7 +352,7 @@ const Login = () => {
           {t('auth.registerHere')}
         </Link>
       </p>
-    </div>
+    </motion.div>
   );
 };
 

@@ -23,10 +23,7 @@ import {
 } from '../features/dashboard/utils/dashboardInsightStorage.util';
 import { dashboardFiltersMatch } from '../features/dashboard/utils/dashboardInsightSummary.util';
 
-/** Skeleton placeholder block */
-const Skeleton = ({ className = '' }) => (
-  <div className={`bg-gray-100 dark:bg-dk-raised rounded-xl animate-pulse ${className}`} />
-);
+import Skeleton from '../components/common/Skeleton';
 
 /**
  * Format thời gian lưu insight (hiển thị cho người dùng).

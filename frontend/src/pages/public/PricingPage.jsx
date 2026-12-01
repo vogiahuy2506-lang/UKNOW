@@ -2,6 +2,12 @@ import { useI18n } from '../../i18n';
 import { usePublicLandingOverrides } from '../../features/landing-customizer';
 import PublicFooter from './components/PublicFooter';
 import AnimatedSection from '../../components/AnimatedSection';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '../../components/animate-ui';
 import PricingSection from './components/PricingSection';
 import HeroChatWidget from '../../features/hero/components/HeroChatWidget';
 import { FaCheck } from 'react-icons/fa';
@@ -124,16 +130,23 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <Accordion type="single" collapsible defaultValue="faq-0" className="space-y-3">
             {faqs.map((faq, i) => (
               <AnimatedSection key={i} delay={i * 60}>
-                <div className="bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border rounded-xl p-6 hover:border-orange-200 dark:hover:border-orange-700 transition-colors">
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-dk-text mb-2">{faq.q}</h3>
-                  <p className="text-sm text-slate-600 dark:text-dk-text2 leading-relaxed">{faq.a}</p>
-                </div>
+                <AccordionItem
+                  value={`faq-${i}`}
+                  className="bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border rounded-xl px-6 hover:border-orange-200 dark:hover:border-orange-700 transition-colors"
+                >
+                  <AccordionTrigger className="text-base font-semibold text-slate-900 dark:text-dk-text py-5">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-slate-600 dark:text-dk-text2 leading-relaxed pb-5">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
               </AnimatedSection>
             ))}
-          </div>
+          </Accordion>
         </div>
       </section>
 

@@ -40,6 +40,7 @@ export default defineConfig(({ mode }) => ({
             'react-icons/tb',
             'react-icons/wi',
           ],
+          motion: ['motion', 'motion/react'],
         },
       },
     },

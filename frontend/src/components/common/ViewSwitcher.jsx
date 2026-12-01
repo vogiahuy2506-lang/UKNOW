@@ -1,4 +1,5 @@
 import { HiOutlineViewGrid, HiOutlineViewList, HiOutlineViewBoards } from 'react-icons/hi';
+import { Tabs, TabsList, TabsTrigger } from '../animate-ui/primitives/Tabs';
 
 const VIEW_TYPES = {
   GRID: 'grid',
@@ -8,7 +9,7 @@ const VIEW_TYPES = {
 
 /**
  * ViewSwitcher - Component for switching between different view types
- * Inspired by Notion's database view switching
+ * Nâng cấp với Animate UI Tabs sliding pill indicator.
  */
 const ViewSwitcher = ({
   currentView,
@@ -16,7 +17,7 @@ const ViewSwitcher = ({
   availableViews = ['grid', 'list'],
   size = 'md',
 }) => {
-  const views = availableViews.map(v => ({
+  const views = availableViews.map((v) => ({
     type: v,
     icon: v === 'grid' ? HiOutlineViewGrid : v === 'list' ? HiOutlineViewList : HiOutlineViewBoards,
     label: v === 'grid' ? 'Grid' : v === 'list' ? 'List' : 'Board',
@@ -24,8 +25,8 @@ const ViewSwitcher = ({
 
   const sizeClasses = {
     sm: 'p-1',
-    md: 'p-1.5',
-    lg: 'p-2',
+    md: 'p-1',
+    lg: 'p-1.5',
   };
 
   const iconSizeClasses = {
@@ -35,22 +36,22 @@ const ViewSwitcher = ({
   };
 
   return (
-    <div className={`flex items-center bg-gray-100 dark:bg-dk-raised rounded-lg ${sizeClasses[size]}`}>
-      {views.map(({ type, icon: Icon, label }) => (
-        <button
-          key={type}
-          onClick={() => onViewChange(type)}
-          className={`p-1.5 rounded-md transition-all ${
-            currentView === type
-              ? 'bg-white dark:bg-dk-surface shadow-sm text-gray-900 dark:text-dk-text'
-              : 'text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text'
-          }`}
-          title={label}
-        >
-          <Icon className={iconSizeClasses[size]} />
-        </button>
-      ))}
-    </div>
+    <Tabs value={currentView} onValueChange={onViewChange} className="w-auto">
+      <TabsList className={`rounded-lg ${sizeClasses[size] || sizeClasses.md}`}>
+        {views.map(({ type, icon: Icon, label }) => (
+          <TabsTrigger
+            key={type}
+            value={type}
+            title={label}
+            aria-label={label}
+            className="p-1.5 rounded-md"
+            pillClassName="rounded-md"
+          >
+            <Icon className={iconSizeClasses[size] || iconSizeClasses.md} />
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 };
 

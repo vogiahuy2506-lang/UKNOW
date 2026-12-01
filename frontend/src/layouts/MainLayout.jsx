@@ -1,5 +1,7 @@
 import { Suspense, useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../lib/motion';
 import Sidebar from '../components/layout/admin/Sidebar';
 import Header from '../components/layout/admin/Header';
 import { useLocalStorageState } from '../hooks/useLocalStorageState';
@@ -341,13 +343,19 @@ const MainLayout = ({ children = null }) => {
       <div className="h-screen overflow-hidden bg-gray-50 dark:bg-dk-inset flex flex-col transition-colors" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <Header onToggleSidebar={() => setMobileDrawerOpen(true)} />
 
-        {mobileDrawerOpen && (
-          <div
-            className="fixed inset-0 bg-black/40 z-30 transition-opacity duration-300"
-            onClick={() => setMobileDrawerOpen(false)}
-            aria-hidden="true"
-          />
-        )}
+        <AnimatePresence>
+          {mobileDrawerOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={EASE_OUT_EXPO}
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-30"
+              onClick={() => setMobileDrawerOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>
         <Sidebar
           isOpen={mobileDrawerOpen}
           width={280}
@@ -388,14 +396,22 @@ const MainLayout = ({ children = null }) => {
           <AiChatbot isOpen={aiPanelOpen} onToggle={() => setAiPanelOpen(false)} />
         )}
 
-        {!aiPanelOpen && !isAiHomePage && !isChatbotStudio && !shouldHideHeader && (
-          <button
-            onClick={() => setAiPanelOpen(true)}
-            className="fixed bottom-6 right-6 w-14 h-14 bg-orange-500 text-white rounded-full shadow-2xl z-30 flex items-center justify-center hover:scale-110 active:scale-95 transition-all"
-          >
-            <HiOutlineSparkles className="w-7 h-7" />
-          </button>
-        )}
+        <AnimatePresence>
+          {!aiPanelOpen && !isAiHomePage && !isChatbotStudio && !shouldHideHeader && (
+            <motion.button
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING_SNAPPY}
+              onClick={() => setAiPanelOpen(true)}
+              className="fixed bottom-6 right-6 w-14 h-14 bg-orange-500 text-white rounded-full shadow-2xl z-30 flex items-center justify-center"
+            >
+              <HiOutlineSparkles className="w-7 h-7" />
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
     );
   }

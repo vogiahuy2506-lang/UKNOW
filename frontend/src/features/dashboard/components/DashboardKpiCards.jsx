@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { useI18n } from '../../../i18n';
+import { CountingNumber } from '../../../components/animate-ui';
+import { EASE_OUT_EXPO } from '../../../lib/motion';
 
 const formatNumber = (value, locale = 'vi') =>
   Number(value || 0).toLocaleString(locale === 'en' ? 'en-US' : 'vi-VN');
@@ -37,9 +40,13 @@ const ICONS = {
  * Thẻ số liệu. `values` có 1 phần tử → một số lớn; có 2 phần tử → hai số cạnh nhau, mỗi số kèm chú thích ngắn.
  */
 const KpiCard = ({ testId, label, values, icon, gradient, text, sub, isEmpty, emptyHint, emptyTo, startText }) => (
-  <div
+  <motion.div
     data-testid={testId}
-    className="bg-white dark:bg-dk-surface rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-dk-border hover:shadow-md transition-all duration-200 group"
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    whileHover={{ y: -2 }}
+    transition={EASE_OUT_EXPO}
+    className="bg-white dark:bg-dk-surface rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-dk-border hover:shadow-md transition-shadow duration-200 group"
   >
     {/* Colored top strip */}
     <div className={`bg-gradient-to-r ${gradient} px-5 pt-4 pb-3`}>
@@ -56,7 +63,11 @@ const KpiCard = ({ testId, label, values, icon, gradient, text, sub, isEmpty, em
               <p className="text-[11px] font-medium text-white/80 leading-tight">{item.caption}</p>
             )}
             <p className={`${values.length > 1 ? 'text-[26px]' : 'text-[32px]'} font-bold leading-none tracking-tight text-white ${item.caption ? 'mt-1' : ''}`}>
-              {item.value}
+              {item.rawNumber !== undefined ? (
+                <CountingNumber number={item.rawNumber} formatter={item.formatter} />
+              ) : (
+                item.value
+              )}
             </p>
           </div>
         ))}
@@ -78,7 +89,7 @@ const KpiCard = ({ testId, label, values, icon, gradient, text, sub, isEmpty, em
         <div className="text-[11px] text-gray-500 dark:text-dk-text leading-relaxed">{sub}</div>
       )}
     </div>
-  </div>
+  </motion.div>
 );
 
 /** Các chip "Kênh số" — chỉ kênh > 0. */
@@ -133,7 +144,7 @@ const DashboardKpiCards = ({ overview }) => {
       gradient: 'from-indigo-500 to-indigo-600',
       text: 'text-indigo-600 dark:text-indigo-400',
       icon: ICONS.sent,
-      values: [{ value: fn(sentTotal) }],
+      values: [{ value: fn(sentTotal), rawNumber: sentTotal, formatter: (v) => fn(Math.round(v)) }],
       isEmpty: sentTotal === 0 && friendRequests === 0,
       emptyHint: t('dashboard.runCampaignToSend'),
       sub: (
@@ -152,7 +163,7 @@ const DashboardKpiCards = ({ overview }) => {
       gradient: 'from-rose-500 to-red-500',
       text: 'text-rose-600 dark:text-rose-400',
       icon: ICONS.failed,
-      values: [{ value: fn(failed.total) }],
+      values: [{ value: fn(failed.total), rawNumber: Number(failed.total || 0), formatter: (v) => fn(Math.round(v)) }],
       // 0 chưa gửi được là tin tốt, không phải "trạng thái trống".
       isEmpty: false,
       sub: <p>{t('dashboardReport.cards.failedHint')}</p>,
@@ -188,8 +199,8 @@ const DashboardKpiCards = ({ overview }) => {
       text: 'text-emerald-600 dark:text-emerald-400',
       icon: ICONS.customers,
       values: [
-        { caption: t('dashboardReport.cards.leftInfo'), value: fn(orders.pending) },
-        { caption: t('dashboardReport.cards.purchased'), value: fn(orders.completed) },
+        { caption: t('dashboardReport.cards.leftInfo'), value: fn(orders.pending), rawNumber: Number(orders.pending || 0), formatter: (v) => fn(Math.round(v)) },
+        { caption: t('dashboardReport.cards.purchased'), value: fn(orders.completed), rawNumber: Number(orders.completed || 0), formatter: (v) => fn(Math.round(v)) },
       ],
       isEmpty: Number(orders.pending || 0) === 0 && Number(orders.completed || 0) === 0,
       emptyHint: t('dashboardReport.cards.customersEmpty'),

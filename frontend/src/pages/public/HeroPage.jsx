@@ -12,6 +12,7 @@ import PublicFooter from './components/PublicFooter';
 import HeroDashboardMock from './components/HeroDashboardMock';
 import CampaignFlowLauncher from './components/CampaignFlowLauncher';
 import AnimatedSection from '../../components/AnimatedSection';
+import { BubbleBackground, HighlightText } from '../../components/animate-ui';
 import HeroChatWidget from '../../features/hero/components/HeroChatWidget';
 import CampaignFlowModal from '../../features/hero/components/CampaignFlowModal';
 import { useI18n } from '../../i18n';
@@ -139,7 +140,8 @@ export default function HeroPage() {
       <HeroNavbar />
 
       {/* ── Hero Section ── */}
-      <section className="relative px-6 pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-white dark:bg-dk-bg">
+      <BubbleBackground className="bg-white dark:bg-dk-bg">
+      <section className="relative px-6 pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden">
         {/* Background dots */}
         <div className="absolute inset-0 opacity-[0.3] pointer-events-none" style={{
           backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
@@ -183,7 +185,9 @@ export default function HeroPage() {
             style={{ fontSize: 'clamp(32px, 6vw, 56px)', lineHeight: 1.15, fontWeight: 600 }}
           >
             <span data-edit="hero.titleLine1">{getValue('hero.titleLine1', t('heroPage.heroTitleLine1'))}</span>{' '}
-            <span data-edit="hero.titleAccent" className="text-orange-500">{getValue('hero.titleAccent', t('heroPage.heroTitleAccent'))}</span>
+            <HighlightText className="text-orange-500">
+              <span data-edit="hero.titleAccent">{getValue('hero.titleAccent', t('heroPage.heroTitleAccent'))}</span>
+            </HighlightText>
             <br />
             <span data-edit="hero.titleLine2" className="text-orange-500">{getValue('hero.titleLine2', t('heroPage.heroTitleLine2'))}</span>
           </h1>
@@ -238,6 +242,7 @@ export default function HeroPage() {
           </AnimatedSection>
         </div>
       </section>
+      </BubbleBackground>
 
       {/* ── Divider ── */}
       <div className="max-w-6xl mx-auto px-6">

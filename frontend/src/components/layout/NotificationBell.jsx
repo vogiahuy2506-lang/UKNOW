@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HiOutlineBell, HiOutlineCog, HiOutlineCheck } from 'react-icons/hi';
+import { AnimatePresence, motion } from 'motion/react';
+import { SPRING_SNAPPY } from '../../lib/motion';
 import { useI18n } from '../../i18n';
 import { useAuthStore } from '../../stores/authStore';
 import {
@@ -85,23 +87,33 @@ export default function NotificationBell() {
         className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 dark:text-dk-text2 transition-colors hover:bg-gray-100 dark:hover:bg-dk-strong hover:text-gray-800 dark:hover:text-dk-text"
       >
         <HiOutlineBell className="h-5 w-5" aria-hidden="true" />
-        {unreadCount > 0 && (
-          <span
-            data-testid="notification-badge"
-            aria-hidden="true"
-            className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white dark:ring-dk-surface"
-          >
-            {badgeText}
-          </span>
-        )}
+        <AnimatePresence>
+          {unreadCount > 0 && (
+            <motion.span
+              key="badge"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
+              transition={SPRING_SNAPPY}
+              data-testid="notification-badge"
+              aria-hidden="true"
+              className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white dark:ring-dk-surface"
+            >
+              {badgeText}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </button>
 
       {open && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96, y: -6 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={SPRING_SNAPPY}
           role="dialog"
           aria-label={t('notifications.title')}
           data-testid="notification-dropdown"
-          className="fixed inset-x-2 top-[48px] z-50 overflow-hidden rounded-2xl border border-gray-100 dark:border-dk-border bg-white dark:bg-dk-surface shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[380px]"
+          className="fixed inset-x-2 top-[48px] z-50 overflow-hidden rounded-2xl border border-gray-100 dark:border-dk-border bg-white dark:bg-dk-surface shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[380px] origin-top-right"
         >
           <div className="flex items-center justify-between gap-2 border-b border-gray-100 dark:border-dk-border bg-gradient-to-r from-gray-50 dark:from-dk-raised to-white dark:to-dk-surface px-4 py-3">
             <p className="text-[13px] font-bold text-gray-900 dark:text-dk-text">{t('notifications.title')}</p>
@@ -178,7 +190,7 @@ export default function NotificationBell() {
               {t('notifications.viewAll')}
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
     </div>
   );

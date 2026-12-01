@@ -1,5 +1,7 @@
+import { motion } from 'motion/react';
+
 const Skeleton = ({ className = '', variant = 'text' }) => {
-  const baseClasses = 'animate-pulse bg-gray-200 dark:bg-dk-strong';
+  const baseClasses = 'relative overflow-hidden bg-gray-200 dark:bg-dk-strong';
 
   const variants = {
     text: 'h-4 rounded',
@@ -11,7 +13,14 @@ const Skeleton = ({ className = '', variant = 'text' }) => {
   };
 
   return (
-    <div className={`${baseClasses} ${variants[variant] || variants.text} ${className}`} />
+    <div className={`${baseClasses} ${variants[variant] || variants.text} ${className}`}>
+      <motion.div
+        aria-hidden="true"
+        animate={{ x: ['-100%', '100%'] }}
+        transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 dark:via-dk-raised/60 to-transparent"
+      />
+    </div>
   );
 };
 
