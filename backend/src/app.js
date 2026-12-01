@@ -211,6 +211,8 @@ export function createApp() {
   app.post('/api/v1/zalo/webhook', webhookLimiter, chatbotChannelWebhookController.handleZaloOA.bind(chatbotChannelWebhookController));
 
   // Xác thực tên miền Zalo Developers (HTML file verification)
+  app.get('/zalo_verifier:suffix*.html', zaloDomainVerifyController.serveVerificationFile.bind(zaloDomainVerifyController));
+  app.get('/:filename(zalo_verifier.*\\.html)', zaloDomainVerifyController.serveVerificationFile.bind(zaloDomainVerifyController));
   app.get('/zalo-platform-site-verification:suffix*.html', zaloDomainVerifyController.serveVerificationFile.bind(zaloDomainVerifyController));
   app.get('/:filename(zalo-platform-site-verification.*\\.html)', zaloDomainVerifyController.serveVerificationFile.bind(zaloDomainVerifyController));
 

@@ -98,11 +98,12 @@ class ZaloDomainVerifyController {
         return res.status(404).send('Zalo verification code not configured');
       }
 
-      // Trả về HTML chứa cả mã chuỗi lẫn thẻ meta để Zalo crawler chấp nhận mọi phương thức
+      // Trả về HTML chứa cả property/name meta tag lẫn mã chuỗi để Zalo crawler chấp nhận mọi phương thức
       const code = record.verification_code;
       const html = `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta property="zalo-platform-site-verification" content="${code}" />
     <meta name="zalo-platform-site-verification" content="${code}" />
     <title>Zalo Site Verification</title>
 </head>
