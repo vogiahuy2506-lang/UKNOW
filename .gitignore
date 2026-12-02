@@ -201,3 +201,6 @@ frontend/public/test-sheets-sync.html
 *.pfx
 # git bundle (mang theo commit chưa công bố, vd uknow-security.bundle)
 *.bundle
+
+# Graphify local AST cache (keep graph.json, GRAPH_REPORT.md, graph.html)
+graphify-out/cache/

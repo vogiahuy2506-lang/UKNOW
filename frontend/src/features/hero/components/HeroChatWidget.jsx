@@ -248,13 +248,19 @@ export default function HeroChatWidget() {
       <button
         onClick={handleOpen}
         data-help-shot-hide
-        className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white rounded-full p-3 shadow-2xl hover:shadow-orange-500/30 transition-all duration-300 flex items-center gap-2 group"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 pl-3 pr-4 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-xl shadow-orange-500/25 hover:shadow-2xl hover:shadow-orange-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 border border-white/15 group"
         aria-label="Open chat"
       >
-        <ChatBubbleIcon className="w-6 h-6" />
-        <span className="font-semibold text-sm pr-1 group-hover:pr-0 transition-all">{openChatText}</span>
-        <span className="absolute -top-1.5 -right-1.5 bg-green-400 text-white text-xs font-bold px-1.5 py-0.5 rounded-full animate-pulse">
-          {freeChatsText}
+        <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/15 shrink-0">
+          <ChatBubbleIcon className="w-5 h-5" />
+          <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 ring-2 ring-orange-500" />
+          </span>
+        </span>
+        <span className="flex flex-col items-start text-left">
+          <span className="font-semibold text-sm leading-tight">{openChatText}</span>
+          <span className="text-[11px] font-medium text-orange-100 leading-tight mt-0.5">{freeChatsText}</span>
         </span>
       </button>
     );
