@@ -28,6 +28,7 @@ import {
   HiCheck,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
+  HiOutlineCalendar,
 } from 'react-icons/hi';
 import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 import { getCampaignTypeMeta } from '../../utils/campaignTypeDisplay';
@@ -43,6 +44,7 @@ import ChannelUnavailableModal from '../../components/common/ChannelUnavailableM
 import ChannelLockBadge from '../../components/common/ChannelLockBadge';
 import campaignApiService from '../../features/campaigns/services/campaignApi.service';
 import CampaignMarketplaceModal from '../../components/campaigns/CampaignMarketplaceModal';
+import CampaignCalendarView from '../../features/campaigns/components/CampaignCalendarView';
 import CampaignShareModal from '../../features/campaigns/components/CampaignShareModal';
 import CampaignDuplicateModal from '../../features/campaigns/components/CampaignDuplicateModal';
 import useCampaignRunController from '../../features/campaigns/hooks/useCampaignRunController';
@@ -85,7 +87,8 @@ const Campaigns = () => {
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const activeTab = searchParams.get('tab') === 'schedules' ? 'schedules' : 'campaigns';
+  const rawTab = searchParams.get('tab');
+  const activeTab = rawTab === 'schedules' ? 'schedules' : rawTab === 'calendar' ? 'calendar' : 'campaigns';
   const rawStateParam = searchParams.get('state') || 'all';
   const stateFilter = ['all', 'running', 'scheduled', 'inactive', 'draft'].includes(rawStateParam) ? rawStateParam : 'all';
 
@@ -475,9 +478,27 @@ const Campaigns = () => {
           <HiOutlineClock className="w-4 h-4" aria-hidden="true" />
           <span>{t('campaigns.tabSchedules')}</span>
         </button>
+        <button
+          type="button"
+          onClick={() => handleTabChange('calendar')}
+          className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2 ${
+            activeTab === 'calendar'
+              ? 'bg-orange-500 text-white shadow-xs'
+              : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text hover:bg-slate-100 dark:hover:bg-dk-raised/60'
+          }`}
+        >
+          <HiOutlineCalendar className="w-4 h-4" aria-hidden="true" />
+          <span>Lịch gửi</span>
+        </button>
       </div>
 
-      {activeTab === 'schedules' ? (
+      {activeTab === 'calendar' ? (
+        <CampaignCalendarView
+          campaigns={campaigns}
+          schedules={runController.schedules}
+          onOpenScheduleDetailModal={runController.openScheduleDetailModal}
+        />
+      ) : activeTab === 'schedules' ? (
         <CampaignSchedulesTable
           schedules={runController.schedules}
           filteredSchedules={filteredSchedules}

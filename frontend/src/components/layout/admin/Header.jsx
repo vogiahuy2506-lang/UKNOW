@@ -31,6 +31,7 @@ import { supportListPath } from '../../../features/support/utils/supportConstant
 import AccountProfileModal from '../../../features/auth/components/AccountProfileModal';
 import ChangePasswordModal from '../../../features/auth/components/ChangePasswordModal';
 import AdminCommandPalette from '../../../features/admin/components/kit/AdminCommandPalette';
+import UserCommandPalette from './UserCommandPalette';
 import logoIcon from '../../../assets/icons/founderai-logo.png';
 
 const AVATAR_STYLES = {
@@ -41,7 +42,7 @@ const AVATAR_STYLES = {
 
 const Header = ({ onToggleSidebar }) => {
   const { t, locale, changeLocale } = useI18n();
-  const { user, logout, activeContext, switchContext, refreshCurrentUser } = useAuthStore();
+  const { user, logout, activeContext, switchContext, refreshCurrentUser, aiCredits } = useAuthStore();
   const navigate = useNavigate();
   const { showMarketplace } = useMarketplaceModal();
 
@@ -51,6 +52,8 @@ const Header = ({ onToggleSidebar }) => {
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const isSuperAdmin = user?.role === 'admin';
+  const remainingAiCredits =
+    aiCredits?.limit != null ? Math.max(0, Number(aiCredits.limit) - Number(aiCredits.used || 0)) : null;
   const profileRef = useRef(null);
   const docsRef = useRef(null);
 
@@ -166,11 +169,37 @@ const Header = ({ onToggleSidebar }) => {
           </>
         ) : (
           <>
-            {/* Spacer */}
-            <div className="flex-1 min-w-[16px]" />
+            {/* Quick Jump search (Ctrl+K) + AI Credits pill */}
+            <div className="flex-1 flex items-center gap-2 pl-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
+                className="hidden md:inline-flex items-center justify-between gap-2 w-48 xl:w-64 h-7 px-2.5 rounded-lg border border-gray-200 dark:border-dk-border bg-gray-50/80 dark:bg-dk-surface text-xs text-gray-500 dark:text-dk-text2 hover:border-primary-300 dark:hover:border-primary-700 hover:text-gray-800 dark:hover:text-dk-text transition-colors"
+                title="Tìm nhanh tính năng (Ctrl+K)"
+              >
+                <span className="flex items-center gap-1.5 truncate">
+                  <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                  <span className="truncate">Tìm nhanh...</span>
+                </span>
+                <kbd className="px-1 py-0.5 text-[10px] font-medium bg-white dark:bg-dk-raised rounded border border-gray-200 dark:border-dk-border shrink-0">
+                  Ctrl K
+                </kbd>
+              </button>
+
+              {remainingAiCredits != null && activeContext?.type !== 'employee' && (
+                <Link
+                  to="/app/topup"
+                  className="hidden xl:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-950/60 transition-colors shrink-0"
+                  title="Số lượt AI còn lại trong kỳ"
+                >
+                  <HiOutlineSparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <span className="tabular-nums">{remainingAiCredits.toLocaleString('vi-VN')} lượt AI</span>
+                </Link>
+              )}
+            </div>
 
             {/* Center: quick nav (user workspace) */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1 mr-1">
               {quickItems.map((item) => {
                 if (item.key === 'docs') {
                   return (
@@ -226,7 +255,7 @@ const Header = ({ onToggleSidebar }) => {
 
                 const accentClass =
                   item.accent === 'primary'
-                    ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white hover:from-orange-600 hover:to-red-600 shadow-sm hover:shadow-md'
+                    ? 'border border-primary-300 dark:border-primary-700/70 bg-primary-50/80 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-950/70'
                     : item.accent
                     ? 'bg-orange-600 text-white hover:bg-orange-700 shadow-sm'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised';
@@ -235,7 +264,7 @@ const Header = ({ onToggleSidebar }) => {
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`inline-flex items-center h-7 px-2 rounded-md text-[12px] font-medium whitespace-nowrap transition-all ${accentClass}`}
+                    className={`inline-flex items-center h-7 px-2.5 rounded-lg text-[12px] font-medium whitespace-nowrap transition-all ${accentClass}`}
                   >
                     {item.key === 'marketplace' && <HiOutlineShoppingCart className="w-3.5 h-3.5 mr-1.5" />}
                     {item.key === 'upgrade' && <HiOutlineSparkles className="w-3.5 h-3.5 mr-1.5" />}
@@ -418,8 +447,10 @@ const Header = ({ onToggleSidebar }) => {
 
       <AccountProfileModal isOpen={showAccountProfile} onClose={() => setShowAccountProfile(false)} />
       <ChangePasswordModal isOpen={showChangePassword} onClose={() => setShowChangePassword(false)} />
-      {isSuperAdmin && (
+      {isSuperAdmin ? (
         <AdminCommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
+      ) : (
+        <UserCommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
       )}
     </>
   );

@@ -10,6 +10,12 @@ import {
   HiOutlineX,
 } from 'react-icons/hi';
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '../../animate-ui/primitives/Tooltip';
+import {
   superAdminMenuItems,
   userMenuItems,
   AVATAR_STYLES,
@@ -459,6 +465,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         )}
 
         {/* Navigation */}
+        <TooltipProvider delayDuration={180}>
         <nav ref={navRef} className={`flex-1 overflow-y-auto py-3 min-h-0 ${isOpen || isMobile ? 'px-3' : 'px-2'}`}>
           <div className="flex flex-col gap-1">
             {visibleMenuItems.map((item) => {
@@ -481,25 +488,31 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
                 if (item.external) {
                   return (
-                    <div key={itemKey}>
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" title={item.name} className={iconButtonClassName}>
-                        <item.icon className="w-5 h-5 flex-shrink-0" />
-                      </a>
-                    </div>
+                    <Tooltip key={itemKey}>
+                      <TooltipTrigger asChild>
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" title={item.name} className={iconButtonClassName}>
+                          <item.icon className="w-5 h-5 flex-shrink-0" />
+                        </a>
+                      </TooltipTrigger>
+                      <TooltipContent side="right">{item.name}</TooltipContent>
+                    </Tooltip>
                   );
                 }
 
                 return (
-                  <div key={itemKey}>
-                    <button
-                      type="button"
-                      onClick={() => handleParentClick(item)}
-                      title={item.name}
-                      className={iconButtonClassName}
-                    >
-                      <item.icon className="w-5 h-5 flex-shrink-0" />
-                    </button>
-                  </div>
+                  <Tooltip key={itemKey}>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        onClick={() => handleParentClick(item)}
+                        title={item.name}
+                        className={iconButtonClassName}
+                      >
+                        <item.icon className="w-5 h-5 flex-shrink-0" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent side="right">{item.name}</TooltipContent>
+                  </Tooltip>
                 );
               }
 
@@ -602,6 +615,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
             )}
           </div>
         </nav>
+        </TooltipProvider>
 
         {/* Footer */}
         <div className="p-2 shrink-0">

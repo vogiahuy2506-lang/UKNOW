@@ -31,6 +31,7 @@ import {
 } from './components/AiChatbotWizardCards';
 import ConfirmModal from '../inbox/ConfirmModal';
 import CreditWarningBanner from '../../components/layout/CreditWarningBanner';
+import { Popover, PopoverContent, PopoverTrigger } from '../../components/animate-ui/primitives/Popover';
 import { getAiQuotaErrorMessage, shouldShowAiUpgradeCta } from '../../utils/aiLimitError.util';
 import { getAiBillingBlockState } from '../../utils/subscriptionStatus.util.js';
 import zaloSettingsApiService from '../settings/services/zaloSettingsApi.service';
@@ -3547,11 +3548,11 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
           onMouseUp={() => { tabsDragRef.current.dragging = false; if (tabsScrollRef.current) tabsScrollRef.current.style.cursor = 'grab'; }}
           onMouseLeave={() => { tabsDragRef.current.dragging = false; if (tabsScrollRef.current) tabsScrollRef.current.style.cursor = 'grab'; }}
         >
-          {sessions.map(session => (
+          {sessions.slice(0, 4).map(session => (
             <div
               key={session.id}
               title={session.title}
-              className={`shrink-0 group flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-[11px] font-semibold transition-all min-w-[60px] max-w-[130px] ${
+              className={`shrink-0 group flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-[11px] font-semibold transition-all min-w-[70px] max-w-[175px] ${
                 currentSessionId === session.id
                   ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/30'
                   : 'text-slate-500 dark:text-dk-text2 hover:bg-slate-100 dark:hover:bg-dk-raised hover:text-slate-800 dark:hover:text-dk-text'
@@ -3579,6 +3580,52 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
             </div>
           ))}
         </div>
+        {sessions.length > 4 && (
+          <Popover>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-600 dark:text-dk-text2 bg-slate-100/80 dark:bg-dk-raised hover:bg-slate-200 dark:hover:bg-dk-strong transition-colors"
+                title="Xem tất cả lịch sử trò chuyện"
+              >
+                <HiOutlineClock className="w-3.5 h-3.5" />
+                <span>Lịch sử ({sessions.length})</span>
+                <HiOutlineChevronDown className="w-3 h-3" />
+              </button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-72 p-2 max-h-80 overflow-y-auto">
+              <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-dk-muted">
+                Tất cả cuộc trò chuyện ({sessions.length})
+              </p>
+              <div className="mt-1 space-y-0.5">
+                {sessions.map((session) => (
+                  <div
+                    key={session.id}
+                    className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs cursor-pointer transition-colors ${
+                      currentSessionId === session.id
+                        ? 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300 font-semibold'
+                        : 'text-slate-700 dark:text-dk-text hover:bg-slate-100 dark:hover:bg-dk-raised'
+                    }`}
+                    onClick={() => loadSession(session.id)}
+                  >
+                    <span className="truncate flex-1">{session.title}</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        requestDeleteSession(session.id, e);
+                      }}
+                      className="p-0.5 rounded text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                      aria-label="Xoá phiên chat"
+                    >
+                      <HiOutlineX className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+        )}
         <button
           onMouseUp={() => { if (!tabsDragRef.current.moved) startNewChat(); }}
           onMouseDown={(e) => {

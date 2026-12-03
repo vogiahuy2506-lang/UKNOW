@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { HiPaperAirplane, HiPaperClip, HiX, HiOutlineEmojiHappy, HiOutlinePhotograph, HiDocument } from 'react-icons/hi';
+import { HiPaperAirplane, HiPaperClip, HiX, HiOutlineEmojiHappy, HiOutlinePhotograph, HiDocument, HiOutlineLightningBolt } from 'react-icons/hi';
 import toast from 'react-hot-toast';
 import { useI18n } from '../../i18n';
 import useStorageQuota from '../storage/useStorageQuota';
@@ -13,16 +13,56 @@ const EMOJI_GROUPS = [
   { name: '🎉', emojis: ['🎉', '🎊', '🎈', '🎁', '🎀', '🏆', '🥇', '🥈', '🥉', '🏅', '🎖️', '🎗️', '🎟️', '🎫'] },
 ];
 
+const QUICK_REPLIES = [
+  {
+    id: 'greeting',
+    viLabel: 'Chào hỏi & hỗ trợ',
+    enLabel: 'Greeting',
+    viText: 'Chào anh/chị, em có thể hỗ trợ thông tin gì cho mình hôm nay ạ?',
+    enText: 'Hello! How can I help you today?',
+  },
+  {
+    id: 'pricing',
+    viLabel: 'Gửi bảng giá',
+    enLabel: 'Send pricing',
+    viText: 'Dạ em gửi anh/chị thông tin chi tiết và bảng giá ưu đãi hiện tại ạ:',
+    enText: 'Here are our current plans and pricing details:',
+  },
+  {
+    id: 'phone',
+    viLabel: 'Xin SĐT tư vấn',
+    enLabel: 'Ask for phone',
+    viText: 'Anh/chị cho em xin số điện thoại để bộ phận tư vấn liên hệ hỗ trợ nhanh nhất ạ.',
+    enText: 'Could you please share your phone number so our team can assist you faster?',
+  },
+  {
+    id: 'confirm',
+    viLabel: 'Xác nhận lịch hẹn',
+    enLabel: 'Confirm booking',
+    viText: 'Dạ bên em đã ghi nhận thông tin của anh/chị. Cảm ơn anh/chị đã tin tưởng!',
+    enText: 'We have confirmed your details. Thank you for reaching out!',
+  },
+  {
+    id: 'followup',
+    viLabel: 'Hẹn phản hồi',
+    enLabel: 'Follow up',
+    viText: 'Em đang kiểm tra thông tin này và sẽ phản hồi anh/chị trong ít phút nữa ạ.',
+    enText: 'Let me check on this for you and get back to you shortly.',
+  },
+];
+
 // `allowAttachments=false`: kênh Hộp thư chưa gửi được tệp (Telegram, WhatsApp QR) — ẩn nút đính kèm.
 const ReplyInput = ({ onSend, disabled, placeholder, replyingTo, onCancelReply, allowAttachments = true }) => {
   const { t, locale } = useI18n();
   const [message, setMessage] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showQuickReplies, setShowQuickReplies] = useState(false);
   const [showFileMenu, setShowFileMenu] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const { usage: storageQuota } = useStorageQuota();
   const textareaRef = useRef(null);
+  const quickReplyRef = useRef(null);
   const fileInputRef = useRef(null);
   const imageInputRef = useRef(null);
   const pickerRef = useRef(null);
@@ -322,6 +362,65 @@ const ReplyInput = ({ onSend, disabled, placeholder, replyingTo, onCancelReply, 
                 ))}
               </div>
             </div>
+          )}
+        </div>
+
+        {/* Quick replies */}
+        <div className="relative" ref={quickReplyRef}>
+          <button
+            type="button"
+            onClick={() => {
+              setShowQuickReplies((prev) => !prev);
+              setShowEmojiPicker(false);
+              setShowFileMenu(false);
+            }}
+            className={`p-3 rounded-xl transition-all ${
+              showQuickReplies
+                ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40'
+                : 'text-gray-400 hover:text-gray-600 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised'
+            }`}
+            title={locale === 'en' ? 'Quick replies' : 'Mẫu trả lời nhanh'}
+          >
+            <HiOutlineLightningBolt className="w-5 h-5" />
+          </button>
+
+          {showQuickReplies && (
+            <>
+              <div className="fixed inset-0 z-10" onClick={() => setShowQuickReplies(false)} />
+              <div className="absolute bottom-full left-0 mb-2 w-72 sm:w-80 bg-white dark:bg-dk-raised rounded-2xl shadow-xl border border-gray-100 dark:border-dk-border z-20 overflow-hidden">
+                <div className="px-3.5 py-2.5 border-b border-gray-100 dark:border-dk-border flex items-center justify-between">
+                  <span className="text-xs font-semibold text-gray-700 dark:text-dk-text flex items-center gap-1.5">
+                    <HiOutlineLightningBolt className="w-3.5 h-3.5 text-primary-500" />
+                    {locale === 'en' ? 'Quick replies' : 'Mẫu trả lời nhanh'}
+                  </span>
+                </div>
+                <div className="p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+                  {QUICK_REPLIES.map((item) => {
+                    const textValue = locale === 'en' ? item.enText : item.viText;
+                    const labelValue = locale === 'en' ? item.enLabel : item.viLabel;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setMessage((prev) => (prev.trim() ? `${prev.trimEnd()} ${textValue}` : textValue));
+                          setShowQuickReplies(false);
+                          textareaRef.current?.focus();
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-gray-50 dark:hover:bg-dk-inset transition-colors group"
+                      >
+                        <p className="text-xs font-semibold text-gray-800 dark:text-dk-text group-hover:text-primary-600 dark:group-hover:text-primary-400">
+                          {labelValue}
+                        </p>
+                        <p className="text-[11px] text-gray-500 dark:text-dk-text2 line-clamp-2 mt-0.5">
+                          {textValue}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
           )}
         </div>
 
