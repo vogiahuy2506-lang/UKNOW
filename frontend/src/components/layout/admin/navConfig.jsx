@@ -32,6 +32,7 @@ import {
   HiOutlineCreditCard,
   HiOutlineNewspaper,
   HiOutlineTrendingUp,
+  HiOutlineChartPie,
 } from 'react-icons/hi';
 
 /**
@@ -56,31 +57,37 @@ import {
  */
 
 export const superAdminMenuItems = (t) => [
+  // 1. Tổng quan & Tăng trưởng
   { key: 'dashboard', name: t('nav.dashboard'), defaultCategory: 'overview', path: '/admin', icon: HiOutlineHome, end: true },
   { key: 'website_traffic', name: t('nav.websiteTraffic', 'Traffic website'), defaultCategory: 'overview', path: '/admin/traffic', icon: HiOutlineTrendingUp },
   { key: 'activation_funnel', name: t('nav.activationFunnel'), defaultCategory: 'overview', path: '/admin/funnel', icon: HiOutlineFilter },
-  { key: 'member_management', name: t('nav.memberManagement'), defaultCategory: 'business', path: '/admin/members', icon: HiOutlineShieldCheck },
-  { key: 'orders', name: t('nav.orders'), defaultCategory: 'business', path: '/admin/orders', icon: HiOutlineClipboardList },
-  { key: 'plan_management', name: t('nav.planManagement'), defaultCategory: 'business', path: '/admin/plans', icon: HiOutlineCurrencyDollar },
-  { key: 'voucher_management', name: t('nav.voucherManagement'), defaultCategory: 'business', path: '/admin/vouchers', icon: HiOutlineTicket },
-  { key: 'einvoices', name: t('nav.einvoices'), defaultCategory: 'business', path: '/admin/einvoices', icon: HiOutlineDocumentText },
-  { key: 'form_payment_management', name: t('nav.formPaymentManagement'), defaultCategory: 'business', path: '/admin/forms', icon: HiOutlineCurrencyDollar },
-  { key: 'affiliate_management', name: t('nav.affiliateManagement'), defaultCategory: 'business', path: '/admin/affiliate', icon: HiOutlineCurrencyDollar },
-  { key: 'ai_usage_analytics', name: t('nav.aiUsageAnalytics'), defaultCategory: 'ai_content', path: '/admin/ai-ops/usage', icon: HiOutlineSparkles },
-  { key: 'ai_models', name: t('nav.aiModels'), defaultCategory: 'ai_content', path: '/admin/ai-ops/models', icon: HiOutlineCog },
-  { key: 'help_unanswered', name: t('nav.helpUnanswered'), defaultCategory: 'ai_content', path: '/admin/ai-ops/unanswered', icon: HiOutlineQuestionMarkCircle },
-  { key: 'news_articles', name: t('news.adminNavLabel'), defaultCategory: 'ai_content', path: '/admin/news', icon: HiOutlineNewspaper },
-  { key: 'help_articles', name: t('nav.helpArticles'), defaultCategory: 'ai_content', path: '/admin/help-articles', icon: HiOutlineDocumentText },
-  { key: 'landing_customizer', name: t('nav.landingCustomizer'), defaultCategory: 'ai_content', path: '/admin/landing-customizer', icon: HiOutlinePencil },
-  { key: 'menu_categories', name: t('nav.menuCategories'), defaultCategory: 'ai_content', path: '/admin/menu-categories', icon: HiOutlineCollection },
-  { key: 'support_tickets', name: t('nav.supportTickets'), defaultCategory: 'support_system', path: '/admin/tickets', icon: HiOutlineChatAlt2 },
-  { key: 'notification_center', name: t('nav.emailCampaignCenter'), defaultCategory: 'support_system', path: '/admin/notification-center', icon: HiOutlineMailOpen },
-  { key: 'welcome_email', name: t('nav.welcomeEmail'), defaultCategory: 'support_system', path: '/admin/welcome-email', icon: HiOutlineMail },
-  { key: 'server_monitoring', name: t('nav.serverMonitoring'), defaultCategory: 'support_system', path: '/admin/health/system', icon: HiOutlineServer },
-  { key: 'alert_center', name: t('nav.alertCenter'), defaultCategory: 'support_system', path: '/admin/alerts', icon: HiOutlineBell },
-  { key: 'system_audit_logs', name: t('nav.systemAuditLogs'), defaultCategory: 'support_system', path: '/admin/audit-logs', icon: HiOutlineClipboard },
-  { key: 'marketplace_management', name: t('nav.marketplaceManagement'), defaultCategory: 'marketplace', path: '/app/admin/marketplace', icon: HiOutlineShoppingCart },
-  { key: 'marketplace_analytics', name: t('nav.marketplaceAnalytics'), defaultCategory: 'marketplace', path: '/app/admin/marketplace/analytics', icon: HiOutlineFilter },
+  { key: 'affiliate_management', name: t('nav.affiliateManagement'), defaultCategory: 'overview', path: '/admin/affiliate', icon: HiOutlineUserGroup },
+  // 2. Thành viên & Doanh thu
+  { key: 'member_management', name: t('nav.memberManagement'), defaultCategory: 'billing_revenue', path: '/admin/members', icon: HiOutlineShieldCheck },
+  { key: 'plan_management', name: t('nav.planManagement'), defaultCategory: 'billing_revenue', path: '/admin/plans', icon: HiOutlineCurrencyDollar },
+  { key: 'orders', name: t('nav.orders'), defaultCategory: 'billing_revenue', path: '/admin/orders', icon: HiOutlineClipboardList },
+  { key: 'einvoices', name: t('nav.einvoices'), defaultCategory: 'billing_revenue', path: '/admin/einvoices', icon: HiOutlineDocumentText },
+  { key: 'voucher_management', name: t('nav.voucherManagement'), defaultCategory: 'billing_revenue', path: '/admin/vouchers', icon: HiOutlineTicket },
+  { key: 'form_payment_management', name: t('nav.formPaymentManagement'), defaultCategory: 'billing_revenue', path: '/admin/forms', icon: HiOutlineCreditCard },
+  // 3. Vận hành AI
+  { key: 'ai_usage_analytics', name: t('nav.aiUsageAnalytics'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/usage', icon: HiOutlineSparkles },
+  { key: 'ai_models', name: t('nav.aiModels'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/models', icon: HiOutlineCog },
+  { key: 'help_unanswered', name: t('nav.helpUnanswered'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/unanswered', icon: HiOutlineQuestionMarkCircle },
+  // 4. Nội dung & Marketplace
+  { key: 'news_articles', name: t('news.adminNavLabel'), defaultCategory: 'cms_marketplace', path: '/admin/news', icon: HiOutlineNewspaper },
+  { key: 'help_articles', name: t('nav.helpArticles'), defaultCategory: 'cms_marketplace', path: '/admin/help-articles', icon: HiOutlineDocumentText },
+  { key: 'landing_customizer', name: t('nav.landingCustomizer'), defaultCategory: 'cms_marketplace', path: '/admin/landing-customizer', icon: HiOutlinePencil },
+  { key: 'marketplace_management', name: t('nav.marketplaceManagement'), defaultCategory: 'cms_marketplace', path: '/app/admin/marketplace', icon: HiOutlineShoppingCart },
+  { key: 'marketplace_analytics', name: t('nav.marketplaceAnalytics'), defaultCategory: 'cms_marketplace', path: '/app/admin/marketplace/analytics', icon: HiOutlineChartPie },
+  // 5. Hỗ trợ & Thông báo
+  { key: 'support_tickets', name: t('nav.supportTickets'), defaultCategory: 'support_comms', path: '/admin/tickets', icon: HiOutlineChatAlt2 },
+  { key: 'notification_center', name: t('nav.emailCampaignCenter'), defaultCategory: 'support_comms', path: '/admin/notification-center', icon: HiOutlineMailOpen },
+  { key: 'welcome_email', name: t('nav.welcomeEmail'), defaultCategory: 'support_comms', path: '/admin/welcome-email', icon: HiOutlineMail },
+  // 6. Hệ thống & Bảo mật
+  { key: 'server_monitoring', name: t('nav.serverMonitoring'), defaultCategory: 'system_infra', path: '/admin/health/system', icon: HiOutlineServer },
+  { key: 'alert_center', name: t('nav.alertCenter'), defaultCategory: 'system_infra', path: '/admin/alerts', icon: HiOutlineBell },
+  { key: 'system_audit_logs', name: t('nav.systemAuditLogs'), defaultCategory: 'system_infra', path: '/admin/audit-logs', icon: HiOutlineClipboard },
+  { key: 'menu_categories', name: t('nav.menuCategories'), defaultCategory: 'system_infra', path: '/admin/menu-categories', icon: HiOutlineCollection },
 ];
 
 // PR-1 (PLAN_MENU_CHUYEN_MUC_APP_2026-09-12) — làm phẳng từ cây hai tầng thành 24 mục lá có

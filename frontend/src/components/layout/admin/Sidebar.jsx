@@ -7,6 +7,7 @@ import {
   HiOutlineCollection,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
+  HiOutlineSearch,
   HiOutlineX,
 } from 'react-icons/hi';
 import {
@@ -145,6 +146,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
   const isSuperAdmin = user?.role === 'admin';
   const [adminMenuCategories, setAdminMenuCategories] = useState(null);
   const [appMenuLinks, setAppMenuLinks] = useState([]);
+  const [adminFilter, setAdminFilter] = useState('');
   const menuItems = isSuperAdmin
     ? groupSuperAdminMenuItems(
       superAdminMenuItems(t),
@@ -358,10 +360,10 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         ? t('sidebar.editCampaign')
         : child.name;
       const baseClassName = isSuperAdmin
-        ? `w-full flex items-center gap-2.5 py-1.5 px-2.5 text-[13px] rounded-xl transition-all ${
+        ? `relative w-full flex items-center gap-2.5 py-1.5 px-2.5 text-[13px] rounded-lg transition-all ${
             isActiveChild
-              ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300 font-semibold shadow-2xs'
-              : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-100/70 dark:hover:bg-dk-raised/60'
+              ? 'bg-primary-50/90 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300 font-semibold before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:bg-primary-500 before:rounded-r'
+              : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-100/80 dark:hover:bg-dk-raised/60'
           }`
         : `w-[calc(100%-18px)] flex items-center gap-2 py-1.5 pl-3 pr-2 text-[13px] ml-[18px] border-l-2 rounded-r-lg transition-colors ${
             isActiveChild
@@ -432,8 +434,25 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
     });
   };
 
-  const sidebarWidth = isMobile ? 280 : (isOpen ? (isSuperAdmin ? 212 : 220) : 44);
+  const sidebarWidth = isMobile ? 280 : (isOpen ? (isSuperAdmin ? 236 : 220) : 44);
   const mobileHidden = isMobile && !isOpen;
+  const normalizedAdminFilter = isSuperAdmin ? adminFilter.trim().toLowerCase() : '';
+  const displayedMenuItems = normalizedAdminFilter
+    ? visibleMenuItems
+        .map((item) => {
+          if (!item.children) {
+            return item.name?.toLowerCase().includes(normalizedAdminFilter) ? item : null;
+          }
+          if (item.name?.toLowerCase().includes(normalizedAdminFilter)) {
+            return item;
+          }
+          const matchedChildren = item.children.filter((c) =>
+            c.name?.toLowerCase().includes(normalizedAdminFilter)
+          );
+          return matchedChildren.length > 0 ? { ...item, children: matchedChildren } : null;
+        })
+        .filter(Boolean)
+    : visibleMenuItems;
 
   return (
     <>
@@ -467,8 +486,31 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         {/* Navigation */}
         <TooltipProvider delayDuration={180}>
         <nav ref={navRef} className={`flex-1 overflow-y-auto py-3 min-h-0 ${isOpen || isMobile ? 'px-3' : 'px-2'}`}>
+          {isSuperAdmin && (isOpen || isMobile) && (
+            <div className="mb-2.5 relative">
+              <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400 dark:text-dk-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={adminFilter}
+                onChange={(e) => setAdminFilter(e.target.value)}
+                placeholder={locale === 'en' ? 'Filter menu...' : 'Lọc danh mục...'}
+                aria-label={locale === 'en' ? 'Filter menu' : 'Lọc danh mục'}
+                className="w-full h-8 pl-8 pr-7 text-xs rounded-lg bg-gray-50 dark:bg-dk-inset border border-gray-200/80 dark:border-dk-border text-gray-700 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted focus:outline-none focus:border-primary-400 focus:ring-1 focus:ring-primary-400/30"
+              />
+              {adminFilter && (
+                <button
+                  type="button"
+                  onClick={() => setAdminFilter('')}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-dk-text"
+                  aria-label="Clear filter"
+                >
+                  <HiOutlineX className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          )}
           <div className="flex flex-col gap-1">
-            {visibleMenuItems.map((item) => {
+            {displayedMenuItems.map((item) => {
               const itemKey = getMenuItemKey(item);
 
               if (!isOpen && !isMobile) {
@@ -518,10 +560,10 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
               if (item.children) {
                 const isGroupActive = isParentActive(item);
-                const isExpanded = expandedGroupKeys.has(itemKey);
+                const isExpanded = Boolean(normalizedAdminFilter) || expandedGroupKeys.has(itemKey);
 
                 return (
-                  <div key={itemKey}>
+                  <div key={itemKey} className={isSuperAdmin ? 'mb-0.5' : undefined}>
                     <button
                       type="button"
                       onClick={() => handleParentClick(item)}
@@ -531,10 +573,10 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
                       aria-expanded={isExpanded}
                       className={`w-full flex items-center rounded-xl transition-all relative ${
                         isSuperAdmin
-                          ? `py-1.5 px-2.5 text-[11.5px] font-bold tracking-wide ${
+                          ? `py-1.5 px-2 text-[12px] font-semibold gap-2 ${
                               isGroupActive
-                                ? 'text-primary-600 dark:text-primary-400'
-                                : 'text-gray-500 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/40'
+                                ? 'text-primary-700 dark:text-primary-300 bg-primary-50/50 dark:bg-primary-500/10'
+                                : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/50'
                             }`
                           : `py-2 px-3 text-[11px] font-semibold uppercase tracking-wider ${
                               isGroupActive
@@ -543,12 +585,22 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
                             }`
                       }`}
                     >
-                      {!isSuperAdmin && (
+                      {isSuperAdmin ? (
+                        <span
+                          className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                            isGroupActive
+                              ? 'bg-primary-100 dark:bg-primary-500/20 text-primary-600 dark:text-primary-400'
+                              : 'bg-gray-100/90 dark:bg-dk-raised text-gray-500 dark:text-dk-text2'
+                          }`}
+                        >
+                          <item.icon className="w-3.5 h-3.5" />
+                        </span>
+                      ) : (
                         <item.icon className={`w-4 h-4 flex-shrink-0 mr-2.5 ${isGroupActive ? 'text-orange-500 dark:text-orange-400' : 'text-gray-400 dark:text-dk-muted'}`} />
                       )}
                       <span className="truncate flex-1 text-left">{item.name}</span>
                       <HiOutlineChevronRight
-                        className={`w-4 h-4 text-gray-400 dark:text-dk-muted shrink-0 ml-auto transition-transform duration-200 ${
+                        className={`w-3.5 h-3.5 text-gray-400 dark:text-dk-muted shrink-0 ml-auto transition-transform duration-200 ${
                           isExpanded ? 'rotate-90' : ''
                         }`}
                       />
@@ -556,7 +608,13 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
                     {/* Inline submenu (expanded sidebar or mobile) */}
                     {isExpanded && (
-                      <div className="mt-1 flex flex-col gap-0.5">
+                      <div
+                        className={
+                          isSuperAdmin
+                            ? 'mt-1 ml-3 pl-2.5 border-l border-gray-200/80 dark:border-dk-border/70 flex flex-col gap-0.5'
+                            : 'mt-1 flex flex-col gap-0.5'
+                        }
+                      >
                         {renderChildItems(item.children)}
                       </div>
                     )}

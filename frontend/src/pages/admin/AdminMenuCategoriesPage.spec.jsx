@@ -67,7 +67,7 @@ describe('AdminMenuCategoriesPage', () => {
 
     await waitFor(() => expect(mockUpdateLayout).toHaveBeenCalledTimes(1));
     const savedCategories = mockUpdateLayout.mock.calls[0][0];
-    expect(savedCategories[0].id).toBe('business');
+    expect(savedCategories[0].id).toBe('billing_revenue');
     expect(savedCategories.find((category) => category.nameVi === 'Ưu tiên')).toMatchObject({
       nameEn: 'Priority',
       itemKeys: ['dashboard'],

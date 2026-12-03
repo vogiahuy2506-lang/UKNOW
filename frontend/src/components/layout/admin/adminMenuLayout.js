@@ -1,5 +1,4 @@
 import {
-  HiOutlineHome,
   HiOutlineInbox,
   HiOutlineLightningBolt,
   HiOutlineGlobeAlt,
@@ -9,23 +8,26 @@ import {
   HiOutlineExternalLink,
   HiOutlineSparkles,
   HiOutlineServer,
-  HiOutlineShoppingCart,
+  HiOutlineChartBar,
+  HiOutlineChatAlt2,
 } from 'react-icons/hi';
 
 const SUPER_ADMIN_CATEGORY_ICONS = {
-  overview: HiOutlineHome,
-  business: HiOutlineCurrencyDollar,
-  ai_content: HiOutlineSparkles,
-  support_system: HiOutlineServer,
-  marketplace: HiOutlineShoppingCart,
+  overview: HiOutlineChartBar,
+  billing_revenue: HiOutlineCurrencyDollar,
+  ai_ops: HiOutlineSparkles,
+  cms_marketplace: HiOutlineGlobeAlt,
+  support_comms: HiOutlineChatAlt2,
+  system_infra: HiOutlineServer,
 };
 
 export const DEFAULT_SUPER_ADMIN_CATEGORIES = Object.freeze([
-  { id: 'overview', nameVi: 'Tổng quan', nameEn: 'Overview', icon: HiOutlineHome },
-  { id: 'business', nameVi: 'Kinh doanh', nameEn: 'Business', icon: HiOutlineCurrencyDollar },
-  { id: 'ai_content', nameVi: 'AI & Nội dung', nameEn: 'AI & Content', icon: HiOutlineSparkles },
-  { id: 'support_system', nameVi: 'Hỗ trợ & Hệ thống', nameEn: 'Support & System', icon: HiOutlineServer },
-  { id: 'marketplace', nameVi: 'Marketplace', nameEn: 'Marketplace', icon: HiOutlineShoppingCart },
+  { id: 'overview', nameVi: 'Tổng quan & Tăng trưởng', nameEn: 'Overview & Growth', icon: HiOutlineChartBar },
+  { id: 'billing_revenue', nameVi: 'Thành viên & Doanh thu', nameEn: 'Members & Revenue', icon: HiOutlineCurrencyDollar },
+  { id: 'ai_ops', nameVi: 'Vận hành AI', nameEn: 'AI Operations', icon: HiOutlineSparkles },
+  { id: 'cms_marketplace', nameVi: 'Nội dung & Marketplace', nameEn: 'Content & Marketplace', icon: HiOutlineGlobeAlt },
+  { id: 'support_comms', nameVi: 'Hỗ trợ & Thông báo', nameEn: 'Support & Comms', icon: HiOutlineChatAlt2 },
+  { id: 'system_infra', nameVi: 'Hệ thống & Bảo mật', nameEn: 'System & Security', icon: HiOutlineServer },
 ]);
 
 export function normalizeSuperAdminMenuCategories(categories, items) {
