@@ -21,6 +21,7 @@ describe('themeStore', () => {
     it.each([
       '/app', '/app/campaigns', '/admin', '/admin/health', '/', '/pricing', '/contact', '/trial-demo', '/learning',
       '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/support', '/huong-dan', '/huong-dan/voucher',
+      '/tin-tuc', '/tin-tuc/ra-mat-ai-chatbot',
       '/terms', '/privacy-policy', '/public-dpa', '/refund-policy', '/policy-versions/terms/2026-09-01',
     ])('%s -> được tối', (p) => expect(isDarkScopePath(p)).toBe(true));
 

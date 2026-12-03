@@ -90,7 +90,7 @@ function UserMenu({ user, logout, activeContext }) {
 }
 
 export default function HeroNavbar() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { isAuthenticated, user, logout, activeContext } = useAuthStore();
@@ -108,6 +108,7 @@ export default function HeroNavbar() {
   const navLinks = [
     { label: t('navbar.home'), to: '/' },
     { label: t('navbar.pricing'), to: '/pricing' },
+    { label: locale === 'en' ? 'News' : 'Tin tức', to: '/tin-tuc' },
     { label: t('navbar.contact'), to: '/contact' },
   ];
 

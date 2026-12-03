@@ -82,6 +82,7 @@ import paymentRoutes from './routes/payment.routes.js';
 import planRoutes from './routes/plan.routes.js';
 import topupRoutes from './routes/topup.routes.js';
 import helpRoutes from './routes/help.routes.js';
+import { publicNewsRouter, adminNewsRouter } from './routes/news.routes.js';
 import voucherRoutes from './routes/voucher.routes.js';
 import contactRoutes from './routes/contact.routes.js';
 import employeeRoutes from './routes/employee.routes.js';
@@ -228,6 +229,8 @@ export function createApp() {
   app.use('/api/public/leads', leadPublicRoutes);
   app.use('/api/public/forms', formPublicRoutes);
   app.use('/api/public', publicPromotionRoutes);
+  app.use('/api/public/news', publicNewsRouter);
+  app.use('/api/admin/news', adminNewsRouter);
   app.use('/api/admin/landing-featured-courses', adminLandingFeaturedCourseRoutes);
   app.use('/api/admin/landing-testimonials', adminLandingTestimonialRoutes);
   app.use('/api/admin/landing-pages', adminLandingPageRoutes);

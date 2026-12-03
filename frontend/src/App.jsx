@@ -66,6 +66,8 @@ const PricingPage = lazyWithRetry(() => import('./pages/public/PricingPage'));
 const ContactPage = lazyWithRetry(() => import('./pages/public/ContactPage'));
 const HelpIndexPage = lazyWithRetry(() => import('./pages/docs/HelpIndexPage'));
 const HelpArticlePage = lazyWithRetry(() => import('./pages/docs/HelpArticlePage'));
+const NewsIndexPage = lazyWithRetry(() => import('./pages/public/NewsIndexPage'));
+const NewsArticlePage = lazyWithRetry(() => import('./pages/public/NewsArticlePage'));
 import LandingHtmlModeGate from './features/landing-customizer/components/LandingHtmlModeGate.jsx';
 const LpRendererPage = lazyWithRetry(() => import('./pages/public/LpRendererPage'));
 const LpRendererByHost = lazyWithRetry(() => import('./pages/public/LpRendererByHost.jsx'));
@@ -96,6 +98,8 @@ const AdminAiUsagePage = lazyWithRetry(() => import('./pages/admin/AdminAiUsageP
 const AdminAiModelsPage = lazyWithRetry(() => import('./pages/admin/AdminAiModelsPage'));
 const AdminHelpArticlesPage = lazyWithRetry(() => import('./pages/admin/AdminHelpArticlesPage'));
 const AdminHelpArticleEditPage = lazyWithRetry(() => import('./pages/admin/AdminHelpArticleEditPage'));
+const AdminNewsPage = lazyWithRetry(() => import('./pages/admin/AdminNewsPage'));
+const AdminNewsEditPage = lazyWithRetry(() => import('./pages/admin/AdminNewsEditPage'));
 const AdminHelpUnansweredPage = lazyWithRetry(() => import('./pages/admin/AdminHelpUnansweredPage'));
 const AdminMenuCategoriesPage = lazyWithRetry(() => import('./pages/admin/AdminMenuCategoriesPage'));
 const AdminWelcomeEmailPage = lazyWithRetry(() => import('./pages/admin/AdminWelcomeEmailPage'));
@@ -311,6 +315,8 @@ function AppContent() {
                 </LandingHtmlModeGate>
               )}
             />
+            <Route path="/tin-tuc" element={<NewsIndexPage />} />
+            <Route path="/tin-tuc/:slug" element={<NewsArticlePage />} />
           </Route>
 
           {/* Trung tâm hướng dẫn — đã đăng nhập thì chạy trong khung app (giữ menu chính),
@@ -511,6 +517,8 @@ function AppContent() {
             <Route path="ai-models" element={<AdminAiModelsPage />} />
             <Route path="help-articles" element={<AdminHelpArticlesPage />} />
             <Route path="help-articles/:id" element={<AdminHelpArticleEditPage />} />
+            <Route path="news" element={<AdminNewsPage />} />
+            <Route path="news/:id" element={<AdminNewsEditPage />} />
             <Route path="menu-categories" element={<AdminMenuCategoriesPage />} />
             <Route path="welcome-email" element={<AdminWelcomeEmailPage />} />
             <Route path="audit-logs" element={<AdminAuditLogsPage />} />

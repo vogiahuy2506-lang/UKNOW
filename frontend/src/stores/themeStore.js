@@ -12,7 +12,7 @@ const THEME_STORAGE_KEY = 'uknow_theme';
  * `index.html` (chống nháy màu trước khi React chạy) chép đúng chuỗi này — test `themeStore.spec` so khớp hai bản.
  */
 export const DARK_SCOPE_PATTERN_SOURCE =
-  '^/(?:$|(?:app|admin|pricing|contact|trial-demo|learning|login|register|forgot-password|reset-password|activate|support|huong-dan'
+  '^/(?:$|(?:app|admin|pricing|contact|trial-demo|learning|login|register|forgot-password|reset-password|activate|support|huong-dan|tin-tuc'
   + '|privacy-policy|private-policy|public-dpa|terms|pricing-policy|payment-policy|complaint-policy|refund-policy|service-terms'
   + '|service-delivery-policy|rights-and-duties|policy-versions)(?:/|$))';
 const DARK_SCOPE_RE = new RegExp(DARK_SCOPE_PATTERN_SOURCE);

@@ -30,6 +30,7 @@ import {
   HiOutlineCollection,
   HiOutlineSupport,
   HiOutlineCreditCard,
+  HiOutlineNewspaper,
 } from 'react-icons/hi';
 
 /**
@@ -71,6 +72,7 @@ export const superAdminMenuItems = (t) => [
   { key: 'support_tickets', name: t('nav.supportTickets'), defaultCategory: 'messaging', path: '/admin/tickets', icon: HiOutlineChatAlt2 },
   { key: 'welcome_email', name: t('nav.welcomeEmail'), defaultCategory: 'messaging', path: '/admin/welcome-email', icon: HiOutlineMail },
   { key: 'help_articles', name: t('nav.helpArticles'), defaultCategory: 'messaging', path: '/admin/help-articles', icon: HiOutlineDocumentText },
+  { key: 'news_articles', name: t('news.adminNavLabel'), defaultCategory: 'messaging', path: '/admin/news', icon: HiOutlineNewspaper },
   { key: 'help_unanswered', name: t('nav.helpUnanswered'), defaultCategory: 'messaging', path: '/admin/ai-ops/unanswered', icon: HiOutlineQuestionMarkCircle },
   { key: 'system_audit_logs', name: t('nav.systemAuditLogs'), defaultCategory: 'monitoring', path: '/admin/audit-logs', icon: HiOutlineClipboard },
   { key: 'landing_customizer', name: t('nav.landingCustomizer'), defaultCategory: 'monitoring', path: '/admin/landing-customizer', icon: HiOutlinePencil },

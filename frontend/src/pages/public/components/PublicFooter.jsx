@@ -92,6 +92,7 @@ export default function PublicFooter() {
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-300">
             <Link to="/pricing" className="hover:text-white transition-colors">{t('footer.pricing')}</Link>
+            <Link to="/tin-tuc" className="hover:text-white transition-colors">{t('news.navLabel')}</Link>
             <Link to="/contact" className="hover:text-white transition-colors">{t('footer.contact')}</Link>
             <Link to="/register" className="hover:text-white transition-colors">{t('footer.register')}</Link>
             <Link to="/login" className="hover:text-white transition-colors">{t('footer.login')}</Link>
