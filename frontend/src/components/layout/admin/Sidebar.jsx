@@ -426,7 +426,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
     });
   };
 
-  const sidebarWidth = isMobile ? 280 : (isOpen ? (isSuperAdmin ? 252 : 220) : 44);
+  const sidebarWidth = isMobile ? 280 : (isOpen ? (isSuperAdmin ? 212 : 220) : 44);
   const mobileHidden = isMobile && !isOpen;
 
   return (

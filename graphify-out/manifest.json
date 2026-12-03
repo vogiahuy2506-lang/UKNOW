@@ -14226,9 +14226,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/Sidebar.jsx": {
-    "mtime": 1796281511.8304439,
-    "seen": 1796281512.4484708,
-    "ast_hash": "fc07e24f1963db212be0207729a2db2d",
+    "mtime": 1796282170.7446651,
+    "seen": 1796282275.9023657,
+    "ast_hash": "e334bb31588d2b3ff4c8d75e0e97c905",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/Sidebar.spec.jsx": {
@@ -14256,9 +14256,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/adminMenuLayout.js": {
-    "mtime": 1796274295.5567088,
-    "seen": 1796274309.3557897,
-    "ast_hash": "484ec24e26a302ef24409e0ff72543e7",
+    "mtime": 1796282167.3709204,
+    "seen": 1796282275.902819,
+    "ast_hash": "54d0c0553e3917557456d9fc88076e75",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/campaignDetailPath.js": {
@@ -14268,9 +14268,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/navConfig.jsx": {
-    "mtime": 1796274295.5880823,
-    "seen": 1796274309.3558803,
-    "ast_hash": "f1699da7a53090514eac5fea2f5f5e22",
+    "mtime": 1796282168.907423,
+    "seen": 1796282275.9029179,
+    "ast_hash": "be7a6dc3b781ec748664c2e4bee3bd46",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/navConfig.spec.jsx": {
@@ -19422,9 +19422,9 @@
     "semantic_hash": ""
   },
   "frontend/src/layouts/MainLayout.jsx": {
-    "mtime": 1796281511.9214127,
-    "seen": 1796281512.5425365,
-    "ast_hash": "05858aab3125e49a8e8dd27adb742702",
+    "mtime": 1796282172.086425,
+    "seen": 1796282276.042133,
+    "ast_hash": "3286c2d3a96407d0c1d3a21f61f226e2",
     "semantic_hash": ""
   },
   "frontend/src/layouts/PolicyLayout.jsx": {

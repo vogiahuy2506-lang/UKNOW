@@ -1,17 +1,17 @@
 # Graph Report - UKNOW  (2026-12-03)
 
 ## Corpus Check
-- 4103 files · ~4,195,791 words
+- 4103 files · ~4,195,781 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: (none) 8, .example 5, .conf 2)
 
 ## Summary
-- 25407 nodes · 62328 edges · 809 communities (698 shown, 111 thin omitted)
+- 25408 nodes · 62328 edges · 838 communities (729 shown, 109 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 1340 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `75cec074`
+- Built from commit: `20cec9ae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,15 +23,15 @@
 - AdminMenuCategoriesPage.jsx
 - app.js
 - campaignRunNetworkTimeout.spec.js
-- NumberInput
+- EmployeeManagement.jsx
 - App.jsx
 - useAuthStore
-- useI18n
+- AffiliatePage.jsx
 - userSendLimit.util.js
 - db.js
 - resolveWorkspaceOwnerId
 - PlanFormModal.jsx
-- SimpleCampaign.schedule.spec.jsx
+- useOrdersList.js
 - NodeConfigForm.jsx
 - react
 - ai.controller.js
@@ -42,12 +42,13 @@
 - authApi.service.js
 - AllCustomersTab.jsx
 - simpleCampaign.helpers.js
+- campaignCompilerGolden.spec.js
 - alert.repository.js
 - AiChatbot.jsx
 - ref_path
 - getWorkspaceContext
 - aiLandingPage.service.js
-- NodeConfigModal
+- CampaignSettingsPanel.jsx
 - emailSettingsSmtp.service.js
 - MediaLibraryPage.jsx
 - quickSendAdapter.service.js
@@ -59,9 +60,9 @@
 - src/utils/formFileKinds.util.js
 - aiCampaignWizard.service.js
 - campaignSimple.service.js
-- billingCycle.util.js
+- sendQuotaEnforceBoundaryMatrix.test.js
 - DashboardAiInsightCard.jsx
-- vitest
+- api.js
 - CampaignZaloSenderService
 - dependencies
 - landingPageAdmin.service.js
@@ -77,15 +78,15 @@
 - campaignSchedule.controller.js
 - aiChatTransport.service.js
 - jsonwebtoken
-- LandingCanvasPage.jsx
+- landingLeadFormConfig.js
 - aiCallEvents.service.js
 - supportTicket.service.js
 - formDefinition.util.js
 - getSystemAuditContext
 - FormRenderer.jsx
 - campaignCompiler.service.js
-- campaignPreflight.service.js
-- notificationDispatch.service.js
+- campaignZaloAccess.service.js
+- notificationEventCatalog.spec.js
 - payment.service.js
 - heroConsultation.service.js
 - customerRead.repository.js
@@ -96,12 +97,12 @@
 - backend/package.json
 - userResourceLimit.util.js
 - matbaoInvoice.service.js
-- react-icons
+- react
 - I18nProvider
 - scheduler.js
 - employee.service.js
 - unifiedInbox.repository.js
-- FormEditorPage
+- sendQuota.repository.js
 - idempotency.util.js
 - storageCapacity.util.js
 - ref_node_path
@@ -115,7 +116,7 @@
 - zaloAccountSession.service.js
 - chatbotChannelWebhook.controller.js
 - runner.service.js
-- systemEmail.util.js
+- layoutAudit.js
 - geminiClient.util.js
 - vnTimeFormat.util.js
 - MessageThread.jsx
@@ -130,9 +131,9 @@
 - affiliateWithdrawal.service.js
 - smtpSecretCrypto.js
 - zaloPersonal.adapter.js
-- adminPlans.service.js
+- adminPlansEinvoiceIntent.spec.js
 - internal.routes.js
-- affiliateA5.test.js
+- Giám sát vận hành — quyết định kiến trúc
 - Bẫy cần tránh
 - audienceSection.js
 - landingFeaturedCourse.service.js
@@ -161,7 +162,7 @@
 - whatsappBaileys.service.js
 - deliveryMonitor.service.js
 - sendSystemEmail
-- campaignChannelFlags.util.js
+- assistantCapabilities.js
 - FormRepository
 - campaignRunZaloBuocSauPr4.spec.js
 - helpAssistant.service.js
@@ -170,15 +171,15 @@
 - CampaignBuilder.jsx
 - marketplaceCampaignBackfill.service.js
 - aiUnavailableNotice.service.js
-- welcomeEmailTemplate.service.js
+- systemEmail.util.js
 - CampaignController
 - helpCenter.service.js
 - subscriptionExpiry.service.js
 - LocalStorageBackend
-- HtmlFullPageEditor.jsx
+- NotificationCenter.jsx
 - DiagnosticPage.jsx
 - describeNodeSettings.js
-- LandingPageRepository
+- isSuperAdmin
 - ssrfGuard.util.js
 - AdminVouchersPage.jsx
 - chatbotTelegram.repository.js
@@ -193,7 +194,7 @@
 - aiControllerCreditCharging.spec.js
 - ĐỀ XUẤT TÍNH NĂNG: MARKETPLACE CHO CHIẾN DỊCH & CHATBOT
 - aiLandingTurn.service.js
-- NotificationCenter.jsx
+- sendSystemEmail
 - chatbotChannelWebhook.controller.spec.js
 - ChatbotRepository
 - ZaloSettingRepository
@@ -208,10 +209,10 @@
 - settle
 - forms/utils/formShowIf.util.js
 - PricingSection.jsx
-- src/index.js
+- migrationRunner.util.js
 - rechunkCustomChatbotDocuments.js
 - ai.controller.spec.js
-- sendQuotaEnforceBoundaryMatrix.test.js
+- landingHtmlSafety.util.js
 - mtProtoTelegramClient.js
 - src/utils/formShowIf.util.js
 - adminDeliveryMonitor.test.js
@@ -231,7 +232,7 @@
 - helpArticle.repository.js
 - recipientExtractor.service.js
 - ragEngine.service.js
-- landingLayoutFlow.js
+- realI18n.js
 - shotHelpers.js
 - UserDeliveryMonitorPage.jsx
 - telegramAuth.lifecycle.spec.js
@@ -240,18 +241,18 @@
 - CampaignRunRepository
 - topupLockGate.util.js
 - payment.controller.js
-- Mã nguồn
+- Bẫy kỹ thuật
 - telegramAuth.js
-- AdminSystemPage.jsx
+- landingFormDrafts.util.js
 - auditLogDetails.js
 - crrsUniqueProgressMigration.test.js
 - adminOrderRefund.service.js
 - aiHandoffResume.util.js
-- landingCanvasDraft.js
-- upload.routes.js
+- ThemeTab.jsx
+- CanvasPreviewArea.jsx
 - TelegramTransportError
 - campaignBrief.service.js
-- campaignShare.service.js
+- chatbotShare.service.js
 - sendStats.service.js
 - zaloFriendAutoAccept.service.js
 - Nghiên cứu: Tích hợp TikTok Business Messaging cho chatbot AI reply
@@ -265,15 +266,15 @@
 - PHẦN 2: BỘ CÂU HỎI TEST
 - Sổ quyết định
 - mediaLibrary.controller.js
-- formFileToken.util.js
-- channelAttachments.js
+- landingCaptureFieldAutoDeclare.util.js
+- channelSteps.js
 - groups
 - notification.service.js
 - ChatbotTelegramRepository
 - inProcChannelGateway/index.js
 - unifiedInbox.retry.spec.js
 - AdminDashboard.jsx
-- AdminDeliveryMonitorPage.jsx
+- AuthController
 - ZaloSettings.jsx
 - lint-frontend
 - unit
@@ -282,11 +283,11 @@
 - test_hot_swap_rollback.sh
 - productFunnel.service.js
 - affiliateA5.test.js
-- notification.repository.js
+- whatsappBaileysInbox.service.spec.js
 - productPriceDisplay.util.js
 - businessProfile.service.js
 - tiktokBusinessWebhook.controller.spec.js
-- MarketplaceListingService
+- marketplaceListing.service.js
 - founderai-capture.js
 - tallViewportShot
 - devDependencies
@@ -294,8 +295,8 @@
 - adminMenu.service.js
 - aiModelPolicy.service.js
 - aiLandingPage.formSlots.spec.js
-- EmailSettingsController
-- initScheduler
+- src/index.js
+- notificationDispatch.service.js
 - legacySpreadsheetParser.util.js
 - CustomerImportModal.jsx
 - campaignExecutionLogs.js
@@ -312,10 +313,10 @@
 - VerificationRepository
 - aiCampaign.service.spec.js
 - chatbotActiveHours.service.js
-- campaign.routes.js
+- campaignSimple.routes.spec.js
 - Multi-Domain SSL Setup Guide
 - seed-demo-data.js
-- ListingDetail.jsx
+- zaloPersonalSync.service.js
 - PolicyVersionsGuard.spec.js
 - adminFunnel.repository.js
 - tiktokSettings.controller.spec.js
@@ -340,17 +341,17 @@
 - CustomerCampaignJourneyDetailService
 - landingPagePublic.service.js
 - e2e/package.json
-- campaignChannelAccess.service.js
+- aiCampaignDraft.service.js
 - usePublicAgentMessages.js
-- zaloLogoutAnHoiThoai.test.js
+- PLAN — Wave 2: Atomic Send Quota & Reservation Ledger
 - dashboardInsightStorage.util.js
 - postgres-e2e
-- marketplacePurchase.service.js
+- campaignScheduleOverlap.service.js
 - tiktokRateLimit.service.js
 - backend
 - backfillEmailTimestampsToVn.test.js
 - helpImageRecovery.util.js
-- affiliateMonthClosing.service.js
+- GettingStartedCard.jsx
 - chatbot.controller.webchat.spec.js
 - notificationTemplate.service.js
 - AiCampaignRepository
@@ -369,14 +370,15 @@
 - SupportTicketRepository
 - TiktokScheduledPostRepository
 - diagnostic.controller.js
-- contactSubmissionAdmin.service.js
+- chatbotContactAlert.repository.js
 - aiCampaignRecipientPii.spec.js
 - aiCampaignRecipientSummary.spec.js
 - aiChatTransport.recipientPii.spec.js
 - EmployeeMyContributionCard.jsx
 - profileUsage.service.spec.js
-- HtmlFullPageEditor.contract.spec.jsx
+- alertEvaluator.service.js
 - tailwindClassesExist.spec.js
+- planAdvisor.service.js
 - env
 - with
 - supportTicket.routes.spec.js
@@ -398,25 +400,26 @@
 - ref_axios
 - CustomChatDocumentRepository
 - KnowledgeBaseRepository
-- ChatbotContactAlertRepository
+- Dashboard.jsx
 - MarketplaceListingRepository
 - DiagnosticRepository
 - totp.util.js
 - aiCampaignRecipientPrompt.spec.js
+- FormSubmissionsPage.jsx
 - campaignRunDanglingNodeReference.spec.js
 - campaignRunZaloProgressVsDelivered.spec.js
-- describeNodeSettings.spec.js
+- dashboardInsights.budget.spec.js
 - marketplacePurchase.service.spec.js
 - payosOrderFulfillment.spec.js
-- storageReconcile.service.spec.js
+- telegramAuth.lifecycle.spec.js
 - inboxAccountAssignment.test.js
 - teamOverview.test.js
 - telegramWhatsappAssignmentH2.test.js
 - WhatsApp cho Chatbot Studio
-- employee.repository.js
+- employeeActiveMembersWithPermission.repository.spec.js
 - campaignSchedule.duplicateAudit.spec.js
 - deploy
-- inviteEmployeeByEmail
+- auth.controller.js
 - notificationEmailLog.repository.js
 - CampaignExecutionLogService
 - ChatbotWhatsAppBaileysRepository
@@ -440,21 +443,21 @@
 - test-lock.mjs
 - compose.py
 - Auto-Save Landing Leads to Google Sheets
-- auth.twoFactor.spec.js
-- landingFormDrafts.js
-- campaignCrud.cannotEmptyActive.spec.js
+- sendQuotaReservationReconcile.service.js
+- campaignSimple.adapterChannels.spec.js
+- topupLock.service.spec.js
 - campaignRunEmailSmtpBurstThresholdPr6b.spec.js
 - emailSettingsSmtp.ssrfGuard.spec.js
-- themeStore.js
-- dashboardReport.test.js
-- README.md
-- telegramWhatsappAssignmentH1.test.js
 - EmbedLeadFormPage.jsx
+- dashboardReport.test.js
+- Backend Integration Tests
+- telegramWhatsappAssignmentH1.test.js
+- LpRendererPage.jsx
 - HeroDashboardMock.jsx
 - MockChatbot.jsx
 - skip_integration
-- forms/utils/formFileKinds.util.js
-- components/index.js
+- controllers/notification.controller.js
+- campaignSimple.service.spec.js
 - CustomerCampaignJourneyDetailRepository
 - buildLeadWhere
 - aiCampaign.compilerDecision.spec.js
@@ -466,34 +469,34 @@
 - userSendLimitAdapterChannelsP10.spec.js
 - campaignChannelWhatsappW4a.test.js
 - campaignZaloAssignmentG3.test.js
-- zaloSettings.accountAssignment.spec.js
+- vi
 - aiCampaignLandingAudience.spec.js
 - campaignSlotFillerWiring.spec.js
 - campaignSchedule.overlap.spec.js
-- aiLandingTurn.durableEvents.spec.js
+- zaloSettings.previewAssignment.spec.js
 - PrivacyPolicy.jsx
 - lint
 - sendStats.test.js
-- whatsapp.adapter.js
-- NotificationEventSettingsPanel.jsx
-- TargetingPanel.jsx
+- whatsapp.adapter.media.spec.js
+- channelAccountSendSettings.service.js
+- zaloInbox.debounce.spec.js
 - storageObject.service.spec.js
 - ChatbotZaloAccountRepository
 - userWhatsAppCredentials.repository.js
 - CustomerTagRepository
 - formAiDraftRoute.spec.js
-- customChat.service.sharedFrame.spec.js
+- ChannelConnectionsRepository
 - CampaignFlowService
 - campaignRunChannelAuthPauseP2.spec.js
-- audit.service.js
+- employee.channelAccounts.spec.js
 - campaignRunZaloFailureAudit.spec.js
 - aiPrepareCampaignEmployee.test.js
-- memberChannelAccess.service.spec.js
+- landingLeadCustomFilters.util.js
 - notificationDispatch.service.spec.js
 - payosReconcile.spec.js
 - chatbot.controller.zaloAccountAssignment.spec.js
-- knowledgeBase.service.js
-- telegramWhatsappAssignmentH3.test.js
+- knowledgeBase.processDocument.spec.js
+- seed-send-activity.js
 - Giới hạn & bàn giao của chatbot AI — quyết định kiến trúc
 - adminStats.controller.js
 - ZaloMessageRepository
@@ -504,26 +507,26 @@
 - inboxAlertsActivity.controller.zaloScope.spec.js
 - whatsappBaileys.controller.spec.js
 - zaloPersonalSyncStatus.controller.spec.js
-- PolicyHistory
+- PolicyHistory.spec.jsx
 - CustomerZaloTrackingRepository
 - userTwoFactor.repository.js
 - aiUsage.creditQuota.spec.js
-- aiAssistantFileOwnership.spec.js
-- aiCreditMeter.service.spec.js
-- marketplaceListing.repository.js
-- landingAsset.service.spec.js
+- landingAsset.realFiles.spec.js
+- backfillEmailDerivedTimestampsToVn.test.js
+- formsTheme.test.js
+- AdminVouchersPage.detailModal.spec.jsx
 - campaignRunZaloSlowSendNotify.spec.js
-- markDeletedAfterUnlink
+- chatAttachmentCleanup.service.js
 - inboxForwarder.js
 - zaloOneWorkspace.util.js
 - CustomerZaloTrackingService
 - marketplace.test.js
 - KBDocumentQueueService
-- userDeliveryMonitor.service.spec.js
+- aiControllerNodeValidation.spec.js
 - scheduledPlanChange.service.spec.js
 - Telegram session storage
-- landingPaste.js
-- AdminWelcomeEmailPage.spec.jsx
+- AiChatbotWizardCards.jsx
+- MarketplaceSellerService
 - auth.googleLogin.spec.js
 - env
 - jobs
@@ -540,36 +543,36 @@
 - deliveryMonitor.service.spec.js
 - createUser
 - aiLandingPage.chotAnToan.spec.js
-- CampaignNodeDataRepository
+- profileUsageSnapshot.test.js
 - campaignChannelRunnerP7.spec.js
 - zaloSettings.logoutAccount.spec.js
 - FakeSuccessClient
 - FormRenderer.file.spec.jsx
-- channelMessagesQuotaSeedP10.spec.js
+- CustomPlanBuilder.jsx
 - attachmentOwnerFilterCallSites.spec.js
 - campaignEstimate.service.spec.js
 - campaignRunZaloAccountAssignment.spec.js
 - TelegramClient
 - telegramSessionManager.spec.js
 - campaignRunAutoActivate.spec.js
-- campaignQuotaMatrix.test.js
+- landingPagePublic.controller.js
 - chatbotCoLapChuTenant.test.js
 - campaignRunKnownUidSkipsLookup.spec.js
-- Mua thêm hạn mức — quyết định kiến trúc
+- zaloPersonalSync.controller.js
 - Lịch sử tính năng — tháng 8/2026
 - doi-tac.js
 - campaignRunZaloAccountDailyLimit.spec.js
-- NotificationCenter.layout.spec.jsx
+- sections.spec.js
 - formServiceCampaignMultiForm.spec.js
-- emailSentStatusesSql.spec.js
+- leadFormFieldInstructions.js
 - skip_integration
 - LandingCustomizerController
 - aiControllerDirectRecipients.spec.js
 - chatbot.controller.studioGonDung.spec.js
-- AdminDeliveryMonitorPage.spec.jsx
+- help.service.js
 - DashboardRepository
 - LandingPageVersionRepository
-- marketplaceCampaignBackfill.test.js
+- aiAssistantFileOwnership.spec.js
 - adminNotification.channels.routes.spec.js
 - campaignCompilerAudienceFilter.spec.js
 - whatsapp.campaignChannel.js
@@ -581,8 +584,8 @@
 - welcomeEmailTemplate.service.spec.js
 - geminiText.util.spec.js
 - helpCenter.queryEmbedding.spec.js
-- topupWalletAdapterP10.spec.js
-- campaignBuilderRunValidation.js
+- knowledgeBaseQuota.service.spec.js
+- formBooking.util.js
 - resolveLandingAudienceChoice
 - deliveryMonitorSignals.util.js
 - campaignCrossRunDedupe.test.js
@@ -605,9 +608,9 @@
 - formsBookingReminder.test.js
 - jest
 - cleanupStalledRuns.js
-- affiliatePiiCrypto.util.js
+- campaignChannelTelegramPr6.test.js
 - hot_swap_rollback.sh
-- trustProxy.spec.js
+- ResourceLocksTab.jsx
 - landingCustomizer.service.js
 - migration297LandingPageForms.spec.js
 - campaign.channelsEntitlementP9.spec.js
@@ -615,68 +618,69 @@
 - unifiedInbox.controller.js
 - migration300FormFileUploads.spec.js
 - AuditRepository
-- NotificationCenter.channels.spec.jsx
+- contentTemplates.js
 - UserNotificationRepository
 - backfillTelegramSessionState.js
 - adminEinvoice.service.spec.js
-- employeePermissionCatalog.js
-- campaignNodeReferences.service.js
+- billingAnchorRepairBackup.util.js
+- campaignPreflight.service.js
 - campaignChannelRunnerP2.spec.js
 - campaignChannelRunnerP4.spec.js
 - whatsappGroups.service.js
 - WhatsAppBaileysSessionRepository
 - express
 - quickSendAdapterAttachments.spec.js
-- quickSendAdapterQuotaChannelP10.spec.js
+- adminAlerts.controller.js
 - auth.inviteRegister.spec.js
 - aiCampaignZaloFriendsPrompt.spec.js
 - whatsapp.campaignChannel.spec.js
 - gettingStarted.service.js
-- campaignRunCompletedNotifyEngine.spec.js
+- domainResolver.js
 - emailSettingsSmtp.atomicQuota.spec.js
 - accountLimitWhatsappTelegramW5.test.js
-- formsPaymentReceipt.test.js
-- campaignRunCoLapChuTenantDot2.test.js
+- tryAutoRestoreSession.spec.js
+- supportTicketAttachment.service.spec.js
 - emailTemplateCoLapChuTenantDot2.test.js
-- formsReportPaid.test.js
+- zaloAccountAssignment.test.js
 - campaignRunTagContact.spec.js
-- landingBrief.js
+- dashboardInsightsCredit.spec.js
 - 3. Kế hoạch Thiết kế lại Từng File
 - Chụp ảnh minh hoạ cho bài hướng dẫn
 - campaignSchedule.notActive.spec.js
 - PolicyArchivedVersionPage.jsx
-- businessHours.spec.js
+- aiFormDraft.service.spec.js
 - deploy
 - postgres
 - with
 - integration
 - gcsCheck.js
-- notificationChannels.util.spec.js
+- campaignCrud.zaloAccountAccess.spec.js
+- chatbotStudioConversation.service.js
 - integration/setup.js
-- chatbot.controller.updateCustomChatbot.spec.js
+- formCampaignItem.util.js
 - layout-audit/layoutAudit.spec.js
-- PrivacyPolicyControllerPanel.jsx
-- CampaignExecutionLogRepository
-- ChannelDisconnectAlertRepository
-- MarketplacePurchaseRepository
+- supportTickets.test.js
+- Mã nguồn
+- AiChatbot.landingAutoFix.spec.jsx
+- PolicyVersionsGuard.spec.js
 - ChatbotStudioConversationRepository
 - marketplaceReview.service.spec.js
 - campaignRunQuotaExpiredStop.spec.js
 - campaignRunBoDemNhaSlotEmailPr2.spec.js
 - adminFunnelStats.service.spec.js
 - aiLandingPage.promptFlagOff.spec.js
-- aiLandingPage.turnBudget.spec.js
-- telegram.campaignChannel.attachments.spec.js
+- EmployeeManagement.zaloAccounts.spec.jsx
+- telegram.campaignChannel.js
 - campaignRunZaloQuotaBoundary.spec.js
 - quickSendAdapterAssignmentH2.spec.js
 - MarketplacePurchaseService
 - migration298OrdersPaymentReminder.spec.js
-- App.campaignTabs.spec.js
+- Dashboard.report.spec.jsx
 - campaignRunEmailSmtpConfigStop.spec.js
 - CustomerQueryService
 - dashboardGettingStarted.test.js
-- test/setup.js
-- reservationPolicyAdapterChannelsP10.spec.js
+- zaloSettings.autoAcceptFriends.spec.js
+- businessProfile.queryEmbedding.spec.js
 - Việc 7 — FE service + tab TikTok (PR-4)
 - campaignRunPhoneNormalization.spec.js
 - campaignRunZaloFriendAllAccountsCooldown.spec.js
@@ -685,22 +689,22 @@
 - backfillBaileysSessions.js
 - regenHelpSeedHtml.mjs
 - employee.service.channelAccounts.spec.js
-- customerListAndDedupPrC2.test.js
+- channelAccountSendSettings.test.js
 - customerBulkInput.util.js
 - formsFieldTypes.test.js
 - founderai.test.js
 - campaignRunZaloPersonalHeaderMatch.spec.js
-- formsBooking.test.js
+- LandingTemplateService
 - 2. Lộ trình Triển khai (5 Phases)
 - scripts
 - notificationPreview.util.js
 - migration301ConsentLookupIndexes.spec.js
 - migration304CustomerTags.spec.js
-- campaign.quickSend.spec.js
+- adminOrderRefund.test.js
 - PublicDPA.jsx
 - ZaloCampaignRecipientRepository
 - ssl-auto-provision.sh
-- ref_node_fs
+- ref_node_path
 - replaceHelpArticleBody.js
 - campaignSchedule.test.js
 - adminAuditLogs.routes.js
@@ -709,18 +713,18 @@
 - emailVaNhatKyThucThiCoLapChuTenantDot2.test.js
 - campaignRunEmailRateLimitMetadata.spec.js
 - campaignRunZaloFriendRequestAccountDailyLimit.spec.js
-- campaignRunZaloTemplateAttachmentOwnerFilter.spec.js
+- campaignSimple.test.js
 - CampaignChannelMessageRepository
 - channelAccountSettings.repository.js
 - buildFlowFromCampaign
 - LandingPageSectionRepository
 - zaloSettings.autoAcceptFriends.routes.spec.js
-- aiUsageMeter.service.js
+- inboxHopThu.test.js
 - aiModelPolicy.geminiFallbackWiring.spec.js
-- ZaloCampaignRecipientService
+- 3. Hệ thống Animate UI (`imskyleen/animate-ui`) cho Toàn Hệ thống
 - customChat.answerEvents.spec.js
 - twoFactor.service.spec.js
-- LandingHtmlModeGate.jsx
+- devDependencies
 - channelDisconnectAlert.service.spec.js
 - setAccountPlanForShots.js
 - telegram.campaignChannel.spec.js
@@ -736,7 +740,7 @@
 - migration299SubscriptionReminderDaysYearly.spec.js
 - campaignRunTemplateVariableTrapdoor.spec.js
 - employee.service.addErrors.spec.js
-- runMigration194.js
+- campaignSchedule.preflightGate.spec.js
 - runMigration195.js
 - tai-khoan-dieu-khoan-sdt.js
 - quickSendAdapterGroupsP8b.spec.js
@@ -755,54 +759,61 @@
 - employeePermissionsValidator.spec.js
 - employee.service.inviteByEmail.spec.js
 - WebhookController
-- adminAiModels.service.spec.js
+- chatbot.controller.telegramAudit.spec.js
 - checkBootstrapColumns.js
-- campaignChannelRunnerWalletP10.spec.js
+- cronJobRun.repository.js
 - bounceMailbox.service.js
 - LandingPageSectionService
-- marketplaceListing.service.spec.js
+- campaignScheduleOverlap.service.spec.js
 - whatsappBaileysSession.repository.spec.js
 - whatsapp.campaignChannel.groupsP8b.spec.js
-- campaignPreflight.channelAccountAssignmentH2.spec.js
+- landingPageDomain.service.spec.js
 - geminiApiKeyNotInUrl.spec.js
-- campaignScheduleSkipNotify.util.spec.js
+- verification.controller.js
 - CACHE INVENTORY & BASELINE — UKNOW CAMPAIGN
 - goi-sap-het-han.js
-- tailwind.config.js
+- MarketplaceWalletService
 - RefundPolicy.jsx
-- chatbotChannelOneAccountOneBot.test.js
+- ZaloAccountSessionService
 - steps
 - env
 - deploy-tiktok-credentials.sh
-- bulkNotification.controller.js
+- bulkNotification.service.js
 - employeeLinkAndPermissions.spec.js
 - voucher.controller.js
 - dataColumnSelection.js
 - adminNotificationEvents.routes.spec.js
-- PropertiesPanel.jsx
-- affiliateMonthClosing.service.spec.js
-- aiIngestRoutesLimiter.spec.js
-- campaignBrief.service.spec.js
+- migration284AllowPublicNumericId.spec.js
+- Đọc số và chẩn đoán
+- useRefreshUserOnFocus.spec.js
 - chatbotContactAlert.service.spec.js
-- otpProvider.service.spec.js
-- gatewayStatusPoll.spec.js
-- landingAsset.routes.js
-- FakeEventSource
+- leadFields.js
+- FounderAI
+- patchHelpArticleText.js
+- useInboxSSE.js
+- landingCmsPublic.routes.js
 - Frontend Feature Boundaries
 - ssl-provision-pending.sh
 - adminDeliveryMonitor.controller.js
+- internalLoopbackGuard.spec.js
+- assistantTurnFailure.service.spec.js
 - emailSettings.sendEmail.fromEmailId.spec.js
+- quickSendAttachment.service.spec.js
 - sendStats.service.spec.js
 - sendStatsRankings.service.spec.js
+- helpTranslate.mediaMask.spec.js
+- applyHtmlEdits
 - env
 - lint
 - Employee route policy matrix — P0/PR-1
+- onceScheduleValidation.util.js
 - validate-production-ref
 - backup-offsite.sh
-- validate.middleware.spec.js
+- campaignSlowSendNotify.util.spec.js
 - repositories/README.md
 - services/README.md
 - memoryHogSpreadsheet.worker.js
+- migration272InboxQuotaP11.spec.js
 - diag-telegram-deep.sh
 - diag-telegram-image.sh
 - diag-telegram-proxy.sh
@@ -811,6 +822,25 @@
 - fix-telegram-proxy.sh
 - fix-telegram-reapply-env.sh
 - register-webhook.sh
+- campaignScheduleOverlap.test.js
+- ChatbotShareRepository
+- quickSendAdapterConsentP2.spec.js
+- zaloPersonal.sendReply.attachmentOwnerFilter.spec.js
+- signupTrialTx.service.js
+- embeddingClient.batch.spec.js
+- storageCategories.spec.js
+- adminEinvoice.controller.spec.js
+- campaignSchedule.controller.permission.spec.js
+- createPublicLead.spec.js
+- heroConsultation.prompt.spec.js
+- Gửi tin và sự đồng ý
+- AiHomePage
+- campaignSchedule.campaignStatus.spec.js
+- Ràng buộc hạ tầng đã chốt chấp nhận
+- employeeApprovalThreshold.spec.js
+- alertEvaluator.storageReconcile.spec.js
+- CanvasCodeStreamView.jsx
+- adminPlansApi.service.spec.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `useI18n()` - 765 edges
@@ -825,34 +855,34 @@
 10. `react-hot-toast` - 217 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `1.1. Bất hợp lý về Kiến trúc Thông tin (`navConfig.jsx` & `adminMenuLayout.js`)` --references--> `superAdminMenuItems()`  [INFERRED]
+  docs/plan/superadmin-redesign-plan.md → frontend/src/components/layout/admin/navConfig.jsx
+- `Tóm tắt` --references--> `PostgresBackedTelegramStorage`  [INFERRED]
+  docs/telegram-session-storage.md → backend/src/services/chatbot/inProcChannelGateway/telegramMtProtoStorage.js
 - `2. Bảng Tổng kết Kết quả Kiểm thử Toàn diện` --references--> `domainResolver()`  [INFERRED]
   docs/WALKTHROUGH_WAVE1_CACHING.md → backend/src/middleware/domainResolver.js
 - `Integration: mỗi lúc CHỈ MỘT lượt trên máy` --references--> `truncateAll()`  [INFERRED]
   docs/bay-ky-thuat.md → backend/tests/integration/helpers/db.js
-- `0. Hạ tầng đã có sẵn từ PR-Q1..Q3 — không cần build lại` --references--> `checkSendQuota()`  [INFERRED]
+- `14. Definition of Done Wave 2` --references--> `checkSendQuota()`  [INFERRED]
   docs/PLAN_QUOTA_ATOMIC_WAVE2_2026-09-01.md → backend/src/utils/userSendLimit.util.js
-- `1.2. Tạo bảng `tiktok_business_accounts`` --references--> `encryptSmtpSecret()`  [INFERRED]
-  docs/plan/tiktok-business-messaging-integration.md → backend/src/utils/smtpSecretCrypto.js
-- `1.5. Nghiệm thu PR-1` --references--> `encryptSmtpSecret()`  [INFERRED]
-  docs/plan/tiktok-business-messaging-integration.md → backend/src/utils/smtpSecretCrypto.js
 
 ## Import Cycles
 - 2-file cycle: `backend/src/services/campaign/campaignChannelRegistry.service.js -> backend/src/services/campaign/channels/whatsapp.campaignChannel.js -> backend/src/services/campaign/campaignChannelRegistry.service.js`
 - 2-file cycle: `backend/src/services/campaign/campaignChannelRegistry.service.js -> backend/src/services/campaign/channels/telegram.campaignChannel.js -> backend/src/services/campaign/campaignChannelRegistry.service.js`
 
-## Communities (809 total, 111 thin omitted)
+## Communities (838 total, 109 thin omitted)
 
 ### Community 0 - "createUser"
 Cohesion: 0.02
-Nodes (28): createApp(), GENERIC_SERVER_ERROR_MESSAGE, globalErrorHandler(), publicErrorCode(), applyTrustProxy(), attachUserIdForRateLimit(), domainResolver(), publicCorsMiddleware() (+20 more)
+Nodes (29): createApp(), GENERIC_SERVER_ERROR_MESSAGE, globalErrorHandler(), publicErrorCode(), attachUserIdForRateLimit(), domainResolver(), publicCorsMiddleware(), _resetSharedZaloRateLimiterForTests() (+21 more)
 
 ### Community 1 - "@testing-library/react"
 Cohesion: 0.01
-Nodes (204): AttachmentImage(), FILE_TYPE_ICON, formatFileSize(), MessageAttachments(), updateAiHandoffAutoResume(), AiHandoffAutoResumeCard(), OPTIONS, CHATBOT_LIST_CACHE_PREFIX (+196 more)
+Nodes (219): AttachmentImage(), FILE_TYPE_ICON, formatFileSize(), MessageAttachments(), updateAiHandoffAutoResume(), AiHandoffAutoResumeCard(), OPTIONS, CHATBOT_LIST_CACHE_PREFIX (+211 more)
 
 ### Community 2 - "ref_jest_globals"
 Cohesion: 0.01
-Nodes (60): isNeon, pool, poolConfig, mockCountActiveChatbotsByUser, mockCreateChatbot, mockGetPlanByUserId, mockLogWorkspace, mockSumActiveTopupGrants (+52 more)
+Nodes (71): applyTrustProxy(), CLOUDFLARE_IP_RANGES, CLOUDFLARE_IPV4_RANGES, CLOUDFLARE_IPV6_RANGES, TRUSTED_PROXIES, isNeon, pool, poolConfig (+63 more)
 
 ### Community 3 - "FormEditorPage.jsx"
 Cohesion: 0.09
@@ -860,507 +890,511 @@ Nodes (47): FieldListPane(), FieldPropertiesPanel(), DEFAULT_BOOKING, DEFAULT_HO
 
 ### Community 4 - "AdminMenuCategoriesPage.jsx"
 Cohesion: 0.07
-Nodes (35): Menu chuyên mục: super admin sắp xếp menu quản trị và menu khách (11–13/09), buildAppLinkMenuItems(), DEFAULT_APP_MENU_CATEGORIES, DEFAULT_SUPER_ADMIN_CATEGORIES, groupAppMenuItems(), groupSuperAdminMenuItems(), isSafeExternalUrl(), isYoutubeUrl() (+27 more)
+Nodes (37): Menu chuyên mục: super admin sắp xếp menu quản trị và menu khách (11–13/09), appSource, buildAppLinkMenuItems(), DEFAULT_APP_MENU_CATEGORIES, DEFAULT_SUPER_ADMIN_CATEGORIES, groupAppMenuItems(), groupSuperAdminMenuItems(), isSafeExternalUrl() (+29 more)
 
 ### Community 5 - "app.js"
 Cohesion: 0.01
-Nodes (80): _resetSharedZaloRateLimiterForTests(), AFTER_DAY, BEFORE_DAY, DAY_END, DAY_START, IN_DAY, mockPayosCancel, TWO_STEPS (+72 more)
+Nodes (70): mockCreateTransport, mockSendMail, mockPayosCancel, __dirname, MIGRATION_SQL, mockChat, mockAxiosGet, baseQuantities (+62 more)
 
 ### Community 6 - "campaignRunNetworkTimeout.spec.js"
 Cohesion: 0.17
 Nodes (11): mockCountPendingDue, mockFailRun, mockFinalizeRun, mockFindConnectionsByCampaignId, mockFindNodesByCampaignId, mockFindRunById, mockGetRunForExecution, mockGetRunMetadata (+3 more)
 
-### Community 7 - "NumberInput"
-Cohesion: 0.03
-Nodes (91): NumberInput(), toDigits(), Harness(), MarketplaceListingModal(), chatbot, { createChatbotListing }, renderModal(), CONFIG_KEYS (+83 more)
+### Community 7 - "EmployeeManagement.jsx"
+Cohesion: 0.08
+Nodes (28): EmployeeChannelAccountGroup(), userManagementApiService, ALL_PERMISSION_KEYS, EmployeeManagement(), buildPermissionPreset(), EMAIL_ALREADY_REGISTERED_CODE, findEmployeeAfterAdd(), getEmployeeErrorInfo() (+20 more)
 
 ### Community 8 - "App.jsx"
-Cohesion: 0.03
-Nodes (128): ActivatePage, AdminAffiliatePage, AdminAiModelsPage, AdminAiOpsPage, AdminAiUsagePage, AdminAlertsPage, AdminAuditLogsPage, AdminCronStatusPanel (+120 more)
+Cohesion: 0.02
+Nodes (155): ActivatePage, AdminAffiliatePage, AdminAiModelsPage, AdminAiOpsPage, AdminAiUsagePage, AdminAlertsPage, AdminAuditLogsPage, AdminCronStatusPanel (+147 more)
 
 ### Community 9 - "useAuthStore"
 Cohesion: 0.02
-Nodes (160): @tanstack/react-query@^5.102.8, AVATAR_STYLES, Header(), mockNavigate, renderHeader(), store, COLUMNS(), Footer() (+152 more)
+Nodes (154): Phase 1 — Khung Ứng dụng & Common Primitives (App Shell & Core UI), PageContainer(), ThemeToggleButton(), LanguageSwitcher(), AVATAR_STYLES, Header(), mockNavigate, renderHeader() (+146 more)
 
-### Community 10 - "useI18n"
-Cohesion: 0.03
-Nodes (138): getPrefill(), 5. Lộ trình Triển khai Đề xuất (4 Waves), Nhóm 6: Hệ thống & Giám sát (`/admin/health/*`, Alerts, Audit Logs), Notice(), VARIANT_STYLES, PageContainer(), PageHeaderActionsContext, Pagination() (+130 more)
+### Community 10 - "AffiliatePage.jsx"
+Cohesion: 0.04
+Nodes (73): getPrefill(), Notice(), VARIANT_STYLES, Pagination(), StatusChip(), TONE_STYLES, ContactRow(), ContactSubmissionsPanel() (+65 more)
 
 ### Community 11 - "userSendLimit.util.js"
 Cohesion: 0.02
-Nodes (122): EMAIL_SENT_STATUS_SQL_LIST, EMAIL_SENT_STATUSES, ADAPTER_QUOTA_CHANNELS, DIRECT_SEND_RESOURCE_TYPE, INBOX_CHANNEL_BY_QUOTA_CHANNEL, INBOX_CHANNEL_TO_QUOTA_CHANNEL, isAdapterQuotaChannel(), PLAN_MONTHLY_LIMIT_COLUMN (+114 more)
+Nodes (149): ADAPTER_QUOTA_CHANNELS, DIRECT_SEND_RESOURCE_TYPE, INBOX_CHANNEL_BY_QUOTA_CHANNEL, INBOX_CHANNEL_TO_QUOTA_CHANNEL, isAdapterQuotaChannel(), PLAN_MONTHLY_LIMIT_COLUMN, QUOTA_CHANNEL_LABEL, SEND_QUOTA_CHANNELS (+141 more)
 
 ### Community 12 - "db.js"
 Cohesion: 0.02
-Nodes (67): addEmail(), addEmailAccount(), addTelegramAccount(), addTelegramMessage(), addWhatsappAccount(), addZalo(), addZaloAccount(), loginAs() (+59 more)
+Nodes (64): addEmail(), addEmailAccount(), addTelegramAccount(), addTelegramMessage(), addWhatsappAccount(), addZalo(), addZaloAccount(), loginAs() (+56 more)
 
 ### Community 13 - "resolveWorkspaceOwnerId"
 Cohesion: 0.03
-Nodes (37): auditTelegramAccount(), ChatbotController, kbErrorPayload(), kbErrorStatus(), resolvePublicChatbotParam(), withWidgetKeys(), createEmployee(), deleteEmployee() (+29 more)
+Nodes (47): auditTelegramAccount(), ChatbotController, kbErrorPayload(), kbErrorStatus(), withWidgetKeys(), createEmployee(), deleteEmployee(), getCampaignApprovalThreshold() (+39 more)
 
 ### Community 14 - "PlanFormModal.jsx"
-Cohesion: 0.21
-Nodes (27): CustomPlanEditModal(), CustomPlanModal(), PlanFormModal(), daysToInput(), DURATION_UNITS_KEYS, DurationInput(), EmployeeInput(), FeatureEditor() (+19 more)
+Cohesion: 0.18
+Nodes (32): AssignModal(), CustomPlanEditModal(), CustomPlanModal(), PaymentResultModal(), PlanFormModal(), daysToInput(), DURATION_UNITS_KEYS, DurationInput() (+24 more)
 
-### Community 15 - "SimpleCampaign.schedule.spec.jsx"
-Cohesion: 0.06
-Nodes (38): campaignApiService, availabilityState, chooseChannel(), chooseFormAudience(), chooseGroupAudience(), chooseLandingAudience(), chooseManualAudience(), chooseTemplate() (+30 more)
+### Community 15 - "useOrdersList.js"
+Cohesion: 0.43
+Nodes (5): buildDefaultDateRange(), EMPTY_ORDERS_DATA, toLocalDateString(), useOrdersList(), ordersApiService
 
 ### Community 16 - "NodeConfigForm.jsx"
-Cohesion: 0.05
-Nodes (72): NodeConfigForm(), NodeConfigGetAllGroupsSection(), getOperatorLabel(), NodeConfigConditionSection(), NodeConfigTagContactSection(), NodeConfigUpdateAttributeSection(), OPERATORS, NodeConfigMappingDataSection() (+64 more)
+Cohesion: 0.02
+Nodes (160): ChannelStepsEditor(), ChannelTemplateAttachmentPicker(), formatSize(), NodeConfigDataColumnPicker(), NodeConfigForm(), NodeConfigModal(), NodeConfigGetAllFriendsSection(), NodeConfigGetAllGroupsSection() (+152 more)
 
 ### Community 17 - "react"
 Cohesion: 0.02
-Nodes (165): 3.1. Kiến trúc Tích hợp vào FounderAI (React 18 + Vite + Tailwind 3 + JSX), 3.2. Bản đồ Ánh xạ Component Animate UI → UKNOW, 3.3. Motion Tokens & Presets Chuẩn, 3.4. Quy tắc Cấm (Anti-Patterns), 3. Hệ thống Animate UI (`imskyleen/animate-ui`) cho Toàn Hệ thống, Phase 1 — Khung Ứng dụng & Common Primitives (App Shell & Core UI), BubbleBackground(), CopyButton() (+157 more)
+Nodes (176): 3.2. Bản đồ Ánh xạ Component Animate UI → UKNOW, 5. Lộ trình Triển khai Đề xuất (4 Waves), Nhóm 6: Hệ thống & Giám sát (`/admin/health/*`, Alerts, Audit Logs), BubbleBackground(), CopyButton(), RippleButton(), ThemeTogglerButton(), Accordion (+168 more)
 
 ### Community 18 - "ai.controller.js"
-Cohesion: 0.03
-Nodes (79): autoLayoutFixInFlight, BOUNDARY_MESSAGE_BY_ACTION, LANDING_MESSAGE_PATCH_KEYS, mapLandingAiError(), mergeAndFilterLandingFiles(), peekResourceLimit(), SUPPORTED_SYSTEM_INSTRUCTION_LANGUAGES, writeWizardStateGuarded() (+71 more)
+Cohesion: 0.04
+Nodes (60): autoLayoutFixInFlight, BOUNDARY_MESSAGE_BY_ACTION, LANDING_MESSAGE_PATCH_KEYS, mapLandingAiError(), mergeAndFilterLandingFiles(), peekResourceLimit(), SUPPORTED_SYSTEM_INSTRUCTION_LANGUAGES, writeWizardStateGuarded() (+52 more)
 
 ### Community 19 - "express"
 Cohesion: 0.04
-Nodes (105): authMiddleware(), JWT_VERIFY_OPTIONS, optionalAuthMiddleware(), requireActivePlan(), requireAdmin(), requireAllPermissions(), requireAnyPermission(), requirePasswordChange() (+97 more)
+Nodes (100): authMiddleware(), JWT_VERIFY_OPTIONS, optionalAuthMiddleware(), requireActivePlan(), requireAdmin(), requirePasswordChange(), requirePermission(), requirePhone() (+92 more)
 
 ### Community 20 - "form.service.js"
-Cohesion: 0.03
-Nodes (99): runTest(), VIETQR_BANKS, MAX_CONFIRMATION_EMAILS_PER_RECIPIENT_PER_24H, MAX_FORM_RESPONDENT_EMAILS_PER_24H, activateFormAssetStorageObjects(), buildMaintenanceEmail(), sendMaintenanceNotification(), buildAlertEmailHtml() (+91 more)
+Cohesion: 0.05
+Nodes (44): MAX_CONFIRMATION_EMAILS_PER_RECIPIENT_PER_24H, MAX_FORM_RESPONDENT_EMAILS_PER_24H, activateFormAssetStorageObjects(), buildPaymentOptionsAndPrimaryQr(), buildPublicFormProduct(), buildPublicFormTheme(), collectThemeAssetKeys(), detectReceiptImageMagic() (+36 more)
 
 ### Community 21 - "campaignRunSchedule.helpers.js"
-Cohesion: 0.04
-Nodes (96): CampaignEstimatePanel(), CampaignRunModals(), getScheduleNextRunUiLabel(), scheduleClockUiLabel(), ScheduleFormErrorBlock(), CampaignSchedulesTable(), SCHEDULE_OVERLAP_TOAST_DURATION_MS, SCHEDULE_OVERLAP_TOAST_ID (+88 more)
+Cohesion: 0.05
+Nodes (72): CampaignRunModals(), getScheduleNextRunUiLabel(), scheduleClockUiLabel(), ScheduleFormErrorBlock(), CampaignSchedulesTable(), SCHEDULE_OVERLAP_TOAST_DURATION_MS, SCHEDULE_OVERLAP_TOAST_ID, showScheduleOverlapToast() (+64 more)
 
 ### Community 22 - "sendQuotaReservation.service.js"
-Cohesion: 0.04
-Nodes (127): isConnectionError(), withRetry(), DEFAULT_STALE_SENDING_SECONDS, DEFAULT_SWEEPER_SENDING_UNCERTAIN_SECONDS, getStaleSendingSeconds(), parseStrictPositiveInteger(), resolveInboxQuotaChannel(), acquireWorkspaceQuotaLock() (+119 more)
+Cohesion: 0.05
+Nodes (76): isConnectionError(), withRetry(), resolveInboxQuotaChannel(), mockAssertChannelEntitled, mockCheckSendQuota, acquireWorkspaceQuotaLock(), assertNoPiiOrSecret(), createReservation() (+68 more)
 
 ### Community 23 - "authApi.service.js"
 Cohesion: 0.03
-Nodes (90): 1. Phân tích Hiện trạng & Đề xuất Cắt bỏ, 2. Lộ trình Thực thi (3 Bước), Kế hoạch Thiết kế lại Toàn bộ Trang Auth (UI/UX Pro Max + Animate UI), GoogleAuthButton(), GoogleIcon(), QuickTaskBar(), WorkspaceInviteAcceptBanner(), ReferralCapture() (+82 more)
+Nodes (93): 1. Phân tích Hiện trạng & Đề xuất Cắt bỏ, 2. Lộ trình Thực thi (3 Bước), Kế hoạch Thiết kế lại Toàn bộ Trang Auth (UI/UX Pro Max + Animate UI), GoogleAuthButton(), GoogleIcon(), QuickTaskBar(), ReferralCapture(), AccountProfileModal() (+85 more)
 
 ### Community 24 - "AllCustomersTab.jsx"
-Cohesion: 0.02
-Nodes (132): TAGS, AllCustomersTab(), CampaignListTab(), StatusBadge(), CustomerDetailModal(), CustomerStatusBadge(), CustomerEmailStatusBadge(), CustomerFormModal() (+124 more)
+Cohesion: 0.03
+Nodes (123): TAGS, AllCustomersTab(), CampaignListTab(), StatusBadge(), CustomerDetailModal(), CustomerStatusBadge(), CustomerEmailStatusBadge(), CustomerFormModal() (+115 more)
 
 ### Community 25 - "simpleCampaign.helpers.js"
 Cohesion: 0.05
-Nodes (107): ConversationsPanel(), ManualPanel(), SheetPanel(), AudienceChooser(), AudienceStep(), CHANNEL_CARDS, ChannelStep(), GRID_CLASS_BY_COUNT (+99 more)
+Nodes (103): SheetPanel(), aiWriterChannel(), ContentStep(), CustomPanel(), FollowUpCard(), MessageEditor(), TemplatePanel(), TemplatePanelView() (+95 more)
+
+### Community 26 - "campaignCompilerGolden.spec.js"
+Cohesion: 0.08
+Nodes (38): applyAssistantResponseToGates(), applyWizardStateAction(), computePlanStatus(), invalidAction(), normalizeWizardState(), recordAssistantParseFailure(), recordAssistantTurnFailure(), recordPlanSlotOutcome() (+30 more)
 
 ### Community 27 - "alert.repository.js"
 Cohesion: 0.02
-Nodes (76): dangerousFlags, passedDangerous, cronStatus(), overview(), resolveEvent(), runEvaluate(), updateRule(), getRuleById() (+68 more)
+Nodes (58): dangerousFlags, passedDangerous, getRuleById(), listRules(), metricAiErrorBreakdown(), metricAiErrorRate(), metricAiFallbackCount(), metricAiTokenSpike() (+50 more)
 
 ### Community 28 - "AiChatbot.jsx"
-Cohesion: 0.07
-Nodes (55): AiChatbot(), appendWizardAssistantMessage(), buildWizardMarkerText(), formatUserMessageForDisplay(), isSilentWizardUserMessage(), LANDING_STAGES, normalizeContentPlanData(), parseHourFromSendTime() (+47 more)
+Cohesion: 0.06
+Nodes (60): AiChatbot(), appendWizardAssistantMessage(), buildWizardMarkerText(), formatUserMessageForDisplay(), isSilentWizardUserMessage(), LANDING_STAGES, normalizeContentPlanData(), parseHourFromSendTime() (+52 more)
 
 ### Community 29 - "ref_path"
 Cohesion: 0.02
-Nodes (103): __dirname, __dirname, __dirname, __dirname, dbConfig, __dirname, CAC_TRANG_THAI_DA_GUI, CAC_TRANG_THAI_KHONG_PHAI_DA_GUI (+95 more)
+Nodes (106): __dirname, __dirname, __dirname, __dirname, dbConfig, __dirname, CAC_TRANG_THAI_DA_GUI, CAC_TRANG_THAI_KHONG_PHAI_DA_GUI (+98 more)
 
 ### Community 30 - "getWorkspaceContext"
-Cohesion: 0.04
-Nodes (17): CampaignShareController, assertAssignedSendSettingsAccount(), ChannelAccountSendSettingsController, CustomerController, CustomerTagController, sendError(), EmailTemplateController, FormController (+9 more)
+Cohesion: 0.03
+Nodes (19): CampaignShareController, CampaignSimpleController, assertAssignedSendSettingsAccount(), ChannelAccountSendSettingsController, CustomerController, CustomerTagController, sendError(), EmailSettingsController (+11 more)
 
 ### Community 31 - "aiLandingPage.service.js"
-Cohesion: 0.04
-Nodes (106): AiLandingPageService, buildAttachmentPromptBlock(), buildLeadFormExtraFieldsPromptBlock(), buildModelParts(), buildSlotFormDraftDescription(), classifyLandingDoneOutcome(), clientClosedField(), contentLanguageInstruction() (+98 more)
+Cohesion: 0.08
+Nodes (59): AiLandingPageService, buildAttachmentPromptBlock(), buildLeadFormExtraFieldsPromptBlock(), buildModelParts(), buildSlotFormDraftDescription(), classifyLandingDoneOutcome(), clientClosedField(), contentLanguageInstruction() (+51 more)
 
-### Community 32 - "NodeConfigModal"
-Cohesion: 0.04
-Nodes (22): NodeConfigModal(), renderModal(), TEMPLATE_DETAIL, TEMPLATE_LIST_ITEM, renderModal(), NODE, renderModal(), ACCOUNTS (+14 more)
+### Community 32 - "CampaignSettingsPanel.jsx"
+Cohesion: 0.06
+Nodes (49): CampaignEstimatePanel(), buildSettingsOrder(), idOf(), subtypeOf(), AfterBody(), BranchBanner(), CampaignSettingsPanel(), ContentBody() (+41 more)
 
 ### Community 33 - "emailSettingsSmtp.service.js"
 Cohesion: 0.02
-Nodes (99): mockReadFileBufferByKey, createTransport, ENV_KEYS, ORIGINAL_ENV, buildNewestConsentSql(), CONSENT_FORM_EMAIL_MATCH_SQL, CONSENT_FORM_PHONE_MATCH_SQL, CONSENT_LEAD_EMAIL_MATCH_SQL (+91 more)
+Nodes (96): mockReadFileBufferByKey, createTransport, ENV_KEYS, ORIGINAL_ENV, buildNewestConsentSql(), CONSENT_FORM_EMAIL_MATCH_SQL, CONSENT_FORM_PHONE_MATCH_SQL, CONSENT_LEAD_EMAIL_MATCH_SQL (+88 more)
 
 ### Community 34 - "MediaLibraryPage.jsx"
-Cohesion: 0.02
-Nodes (149): EDITOR_BODY_CLASS, RichTextEditor(), ToolbarButton(), uploadHelpImageFile(), FullScreenOverlay(), CreditWarningBanner(), isAdminUser(), metricAlert() (+141 more)
+Cohesion: 0.03
+Nodes (127): FullScreenOverlay(), CreditWarningBanner(), isAdminUser(), metricAlert(), toFiniteNumber(), walletRemaining(), FileTypeIcon(), MAX_UPLOAD_FILE_BYTES (+119 more)
 
 ### Community 35 - "quickSendAdapter.service.js"
 Cohesion: 0.03
-Nodes (97): mockDeleteCampaign, mockDeleteFromS3, mockLogWorkspace, mockUpdateCampaign, mockGetAllCampaigns, user, mockCreateCampaignRunRecord, mockDbQuery (+89 more)
+Nodes (100): mockCheckSendQuota, mockPrepareZaloAttachmentSources, mockRecordDirectSendUsage, mockResolvePreviewAccountAndApi, mockSendCustomEmail, mockSendPersonalMessage, mockDeleteCampaign, mockDeleteFromS3 (+92 more)
 
 ### Community 36 - "memberChannelAccess.service.js"
-Cohesion: 0.05
-Nodes (50): auditAccount(), connectWithAccountLimit(), normalizeTestSendPhone(), safeSessionKey(), WhatsAppBaileysController, deleteAssignmentsByRef(), findAssignedTelegramAccountRefs(), findAssignedWhatsAppSessionKeys() (+42 more)
+Cohesion: 0.04
+Nodes (72): ChatbotContactAlertController, employee, mockFindAssigned, mockLatestRun, mockOverview, owner, superAdmin, campaignLatestRun() (+64 more)
 
 ### Community 37 - "zaloSettings.controller.js"
-Cohesion: 0.06
-Nodes (30): mockAssertChannelEntitled, mockCheckSendQuota, mockClearAccountApi, mockDeleteAccount, mockForgetAccount, mockPromoteNextDefaultAccount, mockRemoveMessageHandler, mockUnmarkAccountRegistered (+22 more)
+Cohesion: 0.13
+Nodes (21): COOKIE, ZALO_LISTENER_OPTIONS, buildImeiFromUserAgent(), buildLoginCredentialCandidates(), createZaloInstance(), deserializeCookieSource(), isCookieExpiredError(), isQrSessionTimeoutIssue() (+13 more)
 
 ### Community 38 - "rateLimiter.middleware.js"
 Cohesion: 0.03
-Nodes (80): submitContact(), apiLimiter, AUTH_CREDENTIAL_LIMITER_CONFIG, authLimiter, CAMPAIGN_RUN_LIMIT_PER_HOUR, campaignRunLimiter, campaignShareLimiter, clientIpKey() (+72 more)
+Nodes (83): submitContact(), aiLimiter, apiLimiter, AUTH_CREDENTIAL_LIMITER_CONFIG, authLimiter, CAMPAIGN_RUN_LIMIT_PER_HOUR, campaignRunLimiter, campaignShareLimiter (+75 more)
 
 ### Community 39 - "landingLeadFormConfig.util.js"
-Cohesion: 0.03
-Nodes (114): exceljs@^4.4.0, mockBuildLandingBriefContext, mockChargeAiCredit, mockGenerate, mockResolveLandingBrief, mockSaveMessages, mockSaveMessagesReturningIds, generateWithBudget (+106 more)
+Cohesion: 0.05
+Nodes (73): exceljs@^4.4.0, mockBuildLandingBriefContext, mockChargeAiCredit, mockGenerate, mockResolveLandingBrief, mockSaveMessages, mockSaveMessagesReturningIds, generateWithBudget (+65 more)
 
 ### Community 40 - "telegram.campaignChannel.js"
-Cohesion: 0.09
-Nodes (36): ChannelSendError, assertAccountNotLocked(), assertChannelInPlan(), assertHasRecipients(), assertOwnerPresent(), assertStepAttachmentsWithinLimits(), AUTH_ERROR_SUBSTRINGS, checkReadiness() (+28 more)
+Cohesion: 0.11
+Nodes (22): sendTelegramMessageWithMedia(), TelegramPersonalAdapter, sendWhatsAppBaileysMessageWithMedia(), WhatsAppAdapter, sendMessage(), assertAttachmentListWithinLimits(), CHANNEL_MEDIA_LIMIT_ERROR_CODE, CHANNEL_MEDIA_MAX_DOCUMENTS (+14 more)
 
 ### Community 41 - "src/utils/formFileKinds.util.js"
-Cohesion: 0.05
-Nodes (70): formFileUploadRepository, listLiveStorageObjectsByKeyPrefix(), markStorageObjectDeleted(), buildSubmissionFilesPrefix(), buildTempObjectKey(), collectFormFiles(), commitSubmissionFiles(), createUploadSession() (+62 more)
+Cohesion: 0.04
+Nodes (81): FormPublicController, formFileUploadRepository, listLiveStorageObjectsByKeyPrefix(), buildSubmissionFilesPrefix(), buildTempObjectKey(), collectFormFiles(), commitSubmissionFiles(), createUploadSession() (+73 more)
 
 ### Community 42 - "aiCampaignWizard.service.js"
-Cohesion: 0.03
-Nodes (126): applyAssistantResponseToGates(), applyWizardStateAction(), backfillScheduleDetails(), buildAdapterChannelSetupGuide(), buildAdapterNotAssignedGuide(), buildAdapterSenderQuestion(), buildCampaignBriefQuestion(), buildCampaignPromptWithWizardState() (+118 more)
+Cohesion: 0.04
+Nodes (84): backfillScheduleDetails(), buildAdapterChannelSetupGuide(), buildAdapterNotAssignedGuide(), buildAdapterSenderQuestion(), buildCampaignBriefQuestion(), buildCampaignPromptWithWizardState(), buildEmailSetupGuide(), buildFileUsageQuestion() (+76 more)
 
 ### Community 43 - "campaignSimple.service.js"
-Cohesion: 0.05
-Nodes (68): main(), AiCampaignDraftService, draftError(), NODE_REFERENCE_KEYS, containsAnyTopicKeyword(), extractTopicKeywords(), findUnresolvedPlaceholders(), hasVietnameseDiacritics() (+60 more)
+Cohesion: 0.06
+Nodes (60): main(), employeeHasPermission(), buildScheduleQuestion(), containsAnyTopicKeyword(), extractTopicKeywords(), findUnresolvedPlaceholders(), hasVietnameseDiacritics(), isHtmlOrTextEmpty() (+52 more)
 
-### Community 44 - "billingCycle.util.js"
+### Community 44 - "sendQuotaEnforceBoundaryMatrix.test.js"
 Cohesion: 0.04
-Nodes (50): handleError(), logs(), overview(), readPersistedShadow(), sendQuotaShadow(), uncertainSendQuotaReservations(), acquireWalletLock(), CONSUMABLE_KEY_SET (+42 more)
+Nodes (49): acquireUsageTrackingLock(), AI_CREDIT_RESOURCE, AiCreditMeterService, mockAcquireWalletLock, mockDbQuery, mockGetClient, mockGetCreditUsageForCycle, mockGetSubscriptionStatus (+41 more)
 
 ### Community 45 - "DashboardAiInsightCard.jsx"
-Cohesion: 0.24
-Nodes (15): DashboardAiInsightCard(), DashboardInsightBlock(), DashboardInsightOverview(), MetricCard(), SectionTitle(), DashboardPrintLayout(), InsightMarkdownBody(), renderBoldSegments() (+7 more)
+Cohesion: 0.26
+Nodes (12): DashboardAiInsightCard(), DashboardInsightBlock(), DashboardInsightOverview(), MetricCard(), SectionTitle(), InsightMarkdownBody(), renderBoldSegments(), COMPACT_ACTIONS_MAX (+4 more)
 
-### Community 46 - "vitest"
-Cohesion: 0.01
-Nodes (214): api, mockNavigate, renderHeader(), membership, api, i18nState, mockNavigate, renderBell() (+206 more)
+### Community 46 - "api.js"
+Cohesion: 0.03
+Nodes (55): adminBulkNotificationApiService, adminEinvoicesApiService, adminFormsApiService, adminFunnelApiService, FREE_FORM_CARD, READY_VIEW, SCRIPT, BROKEN (+47 more)
 
 ### Community 47 - "CampaignZaloSenderService"
 Cohesion: 0.05
-Nodes (13): apply, changes, duplicateGroups, groups, CampaignZaloSenderService, mapWithConcurrency(), normalizePhoneForZaloCampaign(), executeWithZaloTimeoutRetry() (+5 more)
+Nodes (11): apply, changes, duplicateGroups, groups, CampaignZaloSenderService, mapWithConcurrency(), ZaloCampaignRecipientService, normalizePhoneForZaloCampaign() (+3 more)
 
 ### Community 48 - "dependencies"
-Cohesion: 0.04
-Nodes (62): dependencies, axios@^1.20.0, clsx@^2.1.1, @hookform/resolvers@^3.3.2, jsqr@^1.4.0, lucide-react@^1.85.0, @monaco-editor/react@^4.7.0, motion@^14.14.0 (+54 more)
+Cohesion: 0.03
+Nodes (89): dependencies, axios@^1.20.0, clsx@^2.1.1, @hookform/resolvers@^3.3.2, jsqr@^1.4.0, lucide-react@^1.85.0, @monaco-editor/react@^4.7.0, motion@^14.14.0 (+81 more)
 
 ### Community 49 - "landingPageAdmin.service.js"
-Cohesion: 0.06
-Nodes (64): invalidateDomainResolverHost(), invalidateDomainResolverPayload(), linkAssetsToLandingPage(), applyLeadFormAutoDeclare(), assertFormSlotsValid(), badRequest(), buildSlotFormTitle(), isChosenFormId() (+56 more)
+Cohesion: 0.09
+Nodes (42): invalidateDomainResolverHost(), invalidateDomainResolverPayload(), linkAssetsToLandingPage(), applyLeadFormAutoDeclare(), assertFormSlotsValid(), badRequest(), buildSlotFormTitle(), isChosenFormId() (+34 more)
 
 ### Community 50 - "chatAttachment.service.js"
 Cohesion: 0.03
-Nodes (90): markStorageObjectCleanupPending(), buildInboundMediaContent(), classifyStoreError(), DEFAULT_EXTENSION_BY_MIME, defaultInboundFileName(), INBOUND_MEDIA_MAX_BYTES, INBOUND_MEDIA_PLACEHOLDERS, presentInboundAttachments() (+82 more)
+Nodes (81): buildInboundMediaContent(), classifyStoreError(), DEFAULT_EXTENSION_BY_MIME, defaultInboundFileName(), INBOUND_MEDIA_MAX_BYTES, INBOUND_MEDIA_PLACEHOLDERS, presentInboundAttachments(), promoteInboundAttachments() (+73 more)
 
 ### Community 51 - "upload.controller.js"
 Cohesion: 0.03
-Nodes (125): CATEGORY_BY_KEY_PREFIX, LandingAssetController, MIME_MAP, getUsage(), mockFindStorageObjectByKey, mockStream, acquireStorageQuotaLock(), activateLandingAssetStorageObjects() (+117 more)
+Nodes (87): CATEGORY_BY_KEY_PREFIX, LandingAssetController, MIME_MAP, getUsage(), mockFindStorageObjectByKey, mockStream, detectContentType(), EXT_MIME_MAP (+79 more)
 
 ### Community 53 - "SimpleCampaign.spec.jsx"
-Cohesion: 0.04
-Nodes (49): baseProps, EMAIL_ACCOUNTS, EMAIL_FLOW, Harness(), MANUAL_EMAIL_FLOW, { mockSavedEstimate, mockRunEstimate, mockLatestRun, mockLoadSenders, mockGetTags }, renderHarness(), renderPanel() (+41 more)
+Cohesion: 0.03
+Nodes (93): CHANNEL_NAMES, CHANNEL_VISUALS, ChannelUnavailableModal(), formatCount(), navigateMock, renderModal(), baseProps, EMAIL_ACCOUNTS (+85 more)
 
 ### Community 54 - "chatbot.controller.js"
-Cohesion: 0.06
-Nodes (42): boundToOtherChatbotResponse(), buildPublicChatErrorBody(), chargePublicChatCredit(), checkPublicVisitorCaps(), extractTextFromHtml(), isAiTokenLimitError(), notifyOwnerPublicChatUnavailable(), preparePublicChatCredit() (+34 more)
+Cohesion: 0.07
+Nodes (35): boundToOtherChatbotResponse(), buildPublicChatErrorBody(), chargePublicChatCredit(), checkPublicVisitorCaps(), extractTextFromHtml(), isAiTokenLimitError(), notifyOwnerPublicChatUnavailable(), preparePublicChatCredit() (+27 more)
 
 ### Community 55 - "landingPagesAdminApi.service.js"
 Cohesion: 0.03
-Nodes (87): BlockEditorModal(), CanvasPreviewArea(), EmptyPreviewCard(), CanvasPreviewCode(), CanvasPreviewView(), CustomDomainPanel(), displayDnsValue(), DnsRecordsTable() (+79 more)
+Nodes (90): CustomDomainPanel(), displayDnsValue(), DnsRecordsTable(), errorMessage(), hasTxtRecord(), normalizeHostInput(), ImportHtmlModal(), LandingCanvasEditor() (+82 more)
 
 ### Community 56 - "ZaloSettingsController"
-Cohesion: 0.05
-Nodes (7): ZaloSettingsController, EmailSettingsRepository, countAssignedEmployeesByZaloAccount(), isAdminRole(), resolveSendSpeedFromRow(), VALID_SEND_SPEED_KEYS, ZALO_SEND_SPEED_PRESETS
+Cohesion: 0.06
+Nodes (3): ZaloSettingsController, EmailSettingsRepository, isAdminRole()
 
 ### Community 57 - "ZaloRateLimiter"
 Cohesion: 0.12
-Nodes (5): makeProdLimiter(), prodPolicyFor(), PHONE_LOOKUP_CHANNELS, ZALO_PERSONAL_DELAY_HARD_FLOOR_MS, ZaloRateLimiter
+Nodes (6): makeProdLimiter(), prodPolicyFor(), PHONE_LOOKUP_CHANNELS, ZALO_PERSONAL_DELAY_HARD_FLOOR_MS, ZaloRateLimiter, isZaloPhoneLookupRateLimitError()
 
 ### Community 58 - "admin/notification.controller.js"
-Cohesion: 0.16
-Nodes (26): cancelScheduled(), countRecipients(), createAndSend(), createNotification(), createTemplate(), deleteNotification(), getAvailableVariables(), getDashboardStats() (+18 more)
+Cohesion: 0.11
+Nodes (34): cancelScheduled(), countRecipients(), createAndSend(), createNotification(), createTemplate(), deleteNotification(), getAvailableVariables(), getDashboardStats() (+26 more)
 
 ### Community 59 - "campaignSchedule.controller.js"
-Cohesion: 0.05
-Nodes (57): activateCampaignAndWriteScheduleTx(), auditScheduleAction(), CampaignScheduleController, employeeCanRunCampaign(), isScheduleDuplicateViolation(), labelScheduleLastRunError(), normalizeOptionalBoolean(), respondActivateFailure() (+49 more)
+Cohesion: 0.19
+Nodes (19): activateCampaignAndWriteScheduleTx(), auditScheduleAction(), CampaignScheduleController, employeeCanRunCampaign(), isScheduleDuplicateViolation(), labelScheduleLastRunError(), normalizeOptionalBoolean(), respondActivateFailure() (+11 more)
 
 ### Community 60 - "aiChatTransport.service.js"
-Cohesion: 0.07
-Nodes (41): ASSISTANT_TIMEOUT_MS, droppedFilesNote(), droppedGoogleUrlNote(), isImageFile(), isSpreadsheetFile(), isWizardMarkerContent(), loadRecipientListSummary(), runChat() (+33 more)
+Cohesion: 0.03
+Nodes (77): activateLandingAssetStorageObjects(), ASSISTANT_TIMEOUT_MS, droppedFilesNote(), droppedGoogleUrlNote(), isImageFile(), isSpreadsheetFile(), isWizardMarkerContent(), loadRecipientListSummary() (+69 more)
 
 ### Community 61 - "jsonwebtoken"
 Cohesion: 0.03
-Nodes (36): mockQuery, buildUserMessageData(), createSession(), EMPTY_PLAN_SECTION, EMPTY_WIZARD_STATE_DEFAULT, getLandingPageMessage(), getSessionMessages(), saveMessages() (+28 more)
+Nodes (35): mockQuery, buildUserMessageData(), createSession(), EMPTY_PLAN_SECTION, EMPTY_WIZARD_STATE_DEFAULT, getLandingPageMessage(), getSessionMessages(), saveMessages() (+27 more)
 
-### Community 62 - "LandingCanvasPage.jsx"
-Cohesion: 0.06
-Nodes (37): buildServerForm(), CanvasState(), LandingCanvasPage(), FakeLayout(), NEW_KEY, Other(), renderApp(), SCOPE (+29 more)
+### Community 62 - "landingLeadFormConfig.js"
+Cohesion: 0.13
+Nodes (15): baseForm(), makeForm(), applyLeadFormDraft(), CUSTOM_FIELD_KEY_RE, CUSTOM_FIELD_TYPES, defaultLeadFormConfig(), defaultLeadFormTheme(), isPlainObject() (+7 more)
 
 ### Community 63 - "aiCallEvents.service.js"
-Cohesion: 0.07
-Nodes (38): errors(), handleError(), overview(), getErrorSummarySince, AI_CALL_LAYER, AI_CALL_OUTCOME, errorCodeOf(), getAiCallEventStats() (+30 more)
+Cohesion: 0.05
+Nodes (50): errors(), handleError(), overview(), getErrorSummarySince, AI_CALL_LAYER, AI_CALL_OUTCOME, errorCodeOf(), getAiCallEventStats() (+42 more)
 
 ### Community 64 - "supportTicket.service.js"
-Cohesion: 0.08
-Nodes (63): getTicket(), listContactSubmissions(), listTickets(), patchContactSubmission(), reply(), setStatus(), addMessage(), close() (+55 more)
+Cohesion: 0.06
+Nodes (83): getTicket(), listContactSubmissions(), listTickets(), patchContactSubmission(), reply(), setStatus(), addMessage(), close() (+75 more)
 
 ### Community 65 - "formDefinition.util.js"
 Cohesion: 0.05
-Nodes (69): assertFormThemeAssetKeysOwned(), resolveFormProductId(), ALLOWED_FIELD_TYPES, ALLOWED_FIELD_WIDTHS, ALLOWED_FORM_BANNER_HEIGHTS, ALLOWED_FORM_BUTTON_RADII, ALLOWED_FORM_BUTTON_STYLES, ALLOWED_FORM_CARD_RADII (+61 more)
+Nodes (57): VIETQR_BANKS, ALLOWED_FIELD_TYPES, ALLOWED_FIELD_WIDTHS, ALLOWED_FORM_BANNER_HEIGHTS, ALLOWED_FORM_BUTTON_RADII, ALLOWED_FORM_BUTTON_STYLES, ALLOWED_FORM_CARD_RADII, ALLOWED_FORM_FONTS (+49 more)
 
 ### Community 66 - "getSystemAuditContext"
-Cohesion: 0.05
-Nodes (69): handleError(), list(), setFallbackModel(), setSystemModel(), sync(), update(), handleError(), list() (+61 more)
+Cohesion: 0.04
+Nodes (80): handleError(), list(), setFallbackModel(), setSystemModel(), sync(), update(), handleError(), list() (+72 more)
 
 ### Community 67 - "FormRenderer.jsx"
-Cohesion: 0.04
-Nodes (45): BookingSlotPicker(), FormPreviewPane(), BUTTON_RADIUS_CLASS, CARD_RADIUS_CLASS, FormRenderer(), ProductColumns(), SLOT_ERROR_CODES, ALLOWED_FORM_BANNER_HEIGHTS (+37 more)
+Cohesion: 0.06
+Nodes (38): BookingSlotPicker(), FormFileField(), BUTTON_RADIUS_CLASS, CARD_RADIUS_CLASS, FormRenderer(), ProductColumns(), SLOT_ERROR_CODES, renderForm() (+30 more)
 
 ### Community 68 - "campaignCompiler.service.js"
-Cohesion: 0.05
-Nodes (59): mockDb, norm(), script(), buildAdapterAudienceNode(), buildCompilerTemplateMappings(), buildDbAudienceTagConfig(), buildFormSubmissionsNodeConfig(), compileAdapterChannelCampaign() (+51 more)
+Cohesion: 0.06
+Nodes (54): mockDb, norm(), script(), buildAdapterAudienceNode(), buildCompilerTemplateMappings(), buildDbAudienceTagConfig(), buildFormSubmissionsNodeConfig(), compileAdapterChannelCampaign() (+46 more)
 
-### Community 69 - "campaignPreflight.service.js"
-Cohesion: 0.04
-Nodes (38): employee, mockCreateCampaign, mockDuplicateCampaign, mockUpdateCampaign, SEND_NODE_SUBTYPES, validateCampaignPreflight(), assertRunZaloAccountsAssigned(), collectEffectiveZaloAccountIds() (+30 more)
+### Community 69 - "campaignZaloAccess.service.js"
+Cohesion: 0.06
+Nodes (34): employee, mockCreateCampaign, mockDuplicateCampaign, mockUpdateCampaign, assertRunZaloAccountsAssigned(), collectEffectiveZaloAccountIds(), createZaloNotAssignedError(), findUnassignedPairs() (+26 more)
 
-### Community 70 - "notificationDispatch.service.js"
-Cohesion: 0.03
-Nodes (81): EVENT_BY_KEY, getDefaultEventSettings(), getNotificationEvent(), isKnownNotificationEvent(), NOTIFICATION_EVENT_KEYS, NOTIFICATION_EVENTS, BOOTSTRAP, __dirname (+73 more)
+### Community 70 - "notificationEventCatalog.spec.js"
+Cohesion: 0.07
+Nodes (28): EVENT_BY_KEY, isKnownNotificationEvent(), NOTIFICATION_EVENT_KEYS, NOTIFICATION_EVENTS, BOOTSTRAP, __dirname, EXPECTED, KEYS_PAYMENT_REMINDER (+20 more)
 
 ### Community 71 - "payment.service.js"
-Cohesion: 0.06
-Nodes (67): resolvePlanChangePreview(), getScheduledPlanChange(), updateCustomPlanLimits(), activateUserPlan(), cancelPendingOrderWithNote(), cancelRecentPendingPlanOrders(), cancelRecentPendingTopupOrders(), claimOrderSuccess() (+59 more)
+Cohesion: 0.04
+Nodes (111): resolvePlanChangePreview(), getScheduledPlanChange(), assignPlanToUser(), countOrdersForPlan(), createAndAssignCustomPlan(), createPlan(), deletePlan(), findAllPlans() (+103 more)
 
 ### Community 72 - "heroConsultation.service.js"
 Cohesion: 0.04
-Nodes (49): buildHeroSystemPrompt(), buildRedisConfig(), callGemini(), envInt(), fmtInt(), formatCoursesForContext(), formatPlanLimits(), formatPlanPeriodSuffix() (+41 more)
+Nodes (46): buildHeroSystemPrompt(), buildRedisConfig(), callGemini(), envInt(), fmtInt(), formatCoursesForContext(), formatPlanLimits(), formatPlanPeriodSuffix() (+38 more)
 
 ### Community 73 - "customerRead.repository.js"
 Cohesion: 0.11
 Nodes (3): CustomerHelperService, CustomerJourneyService, CustomerProfileService
 
 ### Community 74 - "campaignConfirmation.service.js"
-Cohesion: 0.03
-Nodes (48): EmailTemplateRepository, AiPromptResourcesService, ADAPTER_CHANNEL_TITLES, asNumber(), attachmentMetadata(), audienceFilterOf(), CampaignConfirmationService, EMAIL_TYPES (+40 more)
+Cohesion: 0.04
+Nodes (43): EmailTemplateRepository, buildChannelQuestion(), AiPromptResourcesService, ADAPTER_CHANNEL_TITLES, asNumber(), attachmentMetadata(), audienceFilterOf(), CampaignConfirmationService (+35 more)
 
 ### Community 75 - "ref_dotenv"
 Cohesion: 0.02
 Nodes (51): { Pool }, ids, toRestore, { Pool }, args, client, filters, fmt() (+43 more)
 
 ### Community 76 - "aiCampaign.service.js"
-Cohesion: 0.06
-Nodes (62): AiCampaignService, EXPLICIT_CREATE_AND_RUN_RE, isMachinePlanTemplateMessage(), isSpreadsheetAttachment(), isUserConfirmingFile(), lastHandTypedUserText(), USER_CONFIRMS_FILE_RE, buildDataSourceQuestion() (+54 more)
+Cohesion: 0.07
+Nodes (57): AiCampaignService, EXPLICIT_CREATE_AND_RUN_RE, isMachinePlanTemplateMessage(), isSpreadsheetAttachment(), isUserConfirmingFile(), lastHandTypedUserText(), USER_CONFIRMS_FILE_RE, buildDataSourceQuestion() (+49 more)
 
 ### Community 77 - "index.jsx"
-Cohesion: 0.02
-Nodes (84): vi(), defaultTranslations, ErrorBoundary, lookupFallback(), STATUS_CONFIG, makeI18n(), renderCard(), getNestedTranslation() (+76 more)
+Cohesion: 0.01
+Nodes (175): wrap(), defaultTranslations, ErrorBoundary, lookupFallback(), adminAiModelsApiService, adminSystemApiService, AiMessageWriter(), permissionKeyFor() (+167 more)
 
 ### Community 78 - "backend/package.json"
 Cohesion: 0.04
-Nodes (77): author, dependencies, axios@^1.20.0, bcryptjs@^2.4.3, cloudinary@^2.11.0, cookie-parser@^1.4.7, cron-parser@^4.9.0, dotenv@^16.6.1 (+69 more)
+Nodes (70): author, dependencies, axios@^1.20.0, bcryptjs@^2.4.3, cloudinary@^2.11.0, cookie-parser@^1.4.7, cron-parser@^4.9.0, dotenv@^16.6.1 (+62 more)
 
 ### Community 79 - "userResourceLimit.util.js"
-Cohesion: 0.04
-Nodes (41): CampaignScheduleRepository, withCampaignSlotGateTx(), mockQuery, mockClientQuery, mockClientRelease, mockGetClient, ownerUser, repo (+33 more)
+Cohesion: 0.05
+Nodes (35): CampaignScheduleRepository, withCampaignSlotGateTx(), createServiceError(), EmailSettingsCrudService, KEYS, mockQuery, sumActiveTopupGrants, mockQuery (+27 more)
 
 ### Community 80 - "matbaoInvoice.service.js"
 Cohesion: 0.05
 Nodes (89): decodeJwtPayload(), main(), parseArg(), runCreate(), runLogin(), runTemplates(), findEinvoices(), applyCqtWebhook() (+81 more)
 
-### Community 81 - "react-icons"
-Cohesion: 0.02
-Nodes (116): buildSchemaFromRows(), CampaignExecutionLogWorkspace(), dotStatusStyles, formatLogCellValue(), normalizeLogs(), statusStyles, CAMPAIGN_TYPE_LABELS, CampaignMarketplaceModal() (+108 more)
+### Community 81 - "react"
+Cohesion: 0.03
+Nodes (111): CAMPAIGN_TYPE_LABELS, CampaignMarketplaceModal(), EmailTagsInput(), FormField(), TagInput(), NumberInput(), toDigits(), Harness() (+103 more)
 
 ### Community 82 - "I18nProvider"
-Cohesion: 0.02
-Nodes (142): PageHeaderActions(), wrap(), FormAiTools(), FormAnswerFiles(), AI_EXAMPLE_IDS, FormTemplatePicker(), TEMPLATE_ICONS, ShareModal() (+134 more)
+Cohesion: 0.03
+Nodes (87): PageHeaderActions(), filenameFromDisposition(), saveBlobAsFile(), FormAnswerFiles(), ShareModal(), FormsListPage(), deleteForm(), exportWorkspaceSubmissionsCsv() (+79 more)
 
 ### Community 83 - "scheduler.js"
-Cohesion: 0.04
-Nodes (45): markPendingOwnerApproval(), mockConnectSession, mockGetSession, mockListPersistedSessions, forceRefreshAllSessions(), isSocketAlive(), performKeepAlive(), refreshingKeys (+37 more)
+Cohesion: 0.03
+Nodes (80): gracefulShutdown(), mockQuery, mockQuery, markPendingOwnerApproval(), cascadeTokenToChatbotChannels(), exchangeForLongLivedToken(), refreshExpiringTokens(), mockConnectSession (+72 more)
 
 ### Community 84 - "employee.service.js"
-Cohesion: 0.11
-Nodes (31): mockDbQuery, mockLogWorkspace, findTopupPricingByKey(), countValidLocks(), findEmployeeByIdAndOwner(), findEmployeesByOwner(), resetEmployeePassword(), updateEmployeeInfo() (+23 more)
+Cohesion: 0.07
+Nodes (62): buildDefaultNewEmployeePermissions(), DEFAULT_NEW_EMPLOYEE_PERMISSION_KEYS, normalizePermissions(), PERMISSION_CATALOG, PERMISSION_GROUPS, VALID_PERMISSION_KEYS, EXPECTED_DEFAULT_KEYS, findTopupPricingByKey() (+54 more)
 
 ### Community 85 - "unifiedInbox.repository.js"
 Cohesion: 0.03
-Nodes (45): AI_PAUSE_TABLES, aiPauseTableFor(), buildConversationChannelGates(), buildConversationFilterParts(), buildKindUnreadFilters(), buildOutboxChannelGates(), buildOutboxDateFilter(), buildOutboxSearchFilter() (+37 more)
+Nodes (47): query, AI_PAUSE_TABLES, aiPauseTableFor(), buildConversationChannelGates(), buildConversationFilterParts(), buildKindUnreadFilters(), buildOutboxChannelGates(), buildOutboxDateFilter() (+39 more)
 
-### Community 86 - "FormEditorPage"
+### Community 86 - "sendQuota.repository.js"
 Cohesion: 0.04
-Nodes (49): FormEditorPage(), generateClientFieldKey(), makeField(), nextFieldUid(), toEditorFileConfig(), toEditorShowIf(), toPayloadFileConfig(), createForm() (+41 more)
+Nodes (35): DEFAULT_STALE_SENDING_SECONDS, DEFAULT_SWEEPER_SENDING_UNCERTAIN_SECONDS, getStaleSendingSeconds(), parseStrictPositiveInteger(), EMAIL_SENT_STATUS_SQL_LIST, EMAIL_SENT_STATUSES, ALLOWED_RESPONSE_SNAPSHOT_FIELDS, ALLOWED_SOURCE_REF_KEYS (+27 more)
 
 ### Community 87 - "idempotency.util.js"
-Cohesion: 0.09
-Nodes (32): EmailTagsInput(), CloneChatbotModal(), PERMISSIONS, ShareChatbotModal(), mockChatbot, renderModal(), CampaignShareModal(), { mockShareCampaign, mockToastSuccess, mockToastError } (+24 more)
+Cohesion: 0.29
+Nodes (13): emailSettingsApiService, canonicalizeValueAsync(), canonicalizeValueSync(), canonicalSerializePayload(), canonicalSerializePayloadSync(), computePayloadSignature(), computePayloadSignatureSync(), generateIdempotencyKey() (+5 more)
 
 ### Community 88 - "storageCapacity.util.js"
-Cohesion: 0.07
-Nodes (46): storageCapacityGuard(), router, workspacePromotionCapacityGuard, router, workspacePromotionCapacityGuard, buildAlerts(), buildDbPoolAlerts(), CONTAINER_ALLOWLIST (+38 more)
+Cohesion: 0.04
+Nodes (77): publicChatPollIpLimiter, publicChatPollSessionLimiter, publicUploadLimiter, storageCapacityGuard(), router, workspacePromotionCapacityGuard, router, workspacePromotionCapacityGuard (+69 more)
 
 ### Community 89 - "ref_node_path"
-Cohesion: 0.03
-Nodes (48): dbMock, dbPath, __dirname, listJs(), srcRoot, cors, here, backendDir (+40 more)
+Cohesion: 0.06
+Nodes (23): __dirname, FIXTURE_PATH, AUTH_FILE, __dirname, AUTH_FILE, __dirname, AUTH_FILE, __dirname (+15 more)
 
 ### Community 90 - "backend/src/services/voucher.service.js"
-Cohesion: 0.10
-Nodes (61): createVoucher(), deleteVoucher(), findActiveVoucherByCode(), findAdminVouchers(), findEligibleVouchers(), findVoucherById(), hardDeleteVoucher(), mapRow() (+53 more)
+Cohesion: 0.09
+Nodes (63): findAllPlans(), createVoucher(), deleteVoucher(), findActiveVoucherByCode(), findAdminVouchers(), findEligibleVouchers(), findVoucherById(), hardDeleteVoucher() (+55 more)
 
 ### Community 91 - "landingFormLink.js"
-Cohesion: 0.12
-Nodes (28): fetchForms(), fmt(), KIND_BADGE_CLASS, LandingFormsList(), FORMS, Harness(), LINKED, PAGE() (+20 more)
+Cohesion: 0.09
+Nodes (38): fmt(), KIND_BADGE_CLASS, LandingFormsList(), FORMS, Harness(), LINKED, PAGE(), renderList() (+30 more)
 
 ### Community 92 - "chatRouter.service.spec.js"
-Cohesion: 0.03
-Nodes (45): T0, assertAvailable, buildContext, consume, findChatbotById, getConversationHistory, getFormattedProfileForPrompt, insertEvent (+37 more)
+Cohesion: 0.06
+Nodes (28): addChannelMessage, addWebChatMessage, assertAvailable, buildContext, charge, consoleSpies, consume, findChatbotById (+20 more)
 
 ### Community 93 - "campaignRunZaloFailureRetry.spec.js"
 Cohesion: 0.09
 Nodes (20): mockCheckSendQuota, mockCountFailedByRecipientAndError, mockFailRun, mockFinalizeRun, mockFindNodesByCampaignId, mockGetAllGroupIdSet, mockGetCustomersFromDataNode, mockGetRecipientProgress (+12 more)
 
 ### Community 94 - "storageReconcile.service.js"
-Cohesion: 0.07
-Nodes (58): apply, cutoffArg, main(), resolveReferenceOwner(), selectReference(), tempRoot, uploadsRoot, walk() (+50 more)
+Cohesion: 0.06
+Nodes (68): apply, cutoffArg, main(), resolveReferenceOwner(), selectReference(), tempRoot, uploadsRoot, walk() (+60 more)
 
 ### Community 95 - "whatsappOAuth.service.js"
-Cohesion: 0.09
-Nodes (12): mockUpsertChannel, ORIGINAL, consumePendingOAuth(), getOAuthStateSecret(), pendingOAuthStore, prunePendingOAuthStore(), readAppCredentials(), resolveCredentialsForUser() (+4 more)
+Cohesion: 0.10
+Nodes (13): mockUpsertChannel, ORIGINAL, consumePendingOAuth(), getOAuthStateSecret(), peekPendingOAuth(), pendingOAuthStore, prunePendingOAuthStore(), readAppCredentials() (+5 more)
 
 ### Community 96 - "campaignCrud.service.js"
-Cohesion: 0.04
-Nodes (48): countCampaignRecipientsEstimate(), assertCampaignNodesChannelAccountsAccessible(), assertCanChangeCampaignStatus(), CampaignCrudService, createConflictError(), createNotFoundError(), mapLastFailedRun(), resolveCampaignContext() (+40 more)
+Cohesion: 0.03
+Nodes (59): countCampaignRecipientsEstimate(), evaluateApprovalThreshold(), assertCanChangeCampaignStatus(), CampaignCrudService, createConflictError(), createNotFoundError(), mapLastFailedRun(), resolveCampaignContext() (+51 more)
 
 ### Community 97 - "zaloAccountSession.service.js"
-Cohesion: 0.04
-Nodes (23): beginShutdown(), isShuttingDown(), __resetForTest(), trackInFlight(), waitForInFlight(), markAccountDisconnectedById, LISTENER_CLOSE_HANDLED_FLAG, LISTENER_ERROR_GUARD_FLAG (+15 more)
+Cohesion: 0.03
+Nodes (34): body(), mockSaveProfile, employee, mockCountAssigned, mockFindAssigned, mockInsertSelfLogin, owner, superAdmin (+26 more)
 
 ### Community 98 - "chatbotChannelWebhook.controller.js"
 Cohesion: 0.05
-Nodes (28): ChatbotChannelWebhookController, facebookWebhookSecrets(), hubParam(), nonEmptyString(), zaloOaWebhookSecrets(), ENV_KEYS, fbBody, mockAddMessage (+20 more)
+Nodes (27): ChatbotChannelWebhookController, facebookWebhookSecrets(), hubParam(), nonEmptyString(), zaloOaWebhookSecrets(), ENV_KEYS, fbBody, mockAddMessage (+19 more)
 
 ### Community 99 - "runner.service.js"
 Cohesion: 0.21
 Nodes (9): buildPolicySnapshot(), CHANNEL_ADAPTERS, DiagnosticRunnerService, isZaloDiagnosticChannel(), mapPolicyWaitReasonToErrorCategory(), readMaxPolicyWaitMs(), sleep(), SUPPORTED_CHANNELS (+1 more)
 
-### Community 100 - "systemEmail.util.js"
-Cohesion: 0.09
-Nodes (32): PREVIEW_BUILDERS, LandingPageShareService, buildBaseTemplate(), buildCampaignApprovalRequiredEmail(), buildCampaignRunFailedEmail(), buildCampaignScheduleSkippedEmail(), buildCheckoutReorderUrl(), buildDefaultWelcomeBodyHtml() (+24 more)
+### Community 100 - "layoutAudit.js"
+Cohesion: 0.06
+Nodes (50): BROKEN(), CLEAN, finding(), mockToast, page, run(), autoFixLandingLayout(), MAX_AUTO_FIX_ROUNDS (+42 more)
 
 ### Community 101 - "geminiClient.util.js"
-Cohesion: 0.07
-Nodes (42): chargeAiCredit, generateInsights, getInsightSnapshot, MODEL_KHAI_TU, persistInsightIfUsable, QUA_TAI, realCoreError(), summarizeDailyActivity (+34 more)
+Cohesion: 0.06
+Nodes (46): chargeAiCredit, generateInsights, getInsightSnapshot, MODEL_KHAI_TU, persistInsightIfUsable, QUA_TAI, realCoreError(), summarizeDailyActivity (+38 more)
 
 ### Community 102 - "vnTimeFormat.util.js"
-Cohesion: 0.06
-Nodes (26): AiActivitySummaryRepository, buildSubmissionFilter(), listSubmissionIdsForExport(), AiActivityService, isFreshCache(), latestMessageAt(), onlyVisibleSummaries(), stripCodeFences() (+18 more)
+Cohesion: 0.05
+Nodes (42): AiActivitySummaryRepository, buildSubmissionFilter(), listSubmissionIdsForExport(), AiActivityService, isFreshCache(), latestMessageAt(), onlyVisibleSummaries(), stripCodeFences() (+34 more)
 
 ### Community 103 - "MessageThread.jsx"
 Cohesion: 0.06
-Nodes (58): ConfirmModal(), CHANNEL_LABELS(), ConversationItem(), ConversationList(), EmptyState(), getAiBadge(), getDisplayName(), getLastMessageAt() (+50 more)
+Nodes (55): ConfirmModal(), CHANNEL_LABELS(), ConversationItem(), ConversationList(), EmptyState(), getAiBadge(), getDisplayName(), getLastMessageAt() (+47 more)
 
 ### Community 104 - "chatRouter.service.js"
-Cohesion: 0.06
-Nodes (19): SubAssistantRepository, VISITOR_CHAT_ERROR_MESSAGE, VISITOR_CHAT_UNAVAILABLE_MESSAGE, resolveAllowedModel(), WebChatAdapter, recordChatbotAnswerEvent(), ADAPTERS, CHANNEL_CONVERSATION_LOG_CHANNELS (+11 more)
+Cohesion: 0.05
+Nodes (29): SubAssistantRepository, VISITOR_CHAT_ERROR_MESSAGE, VISITOR_CHAT_UNAVAILABLE_MESSAGE, resolveAllowedModel(), isImageUnsupportedError(), stripInlineDataFromContents(), stripInlineDataParts(), normalizePhone() (+21 more)
 
 ### Community 105 - "affiliateA5.test.js"
 Cohesion: 0.08
 Nodes (15): registerUser(), extractRefreshToken(), loginForRefresh(), bearer(), challengeFor(), login(), userWithTwoFactor(), createVerificationCode() (+7 more)
 
 ### Community 106 - "resolveWorkspaceOwnerId"
-Cohesion: 0.03
-Nodes (23): DashboardController, MarketplaceController, resolveVisibilityInput(), VALID_CATEGORIES, VALID_RESOURCE_TYPES, MarketplaceAdminController, MarketplaceSellerController, mockFindRuns (+15 more)
+Cohesion: 0.04
+Nodes (17): DashboardController, validateDashboardInsightsPayload(), MarketplaceController, resolveVisibilityInput(), VALID_CATEGORIES, VALID_RESOURCE_TYPES, MarketplaceAdminController, MarketplaceSellerController (+9 more)
 
 ### Community 107 - "FormEditorPage.showIf.spec.jsx"
-Cohesion: 0.05
-Nodes (32): FORM, listPane(), mockAuthState, openMoreTypes(), quickAdd(), renderEdit(), selectBlockRow(), FORM (+24 more)
+Cohesion: 0.03
+Nodes (60): FormEditorPage(), generateClientFieldKey(), makeField(), nextFieldUid(), toEditorFileConfig(), toEditorShowIf(), toPayloadFileConfig(), createForm() (+52 more)
 
 ### Community 108 - "AiController"
-Cohesion: 0.08
-Nodes (7): AiController, employeeHasPermission(), logWorkspaceMutation(), AiActivityController, chargeAiCredit(), buildAiErrorPayload(), resolveCampaignVia()
+Cohesion: 0.09
+Nodes (5): AiController, logWorkspaceMutation(), AiActivityController, chargeAiCredit(), buildAiErrorPayload()
 
 ### Community 109 - "AdminMembersPage.jsx"
-Cohesion: 0.10
-Nodes (21): CAMPAIGN_RESOURCE_KEYS, formatDayMonth(), formatNumber(), formatPrice(), PlanSection(), RESOURCE_ROWS, bar(), baseData (+13 more)
+Cohesion: 0.07
+Nodes (37): adminMembersApiService, CAMPAIGN_RESOURCE_KEYS, formatDayMonth(), formatNumber(), formatPrice(), PlanSection(), RESOURCE_ROWS, bar() (+29 more)
 
 ### Community 110 - "campaign/channelEntitlement.service.js"
-Cohesion: 0.07
-Nodes (24): buildErrorRedirect(), OAuthController, readSignedState(), employee, mockCheckSendQuota, mockFindAssigned, owner, READY_ROW (+16 more)
+Cohesion: 0.06
+Nodes (22): buildErrorRedirect(), OAuthController, readSignedState(), req(), ZaloDomainVerifyController, channelEntitlementContext(), ChatbotZaloOaRepository, DomainVerificationRepository (+14 more)
 
 ### Community 111 - "campaignNodeData.service.js"
 Cohesion: 0.08
 Nodes (19): CampaignCustomerRepository, CampaignNodeDataService, logApiCall(), mockGetAllCustomersRows, mockGetInterestedRows, mockGetCampaignDataForForms, mockGetLeadsForCampaignConfig, mockAxiosGet (+11 more)
 
 ### Community 112 - "affiliateWithdrawal.service.js"
-Cohesion: 0.12
-Nodes (17): formatVnd(), getAdminAffiliatePeriods(), getAffiliateOverview(), getReferralsList(), getUserWithdrawals(), INTERNAL_NOTIFY_EMAIL, maskEmail(), MIN_WITHDRAWAL_AMOUNT (+9 more)
+Cohesion: 0.06
+Nodes (34): main(), AFFILIATE_MONTH_CLOSING_CATCHUP_MONTHS, closeAffiliateMonth(), closeAffiliateMonthsCatchup(), getAffiliateBalance(), isAffiliateClosingEnabled(), resolvePreviousMonthKey(), subtractMonthsFromKey() (+26 more)
 
 ### Community 113 - "smtpSecretCrypto.js"
-Cohesion: 0.11
-Nodes (17): mockQuery, mockAxiosPost, mockFindByIdAnyUser, TiktokBusinessAdapter, DEFAULT_SCOPES, getStateSecret(), isRegionSupported(), signState() (+9 more)
+Cohesion: 0.09
+Nodes (20): buildErrorRedirect(), sanitize(), TiktokSettingsController, mockQuery, mockAxiosPost, mockFindByIdAnyUser, TiktokBusinessAdapter, DEFAULT_SCOPES (+12 more)
 
 ### Community 114 - "zaloPersonal.adapter.js"
-Cohesion: 0.06
-Nodes (32): mockClientQuery, mockRelease, query, mockFindActiveSessionByAccountId, mockGetAccountApi, mockPrepareZaloAttachmentSources, mockResourceIsLocked, mockSendMessageWithAttachmentDispatch (+24 more)
+Cohesion: 0.09
+Nodes (22): mockClientQuery, mockRelease, query, query, extractAttachments(), ZaloPersonalAdapter, buildPlaceholderGroupName(), buildZaloGroupExternalIdCandidates() (+14 more)
 
-### Community 115 - "adminPlans.service.js"
-Cohesion: 0.08
-Nodes (50): assignPlanToUser(), countOrdersForPlan(), createAndAssignCustomPlan(), createPlan(), deletePlan(), findAllPlans(), findCustomPlans(), findPlanByCode() (+42 more)
+### Community 115 - "adminPlansEinvoiceIntent.spec.js"
+Cohesion: 0.29
+Nodes (6): mockCreateOrder, mockCreatePlan, mockDeleteOrderByCode, mockDeletePlan, mockFindUserAdminByEmail, mockPaymentRequestsCreate
 
 ### Community 116 - "internal.routes.js"
-Cohesion: 0.06
-Nodes (45): bindTelegramOutboundId(), getOrCreateTelegramConversation(), handleTelegramOwnerOutgoing(), isChatbotStillEnabledForAccount(), isLoopbackAddress(), isTelegramAiPaused(), logTelegramMessage(), mergeAccountAndChatbotSettings() (+37 more)
+Cohesion: 0.08
+Nodes (38): bindTelegramOutboundId(), getOrCreateTelegramConversation(), handleTelegramOwnerOutgoing(), isChatbotStillEnabledForAccount(), isLoopbackAddress(), isTelegramAiPaused(), logTelegramMessage(), mergeAccountAndChatbotSettings() (+30 more)
 
-### Community 117 - "affiliateA5.test.js"
-Cohesion: 0.07
-Nodes (18): finish(), insertStart(), recordRun(), mockCreateTransport, mockSendMail, 1. Danh sách cron phải khai báo tay, 2. Cảnh báo tự động, 3. Đo lường KPI (+10 more)
+### Community 117 - "Giám sát vận hành — quyết định kiến trúc"
+Cohesion: 0.15
+Nodes (12): 1. Danh sách cron phải khai báo tay, 2. Cảnh báo tự động, 3. Đo lường KPI, 4. Lịch chiến dịch & tài khoản Zalo chết, 5. Chống lệch schema, `after_delay` và `once` đến backend là một, Bảng chạy phải có hạn dọn, Giám sát vận hành — quyết định kiến trúc (+4 more)
 
 ### Community 118 - "Bẫy cần tránh"
 Cohesion: 0.05
 Nodes (38): 1.1. Mở rộng `chatbot_channel_connections.channel_type`, 1.2. Tạo bảng `tiktok_business_accounts`, 1.3. Mapping `tiktok_business_accounts` ↔ `chatbot_channel_connections`, 1.4. Mirror sang `bootstrap.sql`, 1.5. Nghiệm thu PR-1, 2.1. Repository, 2.2. Service OAuth, 2.3. Service cron refresh — thêm vào `scheduler.js`, KHÔNG tạo file mới (+30 more)
 
 ### Community 119 - "audienceSection.js"
-Cohesion: 0.07
-Nodes (90): AudienceSectionForm(), withoutCounters(), describeNodeSettings(), isTagStepChanged(), normalizeTagName(), readTagStep(), TAG_NAME_MAX, validateTagStep() (+82 more)
+Cohesion: 0.06
+Nodes (91): ContentSectionForm(), stripKey(), withKey(), DESCRIBED_NODE_SUBTYPES, describeNodeSettings(), isTagStepChanged(), normalizeTagName(), readTagStep() (+83 more)
 
 ### Community 120 - "landingFeaturedCourse.service.js"
 Cohesion: 0.09
 Nodes (18): LandingFeaturedCourseRepository, LandingTestimonialRepository, assertHttpUrl(), assertRecordOwnership(), LandingFeaturedCourseService, deleteUploadedFileIfAny(), extractStorageKeyFromImageUrl(), moveTempUploadToPermanent() (+10 more)
 
 ### Community 121 - "CheckoutPage.jsx"
-Cohesion: 0.04
-Nodes (52): isInvoiceVatUiEnabled(), RESOURCE_LABEL_KEYS, ResourceLocksTab(), mockGetTopupLocks, mockPutTopupLocks, TEMPLATES, VALID_RESOURCE_KEYS, CopyRow() (+44 more)
+Cohesion: 0.06
+Nodes (40): isInvoiceVatUiEnabled(), CopyRow(), computeDisplayVat(), FE_INVOICE_TAX_RATE_KCT, ID_NUMBER_REGEX, InvoiceVatForm(), isInvoiceInfoValid(), TAX_CODE_REGEX (+32 more)
 
 ### Community 122 - "LeadFormConfigPanel.jsx"
-Cohesion: 0.10
-Nodes (31): CustomFieldRow(), emptyCustomField(), fieldHtmlIssue(), fmt(), InlineChip(), LeadFormConfigPanel(), MissingFieldWarning(), makeForm() (+23 more)
+Cohesion: 0.22
+Nodes (18): CustomFieldRow(), emptyCustomField(), fieldHtmlIssue(), fmt(), InlineChip(), LeadFormConfigPanel(), MissingFieldWarning(), customFieldOptionValues() (+10 more)
 
 ### Community 123 - "aiFormDraft.service.js"
-Cohesion: 0.06
-Nodes (59): applyContentFilters(), assignRoles(), badGateway(), badRequest(), buildContextBlock(), buildCreateDraft(), buildCreateInstructions(), buildFormDraftSystemPrompt() (+51 more)
+Cohesion: 0.08
+Nodes (56): applyContentFilters(), assignRoles(), badGateway(), badRequest(), buildContextBlock(), buildCreateDraft(), buildCreateInstructions(), buildFormDraftSystemPrompt() (+48 more)
 
 ### Community 124 - "chatbotRateLimit.service.js"
 Cohesion: 0.07
 Nodes (20): buildRedisConfig(), chatbotConfigCache, ChatbotRateLimitService, envInt(), memoryCounters, memoryGetCount(), memoryHas(), memoryIncr() (+12 more)
 
 ### Community 125 - "campaignIntent.schema.js"
-Cohesion: 0.05
-Nodes (43): runBacktest(), compareCompiledWithLegacy(), getCompiledNodeSubtype(), getLegacyNodeSubtype(), normalizeAccountId(), resolveEffectiveZaloAccountId(), runCompilerShadowCompare(), ADAPTER_AUDIENCE_TYPES (+35 more)
+Cohesion: 0.07
+Nodes (37): runBacktest(), compareCompiledWithLegacy(), getCompiledNodeSubtype(), getLegacyNodeSubtype(), normalizeAccountId(), resolveEffectiveZaloAccountId(), runCompilerShadowCompare(), ADAPTER_AUDIENCE_TYPES (+29 more)
 
 ### Community 126 - "aiLandingStream.controller.spec.js"
-Cohesion: 0.05
-Nodes (36): ALLOWED_SLOT, answerWithDocs, assertResourceVersionsCurrent, autoCreateEmailTemplates, autoCreateZaloTemplates, buildConfirmationView, campaignControllerCreate, chargeAiCredit (+28 more)
+Cohesion: 0.03
+Nodes (49): ALLOWED_SLOT, answerWithDocs, assertResourceVersionsCurrent, autoCreateEmailTemplates, autoCreateZaloTemplates, buildConfirmationView, campaignControllerCreate, chargeAiCredit (+41 more)
 
 ### Community 127 - "twoFactor.service.js"
 Cohesion: 0.15
-Nodes (25): adminReset(), audit(), CHALLENGE_PURPOSE, CHALLENGE_TTL, confirmSetup(), disable(), getStatus(), invalidCode() (+17 more)
+Nodes (24): adminReset(), audit(), CHALLENGE_PURPOSE, CHALLENGE_TTL, confirmSetup(), disable(), getStatus(), invalidCode() (+16 more)
 
 ### Community 128 - "landingPageDomain.service.js"
-Cohesion: 0.08
-Nodes (33): APEX_SUBDOMAIN_PREFIXES, apexFixedIp(), assertValidHostname(), buildAutoHostname(), buildDnsCheckResult(), buildDnsVerificationErrorMessage(), buildDomainResponse(), buildExpectedDnsRecords() (+25 more)
+Cohesion: 0.10
+Nodes (28): APEX_SUBDOMAIN_PREFIXES, apexFixedIp(), assertValidHostname(), buildAutoHostname(), buildDnsCheckResult(), buildDnsVerificationErrorMessage(), buildDomainResponse(), buildExpectedDnsRecords() (+20 more)
 
 ### Community 129 - "settingsGraph.js"
-Cohesion: 0.05
-Nodes (79): edgeTypes, EndNode(), getAllNodeConfigs(), getNodeConfigs(), nodeConfigs, StartNode(), TaskNode(), buildSettingsOrder() (+71 more)
+Cohesion: 0.13
+Nodes (36): getAllNodeConfigs(), analyzeSettingsGraph(), appendSideStep(), buildRecipientConfig(), buildSendConfig(), buildSenderConfig(), buildSettingsSkeleton(), buildSideStepConfig() (+28 more)
 
 ### Community 130 - "chatbotContactAlert.repository.js"
-Cohesion: 0.05
-Nodes (20): OWNER_CHANNELS, chatbotContactAlertRepository, EMP, OWNER, ZALO_NULL, OWNER_CHANNELS, MESSAGE_TABLES, ProductChatMentionRepository (+12 more)
+Cohesion: 0.09
+Nodes (14): MESSAGE_TABLES, ProductChatMentionRepository, productChatMentionRepository, parseInfo(), scanProductMentions(), SOURCES, findMentionedProductIds(), isMatchableCode() (+6 more)
 
 ### Community 131 - "whatsappBaileysInbox.service.js"
-Cohesion: 0.12
-Nodes (35): listSessions(), bindBotExternalId(), cacheName(), extractMediaInfo(), extractMessageId(), extractMessageText(), extractSenderJid(), extractSenderName() (+27 more)
+Cohesion: 0.07
+Nodes (44): isClientKeyAllowed(), SUPPORTED_EVENTS, TiktokBusinessWebhookController, verifyTiktokWebhookPathSecret(), listSessions(), bindBotExternalId(), cacheName(), extractMediaInfo() (+36 more)
 
 ### Community 132 - "formSubmissionExport.service.js"
 Cohesion: 0.09
@@ -1368,35 +1402,35 @@ Nodes (41): blankToNull(), consentText(), createHttpError(), displayStatusOf(), 
 
 ### Community 133 - "PaymentTab.jsx"
 Cohesion: 0.12
-Nodes (25): FormSettingsModal(), TAB_ICONS, AfterSubmitTab(), BookingTab(), GeneralTab(), PaymentTab(), ProductTab(), DEFAULT_PAYMENT_PURPOSE (+17 more)
+Nodes (26): FormSettingsModal(), TAB_ICONS, AfterSubmitTab(), BookingTab(), GeneralTab(), PaymentTab(), ProductTab(), DEFAULT_PAYMENT_PURPOSE (+18 more)
 
 ### Community 135 - "payment/topup.service.js"
-Cohesion: 0.08
-Nodes (45): createPayment(), getConfig(), getExpiring(), ownerContextId(), quote(), findAllTopupPricing(), sumActiveTopupGrants(), sumWalletGrants() (+37 more)
+Cohesion: 0.07
+Nodes (50): createPayment(), getConfig(), getExpiring(), getLocks(), ownerContextId(), putLocks(), quote(), findAllPricingRows() (+42 more)
 
 ### Community 136 - "chatbot.routes.js"
-Cohesion: 0.05
-Nodes (36): attachSseUserIdForRateLimit(), resolveUserContext(), router, upload, workspaceUploadCapacityGuard, app, controllerCalls, uploadLimiter (+28 more)
+Cohesion: 0.04
+Nodes (41): assertAiCreditAvailable(), AUTO_LAYOUT_FIX_CREDIT_FREE_FEATURE, buildCreditErrorPayload(), requireAiCredit, attachSseUserIdForRateLimit(), resolveUserContext(), assertAvailable, consume (+33 more)
 
 ### Community 137 - "user.controller.js"
-Cohesion: 0.03
-Nodes (90): computeDocumentHash(), getLegalDocument(), LEGAL_DOCUMENTS, REQUIRED_REGISTRATION_PURPOSES, validateRegistrationConsents(), __dirname, __filename, FRONTEND_DIR (+82 more)
+Cohesion: 0.08
+Nodes (30): AI_HANDOFF_AUTO_RESUME_ALLOWED, loadProfileAddons(), mapProfileUsage(), toIsoOrNull(), UserController, mockDb, mockQuery, clearInvoiceProfile() (+22 more)
 
 ### Community 138 - "payment/customPlan.service.js"
-Cohesion: 0.07
-Nodes (50): deleteOrphanCustomPlans(), findAllPricingConfig(), findAllPricingRows(), findCustomPlanOwnedByUser(), findPricingRowByKey(), updatePricingRow(), findAllPlans(), cleanupOrphanCustomPlans() (+42 more)
+Cohesion: 0.08
+Nodes (47): deleteOrphanCustomPlans(), findAllPricingConfig(), findCustomPlanOwnedByUser(), findPricingRowByKey(), updatePricingRow(), cleanupOrphanCustomPlans(), getCustomPlanPricingConfig(), getMyCustomPlan() (+39 more)
 
 ### Community 139 - "dashboardInsights.service.js"
 Cohesion: 0.08
 Nodes (34): DashboardInsightRepository, applyServerComputedMetrics(), buildAnalysisPrompt(), buildDataMarkdownSection(), buildInsightSafePayload(), computeConversionMetrics(), DashboardInsightsService, defaultCharts() (+26 more)
 
 ### Community 140 - "download.controller.js"
-Cohesion: 0.10
-Nodes (16): DownloadController, mockClientQuery, mockFindFileByStorageKey, b64url(), fromB64url(), generateDownloadToken, generateFileToken(), getSecret() (+8 more)
+Cohesion: 0.11
+Nodes (14): DownloadController, mockClientQuery, mockFindFileByStorageKey, b64url(), fromB64url(), generateDownloadToken, generateFileToken(), getSecret() (+6 more)
 
 ### Community 141 - "formSubmissionBell.test.js"
-Cohesion: 0.08
-Nodes (16): FORM_SUBMISSION_BELL_EVENT, FORM_SUBMISSION_BELL_WINDOW_MS, settlePendingFormSubmissionBells(), here, MIGRATION_302, binaryParser(), CF_HOBBY, createPublishedForm() (+8 more)
+Cohesion: 0.09
+Nodes (15): FORM_SUBMISSION_BELL_EVENT, settlePendingFormSubmissionBells(), here, MIGRATION_302, binaryParser(), CF_HOBBY, createPublishedForm(), FIELDS_A (+7 more)
 
 ### Community 142 - "supportTicket.routes.spec.js"
 Cohesion: 0.06
@@ -1411,20 +1445,20 @@ Cohesion: 0.12
 Nodes (34): buildQueue(), buildSignals(), buildTotals(), buildWaiting(), displayName(), getDeliveryMonitorOverview(), httpError(), resolveWindow() (+26 more)
 
 ### Community 145 - "sendSystemEmail"
-Cohesion: 0.11
-Nodes (10): sendOtp(), mockRepo, mockRepo, mockSendOtp, buildBaseTemplate(), buildResetEmailHtml(), buildVerifyEmailHtml(), phoneCapError() (+2 more)
+Cohesion: 0.08
+Nodes (17): maskPhone(), PROVIDERS, sendOtp(), sendOtpViaEsms(), sendOtpViaMock(), ENV_KEYS, post, savedEnv (+9 more)
 
-### Community 146 - "campaignChannelFlags.util.js"
-Cohesion: 0.06
-Nodes (32): findBlockedChannelInSendRequest(), HAS_ZALO, mockGetEntitlements, NO_ZALO, ZALO_NODES, zaloIntent, mockGetEntitlements, ADAPTER_CAMPAIGN_CHANNELS (+24 more)
+### Community 146 - "assistantCapabilities.js"
+Cohesion: 0.04
+Nodes (54): inferAdapterChannelFromText(), normalizeChannelBase(), BLOCKED_CHANNEL_PATTERN, buildAdapterCampaignCapabilities(), buildUnsupportedChannelCapability(), CAPABILITY_DEFINITIONS, classifyCapabilityProbe(), classifyUnsupportedSendRequest() (+46 more)
 
 ### Community 148 - "campaignRunZaloBuocSauPr4.spec.js"
 Cohesion: 0.04
 Nodes (35): EMAIL_MULTISTEP_NODE, mockCheckSendQuota, mockFinalizeRun, mockFindNodesByCampaignId, mockGetRecipientProgress, mockGetRunForExecution, mockGetRunStatus, mockLogExecutionNode (+27 more)
 
 ### Community 149 - "helpAssistant.service.js"
-Cohesion: 0.04
-Nodes (81): BLOCKED_CHANNEL_PATTERN, buildAdapterCampaignCapabilities(), buildUnsupportedChannelCapability(), CAPABILITY_DEFINITIONS, classifyCapabilityProbe(), classifyUnsupportedSendRequest(), CORE_CAPABILITIES, FILLER_WORDS (+73 more)
+Cohesion: 0.10
+Nodes (31): answerWithDocs(), capabilityRulesForLocale(), extractLastUserText(), FIXED_REPLIES, fixedCapabilityReply(), fixedReplies(), formatSources(), isSensitiveHelpQuestion() (+23 more)
 
 ### Community 150 - "formsFileUpload.test.js"
 Cohesion: 0.08
@@ -1435,36 +1469,36 @@ Cohesion: 0.06
 Nodes (17): adminAiSuggestNews(), adminCreateNews(), adminGetNews(), adminUpdateNews(), buildNewsOgHtml(), ensureUniqueSlug(), escapeHtml(), getBaseUrl() (+9 more)
 
 ### Community 152 - "CampaignBuilder.jsx"
-Cohesion: 0.03
-Nodes (86): 3. Ma trận khả dụng theo loại chiến dịch, reactflow@^11.10.1, CHANNEL_NAMES, CHANNEL_VISUALS, ChannelUnavailableModal(), formatCount(), navigateMock, renderModal() (+78 more)
+Cohesion: 0.02
+Nodes (124): 3. Ma trận khả dụng theo loại chiến dịch, buildSchemaFromRows(), CampaignExecutionLogWorkspace(), dotStatusStyles, formatLogCellValue(), normalizeLogs(), statusStyles, ChannelLockBadge() (+116 more)
 
 ### Community 153 - "marketplaceCampaignBackfill.service.js"
-Cohesion: 0.17
-Nodes (20): apply, asJson, main(), readIdList(), ACTION_LABEL, buyerConfigFor(), computeChanges(), countTemplates() (+12 more)
+Cohesion: 0.11
+Nodes (27): apply, asJson, main(), readIdList(), ACTION_LABEL, buyerConfigFor(), computeChanges(), countTemplates() (+19 more)
 
 ### Community 154 - "aiUnavailableNotice.service.js"
-Cohesion: 0.07
-Nodes (24): isClientKeyAllowed(), SUPPORTED_EVENTS, TiktokBusinessWebhookController, verifyTiktokWebhookPathSecret(), AiUnavailableNoticeRepository, NOTICE_KIND_OWNER_EMAIL, NOTICE_KIND_VISITOR_APOLOGY, buildAiUnavailableOwnerEmail() (+16 more)
+Cohesion: 0.09
+Nodes (19): AiUnavailableNoticeRepository, NOTICE_KIND_OWNER_EMAIL, NOTICE_KIND_VISITOR_APOLOGY, buildAiUnavailableOwnerEmail(), claimVisitorApology(), notifyOwnerAiUnavailable(), OWNER_ALERT_REASONS, OWNER_EMAIL_COOLDOWN_MS (+11 more)
 
-### Community 155 - "welcomeEmailTemplate.service.js"
-Cohesion: 0.10
-Nodes (35): getTemplate(), handleError(), previewTemplate(), resetTemplate(), updateTemplate(), deleteSystemEmailTemplate(), findSystemEmailTemplate(), saveSystemEmailTemplate() (+27 more)
+### Community 155 - "systemEmail.util.js"
+Cohesion: 0.05
+Nodes (80): getTemplate(), handleError(), previewTemplate(), resetTemplate(), updateTemplate(), getReorderInfo(), deleteSystemEmailTemplate(), findSystemEmailTemplate() (+72 more)
 
 ### Community 157 - "helpCenter.service.js"
 Cohesion: 0.06
-Nodes (57): adminCreate(), adminGet(), adminList(), adminReindex(), adminReindexPending(), adminRemove(), adminSeed(), adminTranslate() (+49 more)
+Nodes (55): adminCreate(), adminGet(), adminList(), adminReindex(), adminReindexPending(), adminRemove(), adminSeed(), adminTranslate() (+47 more)
 
 ### Community 158 - "subscriptionExpiry.service.js"
 Cohesion: 0.06
 Nodes (51): getSettings(), handleError(), updateSettings(), findSettings(), saveSettings(), query, CYCLE_CONDITIONS, expireUserPlan() (+43 more)
 
 ### Community 159 - "LocalStorageBackend"
-Cohesion: 0.07
-Nodes (21): LocalStorageBackend, StorageObjectTooLargeError, TEMP_DIR, UPLOADS_ROOT_DIR, TEST_UPLOADS, applyUploadedFileSecurityHeaders(), buildContentDisposition(), encodeRfc5987() (+13 more)
+Cohesion: 0.05
+Nodes (25): LocalStorageBackend, StorageObjectTooLargeError, TEMP_DIR, UPLOADS_ROOT_DIR, setStorageBackendInstance(), TEST_UPLOADS, applyUploadedFileSecurityHeaders(), buildContentDisposition() (+17 more)
 
-### Community 160 - "HtmlFullPageEditor.jsx"
-Cohesion: 0.15
-Nodes (31): AdminEditorShell(), EditorSettingsModal(), EditorTopbar(), TopbarButton(), TopbarDivider(), TopbarSaveButton(), TopbarSegmented(), TopbarSettingsButton() (+23 more)
+### Community 160 - "NotificationCenter.jsx"
+Cohesion: 0.02
+Nodes (130): NotificationCenter, AdminEditorShell(), EditorSettingsModal(), EditorTopbar(), TopbarButton(), TopbarDivider(), TopbarSaveButton(), TopbarSegmented() (+122 more)
 
 ### Community 161 - "DiagnosticPage.jsx"
 Cohesion: 0.17
@@ -1474,33 +1508,37 @@ Nodes (21): diagnosticApiService, AccountLiveStatusPanel(), AnalysisPanel(), avg
 Cohesion: 0.17
 Nodes (44): countListEntries(), DEFAULT_ROLE_BY_SUBTYPE, describeChannelRecipients(), describeChannelRecipientsRaw(), describeChannelSteps(), describeChannelStepTiming(), describeCondition(), describeEmail() (+36 more)
 
+### Community 163 - "isSuperAdmin"
+Cohesion: 0.05
+Nodes (19): requireAllPermissions(), requireAnyPermission(), requirePlatformStoreOwner(), mockQuery, CampaignNodeDataRepository, DownloadRepository, PlatformStoreAccessRepository, LandingPageRepository (+11 more)
+
 ### Community 164 - "ssrfGuard.util.js"
-Cohesion: 0.07
-Nodes (45): appendLeadToGoogleSheet(), extractGoogleSheetsSyncConfig(), isLocalDevWebhookHost(), scrapeUrlWithJs(), assertPublicHost(), assertPublicUrl(), BLOCKED_HOST_SUFFIXES, BLOCKED_IPV4_SUBNETS (+37 more)
+Cohesion: 0.09
+Nodes (38): assertPublicHost(), BLOCKED_HOST_SUFFIXES, BLOCKED_IPV4_SUBNETS, BLOCKED_IPV6_SUBNETS, blockedIpv4, blockedIpv6, connectToPublicHost(), connectToVettedAddresses() (+30 more)
 
 ### Community 165 - "AdminVouchersPage.jsx"
 Cohesion: 0.10
 Nodes (37): createVoucher(), adminVouchersApiService, ACTION_TONE, AdminVouchersPage(), CodeChips(), DetailRow(), discountParts(), emptyForm (+29 more)
 
 ### Community 166 - "chatbotTelegram.repository.js"
-Cohesion: 0.13
+Cohesion: 0.11
 Nodes (23): dbMock, dbPath, __dirname, __filename, mockDeleteSession, mockGetKeys, mockInitAuthCreds, mockLoadCreds (+15 more)
 
 ### Community 167 - "topupLock.service.js"
-Cohesion: 0.03
-Nodes (76): getLocks(), putLocks(), ChatbotShareRepository, findExpiringUnrenewedGrants(), countResourcesInUse(), deleteLock(), deleteOrphanLocks(), ensureWhatsappSettingsRows() (+68 more)
+Cohesion: 0.08
+Nodes (46): findExpiringUnrenewedGrants(), countResourcesInUse(), deleteLock(), deleteOrphanLocks(), ensureWhatsappSettingsRows(), filterLockedResources(), findExpiringStructuralGrants(), findUsersEligibleForOverageGrace() (+38 more)
 
 ### Community 168 - "LRUCache"
-Cohesion: 0.09
-Nodes (8): CloudflareService, mockAxiosGet, mockAxiosPost, LRUCache, 1. Chi tiết Phân định Trạng thái Kỹ thuật, 2. Bảng Tổng kết Kết quả Kiểm thử Toàn diện, 3. Các Phần đã Nghiệm thu Đạt Chuẩn Kỹ thuật, BÁO CÁO NGHIỆM THU — NÂNG CẤP CACHING TOÀN DIỆN CHO UKNOW (WAVE 1)
+Cohesion: 0.18
+Nodes (5): CloudflareService, 1. Chi tiết Phân định Trạng thái Kỹ thuật, 2. Bảng Tổng kết Kết quả Kiểm thử Toàn diện, 3. Các Phần đã Nghiệm thu Đạt Chuẩn Kỹ thuật, BÁO CÁO NGHIỆM THU — NÂNG CẤP CACHING TOÀN DIỆN CHO UKNOW (WAVE 1)
 
 ### Community 169 - "landingCustomDomain.test.js"
 Cohesion: 0.16
 Nodes (13): addOwnershipTxt(), auth(), checkDomain(), deleteDomain(), dnsHasOwnershipTxt(), dnsNoData(), domainRows(), employeeWithPermission() (+5 more)
 
 ### Community 170 - "campaignEstimate.service.js"
-Cohesion: 0.04
-Nodes (49): CampaignEstimateRepository, NOT_LOGGED_OUT, OPEN_STATUSES, WhatsAppCampaignConversationRepository, applyRemainingProgress(), buildSimulationInput(), DATA_NODE_SUBTYPES, emailRateLimitWarnings() (+41 more)
+Cohesion: 0.05
+Nodes (42): CampaignEstimateRepository, applyRemainingProgress(), buildSimulationInput(), DATA_NODE_SUBTYPES, emailRateLimitWarnings(), estimateForCampaign(), estimateForScript(), estimateFromNodes() (+34 more)
 
 ### Community 171 - "Hướng dẫn sử dụng các Node Logic cho từng loại chiến dịch"
 Cohesion: 0.15
@@ -1516,7 +1554,7 @@ Nodes (15): mockQuery, CampaignTagStepService, chunk(), contactKey(), extractCon
 
 ### Community 174 - "SupportHoursChange.spec.jsx"
 Cohesion: 0.13
-Nodes (9): ComplaintPolicy(), PaymentPolicy(), PricingPolicy(), ServiceDeliveryPolicy(), Support(), TermsOfService(), PAGES, OTHER_PAGES (+1 more)
+Nodes (14): ComplaintPolicy(), formatPolicyDate(), MONTHS, PolicyHistory(), PaymentPolicy(), PricingPolicy(), RightsAndDuties(), ServiceDeliveryPolicy() (+6 more)
 
 ### Community 175 - "aiControllerCreditCharging.spec.js"
 Cohesion: 0.05
@@ -1530,21 +1568,21 @@ Nodes (39): 10. APPENDIX, 1.1 Mô tả tính năng, 1.2 Mục tiêu kinh doanh, 
 Cohesion: 0.13
 Nodes (30): attachSubscriber(), attachToExistingLandingTurn(), attachToExistingTurn(), clientGone(), closeSubscriber(), deliver(), endSafe(), findLiveTurn() (+22 more)
 
-### Community 178 - "NotificationCenter.jsx"
-Cohesion: 0.13
-Nodes (26): NotificationCenter, EmailLogsModal(), NotificationChannelSelector(), NotificationHistoryTable(), SaveAsTemplateModal(), slugify(), ScheduleSelector(), renderTable() (+18 more)
+### Community 178 - "sendSystemEmail"
+Cohesion: 0.09
+Nodes (16): assertFileFieldsAllowed(), assertFormAssetKeyOwned(), assertFormThemeAssetKeysOwned(), augmentFormThemeWithUrls(), createHttpError(), FormService, isValidDateParam(), resolveFormProductId() (+8 more)
 
 ### Community 179 - "chatbotChannelWebhook.controller.spec.js"
-Cohesion: 0.04
-Nodes (40): mockAddMessage, mockCheckBeforeAi, mockFbParseWebhookEvent, mockFbSendReply, mockFindActiveChannelById, mockFindByWebhookToken, mockFindChatbotById, mockGetLatestMessageId (+32 more)
+Cohesion: 0.07
+Nodes (24): mockAddMessage, mockCheckBeforeAi, mockFbParseWebhookEvent, mockFbSendReply, mockFindActiveChannelById, mockFindByWebhookToken, mockFindChatbotById, mockGetLatestMessageId (+16 more)
 
 ### Community 181 - "ZaloSettingRepository"
 Cohesion: 0.06
-Nodes (4): CampaignZaloSenderRepository, ZaloSettingRepository, decryptZaloCookieRow(), encryptZaloCookie()
+Nodes (6): CampaignZaloSenderRepository, ZaloSettingRepository, decryptZaloCookie(), decryptZaloCookieRow(), decryptZaloCookieRows(), encryptZaloCookie()
 
 ### Community 182 - "zaloInbox.service.js"
-Cohesion: 0.08
-Nodes (16): accountRow, hashStringToSeed(), pickConfigured(), ZaloPersonalInboxService, addPendingAccount(), drainPendingAccounts(), isAccountRegistered(), listRegisteredAccounts() (+8 more)
+Cohesion: 0.06
+Nodes (18): clearDomainResolverCache(), accountRow, hashStringToSeed(), pickConfigured(), ZaloPersonalInboxService, mockAxiosGet, mockAxiosPost, addPendingAccount() (+10 more)
 
 ### Community 183 - "OutboundMessageQueueService"
 Cohesion: 0.14
@@ -1555,16 +1593,16 @@ Cohesion: 0.12
 Nodes (33): api(), DEMO_SLOTS, __dirname, ensureConsentSourceDemo(), ensureContactAlertsDemo(), ensureDemoSubmissions(), ensureFailedRunDemo(), ensureFormSubmissionsNodeDemo() (+25 more)
 
 ### Community 185 - "FormSubmissionStatusPage.jsx"
-Cohesion: 0.07
-Nodes (42): useFormEmbedResize(), CopyableRow(), formatTimeOnly(), FormSubmissionStatusPage(), PublicFormPage(), UTM_PARAM_TO_PAYLOAD_KEY, fetchPublicForm(), fetchPublicSlots() (+34 more)
+Cohesion: 0.08
+Nodes (31): buildFormFontFamily(), useFormEmbedResize(), CopyableRow(), formatTimeOnly(), FormSubmissionStatusPage(), PublicFormPage(), UTM_PARAM_TO_PAYLOAD_KEY, fetchPublicForm() (+23 more)
 
 ### Community 186 - "campaignChannelRegistry.service.js"
-Cohesion: 0.05
-Nodes (39): ADAPTER_CHANNEL_LABELS, buildTelegramDescriptor(), buildWhatsAppDescriptor(), CHANNEL_DESCRIPTORS, findDescriptorBySubtype(), getAdapterChannelKeysByQuotaChannel(), getAllDescriptors(), getContinuousReplaySubtypes() (+31 more)
+Cohesion: 0.08
+Nodes (27): ADAPTER_CHANNEL_LABELS, buildTelegramDescriptor(), buildWhatsAppDescriptor(), CHANNEL_DESCRIPTORS, findDescriptorBySubtype(), getAdapterChannelKeysByQuotaChannel(), getAllDescriptors(), getContinuousReplaySubtypes() (+19 more)
 
 ### Community 187 - "kbQuota.service.js"
-Cohesion: 0.08
-Nodes (20): acquireKbQuotaLock(), COUNTED_KB_STATUSES, countInvalidActivePlanKbLimits(), getEffectiveKbLimits(), getKbUsage(), KnowledgeBaseService, assertKbQuotaDelta(), countExtractedChars() (+12 more)
+Cohesion: 0.09
+Nodes (16): acquireKbQuotaLock(), COUNTED_KB_STATUSES, countInvalidActivePlanKbLimits(), getEffectiveKbLimits(), getKbUsage(), KB_EMBEDDING_FAILED_MESSAGE, KnowledgeBaseService, assertKbQuotaDelta() (+8 more)
 
 ### Community 188 - "aiMessageWriter.service.js"
 Cohesion: 0.07
@@ -1579,36 +1617,36 @@ Cohesion: 0.20
 Nodes (26): contentShot(), highlight(), regionShot(), settle(), sidebarShot(), Thêm một bài mới, take(), json() (+18 more)
 
 ### Community 191 - "forms/utils/formShowIf.util.js"
-Cohesion: 0.10
-Nodes (33): defaultValueFor(), FieldShowIfEditor(), sourceValueOf(), formatAnswerForDisplay(), isDisplayBlockAnswer(), DISPLAY_FIELD_TYPES, isDisplayFieldType(), RATING_MAX (+25 more)
+Cohesion: 0.12
+Nodes (27): defaultValueFor(), FieldShowIfEditor(), sourceValueOf(), FormPreviewPane(), ANSWERED_ONLY_OPERATORS, canonicalizeConditionValue(), CHECKBOX_OPERATORS, checkShowIfCondition() (+19 more)
 
 ### Community 192 - "PricingSection.jsx"
-Cohesion: 0.08
-Nodes (31): CustomPlanBuilder(), defaultQuantities(), fmtVnd(), formatQtyInput(), formatQtyWithUnit(), formatUnit(), ITEM_LABEL_KEYS, mergeInitialQuantities() (+23 more)
+Cohesion: 0.17
+Nodes (18): calcSavings(), CARD_STYLES, EMPTY_PLANS, fmtVnd(), PricingSection(), MOCK_PLANS, getMyCustomPlan(), getActivePromotions() (+10 more)
 
-### Community 193 - "src/index.js"
-Cohesion: 0.05
-Nodes (65): main(), checkOnly, main(), __dirname, main(), MIGRATIONS_DIR, app, gracefulShutdown() (+57 more)
+### Community 193 - "migrationRunner.util.js"
+Cohesion: 0.13
+Nodes (31): checkOnly, main(), __dirname, main(), MIGRATIONS_DIR, assertMigrationsUpToDate(), baselineLegacyChecksums(), clearMigrationCheckpoint() (+23 more)
 
 ### Community 194 - "rechunkCustomChatbotDocuments.js"
-Cohesion: 0.08
-Nodes (21): defaultEmbedChunks(), describeDoc(), fixedSourceKey(), isPdfName(), keyClashes(), PDF_REUPLOAD_MESSAGE, planDocument(), runRechunk() (+13 more)
+Cohesion: 0.07
+Nodes (27): defaultEmbedChunks(), describeDoc(), fixedSourceKey(), isPdfName(), keyClashes(), PDF_REUPLOAD_MESSAGE, planDocument(), runRechunk() (+19 more)
 
 ### Community 195 - "ai.controller.spec.js"
 Cohesion: 0.06
 Nodes (34): ALLOWED_SLOT, answerWithDocs, assertResourceVersionsCurrent, autoCreateEmailTemplates, autoCreateZaloTemplates, buildConfirmationView, campaignControllerCreate, chargeAiCredit (+26 more)
 
-### Community 196 - "sendQuotaEnforceBoundaryMatrix.test.js"
-Cohesion: 0.12
-Nodes (23): n(), buildHarness(), h, makeStaff(), CASES, countReservations(), createQuotaPlan(), EMAIL_STATUSES_SENT (+15 more)
+### Community 196 - "landingHtmlSafety.util.js"
+Cohesion: 0.07
+Nodes (46): assertLandingHtmlSafe(), buildContext(), buildUnsafeOutputError(), CALL_SINK_RES, collapse(), collectCodeItems(), collectItems(), extractStringLiterals() (+38 more)
 
 ### Community 197 - "mtProtoTelegramClient.js"
-Cohesion: 0.07
-Nodes (15): buildDefaultDcs(), describeInboundMedia(), GROUP_CHAT_TYPES, isPeerNotFoundError(), isSendableGroup(), meFromUser(), MtProtoTelegramClient, parseDcWhitelist() (+7 more)
+Cohesion: 0.09
+Nodes (13): buildDefaultDcs(), describeInboundMedia(), GROUP_CHAT_TYPES, isPeerNotFoundError(), isSendableGroup(), meFromUser(), MtProtoTelegramClient, parseDcWhitelist() (+5 more)
 
 ### Community 198 - "src/utils/formShowIf.util.js"
-Cohesion: 0.06
-Nodes (47): parseMarketingConsent(), campaignItemPersonKey(), dedupeCampaignItemsKeepNewest(), isReservedCampaignItemFieldKey(), mapFormSubmissionToCampaignItem(), normalizePhoneValue(), readAnswerValue(), RESERVED_CAMPAIGN_ITEM_FIELD_KEYS (+39 more)
+Cohesion: 0.09
+Nodes (33): parseMarketingConsent(), DISPLAY_FIELD_TYPES, RATING_MAX, YES_NO_VALUES, ANSWERED_ONLY_OPERATORS, canonicalizeConditionValue(), CHECKBOX_OPERATORS, checkShowIfCondition() (+25 more)
 
 ### Community 199 - "adminDeliveryMonitor.test.js"
 Cohesion: 0.08
@@ -1619,16 +1657,16 @@ Cohesion: 0.06
 Nodes (35): Bảng:, Bẫy Cần Tránh, Bối Cảnh, File:, File:, File:, File cần tạo:, File cần tạo: (+27 more)
 
 ### Community 201 - "GcsStorageBackend"
-Cohesion: 0.15
-Nodes (14): batchSizeArg, BUCKET, getMimeType(), isDryRun, KEY_FILE, limitArg, main(), GcsStorageBackend (+6 more)
+Cohesion: 0.08
+Nodes (29): batchSizeArg, BUCKET, getMimeType(), isDryRun, KEY_FILE, limitArg, main(), GcsStorageBackend (+21 more)
 
 ### Community 203 - "Lịch sử tính năng — 19/08 → 19/09/2026"
 Cohesion: 0.06
 Nodes (34): Báo liên hệ khách để lại: lọc rác rao sim, bỏ hội thoại nhóm, nhận danh thiếp Zalo (19–20/09), Chatbot: khung giờ được phép trả lời, nhãn nút mở chat trên web (15–20/09), Checkout: voucher không còn đua với nút thanh toán, gói tự đồng bộ sau khi trả (10/09), Chiến dịch: gộp "Quản lý" và "Chạy" về một mục, lọc theo vận hành, sidebar cha/con (12–13/09), Chiến dịch tôn trọng đồng ý nhận tin, cả email và Zalo (19–20/09), Cổng sau đăng nhập: "Không đồng ý và đăng xuất", modal hiện ở mọi trang (15/09), Giám sát gửi: lý do hỏng cho mọi lượt, sổ người nhận bị lọc, "hỏng ở ai" ngay trên trang (13/09), Giám sát Zalo: Delivery Monitor nói dối, cảnh báo tỉ lệ lỗi mù hoàn toàn (10/09) (+26 more)
 
 ### Community 204 - "analytics.js"
-Cohesion: 0.25
-Nodes (15): RouteAnalytics(), analyticsEnabled(), decodeParamName(), fragmentCarriesSecret(), gtag(), initAnalytics(), isSensitiveParamName(), MEASUREMENT_ID (+7 more)
+Cohesion: 0.21
+Nodes (16): RouteAnalytics(), analyticsEnabled(), decodeParamName(), fragmentCarriesSecret(), gtag(), initAnalytics(), isSensitiveParamName(), MEASUREMENT_ID (+8 more)
 
 ### Community 205 - "telegramGroups.service.js"
 Cohesion: 0.08
@@ -1640,11 +1678,11 @@ Nodes (15): discardDeadSession(), ensureInboxHandlerAttached(), forceRefreshAllS
 
 ### Community 207 - "embeddingClient.util.js"
 Cohesion: 0.08
-Nodes (35): clearVerifiedDomainsCache(), notifyAiCallFinished(), clearAllCache(), clearCache(), clearUserCache(), embeddingCache, getCacheKey(), getCacheStats() (+27 more)
+Nodes (35): clearVerifiedDomainsCache(), RagEngineService, notifyAiCallFinished(), clearAllCache(), clearCache(), clearUserCache(), embeddingCache, getCacheKey() (+27 more)
 
 ### Community 208 - "backfillEmailDerivedTimestampsToVn.test.js"
-Cohesion: 0.11
-Nodes (26): applyDeleteFailedJourney(), applyGroup(), applyGroupC(), assertBackupPreconditions(), csvField(), csvLine(), diffMatches(), dryRunDeleteFailedJourney() (+18 more)
+Cohesion: 0.22
+Nodes (16): applyDeleteFailedJourney(), applyGroup(), applyGroupC(), assertBackupPreconditions(), csvField(), csvLine(), diffMatches(), dryRunDeleteFailedJourney() (+8 more)
 
 ### Community 209 - "matbaoInvoice.service.spec.js"
 Cohesion: 0.08
@@ -1671,52 +1709,48 @@ Cohesion: 0.12
 Nodes (25): dateToExcelSerial(), emptySpreadsheetError(), ExcelJS, excelJsValueToRaw(), extractRecipientsFromBuffer(), extractRecipientsFromGoogleSheet(), isZipBuffer(), Papa (+17 more)
 
 ### Community 215 - "ragEngine.service.js"
-Cohesion: 0.09
-Nodes (22): RagEngineService, HUGE, mockEmbedText, mockSearchChunks, mockSearchChunksByChatbot, mockSearchSimilarChunks, mockEmbedText, mockSearchChunks (+14 more)
+Cohesion: 0.07
+Nodes (32): buildAiPartsFromHistory, googleOk(), googleReply(), HISTORY, mockFormattedProfile, record, reserve, resolveAllowedModel (+24 more)
 
-### Community 216 - "landingLayoutFlow.js"
-Cohesion: 0.32
-Nodes (8): applyLayoutResultToMessages(), findLandingMessageIndex(), LAYOUT_COMPLAINT_RE, layoutCardKey(), looksLikeLayoutComplaint(), patchLandingMessageData(), pickSectionTitle(), setLayoutStatusOnMessages()
+### Community 216 - "realI18n.js"
+Cohesion: 0.07
+Nodes (29): api, mockNavigate, renderHeader(), api, i18nState, mockNavigate, renderBell(), renderBellReady() (+21 more)
 
 ### Community 217 - "shotHelpers.js"
 Cohesion: 0.15
 Nodes (26): ensureLinkedEmployeeDemo(), LINKED_EMPLOYEE, bandShot(), boxAround(), drawBoxes(), escapeRegExp(), paddedShot(), revealOnScrollContent() (+18 more)
 
 ### Community 218 - "UserDeliveryMonitorPage.jsx"
-Cohesion: 0.14
-Nodes (28): LatestRun(), ALL_WAIT_REASON_I18N_KEYS, buildHourlySlots(), EXACT_WAIT_REASON_KEYS, formatVnDayMonthTime(), formatVnResumeTime(), formatVnTime(), partsFormatter (+20 more)
+Cohesion: 0.06
+Nodes (68): adminDeliveryMonitorApiService, buildDailySlots(), countHoursToday(), DELIVERY_WINDOWS, eachIsoDay(), formatIsoDayMonth(), pickTopWaitReason(), userDeliveryMonitorApiService (+60 more)
 
 ### Community 219 - "telegramAuth.lifecycle.spec.js"
-Cohesion: 0.07
-Nodes (20): parseProxyUrl(), ProxyTcpTransport, loadRealTransportClass(), authPath, clientPath, __dirname, fakeRepo, __filename (+12 more)
-
-### Community 220 - "LandingTemplateRepository"
-Cohesion: 0.06
-Nodes (3): LandingTemplateController, LandingTemplateRepository, LandingTemplateService
+Cohesion: 0.13
+Nodes (15): parseProxyUrl(), ProxyTcpTransport, loadRealTransportClass(), FakeTransport, NamedTransport, ENV_VARS, getTransportPath(), loadTransportClass() (+7 more)
 
 ### Community 221 - "deliveryMonitor.repository.js"
 Cohesion: 0.12
 Nodes (12): DeliveryMonitorRepository, ownerScopeSql(), ALL, mockQuery, NONE, ONE, mockQuery, UserDeliveryMonitorRepository (+4 more)
 
 ### Community 223 - "topupLockGate.util.js"
-Cohesion: 0.06
-Nodes (24): escapeHtml(), generateETag(), LandingPagePublicController, mockLandingPagePublicService, isResourceLocked(), isWhatsappSessionLocked(), listLockedChannelAccountRefs(), PUBLIC_SITE_SLUGS (+16 more)
+Cohesion: 0.10
+Nodes (17): isResourceLocked(), isWhatsappSessionLocked(), listLockedChannelAccountRefs(), mockGetBaileysSessionKey, mockPrepare, mockSendImage, mockSendMedia, mockSendMessage (+9 more)
 
 ### Community 224 - "payment.controller.js"
-Cohesion: 0.09
-Nodes (31): activateFree(), createCustomPayment(), createPayment(), downloadInvoicePdf(), einvoiceWebhook(), getInvoiceForOrder(), getPaymentStatus(), getReorderInfo() (+23 more)
+Cohesion: 0.08
+Nodes (23): activateFree(), createCustomPayment(), createPayment(), downloadInvoicePdf(), einvoiceWebhook(), getInvoiceForOrder(), getPaymentStatus(), webhook() (+15 more)
 
-### Community 225 - "Mã nguồn"
-Cohesion: 0.06
-Nodes (32): 84 file `.js` trong `backend/src` dùng CRLF, `amcheck` không bật `heapallindexed` sẽ nói "sạch" cả khi đang hỏng, Bảng hằng số phải ghim TỪNG phần tử, Bẫy kỹ thuật, Chạy một file test riêng lẻ cần cờ ESM, Chạy test, Commit lạ trên `main` local là chuyện bình thường — đừng `reset --hard`, Con trỏ quét: đừng lọc ở SQL (+24 more)
+### Community 225 - "Bẫy kỹ thuật"
+Cohesion: 0.14
+Nodes (14): 84 file `.js` trong `backend/src` dùng CRLF, Bảng hằng số phải ghim TỪNG phần tử, Bẫy kỹ thuật, Chạy một file test riêng lẻ cần cờ ESM, Chạy test, Commit lạ trên `main` local là chuyện bình thường — đừng `reset --hard`, `git add <file>` rồi `git commit` lấy TOÀN BỘ staging area, Git và cây làm việc (+6 more)
 
 ### Community 226 - "telegramAuth.js"
-Cohesion: 0.12
-Nodes (14): isTelegramStubOnly(), isTelegramStubOnly(), isStubOnly(), loadMtProtoStorageModule(), logInfo(), logWarn(), QR_STATUS, QrLoginSession (+6 more)
+Cohesion: 0.13
+Nodes (15): isTelegramStubOnly(), isTelegramStubOnly(), isStubOnly(), loadMtProtoStorageModule(), logInfo(), logWarn(), QR_STATUS, QrLoginSession (+7 more)
 
-### Community 227 - "AdminSystemPage.jsx"
-Cohesion: 0.10
-Nodes (22): adminSystemApiService, AdminSystemPage(), AlertList(), BullMQPanel(), DbPoolPanel(), DockerPanel(), fmtBytes(), fmtDuration() (+14 more)
+### Community 227 - "landingFormDrafts.util.js"
+Cohesion: 0.08
+Nodes (32): normalizeBookingConfig(), normalizeFormSettings(), AI_FORM_FIELD_TYPES, buildStarterFormDraft(), FORM_STARTER_KIND_LABELS, FORM_STARTER_TEMPLATES, SAMPLE_WEEKLY_SLOTS, WEEKDAY_KEYS (+24 more)
 
 ### Community 228 - "auditLogDetails.js"
 Cohesion: 0.13
@@ -1731,28 +1765,28 @@ Cohesion: 0.18
 Nodes (29): cancelUnissuedEinvoiceForRefund(), findAffiliatePeriod(), findEinvoiceStatusForOrder(), findOrderForRefund(), findPendingAffiliateWithdrawal(), findPendingScheduledPlanChange(), findRevenueEventForOrder(), getAffiliateWalletBalance() (+21 more)
 
 ### Community 231 - "aiHandoffResume.util.js"
+Cohesion: 0.14
+Nodes (9): presentInboxAttachments(), UnifiedInboxService, buildAiPausePayload(), computeAiResumeAt(), getCachedAutoResumeMinutes(), normalizeAiPausedAt(), ownerMinutesCache, _resetAiHandoffAutoResumeCacheForTests() (+1 more)
+
+### Community 232 - "ThemeTab.jsx"
 Cohesion: 0.11
-Nodes (11): query, query, presentInboxAttachments(), UnifiedInboxService, buildAiPausePayload(), computeAiResumeAt(), getCachedAutoResumeMinutes(), normalizeAiPausedAt() (+3 more)
+Nodes (31): IMAGE_SLOTS, ThemeTab(), ALLOWED_FORM_BANNER_HEIGHTS, ALLOWED_FORM_BUTTON_RADII, ALLOWED_FORM_BUTTON_STYLES, ALLOWED_FORM_CARD_RADII, ALLOWED_FORM_FONTS, ALLOWED_FORM_INPUT_STYLES (+23 more)
 
-### Community 232 - "landingCanvasDraft.js"
+### Community 233 - "CanvasPreviewArea.jsx"
 Cohesion: 0.13
-Nodes (25): KEY, msgs, SCOPE, setup(), DRAFT_WRITE_DEBOUNCE_MS, useLandingCanvasDraft(), buildDraftKey(), clearAllDrafts() (+17 more)
-
-### Community 233 - "upload.routes.js"
-Cohesion: 0.09
-Nodes (23): publicChatPollIpLimiter, publicChatPollSessionLimiter, multerUpload, router, upload, workspaceUploadCapacityGuard, app, uploadHandler (+15 more)
+Nodes (20): CanvasPreviewArea(), EmptyPreviewCard(), CanvasPreviewCode(), CanvasPreviewView(), DeviceFrameToggle(), LandingCanvasLayout(), LandingCanvasTopbar(), MONACO_OPTIONS (+12 more)
 
 ### Community 234 - "TelegramTransportError"
-Cohesion: 0.13
-Nodes (8): ClientRecord, DEFAULT_IDLE_DISCONNECT_MINUTES, DEFAULT_MAX_CONCURRENT_CLIENTS, getTelegramSessionManager(), loadMtProtoStorageModule(), logInfo(), logWarn(), TelegramSessionManager
+Cohesion: 0.09
+Nodes (7): StubTelegramClient, TelegramTransportError, ClientRecord, loadMtProtoStorageModule(), logInfo(), logWarn(), TelegramSessionManager
 
 ### Community 235 - "campaignBrief.service.js"
-Cohesion: 0.12
-Nodes (11): CourseRepository, asOptionalEnum(), asTrimmedString(), briefError(), buildCampaignBriefContext(), escapeForPrompt(), matchExactCatalogNames(), normalizeNameKey() (+3 more)
+Cohesion: 0.09
+Nodes (21): CourseRepository, analyzeFileSuitability(), asOptionalEnum(), asTrimmedString(), briefError(), buildCampaignBriefContext(), CONTENT_LOCALES, CONTENT_MODES (+13 more)
 
-### Community 236 - "campaignShare.service.js"
-Cohesion: 0.10
-Nodes (12): CampaignShareService, mapLastFailedRun(), campaignRepo, collectKeys(), existingUser, expectNoLeak(), landingRepo, LEAK_FIELDS (+4 more)
+### Community 236 - "chatbotShare.service.js"
+Cohesion: 0.04
+Nodes (32): ChatbotShareService, acquireChatbotSlotLock(), assertChatbotSlotAvailable(), CHATBOT_LIMIT_EXCEEDED_CODE, createChatbotLimitExceededError(), mockAssertSlot, mockClaimPendingByUserId, mockCloneFromSource (+24 more)
 
 ### Community 237 - "sendStats.service.js"
 Cohesion: 0.21
@@ -1767,16 +1801,16 @@ Cohesion: 0.06
 Nodes (30): 1.1. Trạng thái, 1.2. Rate limit quan trọng nhất, 1.3. Scope OAuth, 1.4. Endpoints chính, 1.5. Message types hỗ trợ gửi, 1. Tổng quan TikTok Business Messaging API, 2. OAuth flow, 3.1. Đăng ký (+22 more)
 
 ### Community 240 - "AudienceChooser.jsx"
-Cohesion: 0.10
-Nodes (33): ZaloFriendPickerCard(), ContentSectionForm(), stripKey(), withKey(), AdapterGroupsPanel(), loadGroups(), CustomersPanel(), sameList() (+25 more)
+Cohesion: 0.11
+Nodes (27): AudienceSectionForm(), withoutCounters(), validateAudience(), AdapterGroupsPanel(), loadGroups(), ConversationsPanel(), CustomersPanel(), sameList() (+19 more)
 
 ### Community 241 - "EmailTemplates.jsx"
-Cohesion: 0.12
-Nodes (33): findBestMatchingKey(), foldDiacritics(), isEmailHeader(), isNameHeader(), isPhoneHeader(), deriveVariablesForText(), extractTemplateVariableNames(), mapVariableToSemanticTarget() (+25 more)
+Cohesion: 0.09
+Nodes (40): applyMappingsForRow(), buildSchemaFromRows(), colLettersToNumber(), inferValueType(), KEYS_OMIT_FROM_AUTO_SCHEMA, normalizeKey(), resolveColumnKey(), resolveItemField() (+32 more)
 
 ### Community 242 - "marketplacePurchase.service.js"
-Cohesion: 0.22
-Nodes (12): ADAPTER_STEP_SUBTYPES, collectRequiredTemplateReferences(), isBlank(), parseZaloTemplateId(), readConfigObject(), remapTemplateIdsInConfig(), remapTemplateIdsInFlowJson(), TEMPLATE_CHANNEL (+4 more)
+Cohesion: 0.12
+Nodes (18): mockClient, mockMaterialize, mockQuery, mockClient, mockQuery, ADAPTER_STEP_SUBTYPES, collectRequiredTemplateReferences(), createTemplateIdMaps() (+10 more)
 
 ### Community 243 - "checkMigrationSafety.js"
 Cohesion: 0.22
@@ -1787,8 +1821,8 @@ Cohesion: 0.09
 Nodes (11): AI_CREDIT_SALE_ROW_TYPE, aiCreditConsumptionRowSql(), AiUsageRepository, query, UsageTrackingRepository, findAiCreditUsedByActor(), findLastActivityByActor(), findRunningCampaignsByCreator() (+3 more)
 
 ### Community 245 - "dynamicCors.middleware.js"
-Cohesion: 0.10
-Nodes (24): allowAllCorsMiddleware(), createDynamicCorsMiddleware(), DEV_APP_ORIGINS, fetchVerifiedDomains(), getTrustedAppOrigins(), getVerifiedDomainsFromCache(), isDomainVerified(), isPlatformLandingHostname() (+16 more)
+Cohesion: 0.09
+Nodes (26): allowAllCorsMiddleware(), createDynamicCorsMiddleware(), DEV_APP_ORIGINS, fetchVerifiedDomains(), getTrustedAppOrigins(), getVerifiedDomainsFromCache(), isDomainVerified(), isPlatformLandingHostname() (+18 more)
 
 ### Community 246 - "aiChatTransport.service.spec.js"
 Cohesion: 0.09
@@ -1799,32 +1833,32 @@ Cohesion: 0.07
 Nodes (29): 1.1 System Prompt Chính (Main System Instruction), 1.2 System Prompt Ngắn Gọn (Cho Chat Widget), 1.3 System Prompt Chi Tiết Theo Sản Phẩm, 2.1 Test Câu Hỏi Chung (Basic), 2.2 Test Marketing Automation, 2.3 Test AI Chatbot, 2.4 Test AI Landing Page, 2.5 Test Edge Cases (Trường hợp khó) (+21 more)
 
 ### Community 248 - "Sổ quyết định"
-Cohesion: 0.07
-Nodes (30): 1 credit cho mỗi lần AI trả lời, trừ SAU khi thành công, AI Landing Page Builder (prompt → HTML) — 4 bước tuần tự, AI và hạn mức, Chu kỳ hạn mức: 30 ngày kể từ ngày kích hoạt, Chạy đúng MỘT container backend, Chặn người ĐÃ TỪ CHỐI; người CHƯA ĐƯỢC HỎI vẫn gửi — 20/09/2026, Gói cước và hoá đơn, Gửi tin và sự đồng ý (+22 more)
+Cohesion: 0.10
+Nodes (21): 1 credit cho mỗi lần AI trả lời, trừ SAU khi thành công, AI Landing Page Builder (prompt → HTML) — 4 bước tuần tự, AI và hạn mức, Chu kỳ hạn mức: 30 ngày kể từ ngày kích hoạt, Gói cước và hoá đơn, Hoá đơn điện tử — 17/08 và 19/08/2026, Hạn mức thiếu dữ liệu nghĩa là HẾT, không phải đầy, Kênh chatbot (+13 more)
 
 ### Community 249 - "mediaLibrary.controller.js"
-Cohesion: 0.10
-Nodes (19): listStorageObjects(), MEDIA_ERROR_CODES, toUsageInput(), viewerOf(), mockDeleteChatCatalogRows, mockFindStorageObjectById, mockIsAssistantUploadOfOthers, mockListWorkspaceStorageObjects (+11 more)
+Cohesion: 0.11
+Nodes (15): mockDeleteChatCatalogRows, mockFindStorageObjectById, mockIsAssistantUploadOfOthers, mockListWorkspaceStorageObjects, mockLogWorkspace, mockMarkDeletedAfterUnlink, mockMarkStorageObjectDeleted, mockResolveAbsolutePathFromKey (+7 more)
 
-### Community 250 - "formFileToken.util.js"
-Cohesion: 0.14
-Nodes (11): FormPublicController, createFormFileDownloadToken(), createFormFileSkipToken(), FORM_FILE_DOWNLOAD_TTL_MS, FORM_FILE_SKIP_TTL_MS, getSecret(), isValidFormFileSkipToken(), sign() (+3 more)
+### Community 250 - "landingCaptureFieldAutoDeclare.util.js"
+Cohesion: 0.12
+Nodes (25): auditLandingCaptureFields(), buildCaptureFieldAuditWarning(), extractCaptureFormMatch(), FIXED_CAPTURE_FIELD_NAMES, autoDeclareLandingCaptureFields(), classifyField(), decodeBasicEntities(), escapeRegExp() (+17 more)
 
-### Community 251 - "channelAttachments.js"
-Cohesion: 0.15
-Nodes (19): ChannelTemplateAttachmentPicker(), formatSize(), applyTemplateToStep(), CHANNEL_ATTACHMENT_LIMITS, CHANNEL_IMAGE_EXTENSIONS, classifyChannelAttachment(), clearTemplateFromStep(), extensionOf() (+11 more)
+### Community 251 - "channelSteps.js"
+Cohesion: 0.39
+Nodes (5): createEmptyChannelStep(), DELAY_UNIT_MS, describeChannelStepsProblem(), MAX_CHANNEL_STEP_DELAY_MS, MAX_CHANNEL_STEPS
 
 ### Community 252 - "groups"
 Cohesion: 0.07
 Nodes (29): update-types, exclude-patterns, update-types, prefix, prefix-development, update-types, update-types, update-types (+21 more)
 
 ### Community 253 - "notification.service.js"
-Cohesion: 0.09
-Nodes (22): deleteById(), findAll(), getDashboardStats(), updateScheduleStatus(), AVAILABLE_VARIABLES, buildEmailHtml(), cancelScheduled(), deleteNotification() (+14 more)
+Cohesion: 0.07
+Nodes (46): countEligibleRecipients(), create(), createRecurringChild(), deleteById(), findAll(), findById(), getDashboardStats(), getEligibleRecipients() (+38 more)
 
 ### Community 255 - "inProcChannelGateway/index.js"
-Cohesion: 0.11
-Nodes (24): channels, computeNodeCallbackUrl(), configureChannel(), ensureGateway(), fallback, getChannel(), getChannelGateway(), getNodeJsCallbackUrl() (+16 more)
+Cohesion: 0.12
+Nodes (23): channels, computeNodeCallbackUrl(), configureChannel(), ensureGateway(), fallback, getChannel(), getChannelGateway(), getNodeJsCallbackUrl() (+15 more)
 
 ### Community 256 - "unifiedInbox.retry.spec.js"
 Cohesion: 0.07
@@ -1832,15 +1866,15 @@ Nodes (28): mockBindChannelMessageExternalId, mockClaimRetry, mockConsumeSendQuo
 
 ### Community 257 - "AdminDashboard.jsx"
 Cohesion: 0.09
-Nodes (36): describeAffiliate(), EINVOICE_KEYS, fmtVnd(), PLAN_KEYS, RefundOrderModal(), useAdminStats(), adminOrdersApiService, AdminDashboard() (+28 more)
+Nodes (33): useAdminStats(), adminStatsApiService, AdminDashboard(), AttentionCard(), DashboardSkeleton(), fmt(), fmtDate(), fmtVnd() (+25 more)
 
-### Community 258 - "AdminDeliveryMonitorPage.jsx"
-Cohesion: 0.18
-Nodes (23): buildDailySlots(), countHoursToday(), DELIVERY_WINDOWS, eachIsoDay(), formatIsoDayMonth(), pickTopWaitReason(), getWaitReasonI18nKey(), HOURLY_CHART_CHANNELS (+15 more)
+### Community 258 - "AuthController"
+Cohesion: 0.12
+Nodes (10): AuthController, fetchGoogleAccessTokenInfo(), isLoginLocked(), activateUserByEmail(), findMembershipsByEmployeeId(), updatePasswordByEmail(), generateReferralCode(), isValidReferralCodeFormat() (+2 more)
 
 ### Community 259 - "ZaloSettings.jsx"
-Cohesion: 0.05
-Nodes (61): HeaderActions(), PrimaryActionButton(), RefreshButton(), AccountListSkeleton(), ListingCardSkeleton(), ListingDetailSkeleton(), Skeleton(), TableSkeleton() (+53 more)
+Cohesion: 0.03
+Nodes (88): HeaderActions(), PrimaryActionButton(), RefreshButton(), PageHeader(), AccountListSkeleton(), ListingCardSkeleton(), ListingDetailSkeleton(), Skeleton() (+80 more)
 
 ### Community 260 - "lint-frontend"
 Cohesion: 0.07
@@ -1854,10 +1888,6 @@ Nodes (28): concurrency, cancel-in-progress, group, run, jobs, unit, name, on (+
 Cohesion: 0.07
 Nodes (28): scripts, backup:billing-anchor-repair, check:bootstrap-columns, check:migration-safety, check:schema, dev, dev:e2e, lint (+20 more)
 
-### Community 263 - "ProductService"
-Cohesion: 0.13
-Nodes (10): apply, run(), PRODUCT_KINDS, ProductService, findById, insert, row, update (+2 more)
-
 ### Community 264 - "test_hot_swap_rollback.sh"
 Cohesion: 0.12
 Nodes (27): check_port_free(), cleanup(), create_test_db(), database_absent(), database_exists(), db_psql(), drop_test_db(), find_available_port() (+19 more)
@@ -1867,24 +1897,28 @@ Cohesion: 0.11
 Nodes (14): ProductFunnelRepository, ProductFunnelService, aggregateChatMentionsByProduct, aggregateFormFunnelByProduct, aggregateLandingFunnelByProduct, listCampaignClicks, listFormSubmissionsForPeople, listLeadsForPeople (+6 more)
 
 ### Community 266 - "affiliateA5.test.js"
-Cohesion: 0.09
-Nodes (12): findPurgeBlockers(), automaticFields(), baseVoucher, futureEndsAt(), insertRevenueEventWithPaymentMethod(), insertRevenueEvent(), createAuthToken(), getList() (+4 more)
+Cohesion: 0.08
+Nodes (14): findPurgeBlockers(), AFFILIATE_REVENUE_SWEEP_JOB_CODE, sweepAffiliateRevenue(), automaticFields(), baseVoucher, futureEndsAt(), insertRevenueEventWithPaymentMethod(), insertRevenueEvent() (+6 more)
 
-### Community 267 - "notification.repository.js"
-Cohesion: 0.14
-Nodes (21): countEligibleRecipients(), create(), createRecurringChild(), findById(), getEligibleRecipients(), getScheduledNotifications(), markAsFailed(), markAsSent() (+13 more)
+### Community 267 - "whatsappBaileysInbox.service.spec.js"
+Cohesion: 0.08
+Nodes (17): T0, assertAvailable, buildContext, consume, findChatbotById, getConversationHistory, getFormattedProfileForPrompt, insertEvent (+9 more)
 
 ### Community 268 - "productPriceDisplay.util.js"
-Cohesion: 0.23
-Nodes (11): ProductShowcase(), buildPreviewFormProduct(), toHttpImageUrl(), trimToNull(), truncateText(), buildProductPriceDisplay(), sameText(), splitProductUsp() (+3 more)
+Cohesion: 0.22
+Nodes (12): ProductShowcase(), buildPreviewFormProduct(), toHttpImageUrl(), trimToNull(), truncateText(), buildProductPriceDisplay(), sameText(), splitProductUsp() (+4 more)
 
 ### Community 269 - "businessProfile.service.js"
-Cohesion: 0.06
-Nodes (35): BusinessProfileRepository, mockQuery, buildChunksFromProfile(), buildProductsChunkText(), BusinessProfileService, clipText(), MAX_PRODUCT_TEXT_CHARS, MAX_PRODUCTS_IN_PROMPT (+27 more)
+Cohesion: 0.07
+Nodes (27): BusinessProfileRepository, mockQuery, buildChunksFromProfile(), buildProductsChunkText(), BusinessProfileService, clipText(), MAX_PRODUCT_TEXT_CHARS, MAX_PRODUCTS_IN_PROMPT (+19 more)
 
 ### Community 270 - "tiktokBusinessWebhook.controller.spec.js"
 Cohesion: 0.08
 Nodes (26): ACCOUNT, CHANNEL, CHATBOT, CONV, flushLast(), mockActiveHoursCheck, mockActiveHoursNotified, mockAddMessage (+18 more)
+
+### Community 271 - "marketplaceListing.service.js"
+Cohesion: 0.10
+Nodes (15): ALLOWED_LISTING_VISIBILITIES, assertListingVisibility(), AUTO_CATEGORY_MAP, MarketplaceListingService, mockFindById, mockHasPurchased, mockIncrementViewCount, mockUpdate (+7 more)
 
 ### Community 272 - "founderai-capture.js"
 Cohesion: 0.15
@@ -1895,28 +1929,32 @@ Cohesion: 0.17
 Nodes (22): ensureAuditLogDemo(), ensureDemoForm(), highlightCell(), tallViewportShot(), openApp(), openEditor(), openSettings(), take() (+14 more)
 
 ### Community 274 - "devDependencies"
-Cohesion: 0.08
-Nodes (26): devDependencies, autoprefixer@^10.4.16, eslint@^8.55.0, eslint-plugin-react@^7.33.2, eslint-plugin-react-hooks@^4.6.0, eslint-plugin-react-refresh@^0.4.5, jsdom@^24.1.1, postcss@^8.4.32 (+18 more)
+Cohesion: 0.06
+Nodes (28): devDependencies, autoprefixer@^10.4.16, eslint@^8.55.0, eslint-plugin-react@^7.33.2, eslint-plugin-react-hooks@^4.6.0, eslint-plugin-react-refresh@^0.4.5, jsdom@^24.1.1, postcss@^8.4.32 (+20 more)
 
 ### Community 275 - "measureQueryEmbeddingThresholds.js"
 Cohesion: 0.23
 Nodes (13): DEFAULT_MAX_QUESTIONS, DEFAULT_THRESHOLDS, formatReport(), main(), mean(), MEASURE_FEATURE, parseQuestions(), passing() (+5 more)
 
 ### Community 276 - "adminMenu.service.js"
-Cohesion: 0.26
-Nodes (17): getAppLayout(), getLayout(), handleError(), updateAppLayout(), updateLayout(), findLayout(), findSuperAdminLayout(), saveLayout() (+9 more)
+Cohesion: 0.17
+Nodes (22): getAppLayout(), getLayout(), handleError(), updateAppLayout(), updateLayout(), findLayout(), findSuperAdminLayout(), saveLayout() (+14 more)
 
 ### Community 277 - "aiModelPolicy.service.js"
-Cohesion: 0.09
-Nodes (41): deleteModelsByIds(), listAiModels(), markGoogleModelsMissing(), setOnlyEnabledModel(), setOnlyFallbackModel(), updateAiModel(), upsertGoogleModel(), chooseFallbackModel() (+33 more)
+Cohesion: 0.08
+Nodes (44): deleteModelsByIds(), listAiModels(), markGoogleModelsMissing(), setOnlyEnabledModel(), setOnlyFallbackModel(), updateAiModel(), upsertGoogleModel(), chooseFallbackModel() (+36 more)
 
 ### Community 278 - "aiLandingPage.formSlots.spec.js"
-Cohesion: 0.12
-Nodes (15): draftForm, generateWithBudget, getContextForLandingAi, pageWith(), QUESTION_SET, slotHtml(), buildFormSlotKindGuide(), buildPhraseRegex() (+7 more)
+Cohesion: 0.11
+Nodes (18): draftForm, generateWithBudget, getContextForLandingAi, pageWith(), QUESTION_SET, slotHtml(), buildPhraseRegex(), CANONICAL_ORDER (+10 more)
 
-### Community 280 - "initScheduler"
-Cohesion: 0.09
-Nodes (20): __dirname, SCHEDULER_PATH, AFFILIATE_MONTH_CLOSING_JOB_CODE, AFFILIATE_REVENUE_SWEEP_JOB_CODE, sweepAffiliateRevenue(), EINVOICE_EMAIL_JOB_CODE, EINVOICE_RECONCILE_JOB_CODE, EINVOICE_REPAIR_JOB_CODE (+12 more)
+### Community 279 - "src/index.js"
+Cohesion: 0.12
+Nodes (22): app, initializePostListenRuntime(), isTransientDbStartupError(), server, setupCleanupTask(), sleep(), testDBConnection(), validateStartupBeforeListen() (+14 more)
+
+### Community 280 - "notificationDispatch.service.js"
+Cohesion: 0.13
+Nodes (24): getDefaultEventSettings(), getNotificationEvent(), list(), update(), NotificationEventSettingRepository, clearEventSettingsCache(), clip(), DEFAULT_CHANNELS (+16 more)
 
 ### Community 281 - "legacySpreadsheetParser.util.js"
 Cohesion: 0.12
@@ -1927,8 +1965,8 @@ Cohesion: 0.17
 Nodes (18): CustomerImportModal(), HEADER, mockCtx, mockT, buildImportRows(), cellText(), chunk(), detectColumns() (+10 more)
 
 ### Community 283 - "campaignExecutionLogs.js"
-Cohesion: 0.14
-Nodes (22): useCampaignRunDerivedData(), buildSchemaFromRows(), buildSendNodeMetaStats(), buildWorkspaceLogsFromExecution(), extractExecutionMessage(), extractPayloadOutput(), getPayloadScore(), isSendNodeSubtype() (+14 more)
+Cohesion: 0.15
+Nodes (21): buildSchemaFromRows(), buildSendNodeMetaStats(), buildWorkspaceLogsFromExecution(), extractExecutionMessage(), extractPayloadOutput(), getPayloadScore(), isSendNodeSubtype(), KEYS_OMIT_FROM_EXECUTION_SCHEMA (+13 more)
 
 ### Community 285 - "CampaignCrudRepository"
 Cohesion: 0.05
@@ -1939,8 +1977,8 @@ Cohesion: 0.08
 Nodes (19): __dirname, fakeAccount, fakeAccountSettings, fakeAccountSettingsDisabled, fakeAccountSettingsStale55Enabled, fakeAccountSettingsSwitchedTo66, fakeAccountSettingsSwitchedTo66Disabled, fakeChatbotSettingsFull (+11 more)
 
 ### Community 287 - "channelDisconnectAlert.service.js"
-Cohesion: 0.07
-Nodes (48): ALERT_COOLDOWN_MS, buildChannelDisconnectEmail(), CHANNEL_HASH, CHANNEL_LABELS, CHANNEL_TELEGRAM, CHANNEL_WHATSAPP, CHANNEL_ZALO, channelDisconnectDedupeKey() (+40 more)
+Cohesion: 0.06
+Nodes (46): runTest(), ALERT_COOLDOWN_MS, buildChannelDisconnectEmail(), CHANNEL_HASH, CHANNEL_LABELS, CHANNEL_TELEGRAM, CHANNEL_WHATSAPP, CHANNEL_ZALO (+38 more)
 
 ### Community 288 - "aiCreditUsedPerCycle.test.js"
 Cohesion: 0.17
@@ -1951,16 +1989,16 @@ Cohesion: 0.08
 Nodes (24): mockActivateUserPlan, mockBestEffortCancelPayosLinks, mockCancelRecentPendingPlanOrders, mockClaimOrderSuccess, mockClient, mockCreateOrder, mockCreatePayosPaymentLink, mockDb (+16 more)
 
 ### Community 290 - "injectLandingEnhancements.js"
-Cohesion: 0.22
-Nodes (15): buildCanvasSrcDoc(), buildEmptyHint(), ensureTailwindCdn(), stripNodeScripts(), useCanvasSrcDoc(), escapeHtmlText(), injectFormSlotPreviewHint(), injectLandingEnhancements() (+7 more)
+Cohesion: 0.15
+Nodes (19): LandingPageCard(), basePage, renderCard(), basePage, renderCard(), buildCanvasSrcDoc(), buildEmptyHint(), ensureTailwindCdn() (+11 more)
 
 ### Community 291 - "migration107OrdersSchema.test.js"
 Cohesion: 0.13
 Nodes (17): pad(), printDriftTable(), COLUMNS, CORE_SCHEMA_EXPECTED, checkCoreSchema(), mapConfdeltype(), normalizePgTextArray(), normalizeUdt() (+9 more)
 
 ### Community 292 - "contentSection.spec.js"
-Cohesion: 0.10
-Nodes (28): 5. Bàn giao — chủ nhắn thì AI tạm dừng, createBlankContentStep(), defaultServices, errorMessageOf(), nextTemplateCode(), normalizeEmailSubject(), plainTextToEmailHtml(), resolveCustomSteps() (+20 more)
+Cohesion: 0.17
+Nodes (19): 5. Bàn giao — chủ nhắn thì AI tạm dừng, adapterFlow(), chain(), ctx(), edge(), emailDrip(), emailDripSteps(), emailOnce() (+11 more)
 
 ### Community 294 - "VerificationRepository"
 Cohesion: 0.08
@@ -1974,25 +2012,21 @@ Nodes (23): attachGoogleUrlParts, axiosPost, extractGeminiUsage, generateLanding
 Cohesion: 0.16
 Nodes (13): ChatbotActiveHoursService, ActiveHoursValidationError, CHATBOT_ACTIVE_HOURS_ACTIONS, currentOutsideWindowStart(), DEFAULT_ACTIVE_HOURS_DAYS, doSlotsOverlap(), getVietnamDateTimeParts(), isWithinActiveHours() (+5 more)
 
-### Community 297 - "campaign.routes.js"
-Cohesion: 0.12
-Nodes (11): channelEntitlementContext(), requirePlatformStoreOwner(), mockQuery, PlatformStoreAccessRepository, CAMPAIGN_TYPE_OPTIONS, router, workspaceUploadCapacityGuard, app (+3 more)
-
 ### Community 298 - "Multi-Domain SSL Setup Guide"
 Cohesion: 0.08
 Nodes (23): 1. Install Certbot, 1. Main Nginx Config (`/etc/nginx/nginx.conf`), 2. Default Server Block (`/etc/nginx/sites-available/default`), 2. One-time setup - Initial certificate, 3. Auto-renewal Setup, 3. SSL Parameters (`/etc/nginx/snippets/ssl-params.conf`), 4. For Multi-Domain (Automatic), Architecture (+15 more)
 
 ### Community 299 - "seed-demo-data.js"
-Cohesion: 0.11
-Nodes (38): DEMO_PLANS, coercePlanValue(), DEMO_LANDING_PAGES, NUMERIC_PLAN_COLUMNS, PLAN_COLUMNS, seedCampaignCustomers(), seedCampaignFlow(), seedCampaigns() (+30 more)
+Cohesion: 0.15
+Nodes (22): DEMO_PLANS, coercePlanValue(), DEMO_LANDING_PAGES, NUMERIC_PLAN_COLUMNS, PLAN_COLUMNS, seedCampaignCustomers(), seedCampaignFlow(), seedCampaigns() (+14 more)
 
-### Community 300 - "ListingDetail.jsx"
-Cohesion: 0.17
-Nodes (18): CampaignPreview(), NodeCard(), NodeIcon(), ChatbotPreview(), ColorDot(), ConfigItem(), LandingPagePreview(), ListingDetailModal() (+10 more)
+### Community 300 - "zaloPersonalSync.service.js"
+Cohesion: 0.14
+Nodes (6): extractGroupHistoryMessages(), isGroupHistoryMalformedError(), isGroupNotFoundError(), normalizeGroupHistoryItem(), unavailableGroups, ZaloPersonalSyncService
 
 ### Community 301 - "PolicyVersionsGuard.spec.js"
-Cohesion: 0.13
-Nodes (12): PolicyChangeNotice(), ComplaintPolicy(), ARCHIVED_POLICY_LOADERS, PaymentPolicy(), ./<slug>/<YYYY-MM-DD>/<TênFile>.jsx, Support(), POLICY_LINKS_VI, computePolicyHash() (+4 more)
+Cohesion: 0.23
+Nodes (6): PolicyChangeNotice(), ComplaintPolicy(), ARCHIVED_POLICY_LOADERS, PaymentPolicy(), ./<slug>/<YYYY-MM-DD>/<TênFile>.jsx, Support()
 
 ### Community 302 - "adminFunnel.repository.js"
 Cohesion: 0.33
@@ -2007,20 +2041,20 @@ Cohesion: 0.13
 Nodes (22): assertDate(), ATTENTION_FILTERS, buildOrderFilters(), findOrderByCode(), findOrders(), getOrdersKpi(), markPaidAfterCancelledHandled(), setOrderCancelled() (+14 more)
 
 ### Community 305 - "AiChatbotCards.jsx"
-Cohesion: 0.06
-Nodes (45): AiContent(), AskCampaignDetailsCard(), AskMoreCard(), AutoCreatedSuccessCard(), buildDraftHtmlSrcDoc(), CampaignDraftEditor(), CategoryPicker(), ConfirmCreateCard() (+37 more)
+Cohesion: 0.05
+Nodes (49): AiContent(), AskCampaignDetailsCard(), AskLandingDetailsCard(), buildDraftHtmlSrcDoc(), CategoryPicker(), ConfirmCreateCard(), DEFAULT_CATEGORIES(), deLatexArrows() (+41 more)
 
 ### Community 306 - "marketplaceCampaignTemplates.test.js"
-Cohesion: 0.03
-Nodes (48): ZaloTemplateRepository, resetStorageBackendForTest(), setStorageBackendForTest(), setStorageBackendInstance(), TEST_ROOT, TEST_TEMP_DIR, TEST_UPLOADS_DIR, FAKE_PDF_AS_PNG (+40 more)
+Cohesion: 0.10
+Nodes (15): ZaloTemplateRepository, createActor(), createPlan(), createUser(), insertEmailTemplate(), insertZaloTemplate(), listAndBuy(), loginAs() (+7 more)
 
 ### Community 309 - "telegramMtProtoStorage.js"
-Cohesion: 0.14
-Nodes (11): extractSerializedState(), InMemoryTelegramStorage, PostgresBackedDriver, PostgresBackedTelegramStorage, restoreBuffers(), serialiseValue(), serializeAuthKeys(), serializeMap() (+3 more)
+Cohesion: 0.15
+Nodes (10): extractSerializedState(), InMemoryTelegramStorage, PostgresBackedDriver, PostgresBackedTelegramStorage, restoreBuffers(), serialiseValue(), serializeAuthKeys(), serializeMap() (+2 more)
 
 ### Community 310 - "puppeteerScraper.util.js"
 Cohesion: 0.09
-Nodes (22): checkPuppeteerHealth(), createHostVerdictCache(), createSlotQueue(), decideScrapeRequest(), getBrowser(), handleInterceptedRequest(), HEAVY_RESOURCE_TYPES, isMainFrameRequest() (+14 more)
+Nodes (25): checkPuppeteerHealth(), createHostVerdictCache(), createSlotQueue(), decideScrapeRequest(), getBrowser(), handleInterceptedRequest(), HEAVY_RESOURCE_TYPES, isMainFrameRequest() (+17 more)
 
 ### Community 311 - "Các bước thực hiện"
 Cohesion: 0.09
@@ -2060,27 +2094,27 @@ Nodes (13): findOwnersMissingProductChunks(), findOwnersWithStaleProductChunks()
 
 ### Community 321 - "campaignRun.service.js"
 Cohesion: 0.02
-Nodes (119): RecipientLedgerRepository, CampaignQuickSendService, CAMPAIGN_EMAIL_SKIP_LABELS, CampaignRunService, ZALO_API_DELAY_MAX_MS, ZALO_API_DELAY_MIN_MS, ZALO_DEFER_CLEAR_KEYS, ZALO_GROUP_TEMPLATE_DELAY_MAX_MS (+111 more)
+Nodes (123): NOT_LOGGED_OUT, RecipientLedgerRepository, loadDefaultDeps(), CAMPAIGN_EMAIL_SKIP_LABELS, CampaignRunService, ZALO_API_DELAY_MAX_MS, ZALO_API_DELAY_MIN_MS, ZALO_DEFER_CLEAR_KEYS (+115 more)
 
 ### Community 323 - "landingPagePublic.service.js"
-Cohesion: 0.08
-Nodes (28): clearDomainResolverCache(), escapeHtml(), getDomainResolverCacheStats(), hostMappingCache, htmlEnhancer(), injectHtmlWrapper(), isDomainResolverCacheEnabled(), payloadCache (+20 more)
+Cohesion: 0.13
+Nodes (19): LandingPageEventRepository, landingSubdomainBase(), readRedirectTargetParam(), landing, mockFindPublishedBySlug, mockGetPublishedSlugForHost, mockInsertEvent, mockResourceIsLocked (+11 more)
 
 ### Community 324 - "e2e/package.json"
 Cohesion: 0.10
 Nodes (21): description, devDependencies, bcryptjs@^2.4.3, dotenv@^16.4.5, pg@^8.23.1, @playwright/test@^1.64.1, bcryptjs, dotenv (+13 more)
 
-### Community 325 - "campaignChannelAccess.service.js"
-Cohesion: 0.17
-Nodes (19): assertRunChannelAccountsAssigned(), CHANNEL_ACCESS_RECHECK_MS, CHANNEL_LABELS, collectCampaignChannelAccountRefs(), createChannelNotAssignedError(), createRunChannelAccessGuard(), emptyChannelScope(), findUnassignedChannelPairs() (+11 more)
+### Community 325 - "aiCampaignDraft.service.js"
+Cohesion: 0.13
+Nodes (11): AiCampaignDraftService, draftError(), NODE_REFERENCE_KEYS, applyLandingAudienceResolution(), resolveLandingAudienceToForms(), getFormIdsForLandingSlug, resolveActorZaloAccessibleIds(), MAX_CAMPAIGN_FORM_IDS (+3 more)
 
 ### Community 326 - "usePublicAgentMessages.js"
 Cohesion: 0.18
 Nodes (11): getPublicAgentMessages, usePublicAgentMessages(), tick(), AGENT_LABEL, AGENT_POLL_BACKOFF_MS, AGENT_POLL_INTERVAL_MS, AGENT_POLL_MORE_MS, generateChatSessionId() (+3 more)
 
-### Community 327 - "zaloLogoutAnHoiThoai.test.js"
-Cohesion: 0.16
-Nodes (13): addMembership(), assign(), createZalo(), listConversations(), loginAs(), logout(), own(), Q (+5 more)
+### Community 327 - "PLAN — Wave 2: Atomic Send Quota & Reservation Ledger"
+Cohesion: 0.07
+Nodes (28): 0. Hướng dẫn bắt buộc cho người implement, 11. Test matrix hoàn chỉnh, 12. Observability và runbook, 13. Rollback, 14. Definition of Done Wave 2, 15. Kết quả ứng dụng nhận được, 1. Vấn đề cần giải quyết, 2. Phạm vi và ngoài phạm vi (+20 more)
 
 ### Community 328 - "dashboardInsightStorage.util.js"
 Cohesion: 0.23
@@ -2090,9 +2124,9 @@ Nodes (17): defaultCharts(), extractJsonObject(), hasNonEmptyInsightText(), hasS
 Cohesion: 0.10
 Nodes (20): PGTZ, POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, TZ, interval, retries, test (+12 more)
 
-### Community 330 - "marketplacePurchase.service.js"
+### Community 330 - "campaignScheduleOverlap.service.js"
 Cohesion: 0.14
-Nodes (14): ALLOWED_LISTING_VISIBILITIES, AUTO_CATEGORY_MAP, mockClient, mockMaterialize, mockQuery, mockClient, mockQuery, isPlainObject() (+6 more)
+Nodes (19): buildScheduleOverlapMessage(), checkScheduleOverlap(), formatVn(), loadDefaultDeps(), runCheck(), SCHEDULE_OVERLAP_CODE, SCHEDULE_OVERLAP_SUGGESTIONS, UNVERIFIED_WARNING_CODES (+11 more)
 
 ### Community 331 - "tiktokRateLimit.service.js"
 Cohesion: 0.11
@@ -2110,21 +2144,21 @@ Nodes (13): applyGroup(), assertBackupPreconditions(), countNotificationExtraCol
 Cohesion: 0.06
 Nodes (57): api(), API_URL, apply, args, main(), api(), API_URL, apply (+49 more)
 
-### Community 335 - "affiliateMonthClosing.service.js"
-Cohesion: 0.29
-Nodes (10): main(), AFFILIATE_MONTH_CLOSING_CATCHUP_MONTHS, closeAffiliateMonth(), closeAffiliateMonthsCatchup(), getAffiliateBalance(), isAffiliateClosingEnabled(), resolvePreviousMonthKey(), subtractMonthsFromKey() (+2 more)
+### Community 335 - "GettingStartedCard.jsx"
+Cohesion: 0.13
+Nodes (15): GettingStartedCard(), isValidStatus(), STEPS, mockUser, buildDashboardQueryParams(), buildDefaultDateRange(), EMPTY_ANALYTICS, EMPTY_ORDERS_DATA (+7 more)
 
 ### Community 336 - "chatbot.controller.webchat.spec.js"
 Cohesion: 0.10
 Nodes (18): addWebChatMessage, assertAvailable, broadcast, chat, chatbot, checkBeforeAi, checkPublicVisitor, consume (+10 more)
 
 ### Community 337 - "notificationTemplate.service.js"
-Cohesion: 0.16
-Nodes (19): create(), findDueRecurring(), findDueScheduled(), getById(), getByTypeAndSlug(), listAll(), listByType(), markDispatched() (+11 more)
+Cohesion: 0.17
+Nodes (18): create(), findDueRecurring(), findDueScheduled(), getById(), getByTypeAndSlug(), listAll(), listByType(), markDispatched() (+10 more)
 
 ### Community 339 - "planUtils.jsx"
-Cohesion: 0.15
-Nodes (26): AssignModal(), CustomPricingPanel(), PaymentResultModal(), CustomPlanCard(), PlanCard(), EmailAutocomplete(), fmtEmp(), fmtLimit() (+18 more)
+Cohesion: 0.23
+Nodes (14): CustomPlanCard(), PlanCard(), fmtEmp(), fmtLimit(), fmtPeriodMessages(), fmtVnd(), MODAL_OVERLAY, MODAL_PANEL (+6 more)
 
 ### Community 340 - "normalizeIdList"
 Cohesion: 0.24
@@ -2135,12 +2169,12 @@ Cohesion: 0.10
 Nodes (19): mockActivateUserPlan, mockBestEffortCancelPayosLinks, mockCancelRecentPendingPlanOrders, mockClient, mockCreateOrder, mockCreatePaymentLink, mockCreatePlan, mockDb (+11 more)
 
 ### Community 342 - "DashboardOrdersChart.jsx"
-Cohesion: 0.20
-Nodes (15): COMPARE_LINES(), DashboardOrdersChart(), formatTooltipDate(), OrdersTooltip(), SUMMARY_LINES(), VIEW_TABS(), DashboardRechartsLegend(), CHANNEL_SERIES (+7 more)
+Cohesion: 0.19
+Nodes (15): recharts@^2.10.3, COMPARE_LINES(), DashboardOrdersChart(), formatTooltipDate(), OrdersTooltip(), SUMMARY_LINES(), VIEW_TABS(), DashboardRechartsLegend() (+7 more)
 
 ### Community 343 - "sse.service.js"
-Cohesion: 0.17
-Nodes (4): clientMayReceive(), isZaloPersonalSseEvent(), mayReceiveChannelEvent(), SSEService
+Cohesion: 0.09
+Nodes (11): clientMayReceive(), isZaloPersonalSseEvent(), mayReceiveChannelEvent(), SSEService, addMembership(), assign(), createTelegram(), loginAs() (+3 more)
 
 ### Community 344 - "quickSendAdapterW7a.test.js"
 Cohesion: 0.10
@@ -2174,9 +2208,9 @@ Nodes (3): buildWhere(), escapeLike(), SupportTicketRepository
 Cohesion: 0.18
 Nodes (6): DiagnosticController, normalizeMode(), readMaxRecipients(), readProductionMaxRecipients(), buildZaloRateLimiterFromEnv(), parsePositiveInt()
 
-### Community 354 - "contactSubmissionAdmin.service.js"
-Cohesion: 0.24
-Nodes (14): countContactSubmissionsByStatus(), countRecentSubmissionsByEmail(), createContactSubmission(), listContactSubmissions(), updateContactSubmission(), sendContactNotification(), submitContactForm(), CONTACT_NOTES_MAX (+6 more)
+### Community 354 - "chatbotContactAlert.repository.js"
+Cohesion: 0.08
+Nodes (6): OWNER_CHANNELS, chatbotContactAlertRepository, EMP, OWNER, ZALO_NULL, OWNER_CHANNELS
 
 ### Community 355 - "aiCampaignRecipientPii.spec.js"
 Cohesion: 0.11
@@ -2198,13 +2232,17 @@ Nodes (14): EmployeeMyContributionCard(), TeamActivityCard(), TeamActivityRow(),
 Cohesion: 0.11
 Nodes (18): computeEmployeeLimitInfo, countActiveChatbotsByUser, countAdapterSentInCycleWithLedger, countCombinedSentInCycleWithLedger, countEmailSentInCycleWithLedger, countEmailSentTodayWithLedger, countZaloSentInCycleWithLedger, countZaloSentTodayWithLedger (+10 more)
 
-### Community 360 - "HtmlFullPageEditor.contract.spec.jsx"
+### Community 360 - "alertEvaluator.service.js"
 Cohesion: 0.12
-Nodes (12): renderEditor(), renderEditor(), invoke(), pickTab(), useLandingOverrides(), useLandingOverridesByPage(), cachedOverrides, invalidateOverridesCache() (+4 more)
+Nodes (15): cooldownOk(), evaluateAllAlerts(), evaluateRule(), evaluateRuleForTests(), hanoiHour(), isQuietHours(), notifyAdmins(), numberOr() (+7 more)
 
 ### Community 361 - "tailwindClassesExist.spec.js"
+Cohesion: 0.13
+Nodes (12): tailwindcss@^3.3.6, __dirname, listSourceFiles(), scan(), SHADOW_SIZES_OK, SPACING_DECIMALS_OK, SPACING_PREFIXES, SPACING_RE (+4 more)
+
+### Community 362 - "planAdvisor.service.js"
 Cohesion: 0.18
-Nodes (9): __dirname, listSourceFiles(), scan(), SHADOW_SIZES_OK, SPACING_DECIMALS_OK, SPACING_PREFIXES, SPACING_RE, SRC (+1 more)
+Nodes (22): answerPlanAdvice(), buildSystemPrompt(), buildTrustedPlanContext(), clipText(), ensurePricingLink(), fixedEmptyPlansReply(), fixedModelFailureReply(), formatLimit() (+14 more)
 
 ### Community 363 - "env"
 Cohesion: 0.13
@@ -2215,8 +2253,8 @@ Cohesion: 0.18
 Nodes (19): steps, schema-sync-check, steps, steps, name, runs-on, steps, timeout-minutes (+11 more)
 
 ### Community 365 - "supportTicket.routes.spec.js"
-Cohesion: 0.08
-Nodes (20): supportTicketWriteLimiter, uploadLimiter, receiveSupportAttachment(), upload, router, router, CLIENT, mockActivate (+12 more)
+Cohesion: 0.11
+Nodes (14): CLIENT, mockActivate, mockCountContacts, mockFindObject, mockListContacts, mockNotifyAdmins, mockNotifyUsers, mockPut (+6 more)
 
 ### Community 366 - "adminMembers.repository.js"
 Cohesion: 0.41
@@ -2235,8 +2273,8 @@ Cohesion: 0.11
 Nodes (14): mockCheckSendQuota, mockCountFailedByRecipientAndError, mockFailRun, mockFinalizeRun, mockGetCustomersFromDataNode, mockGetRecipientProgress, mockLogExecutionNode, mockMergeRunMetadata (+6 more)
 
 ### Community 370 - "serverError"
-Cohesion: 0.17
-Nodes (4): CampaignRunController, CoursesController, ProductsController, serverError()
+Cohesion: 0.07
+Nodes (16): apply, run(), CampaignRunController, CoursesController, ProductsController, mockFindRuns, mockGetRunTotals, mockServerError (+8 more)
 
 ### Community 372 - "Chương trình hoa hồng giới thiệu — quyết định kiến trúc"
 Cohesion: 0.11
@@ -2275,20 +2313,32 @@ Cohesion: 0.12
 Nodes (14): call(), employeeUser, makeRes(), res, mockFindAccounts, mockFindForSync, mockFindSummaryForSync, mockGetAccessible (+6 more)
 
 ### Community 381 - "ref_axios"
-Cohesion: 0.03
-Nodes (14): ChannelConnectionsRepository, ChatbotZaloOaRepository, FounderaiSchemaRepository, FounderaiSyncRepository, cascadeTokenToChatbotChannels(), exchangeForLongLivedToken(), refreshExpiringTokens(), mockFindExpiring (+6 more)
+Cohesion: 0.04
+Nodes (9): FounderaiSchemaRepository, FounderaiSyncRepository, mockFindExpiring, mockPost, mockUpdateCredentials, ZaloOaTokenRefreshService, FounderaiDataService, UknowReadService (+1 more)
 
 ### Community 382 - "CustomChatDocumentRepository"
 Cohesion: 0.13
 Nodes (3): cosineSimilarity(), CustomChatDocumentRepository, parseEmbedding()
 
+### Community 384 - "Dashboard.jsx"
+Cohesion: 0.21
+Nodes (17): DashboardCampaignsTable(), ChannelChips(), DashboardKpiCards(), formatNumber(), formatPercent(), ICONS, KpiCard(), DashboardPrintLayout() (+9 more)
+
+### Community 385 - "MarketplaceListingRepository"
+Cohesion: 0.07
+Nodes (3): MarketplaceFavoriteRepository, MarketplaceListingRepository, MarketplaceFavoriteService
+
 ### Community 387 - "totp.util.js"
-Cohesion: 0.19
-Nodes (17): beginSetup(), RFC-6238, VECTORS, base32Decode(), base32Encode(), buildOtpauthUrl(), counterBuffer(), generateSecret() (+9 more)
+Cohesion: 0.11
+Nodes (20): mockClient, mockInsertRefreshToken, repoFns, beginSetup(), RFC-6238, VECTORS, base32Decode(), base32Encode() (+12 more)
 
 ### Community 388 - "aiCampaignRecipientPrompt.spec.js"
 Cohesion: 0.12
 Nodes (12): axiosGet, axiosPost, brainGenerateGeminiContent, extractGeminiUsage, extractTextFromBuffer, geminiRequests(), generateGeminiContent, lastRequest() (+4 more)
+
+### Community 389 - "FormSubmissionsPage.jsx"
+Cohesion: 0.20
+Nodes (17): CANCELLABLE_STATUSES, formatReportedPaidAt(), FormSubmissionsPage(), getDisplayStatus(), cancelSubmission(), confirmPayment(), exportFormSubmissionsCsv(), fetchFormById() (+9 more)
 
 ### Community 390 - "campaignRunDanglingNodeReference.spec.js"
 Cohesion: 0.12
@@ -2298,9 +2348,9 @@ Nodes (14): mockCompleteRunWithError, mockFailRun, mockFinalizeRun, mockFindCamp
 Cohesion: 0.12
 Nodes (12): mockCheckSendQuota, mockCountFailedByRecipientAndError, mockFailRun, mockFinalizeRun, mockGetCustomersFromDataNode, mockGetRecipientProgress, mockLogExecutionNode, mockMarkPhoneUnreachableFromError (+4 more)
 
-### Community 392 - "describeNodeSettings.spec.js"
-Cohesion: 0.12
-Nodes (11): generateGeminiContent, GOOD, SNAPSHOT, DESCRIBED_NODE_SUBTYPES, GROUPS_NODE, lookups, SELECT_ZALO, SHEET (+3 more)
+### Community 392 - "dashboardInsights.budget.spec.js"
+Cohesion: 0.40
+Nodes (3): generateGeminiContent, GOOD, SNAPSHOT
 
 ### Community 393 - "marketplacePurchase.service.spec.js"
 Cohesion: 0.12
@@ -2310,9 +2360,9 @@ Nodes (16): mockAiDeductCredits, mockAssertChatbotSlotAvailable, mockCheckCredit
 Cohesion: 0.12
 Nodes (16): mockActivateUserPlan, mockBuildPaymentSuccessEmail, mockFindNewerSuccessfulPlanCheckout, mockFindNewerSuccessfulPlanEntitlement, mockFindPlanById, mockFindUserById, mockFindUserIdByEmail, mockFulfillTopupOrder (+8 more)
 
-### Community 395 - "storageReconcile.service.spec.js"
-Cohesion: 0.12
-Nodes (15): acquireStorageQuotaLock, activateStorageObject, buildStorageReferenceIndex, client, findStorageObjectById, GcsStorageBackend, getIndexedStorageReferences, isStorageKeyReferencedByMessage (+7 more)
+### Community 395 - "telegramAuth.lifecycle.spec.js"
+Cohesion: 0.10
+Nodes (6): TelegramAuth, authPath, clientPath, __dirname, fakeRepo, __filename
 
 ### Community 396 - "inboxAccountAssignment.test.js"
 Cohesion: 0.17
@@ -2330,10 +2380,6 @@ Nodes (8): addMembership(), assign(), createTelegram(), createWhatsApp(), EMPLOY
 Cohesion: 0.12
 Nodes (16): 1. Kết nối số WhatsApp, 1. Đăng ký Meta App + Business, 2. Cấu hình Webhook, 2. Gán AI reply cho từng chatbot, 3. Cấu hình biến môi trường, 3. Kiểm tra nhanh, 4. Giới hạn Baileys, 4. Kết nối tài khoản WhatsApp (UI) (+8 more)
 
-### Community 400 - "employee.repository.js"
-Cohesion: 0.14
-Nodes (14): acceptMembership(), countActiveEmployees(), declineMembership(), findCampaignApprovalThreshold(), findOwnerPlanLimit(), removeEmployee(), updateCampaignApprovalThreshold(), deleteAssignmentsForEmployee() (+6 more)
-
 ### Community 401 - "campaignSchedule.duplicateAudit.spec.js"
 Cohesion: 0.15
 Nodes (6): employee, logWorkspace, mockRepository, mockValidateCampaignPreflight, owner, serverError
@@ -2342,13 +2388,13 @@ Nodes (6): employee, logWorkspace, mockRepository, mockValidateCampaignPreflight
 Cohesion: 0.25
 Nodes (9): concurrency, cancel-in-progress, group, concurrency, name, needs, runs-on, timeout-minutes (+1 more)
 
-### Community 403 - "inviteEmployeeByEmail"
-Cohesion: 0.23
-Nodes (14): createEmployeeWithLink(), findOwnerInfo(), findUserByEmail(), findUserByUsername(), linkExistingUserAsEmployee(), assertCanAddEmployee(), createEmployee(), emailAlreadyRegisteredError() (+6 more)
+### Community 403 - "auth.controller.js"
+Cohesion: 0.09
+Nodes (30): computeDocumentHash(), getLegalDocument(), LEGAL_DOCUMENTS, REQUIRED_REGISTRATION_PURPOSES, validateRegistrationConsents(), __dirname, __filename, FRONTEND_DIR (+22 more)
 
 ### Community 404 - "notificationEmailLog.repository.js"
-Cohesion: 0.13
-Nodes (12): buildUpdateParams(), createBatch(), findByNotificationId(), getStatsByNotificationId(), markAsBounced(), markAsDelivered(), markAsFailed(), markAsOpened() (+4 more)
+Cohesion: 0.14
+Nodes (10): buildUpdateParams(), createBatch(), findByNotificationId(), markAsBounced(), markAsDelivered(), markAsFailed(), markAsOpened(), updateStatus() (+2 more)
 
 ### Community 406 - "ChatbotWhatsAppBaileysRepository"
 Cohesion: 0.17
@@ -2426,17 +2472,17 @@ Nodes (5): main(), parse_rect(), load_font(), main(), parse_box()
 Cohesion: 0.13
 Nodes (14): API Reference, Auto-Save Landing Leads to Google Sheets, Bước 1: Tạo Google Sheet, Bước 2: Tạo Google Apps Script, Bước 3: Deploy Web App, Bước 4: Cấu hình trong UKNOW, Bước 5: Test, Cấu trúc dữ liệu trong Sheet (+6 more)
 
-### Community 427 - "auth.twoFactor.spec.js"
-Cohesion: 0.13
-Nodes (5): mockClient, mockInsertRefreshToken, repoFns, req(), DomainVerificationRepository
+### Community 427 - "sendQuotaReservationReconcile.service.js"
+Cohesion: 0.18
+Nodes (18): handleError(), logs(), overview(), readPersistedShadow(), sendQuotaShadow(), uncertainSendQuotaReservations(), countUncertainReservations(), listUncertainReservationsForAdmin() (+10 more)
 
-### Community 428 - "landingFormDrafts.js"
-Cohesion: 0.36
-Nodes (10): alignFormSlotKinds(), applyAiFormDrafts(), buildFormDraftsPayload(), findDraftForSlot(), listFormSlotKinds(), mergeFormDrafts(), realignDraftsOnFormChange(), realignFormDrafts() (+2 more)
+### Community 428 - "campaignSimple.adapterChannels.spec.js"
+Cohesion: 0.10
+Nodes (13): mockApplyLandingAudienceResolution, mockAutoCreateEmailTemplates, mockAutoCreateZaloTemplates, mockBuildConfirmationView, mockCheckUserResourceLimit, mockCleanupAutoCreatedTemplates, mockCountWorkspaceCustomers, mockFillReadSheetFirstTabNames (+5 more)
 
-### Community 429 - "campaignCrud.cannotEmptyActive.spec.js"
-Cohesion: 0.13
-Nodes (14): mockClientQuery, mockClientRelease, mockCountNodesByCampaignTx, mockDeleteConnectionsByCampaignTx, mockDeleteNodesByCampaignTx, mockFindCampaignById, mockFindCampaignByIdTx, mockFindNodesByCampaignId (+6 more)
+### Community 429 - "topupLock.service.spec.js"
+Cohesion: 0.10
+Nodes (19): mockCountInUse, mockCountValid, mockDeleteLock, mockDeleteOrphan, mockFindExpiredUsers, mockFindExpiringStructuralGrants, mockFindExpiringUnrenewedGrants, mockFindUsersEligibleForOverageGrace (+11 more)
 
 ### Community 430 - "campaignRunEmailSmtpBurstThresholdPr6b.spec.js"
 Cohesion: 0.13
@@ -2446,29 +2492,29 @@ Nodes (11): mockCheckSendQuota, mockCountPendingDue, mockFinalizeRun, mockFindNo
 Cohesion: 0.08
 Nodes (16): knowledgeBaseService, mockFormattedProfile, scrapeUrlWithJs, mockEmailSettingsRepository, mockMarkSendQuotaUncertain, mockReleaseSendQuota, mockReserveSendQuota, ORIGINAL_ENV (+8 more)
 
-### Community 432 - "themeStore.js"
-Cohesion: 0.25
-Nodes (11): zustand@^4.4.7, ThemeScopeHandler(), applyThemeToDocument(), DARK_SCOPE_PATTERN_SOURCE, DARK_SCOPE_RE, getInitialTheme(), isDarkScopeHost(), isDarkScopePath() (+3 more)
+### Community 432 - "EmbedLeadFormPage.jsx"
+Cohesion: 0.20
+Nodes (12): FounderLeadFormCard(), LANDING_COPY, useEmbedLeadFormResize(), initialForm(), useFounderLandingForm(), useLandingLocale(), getOrCreateLandingVisitorId(), fetchPublicLeadFormConfig() (+4 more)
 
 ### Community 433 - "dashboardReport.test.js"
 Cohesion: 0.21
 Nodes (11): createContext(), createOwner(), get(), insertAdapter(), insertEmail(), insertJourney(), insertPurchase(), insertZalo() (+3 more)
 
-### Community 434 - "README.md"
-Cohesion: 0.08
-Nodes (20): Backend Integration Tests, Chạy local, Cách 1: Docker (khuyến nghị), Cách 2: Postgres local có sẵn, Cấu trúc, Mở rộng schema & Quy trình đồng bộ 2 chiều (PR-3), Viết test mới, 1. Triết lý Thiết kế (Design Principles) (+12 more)
+### Community 434 - "Backend Integration Tests"
+Cohesion: 0.25
+Nodes (7): Backend Integration Tests, Chạy local, Cách 1: Docker (khuyến nghị), Cách 2: Postgres local có sẵn, Cấu trúc, Mở rộng schema & Quy trình đồng bộ 2 chiều (PR-3), Viết test mới
 
 ### Community 435 - "telegramWhatsappAssignmentH1.test.js"
 Cohesion: 0.21
 Nodes (11): addMembership(), asOwner(), createTelegram(), createWhatsApp(), __dirname, gatewayMock, loginAs(), MIGRATION_SQL (+3 more)
 
-### Community 436 - "EmbedLeadFormPage.jsx"
-Cohesion: 0.15
-Nodes (20): initialForm(), useFounderLandingForm(), useRecordLandingView(), fetchPublishedLandingByHost(), fetchPublishedLandingHtml(), postLandingView(), publicClient, getOrCreateLandingVisitorId() (+12 more)
+### Community 436 - "LpRendererPage.jsx"
+Cohesion: 0.37
+Nodes (8): useRecordLandingView(), fetchPublishedLandingByHost(), fetchPublishedLandingHtml(), postLandingView(), publicClient, LpRendererByHost(), ensureTailwindCdnAndViewport(), LpRendererPage()
 
 ### Community 437 - "HeroDashboardMock.jsx"
-Cohesion: 0.18
-Nodes (14): CAMPAIGNS, EMAIL_DATA, HeroDashboardMock(), MiniBarChart(), MockSidebar(), NAV, SPARK_CAMPAIGNS, SPARK_OPEN (+6 more)
+Cohesion: 0.09
+Nodes (25): CAMPAIGNS, EMAIL_DATA, HeroDashboardMock(), MiniBarChart(), MockSidebar(), NAV, SPARK_CAMPAIGNS, SPARK_OPEN (+17 more)
 
 ### Community 438 - "MockChatbot.jsx"
 Cohesion: 0.26
@@ -2478,17 +2524,17 @@ Nodes (14): ActionButtonsCard(), CampaignResultCard(), ChannelIcon(), ChannelPic
 Cohesion: 0.14
 Nodes (15): skip_integration, on, pull_request, push, workflow_call, workflow_dispatch, branches, branches (+7 more)
 
-### Community 440 - "forms/utils/formFileKinds.util.js"
-Cohesion: 0.30
-Nodes (12): FormFileField(), buildAcceptAttribute(), DEFAULT_FORM_FILE_CONFIG, describeAllowedExtensions(), FORBIDDEN_FILE_EXTENSIONS, FORM_FILE_KIND_EXTS, FORM_FILE_KIND_IDS, formatFileSize() (+4 more)
+### Community 440 - "controllers/notification.controller.js"
+Cohesion: 0.25
+Nodes (17): getPreferences(), isTruthyFlag(), list(), markAllRead(), markRead(), respondKnownError(), unreadCount(), updatePreference() (+9 more)
 
-### Community 441 - "components/index.js"
-Cohesion: 0.17
-Nodes (10): NotificationEditor(), STATUS_CONFIG, NotificationStatsBar(), PRIORITY_CONFIG, TYPE_CONFIG, TYPE_TEMPLATES, RECURRENCE_PATTERNS, SCHEDULE_TYPES (+2 more)
+### Community 441 - "campaignSimple.service.spec.js"
+Cohesion: 0.11
+Nodes (12): mockApplyLandingAudienceResolution, mockAutoCreateEmailTemplates, mockAutoCreateZaloTemplates, mockBuildConfirmationView, mockCheckUserResourceLimit, mockCleanupAutoCreatedTemplates, mockCountWorkspaceCustomers, mockFillReadSheetFirstTabNames (+4 more)
 
 ### Community 443 - "buildLeadWhere"
-Cohesion: 0.12
-Nodes (6): buildLeadWhere(), LeadRepository, listLeadIdsForExport(), mockQuery, canonicalLandingPageSlug(), expandLandingSlugsForSqlFilter()
+Cohesion: 0.11
+Nodes (7): buildLeadWhere(), LeadRepository, listLeadIdsForExport(), mockQuery, MAX_LANDING_LEADS_LIMIT, canonicalLandingPageSlug(), expandLandingSlugsForSqlFilter()
 
 ### Community 444 - "aiCampaign.compilerDecision.spec.js"
 Cohesion: 0.12
@@ -2526,9 +2572,9 @@ Nodes (4): checkNumberExistsMock, persistedKeysFake, sendMessageMock, sessionsFa
 Cohesion: 0.07
 Nodes (9): AiCampaignDraftRepository, query, mockFindAssigned, addMembership(), assign(), createZalo(), EMPLOYEE_PERMISSIONS, loginAs() (+1 more)
 
-### Community 453 - "zaloSettings.accountAssignment.spec.js"
-Cohesion: 0.14
-Nodes (8): body(), mockSaveProfile, employee, mockCountAssigned, mockFindAssigned, mockInsertSelfLogin, owner, superAdmin
+### Community 453 - "vi"
+Cohesion: 0.11
+Nodes (9): vi(), t(), NOW, FORBIDDEN, LOCALES, collectStrings(), KEYS, THA_TEAM (+1 more)
 
 ### Community 454 - "aiCampaignLandingAudience.spec.js"
 Cohesion: 0.12
@@ -2542,13 +2588,13 @@ Nodes (15): attachGoogleUrlParts, axiosPost, brainGenerateGeminiContent, extract
 Cohesion: 0.15
 Nodes (5): estimateForCampaign, logWorkspace, mockRepository, owner, serverError
 
-### Community 457 - "aiLandingTurn.durableEvents.spec.js"
-Cohesion: 0.12
-Nodes (5): recordAiCallEvent, NDJSON, openNdjsonClient(), c, until()
+### Community 457 - "zaloSettings.previewAssignment.spec.js"
+Cohesion: 0.10
+Nodes (13): mockClearAccountApi, mockDeleteAccount, mockForgetAccount, mockPromoteNextDefaultAccount, mockRemoveMessageHandler, mockUnmarkAccountRegistered, employee, mockCheckSendQuota (+5 more)
 
 ### Community 458 - "PrivacyPolicy.jsx"
-Cohesion: 0.11
-Nodes (9): Block(), PART_I_SECTIONS, PartHeading(), PARTS, PrivacyPolicy(), Block(), PrivacyPolicyProcessorPanel(), SECTIONS (+1 more)
+Cohesion: 0.08
+Nodes (12): Block(), PART_I_SECTIONS, PartHeading(), PARTS, PrivacyPolicy(), Block(), PrivacyPolicyControllerPanel(), SECTIONS (+4 more)
 
 ### Community 459 - "lint"
 Cohesion: 0.14
@@ -2558,17 +2604,17 @@ Nodes (14): run, defaults, lint, unit, defaults, name, runs-on, timeout-minutes 
 Cohesion: 0.15
 Nodes (9): TRANSIENT_RETRY_CATEGORY, addNode(), addRun(), AT, CHANNELS, createContext(), createOwner(), DAYS_7 (+1 more)
 
-### Community 461 - "whatsapp.adapter.js"
-Cohesion: 0.15
-Nodes (9): mockPrepare, mockSendImage, mockSendMedia, mockSendMessage, sendWhatsAppBaileysMessageWithMedia(), WhatsAppAdapter, sendMessage(), WHATSAPP_IMAGE_EXTENSIONS (+1 more)
+### Community 461 - "whatsapp.adapter.media.spec.js"
+Cohesion: 0.33
+Nodes (4): mockPrepare, mockSendImage, mockSendMedia, mockSendMessage
 
-### Community 462 - "NotificationEventSettingsPanel.jsx"
-Cohesion: 0.21
-Nodes (11): EmailPreviewModal(), inferSubjectFromHtml(), stripHtmlToText(), draftOf(), isDirty(), NotificationEventSettingsPanel(), Switch(), ENTRIES (+3 more)
+### Community 462 - "channelAccountSendSettings.service.js"
+Cohesion: 0.27
+Nodes (15): countChannelSentTodayByAccount(), buildView(), getChannelAccountSendSettings(), httpError(), resolveOwnedAccount(), updateChannelAccountSendSettings(), applyAccountDelayOverride(), CHANNEL_DAILY_LIMIT_MAX (+7 more)
 
-### Community 463 - "TargetingPanel.jsx"
-Cohesion: 0.17
-Nodes (11): PLANS, STATUSES, TargetingPanel(), userName(), userPlanCode(), userPlanName(), { mockGetAllUsers, mockCountRecipients }, NAMES (+3 more)
+### Community 463 - "zaloInbox.debounce.spec.js"
+Cohesion: 0.11
+Nodes (16): mockBroadcast, mockCheckBeforeAi, mockFindChatbotById, mockFindConversation, mockGetAccountSettings, mockGetChatbotSettings, mockGetLatestMessageId, mockGetSessionByAccountId (+8 more)
 
 ### Community 464 - "storageObject.service.spec.js"
 Cohesion: 0.15
@@ -2582,25 +2628,21 @@ Nodes (9): create(), findById(), listByUser(), normalizeRow(), setActive(), setD
 Cohesion: 0.15
 Nodes (10): app, assertAvailable, BODY, consume, deniedPermissions, DRAFT, draftForm, EMPLOYEE (+2 more)
 
-### Community 469 - "customChat.service.sharedFrame.spec.js"
-Cohesion: 0.19
-Nodes (11): buildAiPartsFromHistory, googleOk(), googleReply(), HISTORY, mockFormattedProfile, record, reserve, resolveAllowedModel (+3 more)
-
 ### Community 471 - "campaignRunChannelAuthPauseP2.spec.js"
 Cohesion: 0.15
 Nodes (10): mockCheckSendQuota, mockCompleteRunWithError, mockFailRun, mockFindCampaignById, mockFindNodesByCampaignId, mockGetCampaignZaloAccount, mockGetConnectedApiOrSyncStatus, mockLogExecutionNode (+2 more)
 
-### Community 472 - "audit.service.js"
-Cohesion: 0.04
-Nodes (42): CampaignSimpleController, FormSubmissionExportController, handleError(), LeadExportController, mockSubmitContactForm, mockTrackEmailOpen, mockDelete, mockDeleteFromS3 (+34 more)
+### Community 472 - "employee.channelAccounts.spec.js"
+Cohesion: 0.05
+Nodes (21): mockDelete, mockDeleteFromS3, mockFindForWrite, mockLog, mockUpdate, auditLog, createTemplate, enforceResourceLimitTx (+13 more)
 
 ### Community 473 - "campaignRunZaloFailureAudit.spec.js"
 Cohesion: 0.15
 Nodes (11): mockCheckSendQuota, mockCountFailedByRecipientAndError, mockFailRun, mockFinalizeRun, mockGetCustomersFromDataNode, mockGetRecipientProgress, mockMarkPhoneUnreachableFromError, mockMergeRunMetadata (+3 more)
 
-### Community 475 - "memberChannelAccess.service.spec.js"
-Cohesion: 0.17
-Nodes (11): employeeCtx, mockFindAssigned, mockFindTelegram, mockFindWhatsApp, mockListOwnerAccounts, mockListTelegram, mockListWhatsApp, mockReplace (+3 more)
+### Community 475 - "landingLeadCustomFilters.util.js"
+Cohesion: 0.15
+Nodes (16): ALL_OPERATORS, appendCustomFieldFilterSql(), CHOICE_FIELD_TYPES, CONTAINS_OPERATORS, CUSTOM_FILTER_CONTAINS_MAX, CUSTOM_FILTER_IN_MAX_VALUES, EQ_IN_OPERATORS, escapeIlike() (+8 more)
 
 ### Community 476 - "notificationDispatch.service.spec.js"
 Cohesion: 0.17
@@ -2614,13 +2656,13 @@ Nodes (12): client, mockCancelNote, mockClaim, mockFindActiveUserByEmail, mockFi
 Cohesion: 0.18
 Nodes (8): employee, mockFindAssigned, mockFindOtherEnabledChatbot, mockInvalidateAccountCache, mockListAccountsForUser, mockSetEnabled, owner, superAdmin
 
-### Community 479 - "knowledgeBase.service.js"
-Cohesion: 0.09
-Nodes (21): KB_EMBEDDING_FAILED_MESSAGE, client, embedTexts, LONG_TEXT, repository, withKbQuotaLock, client, countExtractedChars (+13 more)
-
-### Community 480 - "telegramWhatsappAssignmentH3.test.js"
+### Community 479 - "knowledgeBase.processDocument.spec.js"
 Cohesion: 0.22
-Nodes (7): addMembership(), assign(), createTelegram(), loginAs(), NOT_ASSIGNED, seedChannel(), setupWorkspace()
+Nodes (5): client, embedTexts, LONG_TEXT, repository, withKbQuotaLock
+
+### Community 480 - "seed-send-activity.js"
+Cohesion: 0.32
+Nodes (16): createCampaign(), createRun(), dailyCount(), daySql(), insertAiCredits(), insertDailyHistory(), insertEmailFailures(), insertEmails() (+8 more)
 
 ### Community 481 - "Giới hạn & bàn giao của chatbot AI — quyết định kiến trúc"
 Cohesion: 0.15
@@ -2654,10 +2696,6 @@ Nodes (8): dbQuery, enforceResourceLimitTx, logWorkspace, makeRes(), res, svc, t
 Cohesion: 0.18
 Nodes (9): call(), makeRes(), res, mockClearAccountApi, mockFindAccounts, mockGetAccountApi, mockRecordRestoreFailure, mockRestoreFromCookie (+1 more)
 
-### Community 491 - "PolicyHistory"
-Cohesion: 0.20
-Nodes (7): formatPolicyDate(), MONTHS, PolicyHistory(), mockVersions, renderHistory(), RightsAndDuties(), ServiceTerms()
-
 ### Community 493 - "userTwoFactor.repository.js"
 Cohesion: 0.32
 Nodes (11): bumpFailed(), consumeRecoveryCode(), deleteByUserId(), enable(), findByUserId(), findUserCredentials(), markStepUsed(), q() (+3 more)
@@ -2666,25 +2704,29 @@ Nodes (11): bumpFailed(), consumeRecoveryCode(), deleteByUserId(), enable(), fin
 Cohesion: 0.20
 Nodes (10): CYCLE_END, CYCLE_START, isP90TokenQuery(), isPlanQuery(), mockDb(), mockGetBillingCycle, mockGetUsageInRange, mockListCreditCustomers (+2 more)
 
-### Community 495 - "aiAssistantFileOwnership.spec.js"
-Cohesion: 0.19
-Nodes (11): employee, mockFindAssigned, mockLatestRun, mockOverview, owner, superAdmin, campaignLatestRun(), handleError() (+3 more)
+### Community 495 - "landingAsset.realFiles.spec.js"
+Cohesion: 0.13
+Nodes (12): DOC, FIXTURES, GIF_1x1, HEIC, mockDelete, mockPut, mockReadTempFileBuffer, mockRegisterWrittenStorageObject (+4 more)
 
-### Community 496 - "aiCreditMeter.service.spec.js"
-Cohesion: 0.17
-Nodes (10): mockAcquireWalletLock, mockDbQuery, mockGetClient, mockGetCreditUsageForCycle, mockGetSubscriptionStatus, mockGetUsageInRange, mockGetUserPlanLimits, mockGetWalletBalance (+2 more)
+### Community 496 - "backfillEmailDerivedTimestampsToVn.test.js"
+Cohesion: 0.20
+Nodes (10): createCampaign(), createCustomer(), insertCampaignCustomer(), insertEmailMessage(), insertJourneyEvent(), RFC-4180, parseBackupCsv(), parseCsvLine() (+2 more)
 
-### Community 498 - "landingAsset.service.spec.js"
+### Community 497 - "formsTheme.test.js"
+Cohesion: 0.15
+Nodes (8): FAKE_PDF_AS_PNG, FAKE_PNG, TEST_ROOT, TEST_TEMP_DIR, TEST_UPLOADS_DIR, uploadFormAsset(), uploadImageKey(), uploadTempFile()
+
+### Community 498 - "AdminVouchersPage.detailModal.spec.jsx"
 Cohesion: 0.18
-Nodes (10): mockActivateLandingAssetStorageObjects, mockDelete, mockExtractTextFromBuffer, mockGetPublicBaseUrlFromEnv, mockPut, mockReadFileBufferByKey, mockReadTempFileBuffer, mockRegisterWrittenStorageObject (+2 more)
+Nodes (8): @tanstack/react-query@^5.102.8, usePlansQuery(), { getVouchers, getPlans }, privateVoucher, publicVoucher, renderPage(), getPlans(), @tanstack/react-query
 
 ### Community 499 - "campaignRunZaloSlowSendNotify.spec.js"
 Cohesion: 0.20
 Nodes (10): defer(), deferPhoneLookupAt(), mockClearDeferMetadataKeys, mockFindCampaignById, mockGetRunMetadata, mockNotifyUsers, mockPatchRunMetadata, mockQuery (+2 more)
 
-### Community 500 - "markDeletedAfterUnlink"
-Cohesion: 0.07
-Nodes (25): detectContentType(), isSafeTempSegment(), UploadController, findStorageObjectByTempKey(), absoluteToStorageKey(), cleanupExpiredCatalogRows(), cleanupOrphanChatAttachments(), isEnoent() (+17 more)
+### Community 500 - "chatAttachmentCleanup.service.js"
+Cohesion: 0.16
+Nodes (17): absoluteToStorageKey(), cleanupExpiredCatalogRows(), cleanupOrphanChatAttachments(), isEnoent(), isKeyInCatalog(), isKeyReferenced(), isUndefinedTableError(), listOldChatFiles() (+9 more)
 
 ### Community 501 - "inboxForwarder.js"
 Cohesion: 0.16
@@ -2695,37 +2737,28 @@ Cohesion: 0.27
 Nodes (8): findLiveConnectionInOtherWorkspace, ZaloOneWorkspaceService, createZaloLiveElsewhereError(), isPostgresUniqueViolation(), mapUniqueViolationToZaloLiveElsewhere(), ZALO_LIVE_ELSEWHERE_CODE, ZALO_LIVE_ELSEWHERE_MESSAGE, ZALO_LIVE_UNIQUE_INDEX
 
 ### Community 504 - "marketplace.test.js"
-Cohesion: 0.13
-Nodes (16): assignPlanToUser(), buyLandingWithHtml(), createPlan(), createSeller(), createUser(), insertLandingListing(), insertListing(), insertUsageLog() (+8 more)
+Cohesion: 0.07
+Nodes (29): setStorageBackendForTest(), assignPlanToUser(), buyLandingWithHtml(), createPlan(), createSeller(), createUser(), insertLandingListing(), insertListing() (+21 more)
 
-### Community 506 - "userDeliveryMonitor.service.spec.js"
-Cohesion: 0.17
-Nodes (7): EMPTY_TOTALS, estimateForCampaign, ledgerRepository, NOW, safeQuery, sendStats, userRepository
+### Community 506 - "aiControllerNodeValidation.spec.js"
+Cohesion: 0.14
+Nodes (12): mockAssertResourceVersionsCurrent, mockAutoCreateEmailTemplates, mockAutoCreateZaloTemplates, mockAutoFillEmailChannels, mockAutoFillZaloAccounts, mockBuildConfirmationView, mockCleanupAutoCreatedTemplates, mockCreateCampaign (+4 more)
 
 ### Community 507 - "scheduledPlanChange.service.spec.js"
 Cohesion: 0.20
 Nodes (9): mockClient, mockCustomPlanRepo, mockDb, mockLockUserForPlanActivation, mockPaymentRepo, mockScheduledPlanChangeRepo, mockSystemEmail, mockTopupLockService (+1 more)
 
 ### Community 508 - "Telegram session storage"
+Cohesion: 0.13
+Nodes (14): Bước 1: Deploy code mới, Bước 2: Backfill session cũ (chạy thủ công), Bước 3: Restart container + verify, Encryption, Files liên quan, Kiến trúc, Migration từ SQLite sang Postgres, Multi-instance considerations (+6 more)
+
+### Community 509 - "AiChatbotWizardCards.jsx"
+Cohesion: 0.12
+Nodes (18): EmailSetupGuideCard(), getQrImage(), getSessionKey(), LandingLeadsPickerCard(), normalizeEmailSettings(), ZaloFriendPickerCard(), ZaloGroupPickerCard(), ZaloQrLoginCard() (+10 more)
+
+### Community 510 - "MarketplaceSellerService"
 Cohesion: 0.14
-Nodes (13): Bước 1: Deploy code mới, Bước 2: Backfill session cũ (chạy thủ công), Bước 3: Restart container + verify, Encryption, Files liên quan, Kiến trúc, Migration từ SQLite sang Postgres, Multi-instance considerations (+5 more)
-
-### Community 509 - "landingPaste.js"
-Cohesion: 0.31
-Nodes (7): ZaloGroupPickerCard(), foldDiacritics(), buildLandingPasteMarker(), looksLikeHtmlDocument(), slugifyLandingTitle(), splitHtmlPaste(), GroupsPanel()
-
-### Community 510 - "AdminWelcomeEmailPage.spec.jsx"
-Cohesion: 0.16
-Nodes (6): dayLabel(), {
-  mockGetTemplate,
-  mockPreviewTemplate,
-  mockResetTemplate,
-  mockUpdateTemplate,
-  mockToastSuccess,
-  mockToastError,
-  mockGetScheduleSettings,
-  mockUpdateScheduleSettings,
-}, openScheduleTab(), openSettings(), planExpiringTemplate, welcomeTemplate
+Nodes (5): MarketplaceSellerService, mockClient, mockDbQuery, mockGetClient, mockQuery
 
 ### Community 511 - "auth.googleLogin.spec.js"
 Cohesion: 0.20
@@ -2761,11 +2794,15 @@ Nodes (5): CHANNELS, NOW, queue, repository, sendStats
 
 ### Community 525 - "createUser"
 Cohesion: 0.02
-Nodes (66): _triggerCampaignScheduleForTests(), addCustomer(), addTag(), assign(), seed(), seed(), seedOwner(), createCampaign() (+58 more)
+Nodes (65): _triggerCampaignScheduleForTests(), addCustomer(), addTag(), assign(), seed(), addEmployee(), loginAs(), setup() (+57 more)
 
 ### Community 526 - "aiLandingPage.chotAnToan.spec.js"
 Cohesion: 0.18
 Nodes (6): generateWithBudget, getContextForLandingAi, LINE_BREAKS_RE, LS, NEL, PS
+
+### Community 527 - "profileUsageSnapshot.test.js"
+Cohesion: 0.23
+Nodes (11): customerOnPlan(), daysAgo(), EMAIL_STATUSES, insertAdapter(), insertDirectSend(), insertEmail(), insertZalo(), PLAN_CO_TRAN (+3 more)
 
 ### Community 528 - "campaignChannelRunnerP7.spec.js"
 Cohesion: 0.22
@@ -2779,9 +2816,9 @@ Nodes (10): mockClearAccountApi, mockDeleteAccount, mockFindAccountForRestore, m
 Cohesion: 0.22
 Nodes (5): choose(), FILE_FIELD, fileInput(), NAME_FIELD, renderForm()
 
-### Community 532 - "channelMessagesQuotaSeedP10.spec.js"
-Cohesion: 0.14
-Nodes (5): mockMetrics, backendDir, bootstrap, here, migration
+### Community 532 - "CustomPlanBuilder.jsx"
+Cohesion: 0.25
+Nodes (11): CustomPlanBuilder(), defaultQuantities(), fmtVnd(), formatQtyInput(), formatQtyWithUnit(), formatUnit(), ITEM_LABEL_KEYS, mergeInitialQuantities() (+3 more)
 
 ### Community 533 - "attachmentOwnerFilterCallSites.spec.js"
 Cohesion: 0.22
@@ -2803,9 +2840,9 @@ Nodes (5): constructor(), __dirname, __filename, makeStorageProviderStub(), repo
 Cohesion: 0.20
 Nodes (8): mockActivateDraftOrPausedCampaignTx, mockActivatePendingApprovalCampaignTx, mockFindCampaignForRunTx, mockGetClient, mockHasActiveRunForCampaignTx, mockInsertRunTx, mockUpdateRunName, mockValidateCampaignPreflight
 
-### Community 539 - "campaignQuotaMatrix.test.js"
-Cohesion: 0.20
-Nodes (6): mockCreateTransport, mockSendMail, mockVerify, savedInitialEnv, setupEmailCampaignFixture(), setupEmailCampaignWithNode()
+### Community 539 - "landingPagePublic.controller.js"
+Cohesion: 0.21
+Nodes (4): escapeHtml(), generateETag(), LandingPagePublicController, mockLandingPagePublicService
 
 ### Community 540 - "chatbotCoLapChuTenant.test.js"
 Cohesion: 0.27
@@ -2814,10 +2851,6 @@ Nodes (7): createTelegramAccount(), createTenant(), createWebchatConversationWit
 ### Community 541 - "campaignRunKnownUidSkipsLookup.spec.js"
 Cohesion: 0.20
 Nodes (8): mockCheckSendQuota, mockFailRun, mockFinalizeRun, mockFindKnownZaloUidByPhone, mockGetCustomersFromDataNode, mockPatchRunMetadata, mockResolveUidFromRecipient, mockSendPersonalMessageQueued
-
-### Community 542 - "Mua thêm hạn mức — quyết định kiến trúc"
-Cohesion: 0.18
-Nodes (10): 1. Hai mô hình, không phải một, 2. Ví phải trừ dần, không được nâng trần, 3. Slot có mốc hết hạn độc lập, 4. Hết hạn thì khoá, không xoá, 5. Luật bán hàng, 6. Nhân viên — tạm dừng bán, Bẫy đã dính — đọc trước khi sửa phần này, Cổng gác nằm ở đường dùng, không phải đường tạo (+2 more)
 
 ### Community 543 - "Lịch sử tính năng — tháng 8/2026"
 Cohesion: 0.18
@@ -2831,27 +2864,17 @@ Nodes (9): ensureAffiliateDemo(), forceSidebarExpanded(), maskLocalOrigin(), ope
 Cohesion: 0.20
 Nodes (8): mockAccount, mockCheckAccountDailyLimit, mockCheckSendQuota, mockInsertCampaignZaloMessage, mockLogExecutionNode, mockNotifyCampaignQuotaPaused, mockPatchRunMetadata, mockSendGroupMessageQueued
 
-### Community 546 - "NotificationCenter.layout.spec.jsx"
-Cohesion: 0.21
-Nodes (10): TYPE_TEMPLATES, clickMode(), closeSettings(), dialog(), gotoSettingsTab(), {
-  mockGetNotifications,
-  mockListTemplates,
-  mockGetEvents,
-  mockUpdateEvent,
-  mockGetAllUsers,
-  mockSendDirect,
-  mockCreate,
-  mockSchedule,
-  mockCreateTemplate,
-}, NOTIFICATION, openSendMode() (+2 more)
+### Community 546 - "sections.spec.js"
+Cohesion: 0.19
+Nodes (10): buildAudienceGraph(), buildFor(), CASES, chain(), ctxFor(), edge(), lookups, SAMPLE (+2 more)
 
 ### Community 547 - "formServiceCampaignMultiForm.spec.js"
 Cohesion: 0.20
 Nodes (8): countConsentedSubmissionsForCampaign, FIELDS_A, FIELDS_B, findFormByIdAndOwner, findFormsForCampaignByIdsAndOwner, listConsentedSubmissionsForCampaign, listConsentedSubmissionsForForms, listLandingFormGroups
 
-### Community 548 - "emailSentStatusesSql.spec.js"
-Cohesion: 0.20
-Nodes (8): BAY_TRANG_THAI_DA_GUI, CAC_CHO_DEM, cycleEnd, cycleStart, dayEnd, dayStart, mockDbQuery, queryable
+### Community 548 - "leadFormFieldInstructions.js"
+Cohesion: 0.29
+Nodes (9): buildAddCustomFieldInstruction(), buildAddFixedFieldInstruction(), CUSTOM_FIELD_TYPE_DESCRIPTIONS, escapeHtml(), optionRule(), radioMarkup(), selectMarkup(), founder_INTEREST_OPTIONS (+1 more)
 
 ### Community 549 - "skip_integration"
 Cohesion: 0.18
@@ -2865,13 +2888,9 @@ Nodes (10): mockAutoCreateEmailTemplates, mockAutoCreateZaloTemplates, mockAutoF
 Cohesion: 0.20
 Nodes (8): mockEnsureWidgetKey, mockFindChatbotById, mockFindOtherEnabledChatbot, mockInvalidateAccountCache, mockListChatbotsByUser, mockLogWorkspace, mockSetEnabled, owner
 
-### Community 553 - "AdminDeliveryMonitorPage.spec.jsx"
-Cohesion: 0.22
-Nodes (3): adminDeliveryMonitorApiService, EMPTY_BY_CHANNEL, renderPage()
-
-### Community 556 - "marketplaceCampaignBackfill.test.js"
-Cohesion: 0.27
-Nodes (8): createUser(), insertEmailTemplate(), insertOldListing(), insertOldPurchasedCampaign(), insertZaloTemplate(), seedWorld(), sellerAttachment(), sellerGraph()
+### Community 556 - "aiAssistantFileOwnership.spec.js"
+Cohesion: 0.17
+Nodes (7): extractTextFromBuffer, generateGeminiContent, mockFindAssigned, readFileBufferByKey, readTempFileBuffer, record, reserve
 
 ### Community 557 - "adminNotification.channels.routes.spec.js"
 Cohesion: 0.20
@@ -2882,8 +2901,8 @@ Cohesion: 0.18
 Nodes (11): axiosPost, brainGenerateGeminiContent, EMAIL_HISTORY, extractGeminiUsage, generateGeminiContent, getActiveEmailSenders, getZaloAccountsFull, llmEmailScript() (+3 more)
 
 ### Community 559 - "whatsapp.campaignChannel.js"
-Cohesion: 0.10
-Nodes (31): assertChannelEntitledMock, getAccountByIdMock, resourceIsLockedMock, assertChannelInPlan(), assertOwnerPresent(), assertSessionNotLocked(), assertSessionOwnedBy(), assertStepAttachmentsWithinLimits() (+23 more)
+Cohesion: 0.12
+Nodes (31): ChannelSendError, sendOne(), assertChannelInPlan(), assertOwnerPresent(), assertSessionNotLocked(), assertSessionOwnedBy(), assertStepAttachmentsWithinLimits(), AUTH_ERROR_SUBSTRINGS (+23 more)
 
 ### Community 560 - "migrationSafety.util.js"
 Cohesion: 0.30
@@ -2913,13 +2932,13 @@ Nodes (5): googleOk(), googleOverloaded(), googleReply(), resolveAllowedModel, r
 Cohesion: 0.20
 Nodes (9): client, deleteChunksByArticleId, embedText, embedTexts, findArticleById, insertChunks, searchPublishedChunks, searchPublishedChunksByKeyword (+1 more)
 
-### Community 568 - "topupWalletAdapterP10.spec.js"
-Cohesion: 0.20
-Nodes (8): CYCLE, mockAcquireLock, mockClientQuery, mockCountChannel, mockGetClient, mockGetCycle, mockInsertDebit, mockRelease
+### Community 568 - "knowledgeBaseQuota.service.spec.js"
+Cohesion: 0.15
+Nodes (10): client, countExtractedChars, extractTextFromBuffer, repository, withKbQuotaLock, acquireKbQuotaLock, client, countInvalidActivePlanKbLimits (+2 more)
 
-### Community 569 - "campaignBuilderRunValidation.js"
-Cohesion: 0.33
-Nodes (4): FORM_SUBMISSIONS_MAX_RECORDS, findUnmappedVariables(), MISSING_SOURCE_NODE_MESSAGE, validateNodeForRun()
+### Community 569 - "formBooking.util.js"
+Cohesion: 0.41
+Nodes (10): addDaysToDateStr(), createBookingError(), isValidDateStr(), isValidTimeStr(), listSlotCandidates(), toAppointmentAt(), todayVn(), validateSlot() (+2 more)
 
 ### Community 570 - "resolveLandingAudienceChoice"
 Cohesion: 0.36
@@ -3006,20 +3025,20 @@ Cohesion: 0.22
 Nodes (9): jest, clearMocks, collectCoverageFrom, coverageDirectory, coverageReporters, projects, transform, transformIgnorePatterns (+1 more)
 
 ### Community 591 - "cleanupStalledRuns.js"
-Cohesion: 0.50
+Cohesion: 0.23
 Nodes (6): { apply: APPLY, requestedRunIds: REQUESTED_RUN_IDS }, cleanupStalledRuns(), buildSafeStalledRunPredicate(), parseCleanupStalledRunArgs(), splitCleanupStalledRunIds(), STALLED_RUN_CLEANUP_HOURS
 
-### Community 592 - "affiliatePiiCrypto.util.js"
-Cohesion: 0.67
-Nodes (5): adminListWithdrawals(), decryptAffiliatePii(), encryptAffiliatePii(), getAffiliatePiiCryptoKey(), isEncryptedAffiliatePii()
+### Community 592 - "campaignChannelTelegramPr6.test.js"
+Cohesion: 0.17
+Nodes (3): isConfiguredMock, isStubOnlyMock, sendMessageMock
 
 ### Community 593 - "hot_swap_rollback.sh"
 Cohesion: 0.56
 Nodes (8): cleanup_mutation_traps(), on_mutation_err(), on_mutation_exit(), on_mutation_hup(), on_mutation_int(), on_mutation_term(), restore_previous_container(), hot_swap_rollback.sh script
 
-### Community 594 - "trustProxy.spec.js"
-Cohesion: 0.29
-Nodes (5): CLOUDFLARE_IP_RANGES, CLOUDFLARE_IPV4_RANGES, CLOUDFLARE_IPV6_RANGES, TRUSTED_PROXIES, app
+### Community 594 - "ResourceLocksTab.jsx"
+Cohesion: 0.21
+Nodes (8): RESOURCE_LABEL_KEYS, ResourceLocksTab(), mockGetTopupLocks, mockPutTopupLocks, TEMPLATES, VALID_RESOURCE_KEYS, getTopupLocks(), putTopupLocks()
 
 ### Community 595 - "landingCustomizer.service.js"
 Cohesion: 0.31
@@ -3038,23 +3057,20 @@ Cohesion: 0.22
 Nodes (7): mockAssertCampaignInRunScope, mockCreateCampaignRunRecord, mockDbQuery, mockExecuteCampaign, mockGetWorkspaceAuditContext, mockLogWorkspace, mockResolveVerifiedScheduleId
 
 ### Community 599 - "unifiedInbox.controller.js"
-Cohesion: 0.11
-Nodes (13): ChatbotContactAlertController, CONVERSATION_TYPES, INVALID_CONVERSATION_TYPE_BODY, normalizeInboxQueryFilters(), resolveChannelScope(), resolveZaloScope(), respondIfZaloNotAssigned(), UnifiedInboxController (+5 more)
+Cohesion: 0.25
+Nodes (8): CONVERSATION_TYPES, INVALID_CONVERSATION_TYPE_BODY, normalizeInboxQueryFilters(), resolveChannelScope(), resolveZaloScope(), respondIfZaloNotAssigned(), UnifiedInboxController, isChannelAccountNotAssignedError()
 
 ### Community 600 - "migration300FormFileUploads.spec.js"
 Cohesion: 0.18
 Nodes (7): backendDir, bootstrap, COLS, dbHelper, here, inventory, migration
 
-### Community 602 - "NotificationCenter.channels.spec.jsx"
-Cohesion: 0.24
-Nodes (6): closeSettings(), gotoSettingsTab(), {
-  mockGetNotifications,
-  mockListTemplates,
-  mockGetEvents,
-  mockSendDirect,
-  mockCreate,
-  mockSchedule,
-}, openSendTab(), pickRecipientAndClose(), renderPage()
+### Community 602 - "contentTemplates.js"
+Cohesion: 0.27
+Nodes (8): defaultServices, errorMessageOf(), nextTemplateCode(), normalizeEmailSubject(), plainTextToEmailHtml(), resolveCustomSteps(), customStep(), templateStep()
+
+### Community 603 - "UserNotificationRepository"
+Cohesion: 0.12
+Nodes (3): NotificationPreferenceRepository, mockQuery, UserNotificationRepository
 
 ### Community 604 - "backfillTelegramSessionState.js"
 Cohesion: 0.27
@@ -3064,13 +3080,13 @@ Nodes (8): backfill(), __dirname, __filename, isDryRun, readSqliteState(), readT
 Cohesion: 0.22
 Nodes (8): mockDispatchPreparedEinvoice, mockFindEinvoiceById, mockFindEinvoices, mockIsMatbaoConfigured, mockIsMatbaoEinvoiceWorkerEnabled, mockResetEinvoiceEmailForAdminResend, mockResetEinvoiceForAdminRetry, mockSendInvoicePdfForEinvoice
 
-### Community 606 - "employeePermissionCatalog.js"
-Cohesion: 0.36
-Nodes (7): buildDefaultNewEmployeePermissions(), DEFAULT_NEW_EMPLOYEE_PERMISSION_KEYS, normalizePermissions(), PERMISSION_CATALOG, PERMISSION_GROUPS, VALID_PERMISSION_KEYS, EXPECTED_DEFAULT_KEYS
+### Community 606 - "billingAnchorRepairBackup.util.js"
+Cohesion: 0.31
+Nodes (9): main(), BILLING_ANCHOR_REPAIR_MIGRATION, ensureBillingAnchorRepairPreflightTable(), migrationAlreadyApplied(), prepareBillingAnchorRepairPreflight(), resolveBackupDir(), timestampForFilename(), usersTableExists() (+1 more)
 
-### Community 607 - "campaignNodeReferences.service.js"
-Cohesion: 0.42
-Nodes (5): buildDanglingReferenceMessage(), collectBlockingNodeReferences(), findDanglingNodeReferences(), parseNodeConfig(), remapNodeReferencesDeep()
+### Community 607 - "campaignPreflight.service.js"
+Cohesion: 0.06
+Nodes (23): mockGetSession, mockQuery, buildDanglingReferenceMessage(), collectBlockingNodeReferences(), findDanglingNodeReferences(), parseNodeConfig(), remapNodeReferencesDeep(), SEND_NODE_SUBTYPES (+15 more)
 
 ### Community 608 - "campaignChannelRunnerP2.spec.js"
 Cohesion: 0.25
@@ -3085,16 +3101,16 @@ Cohesion: 0.27
 Nodes (6): defaultLoadWhatsAppService(), httpError(), listWhatsAppGroupsForSession(), NOT_CONNECTED_SUBSTRINGS, WHATSAPP_GROUPS_TIMEOUT_MS, WHATSAPP_SESSION_NOT_READY_MESSAGE
 
 ### Community 612 - "express"
-Cohesion: 0.04
-Nodes (27): validateDashboardInsightsPayload(), LandingFeaturedCourseAdminController, LandingTestimonialAdminController, PublicLeadController, getGettingStarted, call(), chargeAiCredit, getInsightSnapshot (+19 more)
+Cohesion: 0.08
+Nodes (7): LandingFeaturedCourseAdminController, LandingTestimonialAdminController, PublicLeadController, mockResolveByCode, isSafeRedirectDestination(), TrackingShortLinkController, router
 
 ### Community 613 - "quickSendAdapterAttachments.spec.js"
 Cohesion: 0.22
 Nodes (6): authUser, mockCheckSendQuota, mockInsertQueued, mockMarkSent, mockReserve, sendOne
 
-### Community 614 - "quickSendAdapterQuotaChannelP10.spec.js"
-Cohesion: 0.22
-Nodes (7): authUser, mockCheckSendQuota, mockInsertQueued, mockMarkSent, mockRecordUsage, mockReserve, sendOne
+### Community 614 - "adminAlerts.controller.js"
+Cohesion: 0.33
+Nodes (9): cronStatus(), overview(), resolveEvent(), runEvaluate(), updateRule(), router, getAlertsOverview(), resolveAlertEvent() (+1 more)
 
 ### Community 615 - "auth.inviteRegister.spec.js"
 Cohesion: 0.22
@@ -3112,9 +3128,9 @@ Nodes (8): checkNumberExistsMock, countOpenMock, getSessionMock, listOpenMock, l
 Cohesion: 0.20
 Nodes (5): GettingStartedRepository, firstSentAtSql(), countWorkspaceCustomers, hasConnectedChannelAccount, hasSentMessage
 
-### Community 619 - "campaignRunCompletedNotifyEngine.spec.js"
-Cohesion: 0.20
-Nodes (9): IDLE_NODES, mockCheckSendQuota, mockFailRun, mockFinalizeRun, mockFindCampaignById, mockFindNodesByCampaignId, mockGetCampaignZaloAccount, mockGetRunForExecution (+1 more)
+### Community 619 - "domainResolver.js"
+Cohesion: 0.24
+Nodes (9): escapeHtml(), getDomainResolverCacheStats(), hostMappingCache, htmlEnhancer(), injectHtmlWrapper(), isDomainResolverCacheEnabled(), payloadCache, mockLandingPageDomainService (+1 more)
 
 ### Community 620 - "emailSettingsSmtp.atomicQuota.spec.js"
 Cohesion: 0.22
@@ -3124,29 +3140,29 @@ Nodes (8): mockCheckSendQuota, mockConsumeSendQuota, mockEmailSettingsRepository
 Cohesion: 0.28
 Nodes (5): connectSessionFake, createPlanViaApi(), gatewayMock, loginAs(), userWithPlanLimits()
 
-### Community 622 - "formsPaymentReceipt.test.js"
+### Community 622 - "tryAutoRestoreSession.spec.js"
 Cohesion: 0.22
-Nodes (6): FAKE_PDF_AS_JPG, JPEG_HEADER, mockCreateTransport, mockSendMail, PNG_HEADER, VALID_PAYMENT_CONFIG
+Nodes (8): getAccountApiMock, restoreZaloSessionFromCookieMock, setAccountApiMock, startAccountListenerSafelyMock, acquire(), release(), restoreLocks, runExclusive()
 
-### Community 623 - "campaignRunCoLapChuTenantDot2.test.js"
-Cohesion: 0.28
-Nodes (3): addEmployee(), loginAs(), setup()
+### Community 623 - "supportTicketAttachment.service.spec.js"
+Cohesion: 0.18
+Nodes (10): employee, GIF, JPEG, mockActivate, mockDelete, mockPut, mockRegister, PDF (+2 more)
 
 ### Community 624 - "emailTemplateCoLapChuTenantDot2.test.js"
 Cohesion: 0.25
 Nodes (4): createTenant(), mockCreateTransport, mockSendMail, rnd()
 
-### Community 625 - "formsReportPaid.test.js"
-Cohesion: 0.25
-Nodes (5): allWeekSlots(), createPublishedFormWithPaymentAndBooking(), mockCreateTransport, mockSendMail, VALID_PAYMENT_CONFIG
+### Community 625 - "zaloAccountAssignment.test.js"
+Cohesion: 0.24
+Nodes (6): addMembership(), createZalo(), __dirname, loginAs(), MIGRATION_SQL, setupWorkspace()
 
 ### Community 626 - "campaignRunTagContact.spec.js"
 Cohesion: 0.20
 Nodes (8): mockApplyStep, mockFailRun, mockFinalizeRun, mockFindCampaign, mockFindNodes, mockGetCustomersFromDataNode, mockLogExecutionNode, SOURCE_ITEMS
 
-### Community 627 - "landingBrief.js"
-Cohesion: 0.33
-Nodes (7): AskLandingDetailsCard(), buildLandingBriefFromAnswers(), isOtherProductDescriptionValid(), isOtherProductNameValid(), OTHER_PRODUCT_DESC_MAX, OTHER_PRODUCT_NAME_MAX, OTHER_PRODUCT_NAME_MIN
+### Community 627 - "dashboardInsightsCredit.spec.js"
+Cohesion: 0.22
+Nodes (8): call(), chargeAiCredit, getInsightSnapshot, makeRes(), record, replaceForUser, SNAPSHOT, USABLE_INSIGHT
 
 ### Community 628 - "3. Kế hoạch Thiết kế lại Từng File"
 Cohesion: 0.22
@@ -3164,9 +3180,9 @@ Nodes (5): createdRow, employeeWithoutRun, mockRepository, mockValidateCampaignP
 Cohesion: 0.36
 Nodes (6): fmt(), MONTHS, NotFound(), PolicyArchivedVersionPage(), POLICY_VERSIONS, renderAt()
 
-### Community 632 - "businessHours.spec.js"
-Cohesion: 0.27
-Nodes (7): BUSINESS_HOURS, getVietnamClock(), isWithinBusinessHours(), VIETNAM_UTC_OFFSET_MINUTES, useBusinessStatus(), TABLE, simulateBrowserTimezone()
+### Community 632 - "aiFormDraft.service.spec.js"
+Cohesion: 0.20
+Nodes (6): emailF, mockFindProduct, mockProfile, mockRunChat, nameF, phoneF
 
 ### Community 633 - "deploy"
 Cohesion: 0.25
@@ -3188,29 +3204,45 @@ Nodes (9): if, name, runs-on, strategy, timeout-minutes, integration, shard, fai
 Cohesion: 0.32
 Nodes (7): @google-cloud/storage@^7.22.0, bad(), BUCKET, KEY_FILE, main(), ok(), @google-cloud/storage
 
-### Community 638 - "notificationChannels.util.spec.js"
+### Community 638 - "campaignCrud.zaloAccountAccess.spec.js"
+Cohesion: 0.20
+Nodes (8): employeeUser, mockClientQuery, mockClientRelease, mockFindAssigned, mockGetClient, ownerUser, repo, superAdminUser
+
+### Community 639 - "chatbotStudioConversation.service.js"
 Cohesion: 0.24
-Nodes (8): DEFAULT_NOTIFICATION_CHANNELS, EMAIL_LOCKED_TYPES, isBroadcastEmailLocked(), NOTIFICATION_CHANNELS, BOOTSTRAP, __dirname, INVENTORY, MIGRATION_290
+Nodes (3): chatAttachmentService, ChatbotStudioConversationService, parseAttachments()
 
 ### Community 640 - "integration/setup.js"
 Cohesion: 0.36
 Nodes (9): applyBuiltinDockerE2eDbVars(), applyDbVarsFromEnvFile(), assertTestDatabaseName(), BOOTSTRAP_SQL_PATH, __dirname, formatConnectFailure(), globalSetup(), isCiEnvironment() (+1 more)
 
-### Community 641 - "chatbot.controller.updateCustomChatbot.spec.js"
-Cohesion: 0.25
-Nodes (5): mockFindChatbotById, mockLogWorkspace, mockSetAllowPublicNumericId, mockUpdateChatbot, mockUpsertSettings
+### Community 641 - "formCampaignItem.util.js"
+Cohesion: 0.36
+Nodes (8): campaignItemPersonKey(), dedupeCampaignItemsKeepNewest(), isReservedCampaignItemFieldKey(), mapFormSubmissionToCampaignItem(), normalizePhoneValue(), readAnswerValue(), RESERVED_CAMPAIGN_ITEM_FIELD_KEYS, RESERVED_CAMPAIGN_ITEM_FIELD_KEYS_LOWER
 
 ### Community 642 - "layout-audit/layoutAudit.spec.js"
 Cohesion: 0.20
 Nodes (5): auditHtml(), audit(), FIXTURES, here, summary()
 
-### Community 643 - "PrivacyPolicyControllerPanel.jsx"
+### Community 643 - "supportTickets.test.js"
+Cohesion: 0.27
+Nodes (7): as(), createTicket(), PNG, setup(), TEST_ROOT, tokenOf(), uploadImage()
+
+### Community 644 - "Mã nguồn"
+Cohesion: 0.20
+Nodes (10): Con trỏ quét: đừng lọc ở SQL, Hai file kiểm số điện thoại, đừng nhầm, Khử trùng request trong `frontend/src/services/api.js` HUỶ lượt đang bay, Migration đã đẩy thì KHÔNG sửa nữa, Mã nguồn, Route chết đánh lừa phép kiểm, Thêm cron phải sửa `cronJobRegistry.js`, Thêm cột: ba nơi phải cập nhật cùng lúc (+2 more)
+
+### Community 645 - "AiChatbot.landingAutoFix.spec.jsx"
 Cohesion: 0.22
-Nodes (3): Block(), PrivacyPolicyControllerPanel(), SECTIONS
+Nodes (7): askDetails, BROKEN, CLEAN, generatedPage, mockToast, openSession(), submitLandingDetails()
+
+### Community 646 - "PolicyVersionsGuard.spec.js"
+Cohesion: 0.27
+Nodes (6): POLICY_LINKS_VI, computePolicyHash(), HERE, PUBLIC_DIR, QUY_TRINH, slugs
 
 ### Community 648 - "marketplaceReview.service.spec.js"
-Cohesion: 0.09
-Nodes (9): MarketplaceReviewRepository, MarketplaceReviewService, mockClient, mockCreateTx, mockFindByUserAndListingTx, mockGetAverageRatingTx, mockGetClient, mockQuery (+1 more)
+Cohesion: 0.07
+Nodes (10): MarketplacePurchaseRepository, MarketplaceReviewRepository, MarketplaceReviewService, mockClient, mockCreateTx, mockFindByUserAndListingTx, mockGetAverageRatingTx, mockGetClient (+2 more)
 
 ### Community 649 - "campaignRunQuotaExpiredStop.spec.js"
 Cohesion: 0.22
@@ -3228,13 +3260,13 @@ Nodes (7): mockGetFunnelCohorts, mockGetKpiStats, mockGetMonthlyRevenue, mockGet
 Cohesion: 0.32
 Nodes (6): generateWithBudget, getContextForLandingAi, LEAD_FORM_CONFIG, promptOf(), sentPrompt(), sha()
 
-### Community 653 - "aiLandingPage.turnBudget.spec.js"
-Cohesion: 0.29
-Nodes (5): BUTTON_EDIT, generateWithBudget, genResponse(), getContextForLandingAi, useFakeClock()
+### Community 653 - "EmployeeManagement.zaloAccounts.spec.jsx"
+Cohesion: 0.33
+Nodes (5): makeEmployee(), ok(), openChannelsTab(), openZaloTab(), renderPage()
 
-### Community 654 - "telegram.campaignChannel.attachments.spec.js"
-Cohesion: 0.25
-Nodes (6): getAccountByIdMock, isConfiguredMock, isStubOnlyMock, prepareMock, sendMediaMock, sendMessageMock
+### Community 654 - "telegram.campaignChannel.js"
+Cohesion: 0.09
+Nodes (25): assertAccountNotLocked(), assertChannelInPlan(), assertHasRecipients(), assertOwnerPresent(), assertStepAttachmentsWithinLimits(), AUTH_ERROR_SUBSTRINGS, checkReadiness(), classifyError() (+17 more)
 
 ### Community 655 - "campaignRunZaloQuotaBoundary.spec.js"
 Cohesion: 0.22
@@ -3248,13 +3280,21 @@ Nodes (7): checkReadiness, employee, mockCheckLimit, mockDbQuery, mockGetRefs, o
 Cohesion: 0.22
 Nodes (5): backendDir, bootstrap, here, inventory, migration
 
+### Community 659 - "Dashboard.report.spec.jsx"
+Cohesion: 0.22
+Nodes (6): api, data(), FILTERS, hook, INSIGHT, withNoOrders()
+
 ### Community 660 - "campaignRunEmailSmtpConfigStop.spec.js"
 Cohesion: 0.25
 Nodes (7): mockFailRun, mockFindExistingSentCampaignEmail, mockLogExecutionNode, mockPatchRunMetadata, mockSendEmailToCustomer, mockUpdateCampaignLastRunStats, mockUpdateRunProgress
 
-### Community 664 - "reservationPolicyAdapterChannelsP10.spec.js"
-Cohesion: 0.25
-Nodes (5): CYCLE_END, CYCLE_START, DAY_END, DAY_START, repo
+### Community 663 - "zaloSettings.autoAcceptFriends.spec.js"
+Cohesion: 0.22
+Nodes (4): employee, mockFindAssigned, owner, superAdmin
+
+### Community 664 - "businessProfile.queryEmbedding.spec.js"
+Cohesion: 0.22
+Nodes (8): deleteChunksByUserId, embedText, embedTexts, findAllByUser, findByUserId, insertChunks, searchSimilarChunks, VECTOR
 
 ### Community 665 - "Việc 7 — FE service + tab TikTok (PR-4)"
 Cohesion: 0.25
@@ -3288,9 +3328,9 @@ Nodes (6): checkOnly, CONVERTER_PATH, here, SEED_PATH, source, stale
 Cohesion: 0.25
 Nodes (6): mockDisconnectActor, mockFindEmployeeByIdAndOwner, mockList, mockListTelegram, mockListWhatsApp, mockSet
 
-### Community 673 - "customerListAndDedupPrC2.test.js"
-Cohesion: 0.32
-Nodes (4): createCampaignRow(), createCustomerRow(), NODE_FIELD_MAP, seedEmail()
+### Community 673 - "channelAccountSendSettings.test.js"
+Cohesion: 0.08
+Nodes (14): AFTER_DAY, BEFORE_DAY, DAY_END, DAY_START, IN_DAY, AFTER_DAY, BEFORE_DAY, DAY_END (+6 more)
 
 ### Community 674 - "customerBulkInput.util.js"
 Cohesion: 0.50
@@ -3307,10 +3347,6 @@ Nodes (6): createCampaign(), createCustomer(), createRegularOwner(), loginAs(), 
 ### Community 677 - "campaignRunZaloPersonalHeaderMatch.spec.js"
 Cohesion: 0.25
 Nodes (6): mockCheckSendQuota, mockFailRun, mockFinalizeRun, mockGetCustomersFromDataNode, mockPatchRunMetadata, mockSendPersonalMessageQueued
-
-### Community 678 - "formsBooking.test.js"
-Cohesion: 0.29
-Nodes (4): allWeekSlots(), createBookingForm(), mockCreateTransport, mockSendMail
 
 ### Community 679 - "2. Lộ trình Triển khai (5 Phases)"
 Cohesion: 0.25
@@ -3332,9 +3368,9 @@ Nodes (5): backendDir, bootstrap, here, migration, sqlOnly
 Cohesion: 0.25
 Nodes (6): backendDir, bootstrap, here, inventory, migration, sqlOnly
 
-### Community 684 - "campaign.quickSend.spec.js"
-Cohesion: 0.29
-Nodes (6): mockCheckSendQuota, mockPrepareZaloAttachmentSources, mockRecordDirectSendUsage, mockResolvePreviewAccountAndApi, mockSendCustomEmail, mockSendPersonalMessage
+### Community 684 - "adminOrderRefund.test.js"
+Cohesion: 0.31
+Nodes (6): expectRejectedWithoutWrite(), insertEinvoice(), orderWithStaleProcessingInvoice(), referredOrder(), setupA2(), snapshot()
 
 ### Community 685 - "PublicDPA.jsx"
 Cohesion: 0.29
@@ -3344,9 +3380,9 @@ Nodes (3): ARTICLES, Block(), PublicDPA()
 Cohesion: 0.64
 Nodes (7): detect_container_webroot(), error(), log(), reload_nginx(), ssl-auto-provision.sh script, verify_webroot_challenge(), write_http_challenge_config()
 
-### Community 688 - "ref_node_fs"
-Cohesion: 0.05
-Nodes (25): context, map, OUT_DIR, PARTS, ROOT, api(), API_URL, apply (+17 more)
+### Community 688 - "ref_node_path"
+Cohesion: 0.03
+Nodes (51): context, map, OUT_DIR, PARTS, ROOT, __dirname, main(), MIGRATION_FILE (+43 more)
 
 ### Community 689 - "replaceHelpArticleBody.js"
 Cohesion: 0.38
@@ -3372,9 +3408,9 @@ Nodes (6): mockCheckSendQuota, mockFailRun, mockFinalizeRun, mockPatchRunMetadat
 Cohesion: 0.29
 Nodes (5): mockAccount, mockCheckAccountDailyLimit, mockCheckSendQuota, mockPatchRunMetadata, mockSendFriendRequestQueued
 
-### Community 697 - "campaignRunZaloTemplateAttachmentOwnerFilter.spec.js"
-Cohesion: 0.29
-Nodes (6): mockCheckSendQuota, mockFailRun, mockFindContentByIdForUser, mockGetAllGroupIdSet, mockPrepareZaloAttachmentSources, mockSendGroupMessageQueued
+### Community 697 - "campaignSimple.test.js"
+Cohesion: 0.28
+Nodes (4): countOf(), post(), snapshot(), tokenOf()
 
 ### Community 699 - "channelAccountSettings.repository.js"
 Cohesion: 0.48
@@ -3388,13 +3424,17 @@ Nodes (7): buildFlowFromCampaign(), isTriggerSubtype(), normalizeEdgeEnd(), norm
 Cohesion: 0.33
 Nodes (3): app, makeProxyController, reached
 
-### Community 703 - "aiUsageMeter.service.js"
-Cohesion: 0.07
-Nodes (25): chunkOf(), FEATURE_TRANSLATE_BATCH_SIZE, FEATURE_TRANSLATE_MAX_TEXTS, FEATURE_TRANSLATE_USAGE_FEATURE, httpError(), parseTranslations(), translateBatch(), translateFeatureTexts() (+17 more)
+### Community 703 - "inboxHopThu.test.js"
+Cohesion: 0.56
+Nodes (7): seedMixed(), seedScope(), seedWebchatConversation(), seedZaloAccount(), seedZaloConversation(), seedZaloMessage(), setup()
 
 ### Community 704 - "aiModelPolicy.geminiFallbackWiring.spec.js"
 Cohesion: 0.43
 Nodes (5): duocThat(), getCatalog, modelKhongCon(), phanHoiThat(), quaTai()
+
+### Community 705 - "3. Hệ thống Animate UI (`imskyleen/animate-ui`) cho Toàn Hệ thống"
+Cohesion: 0.22
+Nodes (9): 1. Triết lý Thiết kế (Design Principles), 2.1. Màu sắc thương hiệu & Ngữ nghĩa, 2.2. Typography, Spacing & Elevation, 2. Design Tokens (Từ `frontend/tailwind.config.js` & `index.css`), 3.1. Kiến trúc Tích hợp vào FounderAI (React 18 + Vite + Tailwind 3 + JSX), 3.3. Motion Tokens & Presets Chuẩn, 3.4. Quy tắc Cấm (Anti-Patterns), 3. Hệ thống Animate UI (`imskyleen/animate-ui`) cho Toàn Hệ thống (+1 more)
 
 ### Community 706 - "customChat.answerEvents.spec.js"
 Cohesion: 0.33
@@ -3404,9 +3444,9 @@ Nodes (3): googleOk(), googleReply(), insertEvent
 Cohesion: 0.33
 Nodes (5): codeNow(), enableFor(), mockLogSystem, mockRepo, USER
 
-### Community 708 - "LandingHtmlModeGate.jsx"
-Cohesion: 0.46
-Nodes (4): LandingFullHtmlRenderer(), LandingHtmlModeGate(), useLandingHtmlMode(), buildLandingHtmlSrcDoc()
+### Community 708 - "devDependencies"
+Cohesion: 0.25
+Nodes (8): devDependencies, eslint@^8.57.1, jest@^29.7.0, nodemon@^3.1.14, supertest@^7.3.1, eslint, jest, nodemon
 
 ### Community 709 - "channelDisconnectAlert.service.spec.js"
 Cohesion: 0.33
@@ -3456,9 +3496,9 @@ Nodes (5): mockCheckSendQuota, mockFailRun, mockFindContentByIdForUser, mockGetA
 Cohesion: 0.33
 Nodes (4): input, mockSendInvitation, mockSendLinkNotice, repo
 
-### Community 724 - "runMigration194.js"
-Cohesion: 0.47
-Nodes (5): __dirname, main(), MIGRATION_FILE, splitStatementsRespectingDollarQuotes(), stripComments()
+### Community 724 - "campaignSchedule.preflightGate.spec.js"
+Cohesion: 0.25
+Nodes (4): mockRepository, mockValidateCampaignPreflight, owner, senderDisconnectedError
 
 ### Community 725 - "runMigration195.js"
 Cohesion: 0.47
@@ -3516,25 +3556,25 @@ Nodes (3): app, mockUpdateChannelAccounts, mockUpdatePermissions
 Cohesion: 0.33
 Nodes (4): mockSendInvitation, mockSendLinkNotice, repo, topupRepo
 
-### Community 743 - "adminAiModels.service.spec.js"
-Cohesion: 0.40
-Nodes (3): mockGetAvgAiTokenUsage, mockGetCatalog, mockGetMeasuredCostByModel
+### Community 743 - "chatbot.controller.telegramAudit.spec.js"
+Cohesion: 0.25
+Nodes (4): logWorkspace, makeRes(), res, telegramPersonalService
 
 ### Community 744 - "checkBootstrapColumns.js"
 Cohesion: 0.50
 Nodes (4): columnsAddedByMigrations(), __dirname, main(), MIGRATIONS_DIR
 
-### Community 745 - "campaignChannelRunnerWalletP10.spec.js"
-Cohesion: 0.50
-Nodes (3): ctxFor(), mockDebit, noLedger()
+### Community 745 - "cronJobRun.repository.js"
+Cohesion: 0.32
+Nodes (4): finish(), insertStart(), recordRun(), Bẫy đã dính — đọc trước khi sửa phần này
 
 ### Community 746 - "bounceMailbox.service.js"
 Cohesion: 0.15
 Nodes (9): imapflow@^1.7.6, mailparser@^3.9.39, BounceMailboxService, DSN_ATTACHMENT_TYPES, mockImapFlow, RFC-3464, RFC-822, imapflow (+1 more)
 
-### Community 748 - "marketplaceListing.service.spec.js"
-Cohesion: 0.40
-Nodes (4): mockFindById, mockHasPurchased, mockIncrementViewCount, mockUpdate
+### Community 748 - "campaignScheduleOverlap.service.spec.js"
+Cohesion: 0.29
+Nodes (5): check(), deps(), estimateForCampaign, NOW, scheduleRepo
 
 ### Community 749 - "whatsappBaileysSession.repository.spec.js"
 Cohesion: 0.40
@@ -3544,17 +3584,17 @@ Nodes (4): clientQueryLog, getClient, query, sharedClient
 Cohesion: 0.40
 Nodes (3): checkNumberExistsMock, getSessionMock, sendMessageMock
 
-### Community 751 - "campaignPreflight.channelAccountAssignmentH2.spec.js"
-Cohesion: 0.40
-Nodes (4): checkReadiness, mockFindTelegram, mockFindWhatsApp, mockQuery
+### Community 751 - "landingPageDomain.service.spec.js"
+Cohesion: 0.25
+Nodes (5): activeDomainRow, authUser, mockCloudflareService, mockDomainRepo, mockLandingPageRepo
 
 ### Community 752 - "geminiApiKeyNotInUrl.spec.js"
 Cohesion: 0.50
 Nodes (4): codeOnly(), filesCallingGoogle, listSourceFiles(), SRC_ROOT
 
-### Community 753 - "campaignScheduleSkipNotify.util.spec.js"
-Cohesion: 0.40
-Nodes (4): claimMock, findCampaignByIdMock, input(), notifyUsersMock
+### Community 753 - "verification.controller.js"
+Cohesion: 0.15
+Nodes (16): VerificationController, isCurrentlyAnyonesEmployee(), isPhoneOtpEnabled(), INVALID_ACCOUNT_PHONE_MESSAGE, isValidAccountPhone(), isVietnamMobilePhone(), normalizeAccountPhone(), OTP_MOBILE_ONLY_MESSAGE (+8 more)
 
 ### Community 754 - "CACHE INVENTORY & BASELINE — UKNOW CAMPAIGN"
 Cohesion: 0.33
@@ -3564,17 +3604,9 @@ Nodes (5): 2. Bảng mô hình hóa kỳ vọng & Tác động lý thuyết (Exp
 Cohesion: 0.80
 Nodes (5): openExpiryModal(), restoreExpiry(), restoringShot(), setExpiry(), take()
 
-### Community 756 - "tailwind.config.js"
-Cohesion: 0.40
-Nodes (3): tailwindcss@^3.3.6, animateInPlugin, tailwindcss
-
 ### Community 757 - "RefundPolicy.jsx"
 Cohesion: 0.53
 Nodes (3): RefundPolicy(), norm(), renderText()
-
-### Community 758 - "chatbotChannelOneAccountOneBot.test.js"
-Cohesion: 0.50
-Nodes (3): gatewayMock, rnd(), setup()
 
 ### Community 759 - "steps"
 Cohesion: 0.33
@@ -3588,9 +3620,9 @@ Nodes (6): GITHUB_BASE_REF, GITHUB_EVENT_BEFORE, GITHUB_EVENT_NAME, GITHUB_REF_N
 Cohesion: 0.60
 Nodes (5): fail(), ok(), deploy-tiktok-credentials.sh script, step(), warn()
 
-### Community 762 - "bulkNotification.controller.js"
-Cohesion: 0.83
-Nodes (3): getRecipientCount(), handleError(), sendNotification()
+### Community 762 - "bulkNotification.service.js"
+Cohesion: 0.24
+Nodes (5): getRecipientCount(), handleError(), sendNotification(), buildMaintenanceEmail(), sendMaintenanceNotification()
 
 ### Community 763 - "employeeLinkAndPermissions.spec.js"
 Cohesion: 0.40
@@ -3608,25 +3640,41 @@ Nodes (3): ALWAYS_KEEP_BY_KIND, applyDataColumnSelectionToItems(), normalizeData
 Cohesion: 0.40
 Nodes (3): app, mockListSettings, mockUpsert
 
-### Community 767 - "PropertiesPanel.jsx"
-Cohesion: 0.60
-Nodes (4): IconPicker(), COLOR_PRESETS, ColorEditor(), PropertiesPanel()
+### Community 767 - "migration284AllowPublicNumericId.spec.js"
+Cohesion: 0.25
+Nodes (5): backendDir, bootstrap, here, inventory, migration
 
-### Community 769 - "aiIngestRoutesLimiter.spec.js"
-Cohesion: 0.50
-Nodes (3): app, controllerCalls, uploadLimiter
+### Community 769 - "Đọc số và chẩn đoán"
+Cohesion: 0.25
+Nodes (8): `amcheck` không bật `heapallindexed` sẽ nói "sạch" cả khi đang hỏng, `docker exec <container> env` luôn trả rỗng cho cấu hình ứng dụng, `docker logs` bị xoá mỗi lần deploy, `gh run list --commit` cần SHA ĐẦY ĐỦ, `grep` ở đây là `ugrep`, `psql` lệch 7 tiếng, `restarts=0` không có nghĩa là container không quay vòng chết, Đọc số và chẩn đoán
 
-### Community 770 - "campaignBrief.service.spec.js"
-Cohesion: 0.50
-Nodes (3): mockFindByIdAndUser, mockFindByIdsAndUser, mockGetCourses
+### Community 770 - "useRefreshUserOnFocus.spec.js"
+Cohesion: 0.32
+Nodes (6): addMinutesHanoiForm(), hanoiYmdHm(), comeBackToTab(), now(), refreshCurrentUser, setVisibility()
 
 ### Community 771 - "chatbotContactAlert.service.spec.js"
 Cohesion: 0.50
 Nodes (4): fakeDispatch(), mockNotifyUsers, mockRepo, mockSendSystemEmail
 
-### Community 772 - "otpProvider.service.spec.js"
-Cohesion: 0.50
-Nodes (3): ENV_KEYS, post, savedEnv
+### Community 772 - "leadFields.js"
+Cohesion: 0.61
+Nodes (6): formatLeadExtraEntries(), getCustomFieldEntries(), getLeadExtraEntries(), normalizeCustomFieldEntry(), renderCustomFieldsSummary(), renderLeadExtraInfo()
+
+### Community 773 - "FounderAI"
+Cohesion: 0.25
+Nodes (8): CI/CD & Deploy, Cài đặt Git Hooks (Khuyến nghị), FounderAI, Kiến trúc & Tech Stack, Landing Page CMS — Luồng Lead (v2.0), Quick Start, Testing, Tài liệu hệ thống
+
+### Community 774 - "patchHelpArticleText.js"
+Cohesion: 0.38
+Nodes (6): api(), API_URL, apply, args, main(), preview()
+
+### Community 776 - "useInboxSSE.js"
+Cohesion: 0.17
+Nodes (11): nextSseBackoffMs(), SSE_BASE_DELAY_MS, SSE_HEARTBEAT_TIMEOUT, SSE_MAX_DELAY_MS, SSE_MAX_FAILURES, authState, createInboxStreamTicket, FakeEventSource (+3 more)
+
+### Community 777 - "landingCmsPublic.routes.js"
+Cohesion: 0.29
+Nodes (4): PUBLIC_SITE_SLUGS, router, mockGetTrackGo, pausedLandingHtml()
 
 ### Community 778 - "Frontend Feature Boundaries"
 Cohesion: 0.40
@@ -3640,6 +3688,18 @@ Nodes (4): error(), log(), read_env_value(), ssl-provision-pending.sh script
 Cohesion: 0.83
 Nodes (3): handleError(), isTruthyFlag(), overview()
 
+### Community 781 - "internalLoopbackGuard.spec.js"
+Cohesion: 0.29
+Nodes (4): dbMock, __dirname, __filename, loadWith()
+
+### Community 782 - "assistantTurnFailure.service.spec.js"
+Cohesion: 0.29
+Nodes (5): auditLog, history, recordAiCallEvent, saveMessages, timeoutError
+
+### Community 784 - "quickSendAttachment.service.spec.js"
+Cohesion: 0.29
+Nodes (6): mockDelete, mockPut, mockReadTempFileBuffer, mockRegisterWrittenStorageObject, mockSanitizeFileBaseName, validPngBuffer
+
 ### Community 785 - "sendStats.service.spec.js"
 Cohesion: 0.50
 Nodes (3): KENH_CHO_REPOSITORY, repository, SAU_KENH
@@ -3647,6 +3707,14 @@ Nodes (3): KENH_CHO_REPOSITORY, repository, SAU_KENH
 ### Community 786 - "sendStatsRankings.service.spec.js"
 Cohesion: 0.50
 Nodes (3): repository, SAU_KENH, WINDOW
+
+### Community 787 - "helpTranslate.mediaMask.spec.js"
+Cohesion: 0.29
+Nodes (4): generateGeminiText, helpRepo, raw, record
+
+### Community 788 - "applyHtmlEdits"
+Cohesion: 0.48
+Nodes (4): applyHtmlEdits(), buildLooseRegex(), findExactPositions(), patchError()
 
 ### Community 789 - "env"
 Cohesion: 0.50
@@ -3656,29 +3724,89 @@ Nodes (4): DOCKERHUB_USERNAME, EXPECTED_SHA, FRONTEND_IMAGE, env
 Cohesion: 0.50
 Nodes (4): lint, if, needs, uses
 
+### Community 792 - "onceScheduleValidation.util.js"
+Cohesion: 0.48
+Nodes (5): assertOnceCronNotYearRolled(), getHanoiParts(), hanoiWallToDate(), ONCE_CRON_NEXT_YEAR_GRACE_MS, parseOnceCronFields()
+
 ### Community 793 - "validate-production-ref"
 Cohesion: 0.67
 Nodes (3): validate-production-ref, name, runs-on
 
+### Community 795 - "campaignSlowSendNotify.util.spec.js"
+Cohesion: 0.29
+Nodes (5): mockFindCampaignById, mockGetRunMetadata, mockNotifyUsers, mockPatchRunMetadata, mockQuery
+
+### Community 799 - "migration272InboxQuotaP11.spec.js"
+Cohesion: 0.29
+Nodes (5): backendDir, bootstrap, here, inventory, migration
+
+### Community 819 - "campaignScheduleOverlap.test.js"
+Cohesion: 0.38
+Nodes (3): onceCron(), payload(), vnParts()
+
+### Community 821 - "quickSendAdapterConsentP2.spec.js"
+Cohesion: 0.33
+Nodes (4): authUser, mockCheckSendQuota, mockConsentRefused, sendOne
+
+### Community 822 - "zaloPersonal.sendReply.attachmentOwnerFilter.spec.js"
+Cohesion: 0.33
+Nodes (5): mockFindActiveSessionByAccountId, mockGetAccountApi, mockPrepareZaloAttachmentSources, mockResourceIsLocked, mockSendMessageWithAttachmentDispatch
+
+### Community 823 - "signupTrialTx.service.js"
+Cohesion: 0.53
+Nodes (5): grantSignupTrialInTx(), isEnabled(), isTransientInfraError(), TRANSIENT_ERROR_CODES, trialPlanCode()
+
+### Community 825 - "storageCategories.spec.js"
+Cohesion: 0.47
+Nodes (3): resolveStorageCategory(), STORAGE_CATEGORIES, EXPECTED
+
+### Community 826 - "adminEinvoice.controller.spec.js"
+Cohesion: 0.40
+Nodes (4): mockListEinvoices, mockLogSystem, mockResendEinvoiceEmail, mockRetryEinvoice
+
+### Community 827 - "campaignSchedule.controller.permission.spec.js"
+Cohesion: 0.40
+Nodes (3): employeeWithoutRun, mockRefresh, mockRepository
+
+### Community 828 - "createPublicLead.spec.js"
+Cohesion: 0.40
+Nodes (4): baseBody, mockEventRepo, mockLandingRepo, mockLeadRepo
+
+### Community 829 - "heroConsultation.prompt.spec.js"
+Cohesion: 0.50
+Nodes (3): FORBIDDEN_IN_FEATURES, planRow(), prompt()
+
+### Community 830 - "Gửi tin và sự đồng ý"
+Cohesion: 0.40
+Nodes (5): Chặn người ĐÃ TỪ CHỐI; người CHƯA ĐƯỢC HỎI vẫn gửi — 20/09/2026, Gửi tin và sự đồng ý, Khung giờ chatbot: ca vắt nửa đêm tính theo ngày BẮT ĐẦU ca, Lượt chạy từ lịch KHÔNG tự kích hoạt chiến dịch — 16/09/2026, Zalo: khung giờ yên lặng 23:00–06:00 giờ Việt Nam cố định
+
+### Community 831 - "AiHomePage"
+Cohesion: 0.80
+Nodes (4): AiHomePage(), isEmployeeWithoutAiAssistant(), isEmployeeWithoutPermissions(), isEmployeeWorkspace()
+
+### Community 833 - "Ràng buộc hạ tầng đã chốt chấp nhận"
+Cohesion: 0.50
+Nodes (4): Chạy đúng MỘT container backend, Hạn mức Zalo theo giờ mất khi restart, Landing của khách: giữ iframe + capture script — 07/09/2026, Ràng buộc hạ tầng đã chốt chấp nhận
+
 ## Knowledge Gaps
 - **32 isolated node(s):** `RFC-6238`, `RFC-4180`, `RFC-4180`, `RFC-9110`, `RFC-8058` (+27 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10150 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **111 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10151 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **109 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `@testing-library/react`, `AdminMenuCategoriesPage.jsx`, `NumberInput`, `useAuthStore`, `useI18n`, `PlanFormModal.jsx`, `SimpleCampaign.schedule.spec.jsx`, `NodeConfigForm.jsx`, `react`, `FormRenderer.file.spec.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `AiChatbot.jsx`, `ref_path`, `NodeConfigModal`, `MediaLibraryPage.jsx`, `NotificationCenter.layout.spec.jsx`, `AdminDeliveryMonitorPage.spec.jsx`, `DashboardAiInsightCard.jsx`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `campaignBuilderRunValidation.js`, `LandingCanvasPage.jsx`, `FormRenderer.jsx`, `translationKeys.spec.js`, `index.jsx`, `react-icons`, `I18nProvider`, `FormEditorPage`, `idempotency.util.js`, `ref_node_path`, `NotificationCenter.channels.spec.jsx`, `landingFormLink.js`, `MessageThread.jsx`, `FormEditorPage.showIf.spec.jsx`, `AdminMembersPage.jsx`, `landingBrief.js`, `audienceSection.js`, `businessHours.spec.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `PolicyArchivedVersionPage.jsx`, `settingsGraph.js`, `PaymentTab.jsx`, `App.campaignTabs.spec.js`, `CampaignBuilder.jsx`, `storageReferenceLabels.spec.js`, `HtmlFullPageEditor.jsx`, `AdminVouchersPage.jsx`, `SupportHoursChange.spec.jsx`, `ref_node_fs`, `NotificationCenter.jsx`, `FormSubmissionStatusPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `LandingHtmlModeGate.jsx`, `analytics.js`, `landingLayoutFlow.js`, `authStore.initialize.spec.js`, `AdminSystemPage.jsx`, `auditLogDetails.js`, `landingCanvasDraft.js`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelAttachments.js`, `AdminDashboard.jsx`, `AdminDeliveryMonitorPage.jsx`, `ZaloSettings.jsx`, `gatewayStatusPoll.spec.js`, `productPriceDisplay.util.js`, `founderai-capture.js`, `devDependencies`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `contentSection.spec.js`, `ListingDetail.jsx`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `usePublicAgentMessages.js`, `dashboardInsightStorage.util.js`, `EmployeeMyContributionCard.jsx`, `HtmlFullPageEditor.contract.spec.jsx`, `tailwindClassesExist.spec.js`, `form-embed.js`, `lazyWithRetry.spec.jsx`, `describeNodeSettings.spec.js`, `landingFormDrafts.js`, `themeStore.js`, `EmbedLeadFormPage.jsx`, `forms/utils/formFileKinds.util.js`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `widgetAgentPoll.spec.js`, `PolicyHistory`, `landingPaste.js`, `AdminWelcomeEmailPage.spec.jsx`?**
-  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+- **Why does `vitest` connect `@testing-library/react` to `AdminMenuCategoriesPage.jsx`, `EmployeeManagement.jsx`, `App.jsx`, `useAuthStore`, `AffiliatePage.jsx`, `PlanFormModal.jsx`, `NodeConfigForm.jsx`, `react`, `FormRenderer.file.spec.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `AiChatbot.jsx`, `ref_path`, `CampaignSettingsPanel.jsx`, `sections.spec.js`, `MediaLibraryPage.jsx`, `leadFormFieldInstructions.js`, `help.service.js`, `DashboardAiInsightCard.jsx`, `api.js`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `landingLeadFormConfig.js`, `FormRenderer.jsx`, `translationKeys.spec.js`, `index.jsx`, `react`, `ResourceLocksTab.jsx`, `I18nProvider`, `idempotency.util.js`, `contentTemplates.js`, `landingFormLink.js`, `layoutAudit.js`, `MessageThread.jsx`, `FormEditorPage.showIf.spec.jsx`, `AdminMembersPage.jsx`, `audienceSection.js`, `PolicyArchivedVersionPage.jsx`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `settingsGraph.js`, `AiChatbot.landingAutoFix.spec.jsx`, `PaymentTab.jsx`, `PolicyVersionsGuard.spec.js`, `EmployeeManagement.zaloAccounts.spec.jsx`, `Dashboard.report.spec.jsx`, `CampaignBuilder.jsx`, `storageReferenceLabels.spec.js`, `NotificationCenter.jsx`, `AdminVouchersPage.jsx`, `SupportHoursChange.spec.jsx`, `ref_node_path`, `FormSubmissionStatusPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `analytics.js`, `realI18n.js`, `authStore.initialize.spec.js`, `UserDeliveryMonitorPage.jsx`, `landingFormDrafts.util.js`, `auditLogDetails.js`, `ThemeTab.jsx`, `CanvasPreviewArea.jsx`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelSteps.js`, `AdminDashboard.jsx`, `useRefreshUserOnFocus.spec.js`, `ZaloSettings.jsx`, `leadFields.js`, `useInboxSSE.js`, `productPriceDisplay.util.js`, `founderai-capture.js`, `devDependencies`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `contentSection.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `storageCategories.spec.js`, `adminPlansApi.service.spec.js`, `usePublicAgentMessages.js`, `dashboardInsightStorage.util.js`, `GettingStartedCard.jsx`, `planUtils.jsx`, `EmployeeMyContributionCard.jsx`, `tailwindClassesExist.spec.js`, `form-embed.js`, `lazyWithRetry.spec.jsx`, `Dashboard.jsx`, `FormSubmissionsPage.jsx`, `HeroDashboardMock.jsx`, `vi`, `PrivacyPolicy.jsx`, `widgetAgentPoll.spec.js`, `PolicyHistory.spec.jsx`, `AdminVouchersPage.detailModal.spec.jsx`, `AiChatbotWizardCards.jsx`?**
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **What connects `RFC-6238`, `RFC-4180`, `RFC-4180` to the rest of the system?**
   _32 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `createUser` be split into smaller, more focused modules?**
-  _Cohesion score 0.016335682254964765 - nodes in this community are weakly interconnected._
-- **Why does `useI18n()` connect `useI18n` to `AdminDashboard.jsx`, `settingsGraph.js`, `ZaloSettings.jsx`, `AdminMenuCategoriesPage.jsx`, `@testing-library/react`, `FormEditorPage.jsx`, `NumberInput`, `App.jsx`, `useAuthStore`, `PaymentTab.jsx`, `AdminDeliveryMonitorPage.jsx`, `productPriceDisplay.util.js`, `PlanFormModal.jsx`, `NodeConfigForm.jsx`, `react`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `CampaignBuilder.jsx`, `simpleCampaign.helpers.js`, `AllCustomersTab.jsx`, `CustomerImportModal.jsx`, `AiChatbot.jsx`, `HtmlFullPageEditor.jsx`, `NodeConfigModal`, `MediaLibraryPage.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `ListingDetail.jsx`, `DashboardAiInsightCard.jsx`, `vitest`, `NotificationCenter.jsx`, `SimpleCampaign.spec.jsx`, `HeroDashboardMock.jsx`, `landingPagesAdminApi.service.js`, `forms/utils/formFileKinds.util.js`, `components/index.js`, `FormSubmissionStatusPage.jsx`, `AdminAiUsagePage.jsx`, `LandingCanvasPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `FormRenderer.jsx`, `LandingHtmlModeGate.jsx`, `index.jsx`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `react-icons`, `I18nProvider`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `idempotency.util.js`, `FormEditorPage`, `UserDeliveryMonitorPage.jsx`, `AdminSystemPage.jsx`, `EmployeeMyContributionCard.jsx`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `EmailTemplates.jsx`, `CheckoutPage.jsx`, `channelAttachments.js`, `PropertiesPanel.jsx`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _Cohesion score 0.015443307288800851 - nodes in this community are weakly interconnected._
+- **Why does `useI18n()` connect `AllCustomersTab.jsx` to `Dashboard.jsx`, `@testing-library/react`, `AdminDashboard.jsx`, `ZaloSettings.jsx`, `AdminMenuCategoriesPage.jsx`, `FormEditorPage.jsx`, `PaymentTab.jsx`, `FormSubmissionsPage.jsx`, `App.jsx`, `useAuthStore`, `AffiliatePage.jsx`, `EmployeeManagement.jsx`, `productPriceDisplay.util.js`, `PlanFormModal.jsx`, `NodeConfigForm.jsx`, `react`, `CustomPlanBuilder.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `CampaignBuilder.jsx`, `simpleCampaign.helpers.js`, `CustomerImportModal.jsx`, `AiChatbot.jsx`, `NotificationCenter.jsx`, `CampaignSettingsPanel.jsx`, `MediaLibraryPage.jsx`, `injectLandingEnhancements.js`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `DashboardAiInsightCard.jsx`, `dependencies`, `EmbedLeadFormPage.jsx`, `SimpleCampaign.spec.jsx`, `HeroDashboardMock.jsx`, `landingPagesAdminApi.service.js`, `AdminAiUsagePage.jsx`, `FormSubmissionStatusPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `FormRenderer.jsx`, `index.jsx`, `GettingStartedCard.jsx`, `react`, `I18nProvider`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `UserDeliveryMonitorPage.jsx`, `layoutAudit.js`, `EmployeeMyContributionCard.jsx`, `MessageThread.jsx`, `ThemeTab.jsx`, `CanvasPreviewArea.jsx`, `FormEditorPage.showIf.spec.jsx`, `AdminMembersPage.jsx`, `EmailTemplates.jsx`, `CheckoutPage.jsx`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Should `@testing-library/react` be split into smaller, more focused modules?**
-  _Cohesion score 0.014244724364583546 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `@testing-library/react`, `FormEditorPage.jsx`, `AdminMenuCategoriesPage.jsx`, `NumberInput`, `App.jsx`, `useAuthStore`, `useI18n`, `PlanFormModal.jsx`, `SimpleCampaign.schedule.spec.jsx`, `NodeConfigForm.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `AiChatbot.jsx`, `MediaLibraryPage.jsx`, `DashboardAiInsightCard.jsx`, `vitest`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `LandingCanvasPage.jsx`, `FormRenderer.jsx`, `LearningPage.jsx`, `index.jsx`, `react-icons`, `I18nProvider`, `idempotency.util.js`, `landingFormLink.js`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `PolicyArchivedVersionPage.jsx`, `audienceSection.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `settingsGraph.js`, `PaymentTab.jsx`, `CampaignBuilder.jsx`, `HtmlFullPageEditor.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `PublicDPA.jsx`, `SupportHoursChange.spec.jsx`, `NotificationCenter.jsx`, `FormSubmissionStatusPage.jsx`, `PricingSection.jsx`, `analytics.js`, `UserDeliveryMonitorPage.jsx`, `AdminSystemPage.jsx`, `landingCanvasDraft.js`, `AudienceChooser.jsx`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelAttachments.js`, `AdminDashboard.jsx`, `AdminDeliveryMonitorPage.jsx`, `ZaloSettings.jsx`, `productPriceDisplay.util.js`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `ListingDetail.jsx`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `usePublicAgentMessages.js`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `EmployeeMyContributionCard.jsx`, `HtmlFullPageEditor.contract.spec.jsx`, `lazyWithRetry.spec.jsx`, `EmbedLeadFormPage.jsx`, `MockChatbot.jsx`, `components/index.js`, `PrivacyPolicy.jsx`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `PolicyHistory`, `landingPaste.js`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+  _Cohesion score 0.012917818547373712 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `@testing-library/react`, `FormEditorPage.jsx`, `AdminMenuCategoriesPage.jsx`, `EmployeeManagement.jsx`, `App.jsx`, `useAuthStore`, `AffiliatePage.jsx`, `PlanFormModal.jsx`, `useOrdersList.js`, `NodeConfigForm.jsx`, `react`, `CustomPlanBuilder.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `AiChatbot.jsx`, `CampaignSettingsPanel.jsx`, `MediaLibraryPage.jsx`, `DashboardAiInsightCard.jsx`, `api.js`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `FormRenderer.jsx`, `LearningPage.jsx`, `index.jsx`, `ResourceLocksTab.jsx`, `I18nProvider`, `landingFormLink.js`, `layoutAudit.js`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `PolicyArchivedVersionPage.jsx`, `audienceSection.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `PaymentTab.jsx`, `CampaignBuilder.jsx`, `NotificationCenter.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `PublicDPA.jsx`, `SupportHoursChange.spec.jsx`, `FormSubmissionStatusPage.jsx`, `PricingSection.jsx`, `analytics.js`, `UserDeliveryMonitorPage.jsx`, `ThemeTab.jsx`, `CanvasPreviewArea.jsx`, `AudienceChooser.jsx`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `AdminDashboard.jsx`, `ZaloSettings.jsx`, `useInboxSSE.js`, `productPriceDisplay.util.js`, `CustomerImportModal.jsx`, `injectLandingEnhancements.js`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `CanvasCodeStreamView.jsx`, `usePublicAgentMessages.js`, `GettingStartedCard.jsx`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `EmployeeMyContributionCard.jsx`, `lazyWithRetry.spec.jsx`, `Dashboard.jsx`, `FormSubmissionsPage.jsx`, `EmbedLeadFormPage.jsx`, `LpRendererPage.jsx`, `HeroDashboardMock.jsx`, `MockChatbot.jsx`, `PrivacyPolicy.jsx`, `AiChatbotWizardCards.jsx`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `ref_jest_globals` be split into smaller, more focused modules?**
-  _Cohesion score 0.012525658749109799 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.010222184675171074 - nodes in this community are weakly interconnected._

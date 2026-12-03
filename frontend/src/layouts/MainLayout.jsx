@@ -26,7 +26,7 @@ import { usePlanLockToastGuard } from '../features/auth/hooks/usePlanLockToastGu
 
 const SIDEBAR_WIDTH_COLLAPSED = 44; // icon-only desktop width
 const SIDEBAR_WIDTH_EXPANDED = 220; // expanded desktop width
-const SUPER_ADMIN_SIDEBAR_WIDTH_EXPANDED = 252; // wider superadmin sidebar so Vietnamese category titles don't truncate
+const SUPER_ADMIN_SIDEBAR_WIDTH_EXPANDED = 212; // compact superadmin sidebar width
 const SIDEBAR_GAP = 6; // gap between sidebar and main content
 const HEADER_HEIGHT = 44; // topbar height — matches h-[44px] in Header.jsx
 

@@ -1,4 +1,5 @@
 import {
+  HiOutlineHome,
   HiOutlineInbox,
   HiOutlineLightningBolt,
   HiOutlineGlobeAlt,
@@ -6,16 +7,25 @@ import {
   HiOutlineCog,
   HiOutlinePlay,
   HiOutlineExternalLink,
+  HiOutlineSparkles,
+  HiOutlineServer,
+  HiOutlineShoppingCart,
 } from 'react-icons/hi';
 
+const SUPER_ADMIN_CATEGORY_ICONS = {
+  overview: HiOutlineHome,
+  business: HiOutlineCurrencyDollar,
+  ai_content: HiOutlineSparkles,
+  support_system: HiOutlineServer,
+  marketplace: HiOutlineShoppingCart,
+};
+
 export const DEFAULT_SUPER_ADMIN_CATEGORIES = Object.freeze([
-  { id: 'overview', nameVi: 'Tổng quan & tăng trưởng', nameEn: 'Overview & Growth' },
-  { id: 'business', nameVi: 'Khách hàng & doanh thu', nameEn: 'Members & Revenue' },
-  { id: 'ai_ops', nameVi: 'AI Operations', nameEn: 'AI Operations' },
-  { id: 'support_comms', nameVi: 'Hỗ trợ & truyền thông', nameEn: 'Support & Comms' },
-  { id: 'cms_branding', nameVi: 'Nội dung & thương hiệu', nameEn: 'CMS & Branding' },
-  { id: 'monitoring', nameVi: 'Hệ thống & giám sát', nameEn: 'System & Monitoring' },
-  { id: 'marketplace', nameVi: 'Marketplace', nameEn: 'Marketplace' },
+  { id: 'overview', nameVi: 'Tổng quan', nameEn: 'Overview', icon: HiOutlineHome },
+  { id: 'business', nameVi: 'Kinh doanh', nameEn: 'Business', icon: HiOutlineCurrencyDollar },
+  { id: 'ai_content', nameVi: 'AI & Nội dung', nameEn: 'AI & Content', icon: HiOutlineSparkles },
+  { id: 'support_system', nameVi: 'Hỗ trợ & Hệ thống', nameEn: 'Support & System', icon: HiOutlineServer },
+  { id: 'marketplace', nameVi: 'Marketplace', nameEn: 'Marketplace', icon: HiOutlineShoppingCart },
 ]);
 
 export function normalizeSuperAdminMenuCategories(categories, items) {
@@ -72,7 +82,7 @@ export function groupSuperAdminMenuItems(items, locale, categories, CategoryIcon
     .map((category) => ({
       key: 'admin-category-' + category.id,
       name: locale === 'en' ? (category.nameEn || category.nameVi) : category.nameVi,
-      icon: CategoryIcon,
+      icon: SUPER_ADMIN_CATEGORY_ICONS[category.id] || CategoryIcon,
       children: category.itemKeys.map((key) => itemByKey.get(key)).filter(Boolean),
     }))
     .filter((category) => category.children.length > 0);
