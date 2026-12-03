@@ -17,6 +17,7 @@ import {
   HiOutlineMenu,
   HiOutlineBell,
   HiOutlineSupport,
+  HiOutlineSearch,
 } from 'react-icons/hi';
 import { useAuthStore } from '../../../stores/authStore';
 import { useI18n } from '../../../i18n';
@@ -27,6 +28,7 @@ import { notificationsPagePath } from '../../../features/notifications/utils/not
 import { supportListPath } from '../../../features/support/utils/supportConstants';
 import AccountProfileModal from '../../../features/auth/components/AccountProfileModal';
 import ChangePasswordModal from '../../../features/auth/components/ChangePasswordModal';
+import AdminCommandPalette from '../../../features/admin/components/kit/AdminCommandPalette';
 import logoIcon from '../../../assets/icons/founderai-logo.png';
 
 const AVATAR_STYLES = {
@@ -45,6 +47,8 @@ const Header = ({ onToggleSidebar }) => {
   const [docsOpen, setDocsOpen] = useState(false);
   const [showAccountProfile, setShowAccountProfile] = useState(false);
   const [showChangePassword, setShowChangePassword] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const isSuperAdmin = user?.role === 'admin';
   const profileRef = useRef(null);
   const docsRef = useRef(null);
 
@@ -100,6 +104,22 @@ const Header = ({ onToggleSidebar }) => {
 
         {/* Spacer */}
         <div className="flex-1 min-w-[16px]" />
+
+        {/* Superadmin quick search trigger (Ctrl/Cmd + K) */}
+        {isSuperAdmin && (
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            className="hidden md:inline-flex items-center gap-2 h-7 px-2.5 mr-2 rounded-lg border border-gray-200 dark:border-dk-border bg-gray-50/80 dark:bg-dk-surface text-xs text-gray-500 dark:text-dk-text2 hover:border-primary-300 dark:hover:border-primary-700 hover:text-gray-800 dark:hover:text-dk-text transition-colors"
+            title="Tìm nhanh màn hình quản trị (Ctrl+K)"
+          >
+            <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400" />
+            <span>Tìm nhanh...</span>
+            <kbd className="px-1 py-0.5 text-[10px] font-medium bg-white dark:bg-dk-raised rounded border border-gray-200 dark:border-dk-border">
+              Ctrl K
+            </kbd>
+          </button>
+        )}
 
         {/* Center: quick nav */}
         <nav className="hidden lg:flex items-center gap-1">
@@ -348,6 +368,9 @@ const Header = ({ onToggleSidebar }) => {
 
       <AccountProfileModal isOpen={showAccountProfile} onClose={() => setShowAccountProfile(false)} />
       <ChangePasswordModal isOpen={showChangePassword} onClose={() => setShowChangePassword(false)} />
+      {isSuperAdmin && (
+        <AdminCommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
+      )}
     </>
   );
 };

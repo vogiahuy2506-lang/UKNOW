@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { HiOutlineBell, HiOutlineCheck, HiOutlineRefresh } from 'react-icons/hi';
+import { HiOutlineBell, HiOutlineCheck, HiOutlineRefresh, HiOutlineShieldCheck, HiOutlineExclamationCircle } from 'react-icons/hi';
 import PageContainer from '../../components/common/PageContainer';
+import Skeleton from '../../components/common/Skeleton';
+import { AdminKpiCard } from '../../features/admin/components/kit';
 import adminAlertsApiService from '../../features/admin/services/adminAlertsApi.service';
 import { useI18n } from '../../i18n';
 
@@ -68,8 +70,21 @@ const AdminAlertsPage = () => {
   };
 
   if (loading) {
-    return <div className="card p-10 text-center text-gray-500 dark:text-dk-text2 dark:bg-dk-surface dark:border-dk-border">{t('adminAlerts.loading')}</div>;
+    return (
+      <PageContainer title={t('adminAlerts.title')} subtitle={t('adminAlerts.subtitle')} icon={HiOutlineBell}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Skeleton className="h-24 rounded-2xl" />
+          <Skeleton className="h-24 rounded-2xl" />
+          <Skeleton className="h-24 rounded-2xl" />
+        </div>
+        <Skeleton className="h-64 rounded-2xl" />
+      </PageContainer>
+    );
   }
+
+  const activeRulesCount = rules.filter((r) => r.enabled).length;
+  const unresolvedCount = events.filter((e) => !e.resolved).length;
+  const criticalRulesCount = rules.filter((r) => r.severity === 'critical' && r.enabled).length;
 
   return (
     <PageContainer
@@ -89,6 +104,31 @@ const AdminAlertsPage = () => {
     >
 
       {error && <div className="card p-4 text-red-600 dark:text-rose-400 dark:bg-rose-950/20 dark:border-rose-900/40 text-sm">{error}</div>}
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <AdminKpiCard
+          icon={HiOutlineShieldCheck}
+          label="Quy tắc đang bật"
+          numericValue={activeRulesCount}
+          sub={`Tổng ${rules.length} quy tắc`}
+          color="text-primary-600 dark:text-primary-400"
+          bg="bg-primary-50 dark:bg-primary-950/40"
+        />
+        <AdminKpiCard
+          icon={HiOutlineExclamationCircle}
+          label="Sự cố chưa xử lý"
+          numericValue={unresolvedCount}
+          color={unresolvedCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}
+          bg={unresolvedCount > 0 ? 'bg-red-50 dark:bg-red-950/40' : 'bg-emerald-50 dark:bg-emerald-950/40'}
+        />
+        <AdminKpiCard
+          icon={HiOutlineBell}
+          label="Quy tắc Critical"
+          numericValue={criticalRulesCount}
+          color="text-amber-600 dark:text-amber-400"
+          bg="bg-amber-50 dark:bg-amber-950/40"
+        />
+      </div>
 
       <div className="card overflow-hidden">
         <div className="px-5 py-4 border-b border-gray-100 dark:border-dk-border">

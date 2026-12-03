@@ -39,19 +39,31 @@ router.get('/landing-pages/:slug', async (req, res) => {
   }
 });
 
+const PUBLIC_SITE_SLUGS = new Set([
+  'l',
+  'site-home',
+  'site-pricing',
+  'site-news',
+  'site-contact',
+  'site-register',
+]);
+
 router.post('/landing-analytics/view', publicLandingAnalyticsLimiter, async (req, res) => {
   try {
-    const { slug, visitorId, utmSource, utmCampaign, utmMedium } = req.body;
+    const { slug, visitorId, utmSource, utmCampaign, utmMedium, referrer } = req.body;
 
     if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
       return res.status(400).json({ success: false, message: 'Slug không hợp lệ' });
     }
 
-    if (slug === 'l') {
+    const reqReferrer = (referrer || req.get('referer') || '').slice(0, 2000) || null;
+    const reqUserAgent = (req.get('user-agent') || '').slice(0, 2000) || null;
+
+    if (PUBLIC_SITE_SLUGS.has(slug)) {
       await db.query(
-        `INSERT INTO landing_page_events (landing_page_slug, event_type, visitor_id, utm_source, utm_campaign, utm_medium)
-         VALUES ($1, 'view', $2, $3, $4, $5)`,
-        [slug, visitorId || null, utmSource || null, utmCampaign || null, utmMedium || null]
+        `INSERT INTO landing_page_events (landing_page_slug, event_type, visitor_id, utm_source, utm_campaign, utm_medium, referrer, user_agent)
+         VALUES ($1, 'view', $2, $3, $4, $5, $6, $7)`,
+        [slug, visitorId || null, utmSource || null, utmCampaign || null, utmMedium || null, reqReferrer, reqUserAgent]
       );
       return res.status(201).json({ success: true });
     }

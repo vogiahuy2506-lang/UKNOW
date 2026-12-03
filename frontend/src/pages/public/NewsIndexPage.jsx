@@ -151,7 +151,7 @@ export default function NewsIndexPage() {
                   onClick={() => handleCategoryChange(cat.key)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                     active
-                      ? 'bg-slate-900 text-white dark:bg-orange-500 dark:text-white shadow-sm'
+                      ? 'bg-slate-900 text-white dark:bg-orange-500 shadow-sm'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-dk-surface dark:text-dk-text2 dark:hover:bg-dk-raised border border-slate-200/70 dark:border-dk-border'
                   }`}
                 >

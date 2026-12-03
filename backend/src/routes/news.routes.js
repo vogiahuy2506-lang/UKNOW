@@ -11,6 +11,7 @@ publicNewsRouter.get('/:slug', newsController.getPublicBySlug);
 
 export const adminNewsRouter = Router();
 adminNewsRouter.get('/', authMiddleware, requireAdmin, newsController.adminList);
+adminNewsRouter.post('/ai-suggest', authMiddleware, requireAdmin, newsController.adminAiSuggest);
 adminNewsRouter.get('/:id', authMiddleware, requireAdmin, newsController.adminGet);
 adminNewsRouter.post('/', authMiddleware, requireAdmin, newsController.adminCreate);
 adminNewsRouter.put('/:id', authMiddleware, requireAdmin, newsController.adminUpdate);

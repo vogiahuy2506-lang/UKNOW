@@ -86,6 +86,7 @@ const CheckoutPage = lazyWithRetry(() => import('./pages/checkout/CheckoutPage')
 const PaymentSuccessPage = lazyWithRetry(() => import('./pages/checkout/PaymentSuccess'));
 const InvoicePage = lazyWithRetry(() => import('./pages/invoices/InvoicePage'));
 const AdminDashboard = lazyWithRetry(() => import('./pages/admin/AdminDashboard'));
+const AdminTrafficPage = lazyWithRetry(() => import('./pages/admin/AdminTrafficPage'));
 const AdminMembersPage = lazyWithRetry(() => import('./pages/admin/AdminMembersPage'));
 const AdminPlansPage = lazyWithRetry(() => import('./pages/admin/AdminPlansPage'));
 const AdminOrdersPage = lazyWithRetry(() => import('./pages/admin/AdminOrdersPage'));
@@ -490,6 +491,7 @@ function AppContent() {
             </AdminRoute>
           }>
             <Route index element={<AdminDashboard />} />
+            <Route path="traffic" element={<AdminTrafficPage />} />
             <Route path="members" element={<AdminMembersPage />} />
             <Route path="plans" element={<AdminPlansPage />} />
             <Route path="vouchers" element={<AdminVouchersPage />} />
@@ -507,6 +509,7 @@ function AppContent() {
             </Route>
             <Route path="ai-ops" element={<AdminAiOpsPage />}>
               <Route path="usage" element={<AdminAiUsagePage />} />
+              <Route path="models" element={<AdminAiModelsPage />} />
               <Route path="unanswered" element={<AdminHelpUnansweredPage />} />
             </Route>
             <Route path="system" element={<Navigate to="/admin/health/system" replace />} />
@@ -514,7 +517,7 @@ function AppContent() {
             <Route path="diagnostic" element={<Navigate to="/admin/health/diagnostic" replace />} />
             <Route path="ai-usage" element={<Navigate to="/admin/ai-ops/usage" replace />} />
             <Route path="help-unanswered" element={<Navigate to="/admin/ai-ops/unanswered" replace />} />
-            <Route path="ai-models" element={<AdminAiModelsPage />} />
+            <Route path="ai-models" element={<Navigate to="/admin/ai-ops/models" replace />} />
             <Route path="help-articles" element={<AdminHelpArticlesPage />} />
             <Route path="help-articles/:id" element={<AdminHelpArticleEditPage />} />
             <Route path="news" element={<AdminNewsPage />} />

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { HiOutlineQuestionMarkCircle } from 'react-icons/hi';
+import { HiOutlineQuestionMarkCircle, HiOutlineDocumentAdd } from 'react-icons/hi';
 import PageHeader from '../../components/common/PageHeader';
+import Skeleton from '../../components/common/Skeleton';
 import { useI18n } from '../../i18n';
 import help from '../../services/help.service';
 
@@ -52,7 +54,11 @@ export default function AdminHelpUnansweredPage() {
 
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-dk-border dark:bg-dk-surface">
         {isLoading ? (
-          <div className="p-10 text-center text-sm text-slate-400 dark:text-dk-muted">{t('common.loading')}</div>
+          <div className="p-6 space-y-3">
+            <Skeleton className="h-10 rounded-xl" />
+            <Skeleton className="h-10 rounded-xl" />
+            <Skeleton className="h-10 rounded-xl" />
+          </div>
         ) : rows.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 p-14 text-slate-400 dark:text-dk-muted">
             <HiOutlineQuestionMarkCircle className="h-10 w-10" />
@@ -67,6 +73,7 @@ export default function AdminHelpUnansweredPage() {
                   <th className="px-5 py-3">{t('adminHelp.askCount')}</th>
                   <th className="px-5 py-3">{t('adminHelp.topSimilarity')}</th>
                   <th className="px-5 py-3">{t('adminHelp.lastAsked')}</th>
+                  <th className="px-5 py-3 text-right">Hành động</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-dk-border">
@@ -76,6 +83,15 @@ export default function AdminHelpUnansweredPage() {
                     <td className="px-5 py-4 font-medium text-slate-700 dark:text-dk-text">{row.ask_count}</td>
                     <td className="px-5 py-4 text-slate-500 dark:text-dk-text2">{formatSimilarity(row.avg_similarity)}</td>
                     <td className="px-5 py-4 text-slate-500 dark:text-dk-text2">{formatDate(row.last_asked_at)}</td>
+                    <td className="px-5 py-4 text-right whitespace-nowrap">
+                      <Link
+                        to={`/admin/help-articles/new?title=${encodeURIComponent(row.question || '')}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 hover:underline"
+                      >
+                        <HiOutlineDocumentAdd className="w-4 h-4" />
+                        Tạo bài Help
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { HiOutlineRefresh, HiOutlineSearch, HiOutlineClipboardList } from 'react-icons/hi';
 import PageContainer from '../../components/common/PageContainer';
+import { CopyButton } from '../../components/animate-ui/buttons/CopyButton';
+import { AdminInspectorSheet } from '../../features/admin/components/kit';
 import adminAuditLogsApiService from '../../features/admin/services/adminAuditLogsApi.service';
 import { useI18n } from '../../i18n';
 import { formatAuditDetails } from '../../utils/auditLogDetails';
@@ -220,19 +222,44 @@ export default function AdminAuditLogsPage() {
           </div>
         )}
       </div>
-      {rawLog && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setRawLog(null)} aria-hidden="true" />
-          <div role="dialog" aria-label={t('auditLogs.rawTitle')} className="relative z-10 w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:border dark:border-dk-border dark:bg-dk-surface">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-dk-text">{t('auditLogs.rawTitle')}</h3>
-            <p className="mt-1 text-xs text-gray-500 dark:text-dk-text2">{rawLog.action}</p>
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-gray-50 p-3 text-xs text-gray-800 dark:border dark:border-dk-border dark:bg-dk-inset dark:text-dk-text">{JSON.stringify(rawLog.details, null, 2)}</pre>
-            <div className="mt-4 flex justify-end">
-              <button type="button" className="btn btn-secondary" onClick={() => setRawLog(null)}>{t('auditLogs.rawClose')}</button>
+      <AdminInspectorSheet
+        open={Boolean(rawLog)}
+        onOpenChange={(open) => { if (!open) setRawLog(null); }}
+        title={t('auditLogs.rawTitle')}
+        subtitle={rawLog ? `${rawLog.action} · ${fmtDate(rawLog.created_at, locale)}` : ''}
+        footer={
+          <>
+            {rawLog && (
+              <CopyButton
+                value={JSON.stringify(rawLog.details, null, 2)}
+                label="Sao chép JSON"
+                copiedLabel="Đã chép"
+              />
+            )}
+            <button type="button" className="btn btn-secondary" onClick={() => setRawLog(null)}>
+              {t('auditLogs.rawClose')}
+            </button>
+          </>
+        }
+      >
+        {rawLog && (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-gray-50 dark:bg-dk-inset border border-gray-100 dark:border-dk-border">
+                <p className="text-gray-400 dark:text-dk-muted">Người thực hiện</p>
+                <p className="font-medium text-gray-900 dark:text-dk-text mt-0.5">{rawLog.actor_email || rawLog.user_email || 'Hệ thống'}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-gray-50 dark:bg-dk-inset border border-gray-100 dark:border-dk-border">
+                <p className="text-gray-400 dark:text-dk-muted">IP Address</p>
+                <p className="font-mono text-gray-900 dark:text-dk-text mt-0.5">{rawLog.ip_address || '—'}</p>
+              </div>
             </div>
+            <pre className="overflow-x-auto rounded-xl bg-gray-50 p-4 text-xs text-gray-800 border border-gray-200 dark:border-dk-border dark:bg-dk-inset dark:text-dk-text">
+              {JSON.stringify(rawLog.details, null, 2)}
+            </pre>
           </div>
-        </div>
-      )}
+        )}
+      </AdminInspectorSheet>
     </PageContainer>
   );
 }

@@ -1,4 +1,7 @@
 import * as newsRepo from '../repositories/news.repository.js';
+import { generateGeminiContent } from '../utils/geminiClient.util.js';
+import { resolveAllowedModel } from './ai/aiModelPolicy.service.js';
+import { DEFAULT_AI_MODEL } from '../utils/aiModelTier.util.js';
 
 export const NEWS_CATEGORIES = ['product_update', 'guide', 'case_study', 'announcement'];
 export const NEWS_STATUSES = ['draft', 'published'];
@@ -282,4 +285,65 @@ export async function adminDeleteNews(id) {
     throw err;
   }
   return true;
+}
+
+/**
+ * Dùng Gemini gợi ý tóm tắt ngắn + SEO Title + SEO Description từ tiêu đề & nội dung bài tin.
+ */
+export async function adminAiSuggestNews({ title, body_html }) {
+  const cleanTitle = String(title || '').trim();
+  const plainBody = String(body_html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 4000);
+
+  if (!cleanTitle && !plainBody) {
+    const err = new Error('Vui lòng nhập tiêu đề hoặc nội dung bài viết trước khi gợi ý');
+    err.status = 400;
+    throw err;
+  }
+
+  const apiKey = String(process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    const err = new Error('Chưa cấu hình GEMINI_API_KEY');
+    err.status = 503;
+    throw err;
+  }
+
+  const model = await resolveAllowedModel(null).catch(() => DEFAULT_AI_MODEL);
+  const prompt = `Bạn là biên tập viên SEO cho FounderAI (nền tảng Marketing Automation).
+Dựa trên tiêu đề và nội dung bài viết sau, hãy trả về DUY NHẤT một JSON hợp lệ (không markdown, không \`\`\`json) gồm 3 trường:
+- "summary": tóm tắt ngắn 1-2 câu hấp dẫn bằng tiếng Việt (khoảng 120-200 ký tự)
+- "seo_title": tiêu đề SEO chuẩn Google (tối đa 60 ký tự, có dấu tiếng Việt)
+- "seo_description": mô tả meta SEO chuẩn Google (tối đa 160 ký tự, có dấu tiếng Việt)
+
+Tiêu đề: ${cleanTitle || '(chưa có)'}
+Nội dung: ${plainBody || '(chưa có)'}`;
+
+  const result = await generateGeminiContent({
+    parts: [{ text: prompt }],
+    model,
+    apiKey,
+    temperature: 0.3,
+    maxOutputTokens: 512,
+    thinkingBudget: 0,
+    feature: 'admin_news_seo',
+  });
+
+  const raw = String(result?.text || '').trim().replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      summary: String(parsed.summary || '').trim(),
+      seo_title: String(parsed.seo_title || '').trim().slice(0, 70),
+      seo_description: String(parsed.seo_description || '').trim().slice(0, 170),
+    };
+  } catch {
+    return {
+      summary: raw.slice(0, 220),
+      seo_title: cleanTitle.slice(0, 60),
+      seo_description: raw.slice(0, 160),
+    };
+  }
 }

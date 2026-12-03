@@ -44,6 +44,14 @@ export const adminGetNews = (id) => api.get(`/admin/news/${id}`);
 export const adminCreateNews = (payload) => api.post('/admin/news', payload);
 export const adminUpdateNews = (id, payload) => api.put(`/admin/news/${id}`, payload);
 export const adminDeleteNews = (id) => api.delete(`/admin/news/${id}`);
+export const adminAiSuggestNews = (payload) => api.post('/admin/news/ai-suggest', payload);
+export const adminUploadNewsCover = (file) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  return api.post('/uploads/help-image', formData, {
+    headers: { 'Content-Type': undefined },
+  });
+};
 
 export default {
   listPublicNews,

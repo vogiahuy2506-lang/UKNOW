@@ -93,3 +93,12 @@ export async function adminRemove(req, res) {
     res.status(err.status || 500).json({ success: false, message: err.message || 'Lỗi server' });
   }
 }
+
+export async function adminAiSuggest(req, res) {
+  try {
+    const result = await newsService.adminAiSuggestNews(req.body || {});
+    res.json({ success: true, result });
+  } catch (err) {
+    res.status(err.status || 500).json({ success: false, message: err.message || 'Lỗi server' });
+  }
+}

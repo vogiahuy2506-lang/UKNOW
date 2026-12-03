@@ -430,6 +430,7 @@ export default {
     activationFunnel: 'Phễu kích hoạt',
     aiUsageAnalytics: 'AI & tài liệu',
     aiModels: 'Model AI',
+    websiteTraffic: 'Traffic website',
     systemAuditLogs: 'Nhật ký hệ thống',
     diagnosticTool: 'Kiểm tra hiệu năng',
     landingCustomizer: 'Tuỳ chỉnh Landing',
@@ -9957,7 +9958,6 @@ export default {
     // Vòng tự kiểm hiển thị (plan landing tự kiểm, PR-3) — câu tiếng người, KHÔNG class/pixel/CSS.
     layoutChecking: 'Đang kiểm tra hiển thị…',
     layoutOk: 'Đã kiểm tra hiển thị ✓',
-    layoutStillCovered: 'Còn {count} chỗ chữ bị che ở phần "{section}".',
     layoutStillCoveredPlain: 'Còn {count} chỗ chữ bị che.',
     layoutStillClipped: 'Còn {count} chỗ chữ bị cắt.',
     layoutStillOffscreen: 'Còn {count} chỗ chữ tràn ra ngoài màn hình.',
@@ -11345,6 +11345,7 @@ export default {
     subtitle: 'Chi phí AI và câu hỏi trợ lý chưa trả lời được.',
     tabs: {
       usage: 'Chi phí AI',
+      models: 'Model & Fallback',
       unanswered: 'Câu hỏi chưa trả lời',
     },
   },

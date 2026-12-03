@@ -4,8 +4,10 @@ import { useReactToPrint } from 'react-to-print';
 import {
   HiOutlineRefresh, HiOutlineUsers, HiOutlineCurrencyDollar, HiOutlineClipboardList, HiOutlinePrinter,
   HiOutlineReceiptTax, HiOutlineClock, HiOutlineExclamationCircle, HiOutlineChartSquareBar,
+  HiOutlineTrendingUp, HiOutlineFilter, HiOutlineSparkles, HiOutlineServer, HiOutlineBell,
 } from 'react-icons/hi';
 import PageContainer from '../../components/common/PageContainer';
+import { AdminKpiCard } from '../../features/admin/components/kit';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
@@ -14,7 +16,7 @@ import { useI18n } from '../../i18n';
 import { orderStatusBadge } from './orderStatus.util';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
-const fmt    = (n) => Number(n || 0).toLocaleString('vi-VN');
+const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
 const fmtVnd = (n) => `${fmt(n)} đ`;
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('vi-VN') : '—';
 // Trục tiền theo triệu, giữ một chữ số thập phân: `toFixed(0)` làm tròn 400.000 thành "0M" và 600.000 thành "1M".
@@ -38,24 +40,8 @@ const DashboardSkeleton = () => (
   </div>
 );
 
-// ── KPI Card ──────────────────────────────────────────────────────────────────
-const KpiCard = ({ icon: Icon, label, value, sub, delta, deltaLabel, color = 'text-primary-600 dark:text-primary-400', bg = 'bg-primary-50 dark:bg-primary-950/40', testId }) => (
-  <div className="card p-5 flex items-start gap-4" data-testid={testId}>
-    <div className={`${bg} rounded-xl p-3 shrink-0`}>
-      <Icon className={`w-6 h-6 ${color}`} />
-    </div>
-    <div className="min-w-0">
-      <p className="text-sm text-gray-500 dark:text-dk-text2">{label}</p>
-      <p className="text-2xl font-bold text-gray-900 dark:text-dk-text mt-0.5">{value}</p>
-      {delta != null && (
-        <p className={`text-xs mt-0.5 font-medium ${delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`}>
-          {delta >= 0 ? '+' : ''}{delta}% {deltaLabel}
-        </p>
-      )}
-      {sub && <p className="text-xs text-gray-400 dark:text-dk-muted mt-0.5">{sub}</p>}
-    </div>
-  </div>
-);
+// ── KPI Card (dùng AdminKpiCard có CountingNumber & link điều hướng) ───────────
+const KpiCard = AdminKpiCard;
 
 // ── Cần xử lý: mỗi mục là một liên kết tới nơi xử lý ─────────────────────────────
 const AttentionCard = ({ attention, t }) => {
@@ -138,7 +124,7 @@ const AdminDashboard = () => {
       }
     `,
     onBeforePrint: async () => { docTitleRef.current = document.title; document.title = ''; },
-    onAfterPrint:  ()       => { document.title = docTitleRef.current || ''; },
+    onAfterPrint: () => { document.title = docTitleRef.current || ''; },
   });
 
   if (isLoading) return <DashboardSkeleton />;
@@ -153,9 +139,9 @@ const AdminDashboard = () => {
   const { kpi, monthlyRevenue, recentOrders, recentMembers, dataSince, dataSinceNote } = data;
 
   const chartRevenue = monthlyRevenue.map((r) => ({
-    month:   r.month,
+    month: r.month,
     revenue: Number(r.revenue),
-    orders:  Number(r.paidOrders),
+    orders: Number(r.paidOrders),
   }));
 
   const source = kpi.revenueBySource || { plan: 0, topup: 0, manual: 0 };
@@ -199,13 +185,35 @@ const AdminDashboard = () => {
       }
     >
 
+      {/* Lối tắt vận hành nhanh */}
+      <div className="flex flex-wrap items-center gap-2">
+        {[
+          { to: '/admin/traffic', label: 'Traffic Website', icon: HiOutlineTrendingUp },
+          { to: '/admin/funnel', label: 'Phễu kích hoạt', icon: HiOutlineFilter },
+          { to: '/admin/ai-ops/usage', label: 'AI Ops', icon: HiOutlineSparkles },
+          { to: '/admin/health/system', label: 'Sức khỏe hệ thống', icon: HiOutlineServer },
+          { to: '/admin/alerts', label: 'Cảnh báo', icon: HiOutlineBell },
+        ].map(({ to, label, icon: ShortcutIcon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-dk-surface border border-gray-200 dark:border-dk-border text-gray-700 dark:text-dk-text hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 transition-colors shadow-2xs"
+          >
+            <ShortcutIcon className="w-3.5 h-3.5" />
+            {label}
+          </Link>
+        ))}
+      </div>
+
       {/* 6 số */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <KpiCard
           testId="kpi-revenue"
+          to="/admin/orders"
           icon={HiOutlineCurrencyDollar}
           label={t('adminDashboard.revenueMonth', { month: kpi.monthLabel })}
-          value={fmtVnd(kpi.revenueThisMonth)}
+          numericValue={Number(kpi.revenueThisMonth || 0)}
+          formatter={(v) => fmtVnd(Math.round(v))}
           delta={kpi.revenueMomPct}
           deltaLabel={t('adminDashboard.vsSamePeriod', { day: kpi.todayLabel })}
           sub={revenueSub}
@@ -213,25 +221,28 @@ const AdminDashboard = () => {
         />
         <KpiCard
           testId="kpi-paid-orders"
+          to="/admin/orders"
           icon={HiOutlineReceiptTax}
           label={t('adminDashboard.paidOrders')}
-          value={fmt(kpi.paidOrdersThisMonth)}
+          numericValue={Number(kpi.paidOrdersThisMonth || 0)}
           sub={t('adminDashboard.paidOrdersHint')}
           color="text-teal-600 dark:text-teal-400" bg="bg-teal-50 dark:bg-teal-950/40"
         />
         <KpiCard
           testId="kpi-paying"
+          to="/admin/members"
           icon={HiOutlineUsers}
           label={t('adminDashboard.payingCustomers')}
-          value={fmt(kpi.payingCustomers)}
+          numericValue={Number(kpi.payingCustomers || 0)}
           sub={t('adminDashboard.trialLine', { trial: fmt(kpi.trialCustomers), total: fmt(kpi.totalCustomers) })}
           color="text-blue-600 dark:text-blue-400" bg="bg-blue-50 dark:bg-blue-950/40"
         />
         <KpiCard
           testId="kpi-new"
+          to="/admin/funnel"
           icon={HiOutlineClipboardList}
           label={t('adminDashboard.newCustomers')}
-          value={fmt(kpi.newCustomersThisMonth)}
+          numericValue={Number(kpi.newCustomersThisMonth || 0)}
           delta={kpi.newCustomersMomPct}
           deltaLabel={t('adminDashboard.vsSamePeriod', { day: kpi.todayLabel })}
           sub={t('adminDashboard.newCustomersHint')}
@@ -239,9 +250,10 @@ const AdminDashboard = () => {
         />
         <KpiCard
           testId="kpi-expiring"
+          to="/admin/members"
           icon={HiOutlineClock}
           label={t('adminDashboard.expiringPaid')}
-          value={fmt(kpi.expiringPaid7d)}
+          numericValue={Number(kpi.expiringPaid7d || 0)}
           sub={t('adminDashboard.expiringPaidHint')}
           color="text-purple-600 dark:text-purple-400" bg="bg-purple-50 dark:bg-purple-950/40"
         />

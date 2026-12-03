@@ -4,7 +4,7 @@ import toast from 'react-hot-toast';
 import { useI18n } from '../../i18n';
 import { HiOutlineRefresh, HiOutlineSearch, HiOutlineBan, HiOutlineShoppingBag, HiOutlineEye, HiOutlineClipboardCopy } from 'react-icons/hi';
 import PageContainer from '../../components/common/PageContainer';
-import Modal from '../../components/Modal';
+import { AdminInspectorSheet } from '../../features/admin/components/kit';
 import adminOrdersApiService from '../../features/admin/services/adminOrdersApi.service';
 import RefundOrderModal from '../../features/admin/components/RefundOrderModal';
 import { orderStatusBadge } from './orderStatus.util';
@@ -115,14 +115,19 @@ const OrderDetailModal = ({ order, onClose }) => {
   const hasOriginal = order.originalAmount != null && Number(order.originalAmount) !== Number(order.amount);
 
   return (
-    <Modal isOpen onClose={onClose} size="lg">
+    <AdminInspectorSheet
+      open
+      onOpenChange={(open) => { if (!open) onClose(); }}
+      title={t('adminOrders.detail.title')}
+      badge={<StatusBadge status={order.status} />}
+      footer={
+        <button type="button" className="btn btn-secondary" onClick={onClose}>
+          {t('common.close')}
+        </button>
+      }
+    >
       <div className="space-y-4" data-testid="order-detail-modal">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-dk-text">{t('adminOrders.detail.title')}</h3>
-          <StatusBadge status={order.status} />
-        </div>
-
-        <dl className="divide-y divide-gray-100 rounded-lg border border-gray-100 px-4 dark:divide-dk-border dark:border-dk-border dark:bg-dk-surface">
+        <dl className="divide-y divide-gray-100 rounded-xl border border-gray-100 px-4 dark:divide-dk-border dark:border-dk-border dark:bg-dk-inset/40">
           <DetailRow label={t('adminOrders.orderCode')} testId="order-detail-code">
             <span className="inline-flex flex-wrap items-center gap-2">
               <span className="font-mono">{order.orderCode}</span>
@@ -197,12 +202,8 @@ const OrderDetailModal = ({ order, onClose }) => {
             </DetailRow>
           )}
         </dl>
-
-        <div className="flex justify-end">
-          <button type="button" className="btn btn-secondary" onClick={onClose}>{t('common.close')}</button>
-        </div>
       </div>
-    </Modal>
+    </AdminInspectorSheet>
   );
 };
 

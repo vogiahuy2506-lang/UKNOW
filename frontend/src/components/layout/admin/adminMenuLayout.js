@@ -9,10 +9,12 @@ import {
 } from 'react-icons/hi';
 
 export const DEFAULT_SUPER_ADMIN_CATEGORIES = Object.freeze([
-  { id: 'overview', nameVi: 'Tổng quan', nameEn: 'Overview' },
-  { id: 'business', nameVi: 'Thành viên & doanh thu', nameEn: 'Members & Revenue' },
-  { id: 'messaging', nameVi: 'AI & thông báo', nameEn: 'AI & Notifications' },
-  { id: 'monitoring', nameVi: 'Giám sát & nhật ký', nameEn: 'Monitoring & Logs' },
+  { id: 'overview', nameVi: 'Tổng quan & tăng trưởng', nameEn: 'Overview & Growth' },
+  { id: 'business', nameVi: 'Khách hàng & doanh thu', nameEn: 'Members & Revenue' },
+  { id: 'ai_ops', nameVi: 'AI Operations', nameEn: 'AI Operations' },
+  { id: 'support_comms', nameVi: 'Hỗ trợ & truyền thông', nameEn: 'Support & Comms' },
+  { id: 'cms_branding', nameVi: 'Nội dung & thương hiệu', nameEn: 'CMS & Branding' },
+  { id: 'monitoring', nameVi: 'Hệ thống & giám sát', nameEn: 'System & Monitoring' },
   { id: 'marketplace', nameVi: 'Marketplace', nameEn: 'Marketplace' },
 ]);
 
