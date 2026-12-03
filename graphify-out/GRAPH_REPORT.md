@@ -1,17 +1,17 @@
 # Graph Report - UKNOW  (2026-12-03)
 
 ## Corpus Check
-- 4103 files · ~4,195,474 words
+- 4103 files · ~4,195,791 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: (none) 8, .example 5, .conf 2)
 
 ## Summary
-- 25407 nodes · 62338 edges · 811 communities (700 shown, 111 thin omitted)
+- 25407 nodes · 62328 edges · 809 communities (698 shown, 111 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 1340 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2e217b93`
+- Built from commit: `75cec074`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,7 +42,6 @@
 - authApi.service.js
 - AllCustomersTab.jsx
 - simpleCampaign.helpers.js
-- CanvasPreviewArea.jsx
 - alert.repository.js
 - AiChatbot.jsx
 - ref_path
@@ -404,7 +403,6 @@
 - DiagnosticRepository
 - totp.util.js
 - aiCampaignRecipientPrompt.spec.js
-- UserDeliveryMonitorPage.failures.spec.jsx
 - campaignRunDanglingNodeReference.spec.js
 - campaignRunZaloProgressVsDelivered.spec.js
 - describeNodeSettings.spec.js
@@ -833,16 +831,16 @@
   docs/bay-ky-thuat.md → backend/tests/integration/helpers/db.js
 - `0. Hạ tầng đã có sẵn từ PR-Q1..Q3 — không cần build lại` --references--> `checkSendQuota()`  [INFERRED]
   docs/PLAN_QUOTA_ATOMIC_WAVE2_2026-09-01.md → backend/src/utils/userSendLimit.util.js
-- `PR-Q5 — Reconciler, observability, enforce toàn bộ và cleanup` --references--> `recordDirectSendUsage()`  [INFERRED]
-  docs/PLAN_QUOTA_ATOMIC_WAVE2_2026-09-01.md → backend/src/utils/userSendLimit.util.js
 - `1.2. Tạo bảng `tiktok_business_accounts`` --references--> `encryptSmtpSecret()`  [INFERRED]
+  docs/plan/tiktok-business-messaging-integration.md → backend/src/utils/smtpSecretCrypto.js
+- `1.5. Nghiệm thu PR-1` --references--> `encryptSmtpSecret()`  [INFERRED]
   docs/plan/tiktok-business-messaging-integration.md → backend/src/utils/smtpSecretCrypto.js
 
 ## Import Cycles
 - 2-file cycle: `backend/src/services/campaign/campaignChannelRegistry.service.js -> backend/src/services/campaign/channels/whatsapp.campaignChannel.js -> backend/src/services/campaign/campaignChannelRegistry.service.js`
 - 2-file cycle: `backend/src/services/campaign/campaignChannelRegistry.service.js -> backend/src/services/campaign/channels/telegram.campaignChannel.js -> backend/src/services/campaign/campaignChannelRegistry.service.js`
 
-## Communities (811 total, 111 thin omitted)
+## Communities (809 total, 111 thin omitted)
 
 ### Community 0 - "createUser"
 Cohesion: 0.02
@@ -882,11 +880,11 @@ Nodes (128): ActivatePage, AdminAffiliatePage, AdminAiModelsPage, AdminAiOpsPage
 
 ### Community 9 - "useAuthStore"
 Cohesion: 0.02
-Nodes (165): @tanstack/react-query@^5.102.8, AVATAR_STYLES, Header(), COLUMNS(), Footer(), SOCIAL_LINKS, AVATAR_STYLES, MobileMenu() (+157 more)
+Nodes (160): @tanstack/react-query@^5.102.8, AVATAR_STYLES, Header(), mockNavigate, renderHeader(), store, COLUMNS(), Footer() (+152 more)
 
 ### Community 10 - "useI18n"
 Cohesion: 0.03
-Nodes (122): getPrefill(), 5. Lộ trình Triển khai Đề xuất (4 Waves), Nhóm 6: Hệ thống & Giám sát (`/admin/health/*`, Alerts, Audit Logs), Notice(), VARIANT_STYLES, PageContainer(), PageHeaderActionsContext, Pagination() (+114 more)
+Nodes (138): getPrefill(), 5. Lộ trình Triển khai Đề xuất (4 Waves), Nhóm 6: Hệ thống & Giám sát (`/admin/health/*`, Alerts, Audit Logs), Notice(), VARIANT_STYLES, PageContainer(), PageHeaderActionsContext, Pagination() (+130 more)
 
 ### Community 11 - "userSendLimit.util.js"
 Cohesion: 0.02
@@ -938,7 +936,7 @@ Nodes (127): isConnectionError(), withRetry(), DEFAULT_STALE_SENDING_SECONDS, DE
 
 ### Community 23 - "authApi.service.js"
 Cohesion: 0.03
-Nodes (87): 1. Phân tích Hiện trạng & Đề xuất Cắt bỏ, 2. Lộ trình Thực thi (3 Bước), Kế hoạch Thiết kế lại Toàn bộ Trang Auth (UI/UX Pro Max + Animate UI), GoogleAuthButton(), GoogleIcon(), QuickTaskBar(), ReferralCapture(), AccountProfileModal() (+79 more)
+Nodes (90): 1. Phân tích Hiện trạng & Đề xuất Cắt bỏ, 2. Lộ trình Thực thi (3 Bước), Kế hoạch Thiết kế lại Toàn bộ Trang Auth (UI/UX Pro Max + Animate UI), GoogleAuthButton(), GoogleIcon(), QuickTaskBar(), WorkspaceInviteAcceptBanner(), ReferralCapture() (+82 more)
 
 ### Community 24 - "AllCustomersTab.jsx"
 Cohesion: 0.02
@@ -947,10 +945,6 @@ Nodes (132): TAGS, AllCustomersTab(), CampaignListTab(), StatusBadge(), Customer
 ### Community 25 - "simpleCampaign.helpers.js"
 Cohesion: 0.05
 Nodes (107): ConversationsPanel(), ManualPanel(), SheetPanel(), AudienceChooser(), AudienceStep(), CHANNEL_CARDS, ChannelStep(), GRID_CLASS_BY_COUNT (+99 more)
-
-### Community 26 - "CanvasPreviewArea.jsx"
-Cohesion: 0.15
-Nodes (18): CanvasPreviewArea(), EmptyPreviewCard(), CanvasPreviewCode(), CanvasPreviewView(), DeviceFrameToggle(), LandingCanvasLayout(), LandingCanvasTopbar(), MONACO_OPTIONS (+10 more)
 
 ### Community 27 - "alert.repository.js"
 Cohesion: 0.02
@@ -982,7 +976,7 @@ Nodes (99): mockReadFileBufferByKey, createTransport, ENV_KEYS, ORIGINAL_ENV, bu
 
 ### Community 34 - "MediaLibraryPage.jsx"
 Cohesion: 0.02
-Nodes (144): EDITOR_BODY_CLASS, RichTextEditor(), ToolbarButton(), uploadHelpImageFile(), FullScreenOverlay(), FileTypeIcon(), HELP_ARTICLE_BODY_RICH_CLASS, HELP_FEATURE_KEY_LIST (+136 more)
+Nodes (149): EDITOR_BODY_CLASS, RichTextEditor(), ToolbarButton(), uploadHelpImageFile(), FullScreenOverlay(), CreditWarningBanner(), isAdminUser(), metricAlert() (+141 more)
 
 ### Community 35 - "quickSendAdapter.service.js"
 Cohesion: 0.03
@@ -1030,7 +1024,7 @@ Nodes (15): DashboardAiInsightCard(), DashboardInsightBlock(), DashboardInsightO
 
 ### Community 46 - "vitest"
 Cohesion: 0.01
-Nodes (212): mockNavigate, renderHeader(), store, api, mockNavigate, renderHeader(), membership, api (+204 more)
+Nodes (214): api, mockNavigate, renderHeader(), membership, api, i18nState, mockNavigate, renderBell() (+206 more)
 
 ### Community 47 - "CampaignZaloSenderService"
 Cohesion: 0.05
@@ -1062,7 +1056,7 @@ Nodes (42): boundToOtherChatbotResponse(), buildPublicChatErrorBody(), chargePub
 
 ### Community 55 - "landingPagesAdminApi.service.js"
 Cohesion: 0.03
-Nodes (94): LandingPageMarketplaceModal(), LandingPageShareModal(), renderModal(), mockGetLandingPageShares, mockShareLandingPage, mockToastError, mockToastSuccess, renderModal() (+86 more)
+Nodes (87): BlockEditorModal(), CanvasPreviewArea(), EmptyPreviewCard(), CanvasPreviewCode(), CanvasPreviewView(), CustomDomainPanel(), displayDnsValue(), DnsRecordsTable() (+79 more)
 
 ### Community 56 - "ZaloSettingsController"
 Cohesion: 0.05
@@ -1165,12 +1159,12 @@ Cohesion: 0.05
 Nodes (89): decodeJwtPayload(), main(), parseArg(), runCreate(), runLogin(), runTemplates(), findEinvoices(), applyCqtWebhook() (+81 more)
 
 ### Community 81 - "react-icons"
-Cohesion: 0.03
-Nodes (91): buildSchemaFromRows(), CampaignExecutionLogWorkspace(), dotStatusStyles, formatLogCellValue(), normalizeLogs(), statusStyles, CAMPAIGN_TYPE_LABELS, CampaignMarketplaceModal() (+83 more)
+Cohesion: 0.02
+Nodes (116): buildSchemaFromRows(), CampaignExecutionLogWorkspace(), dotStatusStyles, formatLogCellValue(), normalizeLogs(), statusStyles, CAMPAIGN_TYPE_LABELS, CampaignMarketplaceModal() (+108 more)
 
 ### Community 82 - "I18nProvider"
 Cohesion: 0.02
-Nodes (135): PageHeaderActions(), wrap(), FormAiTools(), FormAnswerFiles(), AI_EXAMPLE_IDS, FormTemplatePicker(), TEMPLATE_ICONS, ShareModal() (+127 more)
+Nodes (142): PageHeaderActions(), wrap(), FormAiTools(), FormAnswerFiles(), AI_EXAMPLE_IDS, FormTemplatePicker(), TEMPLATE_ICONS, ShareModal() (+134 more)
 
 ### Community 83 - "scheduler.js"
 Cohesion: 0.04
@@ -1277,8 +1271,8 @@ Cohesion: 0.08
 Nodes (7): AiController, employeeHasPermission(), logWorkspaceMutation(), AiActivityController, chargeAiCredit(), buildAiErrorPayload(), resolveCampaignVia()
 
 ### Community 109 - "AdminMembersPage.jsx"
-Cohesion: 0.07
-Nodes (37): adminMembersApiService, CAMPAIGN_RESOURCE_KEYS, formatDayMonth(), formatNumber(), formatPrice(), PlanSection(), RESOURCE_ROWS, bar() (+29 more)
+Cohesion: 0.10
+Nodes (21): CAMPAIGN_RESOURCE_KEYS, formatDayMonth(), formatNumber(), formatPrice(), PlanSection(), RESOURCE_ROWS, bar(), baseData (+13 more)
 
 ### Community 110 - "campaign/channelEntitlement.service.js"
 Cohesion: 0.07
@@ -2295,10 +2289,6 @@ Nodes (17): beginSetup(), RFC-6238, VECTORS, base32Decode(), base32Encode(), bui
 ### Community 388 - "aiCampaignRecipientPrompt.spec.js"
 Cohesion: 0.12
 Nodes (12): axiosGet, axiosPost, brainGenerateGeminiContent, extractGeminiUsage, extractTextFromBuffer, geminiRequests(), generateGeminiContent, lastRequest() (+4 more)
-
-### Community 389 - "UserDeliveryMonitorPage.failures.spec.jsx"
-Cohesion: 0.27
-Nodes (12): userDeliveryMonitorApiService, asAxios(), buildOverview(), buildRun(), EMPTY_BY_CHANNEL, GENERATED_AT, getNestedTranslation(), mockT() (+4 more)
 
 ### Community 390 - "campaignRunDanglingNodeReference.spec.js"
 Cohesion: 0.12
@@ -3671,24 +3661,24 @@ Cohesion: 0.67
 Nodes (3): validate-production-ref, name, runs-on
 
 ## Knowledge Gaps
-- **32 isolated node(s):** `RFC-6238`, `RFC-6238`, `RFC-6238`, `RFC-4648`, `RFC-4180` (+27 more)
+- **32 isolated node(s):** `RFC-6238`, `RFC-4180`, `RFC-4180`, `RFC-9110`, `RFC-8058` (+27 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10150 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **111 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `@testing-library/react`, `AdminMenuCategoriesPage.jsx`, `NumberInput`, `useAuthStore`, `useI18n`, `PlanFormModal.jsx`, `SimpleCampaign.schedule.spec.jsx`, `NodeConfigForm.jsx`, `react`, `FormRenderer.file.spec.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `CanvasPreviewArea.jsx`, `AiChatbot.jsx`, `ref_path`, `NodeConfigModal`, `MediaLibraryPage.jsx`, `NotificationCenter.layout.spec.jsx`, `AdminDeliveryMonitorPage.spec.jsx`, `DashboardAiInsightCard.jsx`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `campaignBuilderRunValidation.js`, `LandingCanvasPage.jsx`, `FormRenderer.jsx`, `translationKeys.spec.js`, `index.jsx`, `react-icons`, `I18nProvider`, `FormEditorPage`, `idempotency.util.js`, `ref_node_path`, `NotificationCenter.channels.spec.jsx`, `landingFormLink.js`, `MessageThread.jsx`, `FormEditorPage.showIf.spec.jsx`, `AdminMembersPage.jsx`, `landingBrief.js`, `audienceSection.js`, `businessHours.spec.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `PolicyArchivedVersionPage.jsx`, `settingsGraph.js`, `PaymentTab.jsx`, `App.campaignTabs.spec.js`, `CampaignBuilder.jsx`, `storageReferenceLabels.spec.js`, `HtmlFullPageEditor.jsx`, `AdminVouchersPage.jsx`, `SupportHoursChange.spec.jsx`, `ref_node_fs`, `NotificationCenter.jsx`, `FormSubmissionStatusPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `LandingHtmlModeGate.jsx`, `analytics.js`, `landingLayoutFlow.js`, `authStore.initialize.spec.js`, `AdminSystemPage.jsx`, `auditLogDetails.js`, `landingCanvasDraft.js`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelAttachments.js`, `AdminDashboard.jsx`, `AdminDeliveryMonitorPage.jsx`, `ZaloSettings.jsx`, `gatewayStatusPoll.spec.js`, `productPriceDisplay.util.js`, `founderai-capture.js`, `devDependencies`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `contentSection.spec.js`, `ListingDetail.jsx`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `usePublicAgentMessages.js`, `dashboardInsightStorage.util.js`, `EmployeeMyContributionCard.jsx`, `HtmlFullPageEditor.contract.spec.jsx`, `tailwindClassesExist.spec.js`, `form-embed.js`, `lazyWithRetry.spec.jsx`, `UserDeliveryMonitorPage.failures.spec.jsx`, `describeNodeSettings.spec.js`, `landingFormDrafts.js`, `themeStore.js`, `EmbedLeadFormPage.jsx`, `forms/utils/formFileKinds.util.js`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `widgetAgentPoll.spec.js`, `PolicyHistory`, `landingPaste.js`, `AdminWelcomeEmailPage.spec.jsx`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
-- **What connects `RFC-6238`, `RFC-6238`, `RFC-6238` to the rest of the system?**
+- **Why does `vitest` connect `vitest` to `@testing-library/react`, `AdminMenuCategoriesPage.jsx`, `NumberInput`, `useAuthStore`, `useI18n`, `PlanFormModal.jsx`, `SimpleCampaign.schedule.spec.jsx`, `NodeConfigForm.jsx`, `react`, `FormRenderer.file.spec.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `AiChatbot.jsx`, `ref_path`, `NodeConfigModal`, `MediaLibraryPage.jsx`, `NotificationCenter.layout.spec.jsx`, `AdminDeliveryMonitorPage.spec.jsx`, `DashboardAiInsightCard.jsx`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `campaignBuilderRunValidation.js`, `LandingCanvasPage.jsx`, `FormRenderer.jsx`, `translationKeys.spec.js`, `index.jsx`, `react-icons`, `I18nProvider`, `FormEditorPage`, `idempotency.util.js`, `ref_node_path`, `NotificationCenter.channels.spec.jsx`, `landingFormLink.js`, `MessageThread.jsx`, `FormEditorPage.showIf.spec.jsx`, `AdminMembersPage.jsx`, `landingBrief.js`, `audienceSection.js`, `businessHours.spec.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `PolicyArchivedVersionPage.jsx`, `settingsGraph.js`, `PaymentTab.jsx`, `App.campaignTabs.spec.js`, `CampaignBuilder.jsx`, `storageReferenceLabels.spec.js`, `HtmlFullPageEditor.jsx`, `AdminVouchersPage.jsx`, `SupportHoursChange.spec.jsx`, `ref_node_fs`, `NotificationCenter.jsx`, `FormSubmissionStatusPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `LandingHtmlModeGate.jsx`, `analytics.js`, `landingLayoutFlow.js`, `authStore.initialize.spec.js`, `AdminSystemPage.jsx`, `auditLogDetails.js`, `landingCanvasDraft.js`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelAttachments.js`, `AdminDashboard.jsx`, `AdminDeliveryMonitorPage.jsx`, `ZaloSettings.jsx`, `gatewayStatusPoll.spec.js`, `productPriceDisplay.util.js`, `founderai-capture.js`, `devDependencies`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `contentSection.spec.js`, `ListingDetail.jsx`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `usePublicAgentMessages.js`, `dashboardInsightStorage.util.js`, `EmployeeMyContributionCard.jsx`, `HtmlFullPageEditor.contract.spec.jsx`, `tailwindClassesExist.spec.js`, `form-embed.js`, `lazyWithRetry.spec.jsx`, `describeNodeSettings.spec.js`, `landingFormDrafts.js`, `themeStore.js`, `EmbedLeadFormPage.jsx`, `forms/utils/formFileKinds.util.js`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `widgetAgentPoll.spec.js`, `PolicyHistory`, `landingPaste.js`, `AdminWelcomeEmailPage.spec.jsx`?**
+  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+- **What connects `RFC-6238`, `RFC-4180`, `RFC-4180` to the rest of the system?**
   _32 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `createUser` be split into smaller, more focused modules?**
   _Cohesion score 0.016335682254964765 - nodes in this community are weakly interconnected._
-- **Why does `useI18n()` connect `useI18n` to `AdminDashboard.jsx`, `settingsGraph.js`, `ZaloSettings.jsx`, `AdminMenuCategoriesPage.jsx`, `@testing-library/react`, `FormEditorPage.jsx`, `NumberInput`, `App.jsx`, `useAuthStore`, `PaymentTab.jsx`, `AdminDeliveryMonitorPage.jsx`, `productPriceDisplay.util.js`, `PlanFormModal.jsx`, `NodeConfigForm.jsx`, `react`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `CampaignBuilder.jsx`, `simpleCampaign.helpers.js`, `AllCustomersTab.jsx`, `CustomerImportModal.jsx`, `AiChatbot.jsx`, `CanvasPreviewArea.jsx`, `HtmlFullPageEditor.jsx`, `NodeConfigModal`, `MediaLibraryPage.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `ListingDetail.jsx`, `DashboardAiInsightCard.jsx`, `vitest`, `NotificationCenter.jsx`, `SimpleCampaign.spec.jsx`, `HeroDashboardMock.jsx`, `landingPagesAdminApi.service.js`, `forms/utils/formFileKinds.util.js`, `components/index.js`, `FormSubmissionStatusPage.jsx`, `AdminAiUsagePage.jsx`, `LandingCanvasPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `FormRenderer.jsx`, `LandingHtmlModeGate.jsx`, `index.jsx`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `react-icons`, `I18nProvider`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `idempotency.util.js`, `FormEditorPage`, `UserDeliveryMonitorPage.jsx`, `AdminSystemPage.jsx`, `EmployeeMyContributionCard.jsx`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `EmailTemplates.jsx`, `CheckoutPage.jsx`, `channelAttachments.js`, `PropertiesPanel.jsx`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `useI18n()` connect `useI18n` to `AdminDashboard.jsx`, `settingsGraph.js`, `ZaloSettings.jsx`, `AdminMenuCategoriesPage.jsx`, `@testing-library/react`, `FormEditorPage.jsx`, `NumberInput`, `App.jsx`, `useAuthStore`, `PaymentTab.jsx`, `AdminDeliveryMonitorPage.jsx`, `productPriceDisplay.util.js`, `PlanFormModal.jsx`, `NodeConfigForm.jsx`, `react`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `CampaignBuilder.jsx`, `simpleCampaign.helpers.js`, `AllCustomersTab.jsx`, `CustomerImportModal.jsx`, `AiChatbot.jsx`, `HtmlFullPageEditor.jsx`, `NodeConfigModal`, `MediaLibraryPage.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `ListingDetail.jsx`, `DashboardAiInsightCard.jsx`, `vitest`, `NotificationCenter.jsx`, `SimpleCampaign.spec.jsx`, `HeroDashboardMock.jsx`, `landingPagesAdminApi.service.js`, `forms/utils/formFileKinds.util.js`, `components/index.js`, `FormSubmissionStatusPage.jsx`, `AdminAiUsagePage.jsx`, `LandingCanvasPage.jsx`, `forms/utils/formShowIf.util.js`, `PricingSection.jsx`, `FormRenderer.jsx`, `LandingHtmlModeGate.jsx`, `index.jsx`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `react-icons`, `I18nProvider`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `idempotency.util.js`, `FormEditorPage`, `UserDeliveryMonitorPage.jsx`, `AdminSystemPage.jsx`, `EmployeeMyContributionCard.jsx`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `EmailTemplates.jsx`, `CheckoutPage.jsx`, `channelAttachments.js`, `PropertiesPanel.jsx`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `@testing-library/react` be split into smaller, more focused modules?**
   _Cohesion score 0.014244724364583546 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `@testing-library/react`, `FormEditorPage.jsx`, `AdminMenuCategoriesPage.jsx`, `NumberInput`, `App.jsx`, `useAuthStore`, `useI18n`, `PlanFormModal.jsx`, `SimpleCampaign.schedule.spec.jsx`, `NodeConfigForm.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `CanvasPreviewArea.jsx`, `AiChatbot.jsx`, `MediaLibraryPage.jsx`, `DashboardAiInsightCard.jsx`, `vitest`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `LandingCanvasPage.jsx`, `FormRenderer.jsx`, `LearningPage.jsx`, `index.jsx`, `react-icons`, `I18nProvider`, `idempotency.util.js`, `landingFormLink.js`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `PolicyArchivedVersionPage.jsx`, `audienceSection.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `settingsGraph.js`, `PaymentTab.jsx`, `CampaignBuilder.jsx`, `HtmlFullPageEditor.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `PublicDPA.jsx`, `SupportHoursChange.spec.jsx`, `NotificationCenter.jsx`, `FormSubmissionStatusPage.jsx`, `PricingSection.jsx`, `analytics.js`, `UserDeliveryMonitorPage.jsx`, `AdminSystemPage.jsx`, `landingCanvasDraft.js`, `AudienceChooser.jsx`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelAttachments.js`, `AdminDashboard.jsx`, `AdminDeliveryMonitorPage.jsx`, `ZaloSettings.jsx`, `productPriceDisplay.util.js`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `ListingDetail.jsx`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `usePublicAgentMessages.js`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `EmployeeMyContributionCard.jsx`, `HtmlFullPageEditor.contract.spec.jsx`, `lazyWithRetry.spec.jsx`, `EmbedLeadFormPage.jsx`, `MockChatbot.jsx`, `components/index.js`, `PrivacyPolicy.jsx`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `PolicyHistory`, `landingPaste.js`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `@testing-library/react`, `FormEditorPage.jsx`, `AdminMenuCategoriesPage.jsx`, `NumberInput`, `App.jsx`, `useAuthStore`, `useI18n`, `PlanFormModal.jsx`, `SimpleCampaign.schedule.spec.jsx`, `NodeConfigForm.jsx`, `campaignRunSchedule.helpers.js`, `authApi.service.js`, `AllCustomersTab.jsx`, `simpleCampaign.helpers.js`, `AiChatbot.jsx`, `MediaLibraryPage.jsx`, `DashboardAiInsightCard.jsx`, `vitest`, `dependencies`, `SimpleCampaign.spec.jsx`, `landingPagesAdminApi.service.js`, `LandingCanvasPage.jsx`, `FormRenderer.jsx`, `LearningPage.jsx`, `index.jsx`, `react-icons`, `I18nProvider`, `idempotency.util.js`, `landingFormLink.js`, `MessageThread.jsx`, `AdminMembersPage.jsx`, `PolicyArchivedVersionPage.jsx`, `audienceSection.js`, `CheckoutPage.jsx`, `LeadFormConfigPanel.jsx`, `settingsGraph.js`, `PaymentTab.jsx`, `CampaignBuilder.jsx`, `HtmlFullPageEditor.jsx`, `DiagnosticPage.jsx`, `AdminVouchersPage.jsx`, `PublicDPA.jsx`, `SupportHoursChange.spec.jsx`, `NotificationCenter.jsx`, `FormSubmissionStatusPage.jsx`, `PricingSection.jsx`, `analytics.js`, `UserDeliveryMonitorPage.jsx`, `AdminSystemPage.jsx`, `landingCanvasDraft.js`, `AudienceChooser.jsx`, `EmailTemplates.jsx`, `RefundPolicy.jsx`, `channelAttachments.js`, `AdminDashboard.jsx`, `AdminDeliveryMonitorPage.jsx`, `ZaloSettings.jsx`, `productPriceDisplay.util.js`, `CustomerImportModal.jsx`, `campaignExecutionLogs.js`, `injectLandingEnhancements.js`, `ListingDetail.jsx`, `PolicyVersionsGuard.spec.js`, `AiChatbotCards.jsx`, `AdminAiUsagePage.jsx`, `usePublicAgentMessages.js`, `planUtils.jsx`, `DashboardOrdersChart.jsx`, `EmployeeMyContributionCard.jsx`, `HtmlFullPageEditor.contract.spec.jsx`, `lazyWithRetry.spec.jsx`, `EmbedLeadFormPage.jsx`, `MockChatbot.jsx`, `components/index.js`, `PrivacyPolicy.jsx`, `NotificationEventSettingsPanel.jsx`, `TargetingPanel.jsx`, `PolicyHistory`, `landingPaste.js`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `ref_jest_globals` be split into smaller, more focused modules?**
   _Cohesion score 0.012525658749109799 - nodes in this community are weakly interconnected._

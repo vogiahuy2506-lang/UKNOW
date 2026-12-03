@@ -12420,9 +12420,9 @@
     "semantic_hash": ""
   },
   "backend/tests/integration/fixtures/productionSchemaInventory.json": {
-    "mtime": 1794551765.1340458,
-    "seen": 1796188288.1535294,
-    "ast_hash": "2cf35b438afed5dfad495fa93f116301",
+    "mtime": 1796279752.720929,
+    "seen": 1796281512.4180849,
+    "ast_hash": "71ed3e9a032682c5129a422711593d50",
     "semantic_hash": ""
   },
   "backend/tests/integration/formSubmissionBell.test.js": {
@@ -14202,9 +14202,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/Header.jsx": {
-    "mtime": 1796273830.7191174,
-    "seen": 1796274309.3550773,
-    "ast_hash": "ef7bd312c974a5f40f03200e4022fe65",
+    "mtime": 1796281511.7254858,
+    "seen": 1796281512.4481814,
+    "ast_hash": "001b0bf4a111981e425bb7b37b1a2474",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/Header.spec.jsx": {
@@ -14226,9 +14226,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/Sidebar.jsx": {
-    "mtime": 1793496542.0679474,
-    "seen": 1796188288.1538248,
-    "ast_hash": "d510bf17ecfb786eaec1e619468825e5",
+    "mtime": 1796281511.8304439,
+    "seen": 1796281512.4484708,
+    "ast_hash": "fc07e24f1963db212be0207729a2db2d",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/admin/Sidebar.spec.jsx": {
@@ -19392,9 +19392,9 @@
     "semantic_hash": ""
   },
   "frontend/src/i18n/vi.js": {
-    "mtime": 1796274882.5099483,
-    "seen": 1796274888.3047569,
-    "ast_hash": "3ff126f6cbb3024319c603ebde35b2be",
+    "mtime": 1796275324.9014733,
+    "seen": 1796281512.5421379,
+    "ast_hash": "d7c8e156e84821154a2b5f85c6275083",
     "semantic_hash": ""
   },
   "frontend/src/layouts/AuthLayout.jsx": {
@@ -19422,9 +19422,9 @@
     "semantic_hash": ""
   },
   "frontend/src/layouts/MainLayout.jsx": {
-    "mtime": 1796187793.0895975,
-    "seen": 1796188288.1545475,
-    "ast_hash": "d62e57db0aa084efa3f3b7a68c1fa886",
+    "mtime": 1796281511.9214127,
+    "seen": 1796281512.5425365,
+    "ast_hash": "05858aab3125e49a8e8dd27adb742702",
     "semantic_hash": ""
   },
   "frontend/src/layouts/PolicyLayout.jsx": {

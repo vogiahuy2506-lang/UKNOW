@@ -18,6 +18,8 @@ import {
   HiOutlineBell,
   HiOutlineSupport,
   HiOutlineSearch,
+  HiOutlineServer,
+  HiOutlineNewspaper,
 } from 'react-icons/hi';
 import { useAuthStore } from '../../../stores/authStore';
 import { useI18n } from '../../../i18n';
@@ -93,7 +95,7 @@ const Header = ({ onToggleSidebar }) => {
         )}
 
         {/* Left: Logo + Brand — icon's left edge aligned with sidebar icons */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+        <Link to={isSuperAdmin ? '/admin' : '/'} className="flex items-center gap-2.5 shrink-0 group">
           <span className="w-9 h-9 flex items-center justify-center shrink-0">
             <img src={logoIcon} alt="Founder AI" className="w-9 h-9 object-contain drop-shadow-sm" />
           </span>
@@ -101,111 +103,159 @@ const Header = ({ onToggleSidebar }) => {
             Founder AI
           </span>
         </Link>
-
-        {/* Spacer */}
-        <div className="flex-1 min-w-[16px]" />
-
-        {/* Superadmin quick search trigger (Ctrl/Cmd + K) */}
         {isSuperAdmin && (
-          <button
-            type="button"
-            onClick={() => setCommandOpen(true)}
-            className="hidden md:inline-flex items-center gap-2 h-7 px-2.5 mr-2 rounded-lg border border-gray-200 dark:border-dk-border bg-gray-50/80 dark:bg-dk-surface text-xs text-gray-500 dark:text-dk-text2 hover:border-primary-300 dark:hover:border-primary-700 hover:text-gray-800 dark:hover:text-dk-text transition-colors"
-            title="Tìm nhanh màn hình quản trị (Ctrl+K)"
-          >
-            <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400" />
-            <span>Tìm nhanh...</span>
-            <kbd className="px-1 py-0.5 text-[10px] font-medium bg-white dark:bg-dk-raised rounded border border-gray-200 dark:border-dk-border">
-              Ctrl K
-            </kbd>
-          </button>
+          <span className="ml-2 hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 shrink-0">
+            Admin
+          </span>
         )}
 
-        {/* Center: quick nav */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {quickItems.map((item) => {
-            if (item.key === 'docs') {
-              return (
-                <div key={item.key} className="relative" ref={docsRef}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDocsOpen((open) => !open);
-                      setProfileOpen(false);
-                    }}
-                    aria-haspopup="menu"
-                    aria-expanded={docsOpen}
-                    className="inline-flex items-center h-7 px-2 rounded-md text-[12px] font-medium whitespace-nowrap text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised transition-all"
-                  >
-                    {item.label}
-                    <HiOutlineChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform ${docsOpen ? 'rotate-180' : ''}`} />
-                  </button>
+        {/* Superadmin: centered Command Bar + clean admin shortcuts (no Upgrade/Marketplace CTAs) */}
+        {isSuperAdmin ? (
+          <>
+            <div className="flex-1 flex items-center justify-center px-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
+                className="hidden md:inline-flex items-center justify-between gap-3 w-full max-w-sm h-8 px-3 rounded-xl border border-gray-200 dark:border-dk-border bg-gray-50/90 dark:bg-dk-surface text-xs text-gray-500 dark:text-dk-text2 hover:border-primary-300 dark:hover:border-primary-700 hover:text-gray-800 dark:hover:text-dk-text transition-colors"
+                title="Tìm nhanh màn hình quản trị (Ctrl+K)"
+              >
+                <span className="flex items-center gap-2 truncate">
+                  <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                  <span className="truncate">Tìm nhanh trang, tính năng...</span>
+                </span>
+                <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-white dark:bg-dk-raised rounded border border-gray-200 dark:border-dk-border shrink-0">
+                  Ctrl K
+                </kbd>
+              </button>
+            </div>
 
-                  {docsOpen && (
-                    <div
-                      role="menu"
-                      className="absolute left-0 mt-2 w-52 rounded-xl border border-gray-100 dark:border-dk-border/80 bg-white dark:bg-dk-surface p-1.5 shadow-xl z-50"
-                    >
+            <nav className="hidden xl:flex items-center gap-1 mr-2">
+              <Link
+                to="/admin/health/system"
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[12px] font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised transition-colors"
+              >
+                <HiOutlineServer className="w-3.5 h-3.5" />
+                <span>Hệ thống</span>
+              </Link>
+              <Link
+                to="/admin/news"
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[12px] font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised transition-colors"
+              >
+                <HiOutlineNewspaper className="w-3.5 h-3.5" />
+                <span>Tin tức</span>
+              </Link>
+              <a
+                href="/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-[12px] font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised transition-colors"
+              >
+                <span>{t('header.home')}</span>
+                <HiOutlineExternalLink className="w-3 h-3 text-gray-400" />
+              </a>
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-dk-text2 dark:hover:bg-dk-raised transition-colors"
+              aria-label="Tìm nhanh"
+            >
+              <HiOutlineSearch className="w-4 h-4" />
+            </button>
+          </>
+        ) : (
+          <>
+            {/* Spacer */}
+            <div className="flex-1 min-w-[16px]" />
+
+            {/* Center: quick nav (user workspace) */}
+            <nav className="hidden lg:flex items-center gap-1">
+              {quickItems.map((item) => {
+                if (item.key === 'docs') {
+                  return (
+                    <div key={item.key} className="relative" ref={docsRef}>
                       <button
                         type="button"
-                        role="menuitem"
                         onClick={() => {
-                          setDocsOpen(false);
-                          navigate('/huong-dan');
+                          setDocsOpen((open) => !open);
+                          setProfileOpen(false);
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/80 rounded-lg transition-colors"
+                        aria-haspopup="menu"
+                        aria-expanded={docsOpen}
+                        className="inline-flex items-center h-7 px-2 rounded-md text-[12px] font-medium whitespace-nowrap text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised transition-all"
                       >
-                        <HiOutlineDocumentText className="w-4 h-4 text-gray-400" />
                         {item.label}
+                        <HiOutlineChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform ${docsOpen ? 'rotate-180' : ''}`} />
                       </button>
-                      <a
-                        href="https://khoahoc.founderai.biz/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        role="menuitem"
-                        onClick={() => setDocsOpen(false)}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/80 rounded-lg transition-colors"
-                      >
-                        <HiOutlineAcademicCap className="w-4 h-4 text-gray-400" />
-                        <span className="flex-1 text-left">{t('header.courses')}</span>
-                        <HiOutlineExternalLink className="w-3.5 h-3.5 text-gray-400" />
-                      </a>
+
+                      {docsOpen && (
+                        <div
+                          role="menu"
+                          className="absolute left-0 mt-2 w-52 rounded-xl border border-gray-100 dark:border-dk-border/80 bg-white dark:bg-dk-surface p-1.5 shadow-xl z-50"
+                        >
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setDocsOpen(false);
+                              navigate('/huong-dan');
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/80 rounded-lg transition-colors"
+                          >
+                            <HiOutlineDocumentText className="w-4 h-4 text-gray-400" />
+                            {item.label}
+                          </button>
+                          <a
+                            href="https://khoahoc.founderai.biz/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            role="menuitem"
+                            onClick={() => setDocsOpen(false)}
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/80 rounded-lg transition-colors"
+                          >
+                            <HiOutlineAcademicCap className="w-4 h-4 text-gray-400" />
+                            <span className="flex-1 text-left">{t('header.courses')}</span>
+                            <HiOutlineExternalLink className="w-3.5 h-3.5 text-gray-400" />
+                          </a>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              );
-            }
+                  );
+                }
 
-            const accentClass =
-              item.accent === 'primary'
-                ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white hover:from-orange-600 hover:to-red-600 shadow-sm hover:shadow-md'
-                : item.accent
-                ? 'bg-orange-600 text-white hover:bg-orange-700 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised';
-            return (
-              <button
-                key={item.key}
-                type="button"
-                onClick={item.onClick}
-                className={`inline-flex items-center h-7 px-2 rounded-md text-[12px] font-medium whitespace-nowrap transition-all ${accentClass}`}
-              >
-                {item.key === 'marketplace' && <HiOutlineShoppingCart className="w-3.5 h-3.5 mr-1.5" />}
-                {item.key === 'upgrade' && <HiOutlineSparkles className="w-3.5 h-3.5 mr-1.5" />}
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
+                const accentClass =
+                  item.accent === 'primary'
+                    ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white hover:from-orange-600 hover:to-red-600 shadow-sm hover:shadow-md'
+                    : item.accent
+                    ? 'bg-orange-600 text-white hover:bg-orange-700 shadow-sm'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised';
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={item.onClick}
+                    className={`inline-flex items-center h-7 px-2 rounded-md text-[12px] font-medium whitespace-nowrap transition-all ${accentClass}`}
+                  >
+                    {item.key === 'marketplace' && <HiOutlineShoppingCart className="w-3.5 h-3.5 mr-1.5" />}
+                    {item.key === 'upgrade' && <HiOutlineSparkles className="w-3.5 h-3.5 mr-1.5" />}
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
 
-        {/* Mobile: compact marketplace icon */}
-        <button
-          type="button"
-          onClick={() => showMarketplace()}
-          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg bg-orange-600 text-white hover:bg-orange-700 shadow-sm transition-colors"
-          aria-label="Marketplace"
-        >
-          <HiOutlineShoppingCart className="w-4 h-4" />
-        </button>
+            {/* Mobile: compact marketplace icon */}
+            <button
+              type="button"
+              onClick={() => showMarketplace()}
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg bg-orange-600 text-white hover:bg-orange-700 shadow-sm transition-colors"
+              aria-label="Marketplace"
+            >
+              <HiOutlineShoppingCart className="w-4 h-4" />
+            </button>
+          </>
+        )}
 
         {/* Chuông thông báo — desktop lẫn mobile (mobile chỉ là icon), cả /app và /admin */}
         <NotificationBell />
@@ -235,7 +285,7 @@ const Header = ({ onToggleSidebar }) => {
             <div className="hidden lg:flex flex-col items-start flex-1 min-w-0">
               <span className="text-[13px] font-semibold text-gray-900 dark:text-dk-text leading-tight truncate">{displayName}</span>
               <span className="text-[10px] text-gray-400 dark:text-dk-text2 leading-tight capitalize">
-                {activeContext?.type === 'employee' ? t('sidebar.employee') : t('sidebar.owner')}
+                {isSuperAdmin ? t('sidebar.superAdmin') : activeContext?.type === 'employee' ? t('sidebar.employee') : t('sidebar.owner')}
               </span>
             </div>
             <HiOutlineChevronDown className={`w-4 h-4 text-gray-400 transition-transform shrink-0 ${profileOpen ? 'rotate-180' : ''}`} />

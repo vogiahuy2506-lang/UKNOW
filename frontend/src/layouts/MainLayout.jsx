@@ -26,6 +26,7 @@ import { usePlanLockToastGuard } from '../features/auth/hooks/usePlanLockToastGu
 
 const SIDEBAR_WIDTH_COLLAPSED = 44; // icon-only desktop width
 const SIDEBAR_WIDTH_EXPANDED = 220; // expanded desktop width
+const SUPER_ADMIN_SIDEBAR_WIDTH_EXPANDED = 252; // wider superadmin sidebar so Vietnamese category titles don't truncate
 const SIDEBAR_GAP = 6; // gap between sidebar and main content
 const HEADER_HEIGHT = 44; // topbar height — matches h-[44px] in Header.jsx
 
@@ -329,9 +330,11 @@ const MainLayout = ({ children = null }) => {
   const isSpecialPage = isFullLayout || isInboxPage || isAiHomePage || isChatbotStudio || isLandingCanvas || isAdminEditor || isFormEditor || isHelpArticleEditor || isTemplateEditorOpen;
 
   // Persist sidebar width for full-screen editors
+  const expandedSidebarWidth = user?.role === 'admin' ? SUPER_ADMIN_SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_EXPANDED;
+
   useEffect(() => {
-    document.documentElement.style.setProperty('--sidebar-w', `${sidebarOpen ? SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_COLLAPSED}px`);
-  }, [sidebarOpen]);
+    document.documentElement.style.setProperty('--sidebar-w', `${sidebarOpen ? expandedSidebarWidth : SIDEBAR_WIDTH_COLLAPSED}px`);
+  }, [sidebarOpen, expandedSidebarWidth]);
 
   // Mobile layout
   if (isMobile) {
@@ -436,7 +439,7 @@ const MainLayout = ({ children = null }) => {
       {!shouldHideSidebar && (
         <Sidebar
           isOpen={sidebarOpen}
-          width={sidebarOpen ? SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_COLLAPSED}
+          width={sidebarOpen ? expandedSidebarWidth : SIDEBAR_WIDTH_COLLAPSED}
           onToggle={() => setSidebarOpen(!sidebarOpen)}
           topOffset={shouldHideHeader ? 0 : HEADER_HEIGHT}
         />
@@ -447,7 +450,7 @@ const MainLayout = ({ children = null }) => {
         style={{
           marginLeft: shouldHideSidebar
             ? 0
-            : (sidebarOpen ? SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_COLLAPSED),
+            : (sidebarOpen ? expandedSidebarWidth : SIDEBAR_WIDTH_COLLAPSED),
           marginRight: showAiSidePanel && !isMobile ? aiPanelWidth : 0,
           padding: shouldHideHeader
             ? 0

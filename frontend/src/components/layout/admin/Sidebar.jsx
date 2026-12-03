@@ -5,7 +5,7 @@ import { useScrollPersistence } from '../../../hooks/useScrollPersistence';
 import { useI18n } from '../../../i18n';
 import {
   HiOutlineCollection,
-  HiOutlineChevronDown,
+  HiOutlineChevronLeft,
   HiOutlineChevronRight,
   HiOutlineX,
 } from 'react-icons/hi';
@@ -351,11 +351,17 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
       const displayName = child.path === '/app/campaigns/new' && isBuilderPage && location.pathname !== '/app/campaigns/new'
         ? t('sidebar.editCampaign')
         : child.name;
-      const baseClassName = `w-[calc(100%-18px)] flex items-center gap-2 py-1.5 pl-3 pr-2 text-[13px] ml-[18px] border-l-2 rounded-r-lg transition-colors ${
-        isActiveChild
-          ? 'border-l-orange-500 text-orange-600 dark:text-orange-400 font-medium bg-orange-50 dark:bg-orange-950/40'
-          : 'border-l-gray-200 dark:border-l-slate-800 text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/40 hover:border-l-gray-300 dark:hover:border-l-slate-700'
-      }`;
+      const baseClassName = isSuperAdmin
+        ? `w-full flex items-center gap-2.5 py-1.5 px-2.5 text-[13px] rounded-xl transition-all ${
+            isActiveChild
+              ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300 font-semibold shadow-2xs'
+              : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-100/70 dark:hover:bg-dk-raised/60'
+          }`
+        : `w-[calc(100%-18px)] flex items-center gap-2 py-1.5 pl-3 pr-2 text-[13px] ml-[18px] border-l-2 rounded-r-lg transition-colors ${
+            isActiveChild
+              ? 'border-l-orange-500 text-orange-600 dark:text-orange-400 font-medium bg-orange-50 dark:bg-orange-950/40'
+              : 'border-l-gray-200 dark:border-l-slate-800 text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/40 hover:border-l-gray-300 dark:hover:border-l-slate-700'
+          }`;
 
       if (child.action === 'openCreateCampaignModal') {
         return (
@@ -420,7 +426,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
     });
   };
 
-  const sidebarWidth = isMobile ? 280 : (isOpen ? 220 : 44);
+  const sidebarWidth = isMobile ? 280 : (isOpen ? (isSuperAdmin ? 252 : 220) : 44);
   const mobileHidden = isMobile && !isOpen;
 
   return (
@@ -510,13 +516,23 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
                       data-menu-level="group"
                       data-active={isGroupActive ? 'true' : 'false'}
                       aria-expanded={isExpanded}
-                      className={`w-full flex items-center rounded-xl py-2 px-3 transition-all relative text-[11px] font-semibold uppercase tracking-wider ${
-                        isGroupActive
-                          ? 'text-gray-900 dark:text-dk-text before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-orange-500 before:rounded-r'
-                          : 'text-gray-500 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/50'
+                      className={`w-full flex items-center rounded-xl transition-all relative ${
+                        isSuperAdmin
+                          ? `py-1.5 px-2.5 text-[11.5px] font-bold tracking-wide ${
+                              isGroupActive
+                                ? 'text-primary-600 dark:text-primary-400'
+                                : 'text-gray-500 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/40'
+                            }`
+                          : `py-2 px-3 text-[11px] font-semibold uppercase tracking-wider ${
+                              isGroupActive
+                                ? 'text-gray-900 dark:text-dk-text before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-orange-500 before:rounded-r'
+                                : 'text-gray-500 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/50'
+                            }`
                       }`}
                     >
-                      <item.icon className={`w-4 h-4 flex-shrink-0 mr-2.5 ${isGroupActive ? 'text-orange-500 dark:text-orange-400' : 'text-gray-400 dark:text-dk-muted'}`} />
+                      {!isSuperAdmin && (
+                        <item.icon className={`w-4 h-4 flex-shrink-0 mr-2.5 ${isGroupActive ? 'text-orange-500 dark:text-orange-400' : 'text-gray-400 dark:text-dk-muted'}`} />
+                      )}
                       <span className="truncate flex-1 text-left">{item.name}</span>
                       <HiOutlineChevronRight
                         className={`w-4 h-4 text-gray-400 dark:text-dk-muted shrink-0 ml-auto transition-transform duration-200 ${
@@ -609,12 +625,18 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
             <button
               onClick={onToggle}
               title={isOpen ? t('sidebar.collapseMenu') : t('sidebar.expandMenu')}
-              className="w-full flex items-center justify-center rounded-xl py-2.5 text-gray-400 dark:text-dk-text2 hover:bg-gray-50 dark:hover:bg-dk-raised/50 hover:text-gray-900 dark:hover:text-dk-text transition-colors"
+              className={`w-full flex items-center rounded-xl py-2 text-gray-500 dark:text-dk-text2 hover:bg-gray-100/80 dark:hover:bg-dk-raised/60 hover:text-gray-900 dark:hover:text-dk-text transition-colors ${
+                isOpen ? 'justify-between px-3 border-t border-gray-100 dark:border-dk-border pt-2.5' : 'justify-center'
+              }`}
             >
-              {isOpen
-                ? <HiOutlineChevronRight className="w-5 h-5" />
-                : <HiOutlineChevronDown className="w-5 h-5 -rotate-90" />
-              }
+              {isOpen ? (
+                <>
+                  <span className="text-xs font-medium">{t('sidebar.collapseMenu')}</span>
+                  <HiOutlineChevronLeft className="w-4 h-4 shrink-0" />
+                </>
+              ) : (
+                <HiOutlineChevronRight className="w-5 h-5" />
+              )}
             </button>
           )}
         </div>
