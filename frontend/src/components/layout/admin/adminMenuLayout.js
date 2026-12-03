@@ -10,16 +10,69 @@ import {
   HiOutlineServer,
   HiOutlineChartBar,
   HiOutlineChatAlt2,
+  HiOutlineShoppingCart,
+  HiOutlineShieldCheck,
+  HiOutlineTemplate,
+  HiOutlineFolder,
 } from 'react-icons/hi';
 
 const SUPER_ADMIN_CATEGORY_ICONS = {
   overview: HiOutlineChartBar,
   billing_revenue: HiOutlineCurrencyDollar,
+  business: HiOutlineCurrencyDollar,
   ai_ops: HiOutlineSparkles,
+  ai_content: HiOutlineSparkles,
   cms_marketplace: HiOutlineGlobeAlt,
+  marketplace: HiOutlineShoppingCart,
   support_comms: HiOutlineChatAlt2,
+  support_system: HiOutlineServer,
   system_infra: HiOutlineServer,
 };
+
+const SUPER_ADMIN_FALLBACK_ICON_PALETTE = [
+  HiOutlineChartBar,
+  HiOutlineCurrencyDollar,
+  HiOutlineSparkles,
+  HiOutlineShoppingCart,
+  HiOutlineGlobeAlt,
+  HiOutlineChatAlt2,
+  HiOutlineServer,
+  HiOutlineShieldCheck,
+  HiOutlineTemplate,
+  HiOutlineCog,
+  HiOutlineFolder,
+];
+
+function pickIconByKeywords(category) {
+  const text = `${category?.id || ''} ${category?.nameVi || ''} ${category?.nameEn || ''}`.toLowerCase();
+  if (/marketplace|chợ|sàn/.test(text)) return HiOutlineShoppingCart;
+  if (/thành viên|doanh thu|revenue|billing|kinh doanh|business|thanh toán|đơn hàng/.test(text)) return HiOutlineCurrencyDollar;
+  if (/giám sát|nhật ký|hệ thống|bảo mật|monitor|log|server|system|audit|infra/.test(text)) return HiOutlineServer;
+  if (/nội dung|content|tin tức|landing|bài viết|cms/.test(text)) return HiOutlineGlobeAlt;
+  if (/hỗ trợ|support|ticket|comms/.test(text)) return HiOutlineChatAlt2;
+  if (/\bai\b|vận hành ai|mô hình|thông báo|notification/.test(text)) return HiOutlineSparkles;
+  if (/tổng quan|overview|tăng trưởng|growth|dashboard/.test(text)) return HiOutlineChartBar;
+  return null;
+}
+
+function resolveSuperAdminCategoryIcon(category, usedIcons, CategoryIcon) {
+  const candidate =
+    SUPER_ADMIN_CATEGORY_ICONS[category.id] ||
+    pickIconByKeywords(category) ||
+    CategoryIcon;
+
+  if (candidate && !usedIcons.has(candidate)) {
+    usedIcons.add(candidate);
+    return candidate;
+  }
+
+  const unused = SUPER_ADMIN_FALLBACK_ICON_PALETTE.find((icon) => !usedIcons.has(icon));
+  if (unused) {
+    usedIcons.add(unused);
+    return unused;
+  }
+  return candidate || CategoryIcon;
+}
 
 export const DEFAULT_SUPER_ADMIN_CATEGORIES = Object.freeze([
   { id: 'overview', nameVi: 'Tổng quan & Tăng trưởng', nameEn: 'Overview & Growth', icon: HiOutlineChartBar },
@@ -80,11 +133,12 @@ export function normalizeSuperAdminMenuCategories(categories, items) {
 
 export function groupSuperAdminMenuItems(items, locale, categories, CategoryIcon) {
   const itemByKey = new Map(items.map((item) => [item.key, item]));
+  const usedIcons = new Set();
   return normalizeSuperAdminMenuCategories(categories, items)
     .map((category) => ({
       key: 'admin-category-' + category.id,
       name: locale === 'en' ? (category.nameEn || category.nameVi) : category.nameVi,
-      icon: SUPER_ADMIN_CATEGORY_ICONS[category.id] || CategoryIcon,
+      icon: resolveSuperAdminCategoryIcon(category, usedIcons, CategoryIcon),
       children: category.itemKeys.map((key) => itemByKey.get(key)).filter(Boolean),
     }))
     .filter((category) => category.children.length > 0);

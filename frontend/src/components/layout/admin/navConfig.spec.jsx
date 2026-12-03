@@ -52,4 +52,18 @@ describe('super admin menu layout', () => {
       path: '/admin/orders',
     });
   });
+
+  it('không bao giờ trùng icon giữa các danh mục superadmin kể cả khi DB lưu id tuỳ chỉnh', () => {
+    const FallbackIcon = () => null;
+    const groups = groupSuperAdminMenuItems(superAdminMenuItems(t), 'vi', [
+      { id: 'overview', nameVi: 'Tổng quan', nameEn: 'Overview', itemKeys: ['dashboard'] },
+      { id: 'custom-1', nameVi: 'Thành viên & doanh thu', nameEn: 'Revenue', itemKeys: ['member_management'] },
+      { id: 'custom-2', nameVi: 'AI & thông báo', nameEn: 'AI & Comms', itemKeys: ['ai_models'] },
+      { id: 'custom-3', nameVi: 'Giám sát & nhật ký', nameEn: 'Monitoring', itemKeys: ['server_monitoring'] },
+      { id: 'custom-4', nameVi: 'Marketplace', nameEn: 'Marketplace', itemKeys: ['marketplace_management'] },
+    ], FallbackIcon);
+
+    const icons = groups.map((g) => g.icon);
+    expect(new Set(icons).size).toBe(icons.length);
+  });
 });
