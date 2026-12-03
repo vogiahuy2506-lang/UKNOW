@@ -9958,6 +9958,7 @@ export default {
     // Vòng tự kiểm hiển thị (plan landing tự kiểm, PR-3) — câu tiếng người, KHÔNG class/pixel/CSS.
     layoutChecking: 'Đang kiểm tra hiển thị…',
     layoutOk: 'Đã kiểm tra hiển thị ✓',
+    layoutStillCovered: 'Còn {count} chỗ chữ bị che ở phần "{section}".',
     layoutStillCoveredPlain: 'Còn {count} chỗ chữ bị che.',
     layoutStillClipped: 'Còn {count} chỗ chữ bị cắt.',
     layoutStillOffscreen: 'Còn {count} chỗ chữ tràn ra ngoài màn hình.',
