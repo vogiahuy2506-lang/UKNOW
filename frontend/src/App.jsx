@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
+import SystemToaster from './components/common/SystemToaster';
 import { useAuthStore } from './stores/authStore';
 import { useThemeStore, applyThemeToDocument } from './stores/themeStore';
 import { Suspense, useEffect } from 'react';
@@ -228,21 +228,7 @@ function ThemeScopeHandler() {
 
 function AppContent() {
   const { t } = useI18n();
-  const toaster = (
-    <Toaster
-      position="top-center"
-      containerStyle={{
-        zIndex: 999999,
-      }}
-      toastOptions={{
-        duration: 3000,
-        style: {
-          background: '#333',
-          color: '#fff',
-        },
-      }}
-    />
-  );
+  const toaster = <SystemToaster />;
 
   if (typeof window !== 'undefined' && !isPrimaryAppHostname(window.location.hostname)) {
     return (
