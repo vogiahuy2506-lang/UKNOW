@@ -5396,6 +5396,9 @@ class CampaignRunService {
           let skippedAlreadySentCount = 0;
           let skippedNotDueCount = 0;
           let skippedCompletedCount = 0;
+          let skippedUnreachableCount = 0;
+          let skippedConsentRefusedCount = 0;
+          let skippedSenderBlockedCount = 0;
           let attemptedSendsCount = 0;
 
           const resolveZaloRecipients = () => {
@@ -5491,6 +5494,9 @@ class CampaignRunService {
               skippedAlreadySent: skippedAlreadySentCount,
               skippedNotDue: skippedNotDueCount,
               skippedCompleted: skippedCompletedCount,
+              skippedUnreachable: skippedUnreachableCount,
+              skippedConsentRefused: skippedConsentRefusedCount,
+              skippedSenderBlocked: skippedSenderBlockedCount,
               attempted: attemptedSendsCount,
               updatedAt: toHoChiMinhIso(),
             };
@@ -5894,6 +5900,7 @@ class CampaignRunService {
                 const unreachable = await zaloCampaignRecipientService.isPhoneUnreachable(userId, recipient);
                 if (unreachable) {
                   skippedSends += 1;
+                  skippedUnreachableCount += 1;
                   const progressMessage = buildZaloPersonalProgressMessage();
                   const sentAt = toHoChiMinhIso();
                   const accForLog = workingAccount;
@@ -5964,6 +5971,7 @@ class CampaignRunService {
                   );
                 if (consentRefused) {
                   skippedSends += 1;
+                  skippedConsentRefusedCount += 1;
                   const progressMessage = buildZaloPersonalProgressMessage();
                   const sentAt = toHoChiMinhIso();
                   const accForLog = workingAccount;
@@ -6435,6 +6443,7 @@ class CampaignRunService {
               }
               if (isZaloSenderBlockedError(error)) {
                 skippedSends += 1;
+                skippedSenderBlockedCount += 1;
                 const progressMessage = buildZaloPersonalProgressMessage();
                 const sentAt = toHoChiMinhIso();
                 const senderName = resolveZaloSenderName(workingAccount);
@@ -6523,6 +6532,7 @@ class CampaignRunService {
                   runId
                 );
                 skippedSends += 1;
+                skippedUnreachableCount += 1;
                 const progressMessage = buildZaloPersonalProgressMessage();
                 const sentAt = toHoChiMinhIso();
                 const senderName = resolveZaloSenderName(workingAccount);
@@ -7723,9 +7733,14 @@ class CampaignRunService {
             });
           };
 
+          let skippedUnreachableFriendCount = 0;
+          let skippedConsentRefusedFriendCount = 0;
+          let attemptedFriendCount = 0;
+
           for (const entry of effectivePhoneEntries) {
             const phone = String(entry.value || '').trim();
             if (!phone) continue;
+            attemptedFriendCount += 1;
             let progress = null;
             {
               // PR-7a — áp cho cả one-shot và continuous: mỗi số chỉ được gửi lời mời thành công đúng 1 lần trong cùng run.
@@ -7808,9 +7823,12 @@ class CampaignRunService {
               customerId = customerSync.customerId;
             }
             // eslint-disable-next-line no-await-in-loop
-            const unreachableFriend = await zaloCampaignRecipientService.isPhoneUnreachable(userId, phone);
+            const unreachableFriend = await zaloCampaignRecipientService.isPhoneUnreachable(userId, phone, {
+              excludedReasons: ['stranger_blocked', 'sender_blocked'],
+            });
             if (unreachableFriend) {
               skippedSends += 1;
+              skippedUnreachableFriendCount += 1;
               const progressMessage = `Đã xử lý ${successfulSends + failedSends + skippedSends}/${totalRecipients}`;
               const skipPayload = {
                 channel: 'zalo_friend_request',
@@ -7863,6 +7881,7 @@ class CampaignRunService {
               );
             if (consentRefusedFriend) {
               skippedSends += 1;
+              skippedConsentRefusedFriendCount += 1;
               const progressMessage = `Đã xử lý ${successfulSends + failedSends + skippedSends}/${totalRecipients}`;
               const skipPayload = {
                 channel: 'zalo_friend_request',
@@ -8447,6 +8466,23 @@ class CampaignRunService {
               },
             });
           }
+
+          await (campaignRunRepository.mergeRunMetadata?.(runId, {
+            recipientAudit: {
+              sourceRows: effectivePhoneEntries.length,
+              withRecipient: effectivePhoneEntries.length,
+              deduped: effectivePhoneEntries.length,
+              skippedNoRecipient: 0,
+              skippedAlreadySent: 0,
+              skippedNotDue: 0,
+              skippedCompleted: 0,
+              skippedUnreachable: skippedUnreachableFriendCount,
+              skippedConsentRefused: skippedConsentRefusedFriendCount,
+              skippedSenderBlocked: 0,
+              attempted: attemptedFriendCount,
+              updatedAt: toHoChiMinhIso(),
+            },
+          }) || Promise.resolve()).catch(() => {});
 
           await campaignRunRepository.updateRunProgress(runId, { totalRecipients, successfulSends, failedSends, skippedSends });
           continue;

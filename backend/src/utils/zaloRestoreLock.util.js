@@ -12,11 +12,13 @@
  */
 
 const restoreLocks = new Map();
+const STALE_LOCK_MS = 5 * 60 * 1000;
 
 function acquire(accountId, holder) {
   const key = String(accountId);
-  if (restoreLocks.has(key)) {
-    return { acquired: false, currentHolder: restoreLocks.get(key) };
+  const existing = restoreLocks.get(key);
+  if (existing && Date.now() - existing.acquiredAt < STALE_LOCK_MS) {
+    return { acquired: false, currentHolder: existing };
   }
   restoreLocks.set(key, { holder, acquiredAt: Date.now() });
   return { acquired: true };

@@ -152,6 +152,15 @@ const formatAuditExplanation = (audit, t) => {
   if (audit.skippedCompleted > 0) {
     parts.push(t('userDeliveryMonitor.failures.auditSkippedCompleted', { count: audit.skippedCompleted }));
   }
+  if (audit.skippedUnreachable > 0) {
+    parts.push(t('userDeliveryMonitor.failures.auditSkippedUnreachable', { count: audit.skippedUnreachable }));
+  }
+  if (audit.skippedConsentRefused > 0) {
+    parts.push(t('userDeliveryMonitor.failures.auditSkippedConsentRefused', { count: audit.skippedConsentRefused }));
+  }
+  if (audit.skippedSenderBlocked > 0) {
+    parts.push(t('userDeliveryMonitor.failures.auditSkippedSenderBlocked', { count: audit.skippedSenderBlocked }));
+  }
   const skippedDetail = parts.length > 0 ? `; ${parts.join(', ')}` : '';
   return t('userDeliveryMonitor.failures.auditSummary', {
     sourceRows: audit.sourceRows ?? 0,

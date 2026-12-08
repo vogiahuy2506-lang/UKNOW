@@ -25,12 +25,13 @@ class ZaloCampaignRecipientService {
   /**
    * @param {number|string} userId
    * @param {string} rawPhone
+   * @param {{ excludedReasons?: string[], maxAgeMs?: number }} [options]
    * @returns {Promise<boolean>}
    */
-  async isPhoneUnreachable(userId, rawPhone) {
+  async isPhoneUnreachable(userId, rawPhone, options = {}) {
     const normalized = this.normalizePhone(rawPhone);
     if (!normalized) return false;
-    return zaloCampaignRecipientRepository.isPhoneUnreachable(userId, normalized);
+    return zaloCampaignRecipientRepository.isPhoneUnreachable(userId, normalized, options);
   }
 
   /**

@@ -588,6 +588,11 @@ const CampaignRunModals = ({
                             {run.status === 'failed' && run.errorMessage && (
                               <p className="mt-1 text-xs text-red-600 dark:text-red-400 max-w-[16rem] break-words">{run.errorMessage}</p>
                             )}
+                            {run.status === 'running' && (run.runMetadata?.zaloDeferredReason || run.runMetadata?.quotaDeferredUntil || run.runMetadata?.zaloOutboundResumeEffectiveAt || run.runMetadata?.zaloOutboundDeferredUntil) && (
+                              <p className="mt-1 text-xs text-amber-600 dark:text-amber-400 max-w-[16rem] break-words">
+                                {`Tạm chờ: ${run.runMetadata?.zaloDeferredReason || 'đến giờ/hạn mức gửi tiếp'}${(run.runMetadata?.zaloOutboundResumeEffectiveAt || run.runMetadata?.zaloOutboundDeferredUntil || run.runMetadata?.quotaDeferredUntil) ? ` (dự kiến ${formatCampaignDateTime(run.runMetadata?.zaloOutboundResumeEffectiveAt || run.runMetadata?.zaloOutboundDeferredUntil || run.runMetadata?.quotaDeferredUntil)})` : ''}`}
+                              </p>
+                            )}
                           </td>
                           <td className="px-4 py-3 text-sm text-gray-900 dark:text-dk-text">
                             {run.status === 'running' && !run.totalRecipients ? '—' : (run.totalRecipients || 0)}

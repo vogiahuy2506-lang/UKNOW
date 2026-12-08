@@ -1,23 +1,46 @@
 // Pool Postgres: file thực tế nằm tại `src/config/database.js` (cùng cấp với `repositories/`)
 import db from '../../config/database.js';
 
+const DEFAULT_UNREACHABLE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 ngày cho not_found / invalid
+const PRIVACY_UNREACHABLE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 ngày cho chặn người lạ / chính sách
+const PRIVACY_OR_TEMP_REASONS = new Set(['stranger_blocked', 'sender_blocked', 'policy_violation']);
+
 class ZaloCampaignRecipientRepository {
   /**
    * @param {number|string} userId
    * @param {string} phoneNormalized
+   * @param {{ excludedReasons?: string[], maxAgeMs?: number }} [options]
    * @returns {Promise<boolean>}
    */
-  async isPhoneUnreachable(userId, phoneNormalized) {
+  async isPhoneUnreachable(userId, phoneNormalized, options = {}) {
     const uid = Number.parseInt(userId, 10);
     const phone = String(phoneNormalized || '').trim();
     if (!Number.isFinite(uid) || uid <= 0 || !phone) return false;
     const result = await db.query(
-      `SELECT 1 FROM zalo_unreachable_phones
+      `SELECT reason, updated_at FROM zalo_unreachable_phones
        WHERE id_user = $1 AND phone_normalized = $2
        LIMIT 1`,
       [uid, phone]
     );
-    return result.rows.length > 0;
+    if (result.rows.length === 0) return false;
+
+    const row = result.rows[0] || {};
+    const reason = String(row.reason || '').trim().toLowerCase();
+    if (Array.isArray(options.excludedReasons) && reason && options.excludedReasons.includes(reason)) {
+      return false;
+    }
+
+    if (row.updated_at) {
+      const updatedMs = new Date(row.updated_at).getTime();
+      const ttlMs = Number.isFinite(options.maxAgeMs)
+        ? options.maxAgeMs
+        : (PRIVACY_OR_TEMP_REASONS.has(reason) ? PRIVACY_UNREACHABLE_TTL_MS : DEFAULT_UNREACHABLE_TTL_MS);
+      if (Number.isFinite(updatedMs) && ttlMs > 0 && Date.now() - updatedMs > ttlMs) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   /**
