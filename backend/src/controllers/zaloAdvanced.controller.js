@@ -1,5 +1,5 @@
 import zaloAdvancedService from '../services/zalo/zaloAdvancedFeatures.service.js';
-import { resolveWorkspaceOwnerId } from '../utils/roleScope.util.js';
+import { resolveWorkspaceOwnerId } from '../utils/workspaceContext.util.js';
 
 function handle(fn) {
   return async (req, res) => {
