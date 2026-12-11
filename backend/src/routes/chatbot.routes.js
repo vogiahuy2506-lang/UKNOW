@@ -275,6 +275,8 @@ router.post(
   unifiedInboxController.uploadInboxAttachment.bind(unifiedInboxController)
 );
 router.post('/inbox/conversations/:id/messages', requirePermission('inbox_reply'), unifiedInboxController.sendMessage.bind(unifiedInboxController));
+router.post('/inbox/conversations/:id/messages/:messageId/reaction', requirePermission('inbox_reply'), unifiedInboxController.addMessageReaction.bind(unifiedInboxController));
+router.post('/inbox/conversations/:id/messages/:messageId/undo', requirePermission('inbox_reply'), unifiedInboxController.undoMessage.bind(unifiedInboxController));
 router.post('/inbox/messages/:messageId/retry', requirePermission('inbox_manage'), unifiedInboxController.retryMessage.bind(unifiedInboxController));
 router.post('/inbox/conversations/:id/read', requirePermission('inbox_view'), unifiedInboxController.markAsRead.bind(unifiedInboxController));
 router.post('/inbox/read-all', requirePermission('inbox_view'), unifiedInboxController.markAllAsRead.bind(unifiedInboxController));

@@ -865,6 +865,12 @@ class ZaloPersonalInboxService {
       // reply from the preceding batch remains visible even if it was stored
       // after the first message in this batch.
       // sessionResetAt: if set, only read messages newer than this (new session).
+      // Bật "Đang soạn tin..." trên Zalo (fail-soft) trong lúc AI chuẩn bị câu trả lời.
+      zaloPersonalAdapter.sendTypingIndicator?.({
+        accountId: zaloSettingId,
+        externalId: String(senderId),
+      })?.catch?.(() => {});
+
       const historyThroughMessageId = await zaloPersonalRepository.getLatestMessageId(conversation.id);
       const result = await chatRouterService.routeMessageWithSettings({
         channel: 'zalo_personal',

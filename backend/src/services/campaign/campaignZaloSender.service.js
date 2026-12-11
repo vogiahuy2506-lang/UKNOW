@@ -1877,6 +1877,63 @@ class CampaignZaloSenderService {
   }
 
   /**
+   * Tra cứu hàng loạt UID Zalo từ danh sách số điện thoại qua zca-js `getMultiUsersByPhones`.
+   * Fail-soft: nếu API không hỗ trợ hoặc lỗi, trả về Map với các mục tìm được (hoặc rỗng)
+   * để caller fallback về `resolveUidFromPhone` từng số.
+   *
+   * @param {any} api
+   * @param {Array<string>} phones
+   * @param {{ chunkSize?: number }} [options]
+   * @returns {Promise<Map<string, { uid: string, zaloName: string|null, zalo_display: string|null }>>}
+   */
+  async batchResolveUidsFromPhones(api, phones = [], { chunkSize = 20 } = {}) {
+    const resolvedMap = new Map();
+    if (!api || typeof api.getMultiUsersByPhones !== 'function') {
+      return resolvedMap;
+    }
+
+    const normalizedList = Array.from(
+      new Set(
+        (Array.isArray(phones) ? phones : [])
+          .map((p) => normalizePhoneForZaloCampaign(p) || String(p || '').trim())
+          .filter(Boolean)
+      )
+    );
+    if (normalizedList.length === 0) {
+      return resolvedMap;
+    }
+
+    const safeChunkSize = Math.min(Math.max(Number(chunkSize) || 20, 1), 50);
+    for (let i = 0; i < normalizedList.length; i += safeChunkSize) {
+      const chunk = normalizedList.slice(i, i + safeChunkSize);
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        const response = await api.getMultiUsersByPhones(chunk);
+        if (!response || typeof response !== 'object') continue;
+        for (const [phoneKey, userInfo] of Object.entries(response)) {
+          const uid = String(userInfo?.uid || '').trim();
+          if (!uid) continue;
+          const normalizedKey = normalizePhoneForZaloCampaign(phoneKey) || String(phoneKey || '').trim();
+          const zaloName = String(
+            userInfo?.zalo_display
+              || userInfo?.zaloDisplay
+              || userInfo?.display_name
+              || userInfo?.zalo_name
+              || userInfo?.zaloName
+              || ''
+          ).trim() || null;
+          const entry = { uid, zaloName, zalo_display: zaloName };
+          if (normalizedKey) resolvedMap.set(normalizedKey, entry);
+          if (phoneKey) resolvedMap.set(String(phoneKey).trim(), entry);
+        }
+      } catch (err) {
+        console.warn('[CampaignZaloSender] batchResolveUidsFromPhones fallback:', err?.message || err);
+      }
+    }
+    return resolvedMap;
+  }
+
+  /**
    * Resolve uid from recipient value by selected type.
    *
    * @param {object} input

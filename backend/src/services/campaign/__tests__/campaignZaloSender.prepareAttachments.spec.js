@@ -68,4 +68,23 @@ describe('campaignZaloSenderService.prepareZaloAttachmentSources — lọc key n
     expect(split.imageAttachments).toHaveLength(1);
     expect(split.fileAttachments).toHaveLength(0);
   });
+
+  it('batchResolveUidsFromPhones tra cứu hàng loạt SĐT qua getMultiUsersByPhones', async () => {
+    const mockApi = {
+      getMultiUsersByPhones: jest.fn().mockResolvedValue({
+        '84909123456': { uid: 'u_1', display_name: 'Lily Nguyễn' },
+        '84912345678': { uid: 'u_2', zaloName: 'Phạm Dũng' },
+      }),
+    };
+
+    const map = await campaignZaloSenderService.batchResolveUidsFromPhones(mockApi, [
+      '0909123456',
+      '84912345678',
+      '0909123456',
+    ]);
+
+    expect(mockApi.getMultiUsersByPhones).toHaveBeenCalledTimes(1);
+    expect(map.get('84909123456')).toMatchObject({ uid: 'u_1', zaloName: 'Lily Nguyễn' });
+    expect(map.get('84912345678')).toMatchObject({ uid: 'u_2', zaloName: 'Phạm Dũng' });
+  });
 });

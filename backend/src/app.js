@@ -34,6 +34,7 @@ import webhookRoutes from './routes/webhook.routes.js';
 import coursesRoutes from './routes/courses.routes.js';
 import productsRoutes from './routes/products.routes.js';
 import zaloSettingsRoutes from './routes/zaloSettings.routes.js';
+import zaloAdvancedRoutes from './routes/zaloAdvanced.routes.js';
 import zaloOaRoutes from './routes/zaloOa.routes.js';
 import zaloDomainVerifyController from './controllers/zaloDomainVerify.controller.js';
 import chatbotChannelWebhookController from './controllers/chatbotChannelWebhook.controller.js';
@@ -218,6 +219,7 @@ export function createApp() {
   app.get('/:filename(zalo-platform-site-verification.*\\.html)', zaloDomainVerifyController.serveVerificationFile.bind(zaloDomainVerifyController));
 
   app.use('/api/zalo', zaloSettingsRoutes);
+  app.use('/api/zalo-advanced', zaloAdvancedRoutes);
   app.use('/api/zalo-oa', zaloOaRoutes);
   app.use('/api/zalo-templates', zaloTemplateRoutes);
   app.use('/api/settings', facebookSettingsRoutes);

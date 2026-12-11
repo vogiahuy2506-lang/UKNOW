@@ -670,6 +670,75 @@ class UnifiedInboxController {
       return res.status(500).json({ success: false, message: err.message });
     }
   }
+
+  /**
+   * Thả reaction lên tin nhắn Zalo trong Unified Inbox.
+   * POST /api/ai/chatbot/inbox/conversations/:id/messages/:messageId/reaction
+   */
+  async addMessageReaction(req, res) {
+    try {
+      const { id, messageId } = req.params;
+      const { icon = '/-strong', cliMsgId, msgId } = req.body || {};
+      const accessibleZaloAccountIds = await resolveZaloScope(req);
+      const ownerId = resolveWorkspaceOwnerId(req.user);
+      const conv = await unifiedInboxService.getConversation(ownerId, id, 'zalo_personal', {
+        accessibleZaloAccountIds,
+      });
+      if (!conv) {
+        return res.status(404).json({ success: false, message: 'Conversation not found' });
+      }
+      const { default: zaloPersonalAdapter } = await import('../services/chatbot/channelAdapters/zaloPersonal.adapter.js');
+      const result = await zaloPersonalAdapter.addMessageReaction({
+        accountId: conv.zalo_setting_id || conv.account_id,
+        externalId: conv.external_id,
+        conversationInfo: conv,
+        msgId: msgId || messageId,
+        cliMsgId,
+        icon,
+      });
+      if (!result?.success) {
+        return res.status(400).json({ success: false, message: result?.error || 'Không thể thả reaction' });
+      }
+      return res.json({ success: true, data: result.data });
+    } catch (err) {
+      if (respondIfZaloNotAssigned(res, err)) return;
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+
+  /**
+   * Thu hồi tin nhắn Zalo đã gửi trong Unified Inbox.
+   * POST /api/ai/chatbot/inbox/conversations/:id/messages/:messageId/undo
+   */
+  async undoMessage(req, res) {
+    try {
+      const { id, messageId } = req.params;
+      const { cliMsgId, msgId } = req.body || {};
+      const accessibleZaloAccountIds = await resolveZaloScope(req);
+      const ownerId = resolveWorkspaceOwnerId(req.user);
+      const conv = await unifiedInboxService.getConversation(ownerId, id, 'zalo_personal', {
+        accessibleZaloAccountIds,
+      });
+      if (!conv) {
+        return res.status(404).json({ success: false, message: 'Conversation not found' });
+      }
+      const { default: zaloPersonalAdapter } = await import('../services/chatbot/channelAdapters/zaloPersonal.adapter.js');
+      const result = await zaloPersonalAdapter.undoSentMessage({
+        accountId: conv.zalo_setting_id || conv.account_id,
+        externalId: conv.external_id,
+        conversationInfo: conv,
+        msgId: msgId || messageId,
+        cliMsgId,
+      });
+      if (!result?.success) {
+        return res.status(400).json({ success: false, message: result?.error || 'Không thể thu hồi tin nhắn' });
+      }
+      return res.json({ success: true, data: result.data });
+    } catch (err) {
+      if (respondIfZaloNotAssigned(res, err)) return;
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
 }
 
 export default new UnifiedInboxController();

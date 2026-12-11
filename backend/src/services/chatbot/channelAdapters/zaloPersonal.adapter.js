@@ -339,6 +339,7 @@ class ZaloPersonalAdapter {
         // Build normalized message object with full metadata
         const msgData = {
           msgId: rawData.msgId || rawData.id || `zalo_${Date.now()}`,
+          cliMsgId: rawData.cliMsgId || null,
           messageId: rawData.msgId || rawData.id,
           id: rawData.msgId || rawData.id,
           fromUid: rawData.uidFrom,
@@ -630,6 +631,111 @@ class ZaloPersonalAdapter {
       conversationId,
       messageId: msgRow.id,
     };
+  }
+
+  /**
+   * Chuẩn hoá threadId & ThreadType từ externalId / conversationInfo (dùng chung cho sendReply, typing, reaction, undo).
+   *
+   * @param {{ externalId?: string, conversationInfo?: object }} input
+   * @returns {{ sendTarget: string, sendToGroup: boolean, threadType: any }}
+   */
+  resolveTarget({ externalId, conversationInfo } = {}) {
+    const isGroup = isZaloGroupConversation({ externalId, conversationInfo });
+    let sendTarget = externalId;
+    let sendToGroup = false;
+
+    if (isGroup) {
+      sendTarget = resolveZaloGroupSendId(conversationInfo?.group_id, externalId);
+      sendToGroup = Boolean(sendTarget);
+    } else if (externalId?.startsWith('group_')) {
+      const parts = String(externalId).split('_');
+      if (parts.length >= 3) {
+        sendTarget = parts.slice(2).join('_');
+      }
+    }
+
+    return {
+      sendTarget: String(sendTarget || '').trim(),
+      sendToGroup,
+      threadType: sendToGroup ? ThreadType.Group : ThreadType.User,
+    };
+  }
+
+  /**
+   * Gửi trạng thái "Đang soạn tin..." (fail-soft, không làm gián đoạn luồng AI/Inbox).
+   */
+  async sendTypingIndicator({ accountId, externalId, conversationInfo } = {}) {
+    try {
+      const session = await this.getSessionByAccountId(accountId);
+      const api = session?.api;
+      if (!api || typeof api.sendTypingEvent !== 'function') return { success: false };
+      const { sendTarget, threadType } = this.resolveTarget({ externalId, conversationInfo });
+      if (!sendTarget) return { success: false };
+      await api.sendTypingEvent(sendTarget, threadType);
+      return { success: true };
+    } catch {
+      return { success: false };
+    }
+  }
+
+  /**
+   * Đánh dấu đã xem tin nhắn phía Zalo (fail-soft).
+   */
+  async markMessageSeen({ accountId, rawMessages, isGroup = false } = {}) {
+    try {
+      const session = await this.getSessionByAccountId(accountId);
+      const api = session?.api;
+      if (!api || typeof api.sendSeenEvent !== 'function') return { success: false };
+      const list = (Array.isArray(rawMessages) ? rawMessages : [rawMessages])
+        .filter((m) => m && m.msgId && m.cliMsgId);
+      if (list.length === 0) return { success: false };
+      await api.sendSeenEvent(list, isGroup ? ThreadType.Group : ThreadType.User);
+      return { success: true };
+    } catch {
+      return { success: false };
+    }
+  }
+
+  /**
+   * Thả reaction lên tin nhắn Zalo cá nhân / nhóm qua zca-js `addReaction`.
+   */
+  async addMessageReaction({ accountId, externalId, conversationInfo, msgId, cliMsgId, icon }) {
+    const session = await this.getSessionByAccountId(accountId);
+    const api = session?.api;
+    if (!api || typeof api.addReaction !== 'function') {
+      return { success: false, error: 'Tài khoản Zalo chưa kết nối hoặc không hỗ trợ reaction' };
+    }
+    const { sendTarget, threadType } = this.resolveTarget({ externalId, conversationInfo });
+    if (!sendTarget || !msgId || !cliMsgId) {
+      return { success: false, error: 'Thiếu thông tin tin nhắn Zalo (msgId/cliMsgId)' };
+    }
+    const res = await api.addReaction(icon, {
+      data: { msgId: String(msgId), cliMsgId: String(cliMsgId) },
+      threadId: sendTarget,
+      type: threadType,
+    });
+    return { success: true, data: res };
+  }
+
+  /**
+   * Thu hồi tin nhắn đã gửi qua zca-js `undo`.
+   */
+  async undoSentMessage({ accountId, externalId, conversationInfo, msgId, cliMsgId }) {
+    const session = await this.getSessionByAccountId(accountId);
+    const api = session?.api;
+    if (!api || typeof api.undo !== 'function') {
+      return { success: false, error: 'Tài khoản Zalo chưa kết nối hoặc không hỗ trợ thu hồi' };
+    }
+    const { sendTarget, threadType } = this.resolveTarget({ externalId, conversationInfo });
+    if (!sendTarget || !msgId || !cliMsgId) {
+      return { success: false, error: 'Thiếu thông tin tin nhắn Zalo để thu hồi' };
+    }
+    const res = await api.undo(
+      { msgId: String(msgId), cliMsgId: String(cliMsgId) },
+      sendTarget,
+      threadType
+    );
+    return { success: true, data: res };
   }
 
   /**
