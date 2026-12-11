@@ -139,7 +139,7 @@
     "uuid": "^9.0.1",
     "word-extractor": "^1.0.4",
     "xlsx": "^0.18.5",
-    "zca-js": "2.1.2"
+    "zca-js": "2.4.0"
   },
   "devDependencies": {
     "eslint": "^8.57.1",

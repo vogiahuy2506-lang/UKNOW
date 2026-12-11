@@ -229,8 +229,12 @@ class CampaignZaloSenderService {
       ? path.basename(String(attachment.key || '').trim())
       : '';
     const candidate = originalName || keyName || 'zalo_attachment.bin';
-    const ext = path.extname(candidate) || path.extname(keyName) || '.bin';
+    let ext = path.extname(candidate) || path.extname(keyName) || '.bin';
     const base = path.basename(candidate, path.extname(candidate)) || 'zalo_attachment';
+    // .jfif là định dạng JPEG nhưng Zalo iOS/mobile không preview được đuôi .jfif → chuẩn hoá sang .jpg.
+    if (ext.toLowerCase() === '.jfif') {
+      ext = '.jpg';
+    }
     return `${base}${ext}`;
   }
 
@@ -375,7 +379,7 @@ class CampaignZaloSenderService {
 
     if (ext === 'png') {
       dimensions = this.parsePngDimensions(data);
-    } else if (ext === 'jpg' || ext === 'jpeg') {
+    } else if (ext === 'jpg' || ext === 'jpeg' || ext === 'jfif') {
       dimensions = this.parseJpegDimensions(data);
     } else if (ext === 'gif') {
       dimensions = this.parseGifDimensions(data);
@@ -500,7 +504,7 @@ class CampaignZaloSenderService {
     const fileName = String(attachment?.filename || '').trim().toLowerCase();
     if (!fileName) return false;
     const ext = this.resolveFileExtension(fileName);
-    const imageExtSet = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'heic', 'heif']);
+    const imageExtSet = new Set(['jpg', 'jpeg', 'jfif', 'png', 'gif', 'webp', 'bmp', 'heic', 'heif']);
     return imageExtSet.has(ext);
   }
 

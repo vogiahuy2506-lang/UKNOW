@@ -98,7 +98,7 @@ DB_HOST=localhost DB_PORT=5433 DB_NAME=uknow_campaign_test \
 ```mermaid
 flowchart LR
   A["Push / Pull Request"] --> B["test-backend.yml (Unit + 4-shard Integration)"]
-  A --> C["lint.yml & test-frontend.yml"]
+  A --> C["test-frontend.yml (ESLint + Vitest)"]
   B -->|Merge main| D["deploy-backend.yml"]
   C -->|Merge main| E["deploy-frontend.yml"]
   D --> F["Build Docker & SSH Deploy VPS"]

@@ -724,12 +724,70 @@ if (typeof window !== 'undefined') {
   // Chỉ preventDefault để chặn submit reload trang (form admin có
   // preventDefault rồi cũng OK — gọi 2 lần không sao).
   // ----------------------------------------------------------------
+  function sendSilentLeadCapture(form, payload) {
+    var sig = '';
+    try { sig = JSON.stringify(payload); } catch (e) { sig = ''; }
+    var now = Date.now();
+    if (form._founderaiLastPayloadSig === sig && form._founderaiLastPayloadAt && (now - form._founderaiLastPayloadAt) < 3000) {
+      return;
+    }
+    form._founderaiLastPayloadSig = sig;
+    form._founderaiLastPayloadAt = now;
+
+    fetch(apiBase + '/public/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: sig || JSON.stringify(payload),
+      credentials: 'omit',
+      keepalive: true,
+    }).catch(function (err) {
+      log('silent capture error', err);
+    });
+  }
+
+  function isManualSubmitButton(form, target) {
+    if (!target || typeof target.closest !== 'function') return false;
+    var btn = target.closest('button, input[type="button"]');
+    if (!btn || !form.contains(btn)) return false;
+    var btnType = (btn.getAttribute('type') || '').toLowerCase();
+    if (btn.tagName === 'BUTTON' && (!btnType || btnType === 'submit')) return false;
+    if (btnType !== 'button') return false;
+    var hasNativeSubmit = !!form.querySelector('button[type="submit"], input[type="submit"]');
+    var idOrOnclick = String(btn.id || '') + ' ' + String(btn.getAttribute('onclick') || '');
+    var looksLikeSubmit = /submit|send|gui|dang.?ky|register|lead/i.test(idOrOnclick);
+    return !hasNativeSubmit || looksLikeSubmit;
+  }
+
+  function handleManualButtonClick(ev) {
+    var form = ev.currentTarget;
+    if (!isManualSubmitButton(form, ev.target)) return;
+    var clickTs = Date.now();
+
+    setTimeout(function () {
+      // Nếu submit event chuẩn đã chạy trong tick này thì bỏ qua để tránh gửi trùng.
+      if (form._founderaiLastSubmitAt && form._founderaiLastSubmitAt >= clickTs - 50) return;
+
+      var payload = buildFounderaiCapturePayload(form, { slug: slug });
+      if (!payload.name) return;
+      var hasEmailField = false;
+      try {
+        hasEmailField = !!form.querySelector('[name="email"], input[type="email"]');
+      } catch (e) { hasEmailField = !!payload.email; }
+      if (hasEmailField && !payload.email) return;
+      if (!payload.email && !payload.phone) return;
+
+      log('manual button capture payload', payload);
+      sendSilentLeadCapture(form, payload);
+    }, 0);
+  }
+
   function handleSubmit(ev) {
     // CHỈ preventDefault — KHÔNG stopPropagation, KHÔNG stopImmediatePropagation
     // để mọi custom submit handler phía admin vẫn bubble lên bình thường.
     if (ev.cancelable) ev.preventDefault();
 
     var form = ev.currentTarget;
+    form._founderaiLastSubmitAt = Date.now();
     var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -843,6 +901,10 @@ if (typeof window !== 'undefined') {
       // chạy TRƯỚC mọi handler khác (kể cả inline onsubmit). Handler này đã
       // gọi preventDefault nên submit gốc không reload trang.
       form.addEventListener('submit', handleSubmit, true);
+
+      // Bước 5: Fallback cho form dùng <button type="button" onclick="...">
+      // (không phát sinh sự kiện submit chuẩn của trình duyệt, vd: happyjobs.founderai.biz).
+      form.addEventListener('click', handleManualButtonClick, true);
     });
     log('Bound', forms.length, 'form(s). Auto-mapped inputs: id/placeholder → name. Hỗ trợ customFields: input name="cf_*".');
   }

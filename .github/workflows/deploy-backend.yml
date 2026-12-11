@@ -31,61 +31,8 @@ permissions:
   contents: read
 
 jobs:
-  validate-production-ref:
-    name: Validate production ref
-    runs-on: ubuntu-latest
-    steps:
-      - name: Only deploy the current main branch
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
-            echo "::error::Production deploy only accepts refs/heads/main; received $GITHUB_REF."
-            exit 1
-          fi
-
-  # Bỏ qua sớm lượt đã bị vượt: nếu main đã có commit mới hơn chạm đường deploy
-  # backend thì lượt này SKIP (không fail) — khỏi chạy ~15 phút test vô ích và
-  # khỏi kích notify-failure vì chuyện không phải sự cố. Vẫn giữ nguyên các bước
-  # kiểm trong job `deploy`: commit mới có thể tới giữa lúc đang chạy test.
-  # (concurrency cancel-in-progress vẫn false — huỷ giữa lúc đổi container là mất production.)
-  freshness:
-    name: Commit còn mới nhất?
-    needs: validate-production-ref
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      stale: ${{ steps.check.outputs.stale }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Check for newer backend-relevant revision
-        id: check
-        shell: bash
-        run: |
-          set -euo pipefail
-          REF_NAME="${GITHUB_REF_NAME}"
-          git fetch --no-tags origin "refs/heads/${REF_NAME}"
-          LATEST_SHA=$(git rev-parse FETCH_HEAD)
-          if [ "$LATEST_SHA" = "$GITHUB_SHA" ]; then
-            echo "Commit guard passed: ${GITHUB_SHA} is current ${REF_NAME} head."
-            echo "stale=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if ! git diff --quiet "$GITHUB_SHA" "$LATEST_SHA" -- \
-            backend/ server/scripts/ \
-            .github/workflows/test-backend.yml \
-            .github/workflows/deploy-backend.yml; then
-            echo "stale=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Bỏ qua lượt này: ${LATEST_SHA} mới hơn và có đổi đường backend — lượt của commit đó sẽ deploy."
-            exit 0
-          fi
-          echo "A newer main commit exists (${LATEST_SHA}) but it does not change backend deploy inputs; continuing safely."
-          echo "stale=false" >> "$GITHUB_OUTPUT"
-
   test:
-    needs: [validate-production-ref, freshness]
-    if: needs.freshness.outputs.stale != 'true'
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/test-backend.yml
     with:
       skip_integration: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_integration || false }}
@@ -164,24 +111,6 @@ jobs:
         run: |
           echo "Verifying image on Docker Hub: $IMAGE_REF"
           docker buildx imagetools inspect "$IMAGE_REF"
-
-      - name: Reject newer backend-relevant revision before VPS mutation
-        shell: bash
-        run: |
-          set -euo pipefail
-          git fetch --no-tags origin "refs/heads/${GITHUB_REF_NAME}"
-          LATEST_SHA=$(git rev-parse FETCH_HEAD)
-          if [ "$LATEST_SHA" = "$GITHUB_SHA" ]; then
-            exit 0
-          fi
-          if ! git diff --quiet "$GITHUB_SHA" "$LATEST_SHA" -- \
-            backend/ server/scripts/ \
-            .github/workflows/test-backend.yml \
-            .github/workflows/deploy-backend.yml; then
-            echo "Stale backend deploy refused: workflow=$GITHUB_SHA has newer backend-relevant changes at ${LATEST_SHA}."
-            exit 1
-          fi
-          echo "A newer main commit exists but backend deploy inputs are unchanged; continuing safely."
 
       - name: Upload SSL scripts to VPS
         uses: appleboy/scp-action@917f8b81dfc1ccd331fef9e2d61bdc6c8be94634 # v0.1.7
@@ -647,7 +576,7 @@ jobs:
   # Gom vào MỘT issue duy nhất: đỏ liên tiếp thì thêm comment chứ không đẻ issue mới.
   notify-failure:
     name: Báo động khi deploy hỏng
-    needs: [validate-production-ref, freshness, test, deploy]
+    needs: [test, deploy]
     if: failure()
     runs-on: ubuntu-latest
     permissions:

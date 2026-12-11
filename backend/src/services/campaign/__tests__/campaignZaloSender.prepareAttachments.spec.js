@@ -53,4 +53,19 @@ describe('campaignZaloSenderService.prepareZaloAttachmentSources — lọc key n
     expect(mockReadFileBufferByKey).toHaveBeenCalledTimes(1);
     expect(mockReadFileBufferByKey).toHaveBeenCalledWith('uploads/5/quick-send/ok.png');
   });
+
+  it('ảnh .jfif được chuẩn hoá thành .jpg và phân loại vào imageAttachments', async () => {
+    const result = await campaignZaloSenderService.prepareZaloAttachmentSources(
+      [{ key: 'uploads/5/zalo-templates/qua-tang-1.jfif', originalName: 'Quà tặng 1.jfif' }],
+      { ownerUserId: 5 }
+    );
+
+    expect(result).toHaveLength(1);
+    expect(result[0].filename).toBe('Quà tặng 1.jpg');
+    expect(campaignZaloSenderService.isImageAttachmentSource(result[0])).toBe(true);
+    expect(campaignZaloSenderService.isImageAttachmentSource({ filename: 'raw.jfif' })).toBe(true);
+    const split = campaignZaloSenderService.splitZaloAttachmentsByKind(result);
+    expect(split.imageAttachments).toHaveLength(1);
+    expect(split.fileAttachments).toHaveLength(0);
+  });
 });

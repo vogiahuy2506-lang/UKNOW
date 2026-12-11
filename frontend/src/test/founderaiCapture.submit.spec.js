@@ -149,4 +149,31 @@ describe('founderai-capture.js — gửi form trên trang landing', () => {
     expect(button.disabled).toBe(false);
     expect(document.querySelector('.founderai-capture-success').style.display).toBe('none');
   });
+
+  it('form dùng <button type="button" id="submitBtn"> (vd: happyjobs) vẫn tự động gửi lead về /api/public/leads', async () => {
+    const fetchMock = mockFetchResponse(201, { success: true, data: { id: 99 } });
+    const form = mountLanding(`
+      <form id="leadForm" onsubmit="return false;">
+        <input type="text" id="fullname" name="name" />
+        <input type="tel" id="phone" name="phone" />
+        <input type="email" id="email" name="email" />
+        <button type="button" id="submitBtn">Nhận Quà Tặng</button>
+      </form>
+    `);
+
+    form.querySelector('[name="name"]').value = 'Lily Test';
+    form.querySelector('[name="phone"]').value = '0909123456';
+    form.querySelector('[name="email"]').value = 'lily@happyjobs.vn';
+    document.getElementById('submitBtn').click();
+
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://founderai.biz/api/public/leads');
+    expect(JSON.parse(init.body)).toMatchObject({
+      name: 'Lily Test',
+      phone: '0909123456',
+      email: 'lily@happyjobs.vn',
+      landingPageSlug: 'checkform',
+    });
+  });
 });
