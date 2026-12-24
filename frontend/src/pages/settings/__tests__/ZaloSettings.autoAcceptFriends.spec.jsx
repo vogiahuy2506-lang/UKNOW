@@ -73,8 +73,8 @@ describe('ZaloSettings — Tự động đồng ý lời mời kết bạn', () 
 
     expect(getSwitch()).toHaveAttribute('aria-checked', 'false');
     expect(screen.getByText('zaloSettings.autoAcceptFriendsHint')).toBeInTheDocument();
-    // Chỉ có 2 nút Lưu (giới hạn gửi/ngày + tốc độ gửi): công tắc lưu ngay nên không thêm nút Lưu.
-    expect(screen.getAllByText('common.save')).toHaveLength(2);
+    // Chỉ có 3 nút Lưu (giới hạn gửi/ngày + tốc độ gửi + thời gian tạm nghỉ): công tắc lưu ngay nên không thêm nút Lưu.
+    expect(screen.getAllByText('common.save')).toHaveLength(3);
   });
 
   it('nick đã bật -> công tắc bật (aria-checked=true)', async () => {

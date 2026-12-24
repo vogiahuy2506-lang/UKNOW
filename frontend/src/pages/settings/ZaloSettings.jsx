@@ -665,53 +665,6 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
           )
         ) : (
           <div className="space-y-3">
-            <div
-              className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/25 p-4"
-              data-testid="zalo-cooldown-config-card"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-dk-text">
-                    Thời gian tạm nghỉ &amp; tự mở khoá kết nối Zalo
-                  </h4>
-                  <p className="mt-0.5 text-xs text-slate-600 dark:text-dk-text2">
-                    Khi chạm giới hạn tra SĐT, tài khoản sẽ tạm nghỉ theo số phút này (để trống = nghỉ tới 00:00 giờ VN).
-                    {' '}
-                    Nếu kết nối Zalo bị treo, hệ thống tự mở khoá sau <strong>{mutexTimeoutMinutes} phút</strong>.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor="zalo-cooldown-minutes" className="text-xs font-medium text-slate-700 dark:text-dk-text">
-                    Tạm nghỉ (phút):
-                  </label>
-                  <div className="w-28">
-                    <NumberInput
-                      id="zalo-cooldown-minutes"
-                      min={1}
-                      max={1440}
-                      value={cooldownMinutesInput}
-                      onChange={(v) => setCooldownMinutesInput(String(v ?? ''))}
-                      className="input py-1 text-sm"
-                      placeholder="Mặc định"
-                      disabled={readOnly || savingCooldown}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-secondary text-xs"
-                    onClick={handleSaveCooldownConfig}
-                    disabled={readOnly || savingCooldown}
-                  >
-                    {savingCooldown ? t('common.saving') : t('common.save')}
-                  </button>
-                </div>
-              </div>
-              {savedCooldownMinutes && (
-                <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">
-                  Đang áp dụng: tạm nghỉ <strong>{savedCooldownMinutes} phút</strong> sau khi chạm ngưỡng tra SĐT.
-                </p>
-              )}
-            </div>
             {sortedAccounts.map((account) => (
               <div key={account.id} className="rounded-xl border border-slate-200/90 dark:border-dk-border bg-slate-50/40 dark:bg-dk-raised hover:bg-slate-50/70 dark:hover:bg-dk-strong p-4 transition-colors">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -977,6 +930,53 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
                 {account.notes && <p className="text-sm text-gray-700 dark:text-dk-text mt-3">{account.notes}</p>}
               </div>
             ))}
+            <div
+              className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/25 p-4"
+              data-testid="zalo-cooldown-config-card"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-dk-text">
+                    Thời gian tạm nghỉ &amp; tự mở khoá kết nối Zalo
+                  </h4>
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-dk-text2">
+                    Khi chạm giới hạn tra SĐT, tài khoản sẽ tạm nghỉ theo số phút này (để trống = nghỉ tới 00:00 giờ VN).
+                    {' '}
+                    Nếu kết nối Zalo bị treo, hệ thống tự mở khoá sau <strong>{mutexTimeoutMinutes} phút</strong>.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label htmlFor="zalo-cooldown-minutes" className="text-xs font-medium text-slate-700 dark:text-dk-text">
+                    Tạm nghỉ (phút):
+                  </label>
+                  <div className="w-28">
+                    <NumberInput
+                      id="zalo-cooldown-minutes"
+                      min={1}
+                      max={1440}
+                      value={cooldownMinutesInput}
+                      onChange={(v) => setCooldownMinutesInput(String(v ?? ''))}
+                      className="input py-1 text-sm"
+                      placeholder="Mặc định"
+                      disabled={readOnly || savingCooldown}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-secondary text-xs"
+                    onClick={handleSaveCooldownConfig}
+                    disabled={readOnly || savingCooldown}
+                  >
+                    {savingCooldown ? t('common.saving') : t('common.save')}
+                  </button>
+                </div>
+              </div>
+              {savedCooldownMinutes && (
+                <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">
+                  Đang áp dụng: tạm nghỉ <strong>{savedCooldownMinutes} phút</strong> sau khi chạm ngưỡng tra SĐT.
+                </p>
+              )}
+            </div>
           </div>
         )}
       </div>

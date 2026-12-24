@@ -11,7 +11,6 @@
  *    để lượt thử kế tiếp có thể gửi lại an toàn thay vì kẹt vĩnh viễn ở `uncertain`.
  */
 import db from '../../config/database.js';
-import { reconcileUncertainReservation } from '../quota/sendQuotaReservationReconcile.service.js';
 
 /**
  * @param {object} params
@@ -20,7 +19,7 @@ import { reconcileUncertainReservation } from '../quota/sendQuotaReservationReco
  * @param {string|null} [params.groupId]
  * @param {() => Promise<boolean>} [params.checkGroupSent] hàm kiểm tra trực tiếp lịch sử nhóm (nếu có)
  * @param {object} [params.dbClient] chỉ dùng để inject khi test
- * @param {typeof reconcileUncertainReservation} [params.reconcileFn] chỉ dùng để inject khi test
+ * @param {(args: any) => Promise<any>} [params.reconcileFn] chỉ dùng để inject khi test
  * @returns {Promise<{ resolved: boolean, outcome: 'sent'|'not_sent'|null, source: string, error?: string }>}
  */
 export async function reconcileUncertainZaloGroupSend({
@@ -29,7 +28,7 @@ export async function reconcileUncertainZaloGroupSend({
   groupId = null,
   checkGroupSent = null,
   dbClient = db,
-  reconcileFn = reconcileUncertainReservation,
+  reconcileFn = null,
 } = {}) {
   const resId = String(reservationId ?? '').trim();
   if (!resId) {
@@ -95,7 +94,9 @@ export async function reconcileUncertainZaloGroupSend({
     : `auto_reconciled_zalo_group_not_sent (${source}, group=${groupId || 'n/a'})`;
 
   try {
-    await reconcileFn({
+    const fn = reconcileFn
+      || (await import('../quota/sendQuotaReservationReconcile.service.js')).reconcileUncertainReservation;
+    await fn({
       reservationId: resId,
       outcome,
       adminUserId: null,
