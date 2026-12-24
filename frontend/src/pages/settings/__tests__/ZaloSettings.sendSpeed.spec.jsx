@@ -99,8 +99,8 @@ describe('ZaloSettings — Tốc độ gửi Zalo cá nhân (PR-2)', () => {
 
     // Tìm nút Lưu tương ứng với sendSpeed
     const saveButtons = screen.getAllByText('common.save');
-    // Nút Lưu thứ 2 là của sendSpeed (nút 1 là của sendLimit)
-    const saveSpeedBtn = saveButtons[saveButtons.length - 1];
+    // Nút Lưu thứ 2 là của sendSpeed (nút 1 là của sendLimit, nút 3 là của thời gian tạm nghỉ)
+    const saveSpeedBtn = saveButtons[1];
     fireEvent.click(saveSpeedBtn);
 
     await waitFor(() => {
@@ -121,7 +121,7 @@ describe('ZaloSettings — Tốc độ gửi Zalo cá nhân (PR-2)', () => {
 
     // Nút Lưu bị disabled khi chưa chọn mức chuẩn
     const saveButtons = screen.getAllByText('common.save');
-    const saveSpeedBtn = saveButtons[saveButtons.length - 1];
+    const saveSpeedBtn = saveButtons[1];
     expect(saveSpeedBtn).toBeDisabled();
 
     // Vẫn cho chọn lại 1 trong 2 mức (vd chọn fast)
