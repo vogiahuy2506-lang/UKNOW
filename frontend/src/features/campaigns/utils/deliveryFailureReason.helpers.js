@@ -1,0 +1,113 @@
+/**
+ * Chuyển đổi mã/chuỗi lỗi kỹ thuật trên màn hình Giám sát gửi tin
+ * thành câu tiếng Việt rõ ràng, dễ hiểu cho chủ shop kèm gợi ý xử lý.
+ * Chuỗi gốc vẫn được giữ lại ở `raw` (dùng cho tooltip `title`).
+ */
+
+const EXACT_PATTERNS = [
+  {
+    test: (text) => text.includes('uncertain state') || text.includes('reservation_uncertain'),
+    label: 'Chưa rõ tin đã tới Zalo hay chưa',
+    hint: 'Hệ thống đang tự kiểm tra đối soát; bạn có thể kiểm tra trực tiếp trong nhóm/chat Zalo.',
+  },
+  {
+    test: (text) => text.includes('concurrent_send_in_progress') || text.includes('already in progress'),
+    label: 'Đang có một lượt gửi khác xử lý tin này',
+    hint: 'Vui lòng chờ lượt hiện tại hoàn tất, không cần gửi lại.',
+  },
+  {
+    test: (text) => text.includes('tham số không hợp lệ') || text.includes('invalid_parameter') || text.includes('invalid parameter'),
+    label: 'Số này chưa dùng Zalo hoặc thông tin người nhận không hợp lệ',
+    hint: 'Kiểm tra lại định dạng SĐT hoặc bỏ qua số này.',
+  },
+  {
+    test: (text) => text.includes('not_found') || text.includes('recipient_not_found') || text.includes('không tìm thấy người nhận'),
+    label: 'Số này chưa dùng Zalo',
+    hint: 'Tạm bỏ qua và tự mở kiểm tra lại sau 30 ngày.',
+  },
+  {
+    test: (text) => text.includes('stranger_blocked') || text.includes('not_friend_or_blocked') || text.includes('người lạ'),
+    label: 'Khách chặn tin từ người lạ',
+    hint: 'Bạn vẫn có thể gửi lời mời kết bạn cho khách này.',
+  },
+  {
+    test: (text) => text.includes('sender_blocked') || text.includes('bị chặn'),
+    label: 'Tài khoản gửi đang bị khách chặn',
+    hint: 'Tạm bỏ qua, tự mở lại sau 7 ngày.',
+  },
+  {
+    test: (text) => text.includes('policy_violation') || text.includes('chính sách'),
+    label: 'Bị Zalo tạm chặn theo chính sách chống spam',
+    hint: 'Tạm nghỉ và tự mở lại sau 7 ngày.',
+  },
+  {
+    test: (text) => text.includes('zalo_unreachable_cached'),
+    label: 'Tạm chặn do trước đó chưa gửi được Zalo',
+    hint: 'Hệ thống tự mở lại sau 7–30 ngày.',
+  },
+  {
+    test: (text) => text.includes('phone_lookup_rate_limit') || text.includes('quá nhiều') || text.includes('rate limit') || text.includes('too many'),
+    label: 'Tài khoản đã hết lượt tra SĐT tạm thời',
+    hint: 'Hệ thống sẽ tự gửi tiếp khi hết thời gian tạm nghỉ.',
+  },
+  {
+    test: (text) => text.includes('zalo_group_unreachable') || text.includes('không còn trong nhóm') || text.includes('nhóm không tồn tại'),
+    label: 'Không truy cập được nhóm Zalo này',
+    hint: 'Kiểm tra tài khoản gửi còn là thành viên của nhóm không.',
+  },
+  {
+    test: (text) => text.includes('account_disconnected') || text.includes('session') || text.includes('cookie') || text.includes('needs_reauth') || text.includes('mất kết nối'),
+    label: 'Tài khoản Zalo bị mất kết nối',
+    hint: 'Vào Quản lý kênh gửi để quét QR đăng nhập lại.',
+  },
+  {
+    test: (text) => text.includes('zalo_send_not_delivered') || text.includes('zalo_silent_drop') || text.includes('không xác nhận phát tin'),
+    label: 'Zalo nhận lệnh nhưng chưa xác nhận tin đã tới người nhận',
+    hint: 'Giảm tốc độ gửi hoặc kiểm tra lại tài khoản trong Quản lý kênh gửi.',
+  },
+  {
+    test: (text) => text.includes('zalo_account_mutex_timeout') || text.includes('tự mở khoá'),
+    label: 'Kết nối Zalo bị treo quá 5 phút',
+    hint: 'Hệ thống đã tự mở khoá kết nối và sẽ thử lại ở lượt kế tiếp.',
+  },
+  {
+    test: (text) => text.includes('timeout') || text.includes('etimedout') || text.includes('econnreset'),
+    label: 'Kết nối Zalo bị chậm hoặc gián đoạn',
+    hint: 'Hệ thống sẽ tự thử lại.',
+  },
+  {
+    test: (text) => text.includes('quota') || text.includes('hạn mức'),
+    label: 'Đã chạm hạn mức gửi tin của tài khoản hoặc gói dịch vụ',
+    hint: 'Chờ qua kỳ hạn mức mới hoặc nâng cấp gói.',
+  },
+];
+
+/**
+ * Trả về nhãn tiếng Việt thân thiện và gợi ý xử lý cho lý do lỗi/bỏ qua.
+ *
+ * @param {string|null|undefined} rawReason
+ * @param {string} [fallback]
+ * @returns {{ label: string, hint: string|null, raw: string, translated: boolean }}
+ */
+export function formatDeliveryFailureReason(rawReason, fallback = 'Chưa xác định được lý do') {
+  const raw = String(rawReason || '').trim();
+  if (!raw) {
+    return { label: fallback, hint: null, raw: '', translated: false };
+  }
+  // Nếu chuỗi đã chứa thông báo ngày tự mở lại (từ backend) thì giữ nguyên để không mất thông tin ngày cụ thể.
+  const lower = raw.toLowerCase();
+  if (lower.includes('tự mở lại ngày')) {
+    return { label: raw, hint: null, raw, translated: true };
+  }
+  for (const rule of EXACT_PATTERNS) {
+    if (rule.test(lower)) {
+      return {
+        label: rule.label,
+        hint: rule.hint,
+        raw,
+        translated: true,
+      };
+    }
+  }
+  return { label: raw, hint: null, raw, translated: false };
+}

@@ -20,6 +20,12 @@ const PHONE_LOOKUP_CHANNELS = new Set(['zalo_personal', 'zalo_friend_request']);
 export const ZALO_PERSONAL_DELAY_HARD_FLOOR_MS = 50_000;
 
 /**
+ * Thời gian tự mở khoá mutex kết nối Zalo bị treo = 5 phút (theo yêu cầu Task 2).
+ * Nếu một tác vụ Zalo bị treo vô hạn không trả lời, hệ thống tự nhả khoá để các lượt kế tiếp không bị kẹt.
+ */
+export const ZALO_ACCOUNT_MUTEX_TIMEOUT_MS = 5 * 60 * 1000;
+
+/**
  * ZaloRateLimiter — Manages per-account Zalo outbound rate limiting state and policy.
  *
  * Extracted from CampaignRunService to keep rate-limit concerns in one place.
@@ -64,6 +70,37 @@ class ZaloRateLimiter {
 
     this.ZALO_PERSONAL_PHONE_LOOKUP_COOLDOWN_MS = config.ZALO_PERSONAL_PHONE_LOOKUP_COOLDOWN_MS ?? 3 * 60 * 60 * 1000;
     this.ZALO_OUTBOUND_YIELD_SLOT_MIN_WAIT_MS = config.ZALO_OUTBOUND_YIELD_SLOT_MIN_WAIT_MS ?? 60_000;
+    this.ZALO_ACCOUNT_MUTEX_TIMEOUT_MS = config.ZALO_ACCOUNT_MUTEX_TIMEOUT_MS ?? ZALO_ACCOUNT_MUTEX_TIMEOUT_MS;
+    // Ghi đè thời gian tạm nghỉ tra SĐT theo phút (nếu người dùng cài từ Quản lý kênh gửi).
+    // null = giữ mặc định reset 00:00 giờ VN.
+    this.phoneLookupCooldownOverrideMinutes = null;
+  }
+
+  /**
+   * Cài đặt thời gian tạm nghỉ (phút) khi tài khoản Zalo chạm ngưỡng tra SĐT.
+   * Truyền null / 0 để quay về chế độ mặc định (nghỉ đến 00:00 giờ VN).
+   *
+   * @param {number|null} minutes
+   * @returns {number|null}
+   */
+  setPhoneLookupCooldownMinutes(minutes) {
+    if (minutes === null || minutes === undefined || minutes === '' || Number(minutes) === 0) {
+      this.phoneLookupCooldownOverrideMinutes = null;
+      return null;
+    }
+    const parsed = Math.floor(Number(minutes));
+    if (!Number.isFinite(parsed) || parsed < 1 || parsed > 1440) {
+      throw new Error('Thời gian tạm nghỉ phải từ 1 đến 1440 phút (24 giờ)');
+    }
+    this.phoneLookupCooldownOverrideMinutes = parsed;
+    return parsed;
+  }
+
+  /**
+   * @returns {number|null}
+   */
+  getPhoneLookupCooldownMinutes() {
+    return this.phoneLookupCooldownOverrideMinutes;
   }
 
   // ---------------------------------------------------------------------------
@@ -72,28 +109,60 @@ class ZaloRateLimiter {
 
   /**
    * Run `task` under a per-account mutex to serialise sends for the same Zalo account.
+   * Tự động mở khoá sau `timeoutMs` (mặc định 5 phút) nếu tác vụ hoặc người giữ khoá trước bị treo.
    *
    * @param {string|number} accountId
    * @param {() => Promise<any>} task
+   * @param {{ timeoutMs?: number }} [options]
    * @returns {Promise<any>}
    */
-  async runWithZaloAccountMutex(accountId, task) {
+  async runWithZaloAccountMutex(accountId, task, options = {}) {
     const key = String(accountId || '').trim();
     if (!key || typeof task !== 'function') {
       return task();
     }
+
+    const rawTimeout = Number(options.timeoutMs ?? this.ZALO_ACCOUNT_MUTEX_TIMEOUT_MS);
+    const timeoutMs = Number.isFinite(rawTimeout) && rawTimeout > 0
+      ? rawTimeout
+      : ZALO_ACCOUNT_MUTEX_TIMEOUT_MS;
+
+    const makeTimeoutError = (phase) => {
+      const err = new Error(
+        `Kết nối Zalo (tài khoản #${key}) bị treo quá ${Math.round(timeoutMs / 1000)}s (${phase}) — hệ thống đã tự mở khoá.`
+      );
+      err.code = 'ZALO_ACCOUNT_MUTEX_TIMEOUT';
+      err.status = 504;
+      err.accountId = key;
+      err.phase = phase;
+      return err;
+    };
+
+    const raceWithTimeout = (promise, phase) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        console.warn(`[ZaloRateLimiter] Tự mở khoá mutex tài khoản Zalo ${key} sau ${Math.round(timeoutMs / 1000)}s (phase=${phase})`);
+        reject(makeTimeoutError(phase));
+      }, timeoutMs);
+      if (typeof timer.unref === 'function') timer.unref();
+      Promise.resolve(promise).then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); }
+      );
+    });
 
     const previous = this.zaloOutboundAccountMutex.get(key) || Promise.resolve();
     let releaseCurrent = null;
     const current = new Promise((resolve) => {
       releaseCurrent = resolve;
     });
-    const combined = previous.finally(() => current);
+    const combined = previous
+      .catch(() => {})
+      .finally(() => current);
     this.zaloOutboundAccountMutex.set(key, combined);
 
     try {
-      await previous;
-      return await task();
+      await raceWithTimeout(previous.catch(() => {}), 'wait_previous');
+      return await raceWithTimeout(task(), 'execute_task');
     } finally {
       releaseCurrent();
       if (this.zaloOutboundAccountMutex.get(key) === combined) {
@@ -127,6 +196,13 @@ class ZaloRateLimiter {
     if (!key) return 0;
     const nowMs = Date.now();
     const prevUntil = Number(this.zaloPersonalPhoneLookupCooldownUntil.get(key)) || 0;
+    // Nếu người dùng đã cài thời gian tạm nghỉ (phút) ở Quản lý kênh gửi thì ưu tiên dùng đúng số phút đó.
+    if (this.phoneLookupCooldownOverrideMinutes && this.phoneLookupCooldownOverrideMinutes > 0) {
+      const overrideUntil = nowMs + this.phoneLookupCooldownOverrideMinutes * 60 * 1000;
+      const untilMs = Math.max(prevUntil, overrideUntil);
+      this.zaloPersonalPhoneLookupCooldownUntil.set(key, untilMs);
+      return untilMs;
+    }
     // Zalo tính hạn mức tra số THEO NGÀY, reset lúc 00:00 giờ VN — không phải "chặn N giờ kể từ
     // lúc gặp lỗi". Tính mốc 00:00 VN kế tiếp bằng kỹ thuật giống computeNextAllowedSendAtByQuietHours
     // (cộng offset +7 rồi đọc getUTC*, KHÔNG dùng múi giờ của OS/VPS).

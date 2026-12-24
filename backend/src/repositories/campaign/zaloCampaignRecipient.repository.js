@@ -7,40 +7,59 @@ const PRIVACY_OR_TEMP_REASONS = new Set(['stranger_blocked', 'sender_blocked', '
 
 class ZaloCampaignRecipientRepository {
   /**
+   * Trả về thông tin chi tiết trạng thái tạm chặn của SĐT (kèm ngày tự mở lại sau 7–30 ngày).
+   *
    * @param {number|string} userId
    * @param {string} phoneNormalized
    * @param {{ excludedReasons?: string[], maxAgeMs?: number }} [options]
-   * @returns {Promise<boolean>}
+   * @returns {Promise<{ unreachable: boolean, reason: string|null, updatedAt: Date|null, unblockAt: Date|null, ttlDays: number|null }>}
    */
-  async isPhoneUnreachable(userId, phoneNormalized, options = {}) {
+  async getPhoneUnreachableInfo(userId, phoneNormalized, options = {}) {
     const uid = Number.parseInt(userId, 10);
     const phone = String(phoneNormalized || '').trim();
-    if (!Number.isFinite(uid) || uid <= 0 || !phone) return false;
+    if (!Number.isFinite(uid) || uid <= 0 || !phone) {
+      return { unreachable: false, reason: null, updatedAt: null, unblockAt: null, ttlDays: null };
+    }
     const result = await db.query(
       `SELECT reason, updated_at FROM zalo_unreachable_phones
        WHERE id_user = $1 AND phone_normalized = $2
        LIMIT 1`,
       [uid, phone]
     );
-    if (result.rows.length === 0) return false;
+    if (result.rows.length === 0) {
+      return { unreachable: false, reason: null, updatedAt: null, unblockAt: null, ttlDays: null };
+    }
 
     const row = result.rows[0] || {};
-    const reason = String(row.reason || '').trim().toLowerCase();
+    const reason = String(row.reason || '').trim().toLowerCase() || null;
     if (Array.isArray(options.excludedReasons) && reason && options.excludedReasons.includes(reason)) {
-      return false;
+      return { unreachable: false, reason, updatedAt: row.updated_at ? new Date(row.updated_at) : null, unblockAt: null, ttlDays: null };
     }
 
-    if (row.updated_at) {
-      const updatedMs = new Date(row.updated_at).getTime();
-      const ttlMs = Number.isFinite(options.maxAgeMs)
-        ? options.maxAgeMs
-        : (PRIVACY_OR_TEMP_REASONS.has(reason) ? PRIVACY_UNREACHABLE_TTL_MS : DEFAULT_UNREACHABLE_TTL_MS);
-      if (Number.isFinite(updatedMs) && ttlMs > 0 && Date.now() - updatedMs > ttlMs) {
-        return false;
-      }
+    const ttlMs = Number.isFinite(options.maxAgeMs)
+      ? options.maxAgeMs
+      : (reason && PRIVACY_OR_TEMP_REASONS.has(reason) ? PRIVACY_UNREACHABLE_TTL_MS : DEFAULT_UNREACHABLE_TTL_MS);
+    const ttlDays = Math.max(1, Math.round(ttlMs / (24 * 60 * 60 * 1000)));
+    const updatedAt = row.updated_at ? new Date(row.updated_at) : null;
+    const updatedMs = updatedAt ? updatedAt.getTime() : NaN;
+    const unblockAt = Number.isFinite(updatedMs) && ttlMs > 0 ? new Date(updatedMs + ttlMs) : null;
+
+    if (Number.isFinite(updatedMs) && ttlMs > 0 && Date.now() - updatedMs > ttlMs) {
+      return { unreachable: false, reason, updatedAt, unblockAt, ttlDays };
     }
 
-    return true;
+    return { unreachable: true, reason, updatedAt, unblockAt, ttlDays };
+  }
+
+  /**
+   * @param {number|string} userId
+   * @param {string} phoneNormalized
+   * @param {{ excludedReasons?: string[], maxAgeMs?: number }} [options]
+   * @returns {Promise<boolean>}
+   */
+  async isPhoneUnreachable(userId, phoneNormalized, options = {}) {
+    const info = await this.getPhoneUnreachableInfo(userId, phoneNormalized, options);
+    return info.unreachable;
   }
 
   /**

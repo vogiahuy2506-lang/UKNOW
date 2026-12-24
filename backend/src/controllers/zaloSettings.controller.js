@@ -2100,6 +2100,48 @@ class ZaloSettingsController {
    * @param {import('express').Request} req
    * @param {import('express').Response} res
    */
+  /**
+   * Trả về cấu hình thời gian tạm nghỉ tra SĐT (phút) hiện tại của bộ giới hạn Zalo.
+   */
+  async getCooldownConfig(_req, res) {
+    const rateLimiter = getSharedZaloRateLimiter();
+    const cooldownMinutes = rateLimiter.getPhoneLookupCooldownMinutes();
+    return res.json({
+      success: true,
+      data: {
+        phoneLookupCooldownMinutes: cooldownMinutes,
+        mutexTimeoutMinutes: Math.round((rateLimiter.ZALO_ACCOUNT_MUTEX_TIMEOUT_MS || 5 * 60 * 1000) / 60000),
+      },
+    });
+  }
+
+  /**
+   * Cập nhật thời gian tạm nghỉ (phút) khi tài khoản Zalo chạm ngưỡng tra SĐT.
+   * Gửi `null` hoặc `0` để quay về mặc định (tạm nghỉ đến 00:00 giờ VN).
+   */
+  async updateCooldownConfig(req, res) {
+    try {
+      const raw = req.body?.phoneLookupCooldownMinutes;
+      const rateLimiter = getSharedZaloRateLimiter();
+      const updatedMinutes = rateLimiter.setPhoneLookupCooldownMinutes(raw);
+      return res.json({
+        success: true,
+        message: updatedMinutes
+          ? `Đã đặt thời gian tạm nghỉ Zalo: ${updatedMinutes} phút`
+          : 'Đã đưa thời gian tạm nghỉ Zalo về mặc định (tới 00:00 giờ VN)',
+        data: {
+          phoneLookupCooldownMinutes: updatedMinutes,
+          mutexTimeoutMinutes: Math.round((rateLimiter.ZALO_ACCOUNT_MUTEX_TIMEOUT_MS || 5 * 60 * 1000) / 60000),
+        },
+      });
+    } catch (error) {
+      return res.status(400).json({
+        success: false,
+        message: error?.message || 'Thời gian tạm nghỉ không hợp lệ',
+      });
+    }
+  }
+
   async updateSendSpeed(req, res) {
     try {
       const ctx = getWorkspaceContext(req.user);

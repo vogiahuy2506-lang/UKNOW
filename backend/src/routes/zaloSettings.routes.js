@@ -242,6 +242,30 @@ router.patch(
   zaloSettingsController.updateAutoAcceptFriendRequests.bind(zaloSettingsController)
 );
 
+// Cấu hình thời gian tạm nghỉ tra SĐT (phút) & xem ngưỡng tự mở khoá mutex (5 phút)
+router.get(
+  '/cooldown-config',
+  requireAnyPermission(['zalo_settings', 'campaigns_create']),
+  zaloSettingsController.getCooldownConfig.bind(zaloSettingsController)
+);
+
+router.patch(
+  '/cooldown-config',
+  requirePermission('zalo_settings'),
+  [
+    body('phoneLookupCooldownMinutes')
+      .optional({ nullable: true })
+      .custom((value) => {
+        if (value === null || value === '' || value === 0 || value === '0') return true;
+        const n = Number(value);
+        return Number.isInteger(n) && n >= 1 && n <= 1440;
+      })
+      .withMessage('Thời gian tạm nghỉ phải là số nguyên từ 1 đến 1440 phút (hoặc null để về mặc định)'),
+  ],
+  handleValidationErrors,
+  zaloSettingsController.updateCooldownConfig.bind(zaloSettingsController)
+);
+
 // Restore account session by cookie — cần quyền zalo_settings
 router.post(
   '/accounts/:id/restore-session-by-cookie',

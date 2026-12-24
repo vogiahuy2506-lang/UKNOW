@@ -35,6 +35,7 @@ import {
   formatVnTime,
   getWaitReasonI18nKey,
 } from '../../features/campaigns/utils/deliveryMonitor.helpers';
+import { formatDeliveryFailureReason } from '../../features/campaigns/utils/deliveryFailureReason.helpers';
 import { useI18n } from '../../i18n';
 import { getCampaignTypeMeta } from '../../utils/campaignTypeDisplay';
 
@@ -172,21 +173,34 @@ const ReasonsTable = ({ reasons, t }) => (
         <tbody className="divide-y divide-gray-100 dark:divide-dk-border">
           {reasons.length === 0 ? (
             <tr><td colSpan={4} className="px-5 py-8 text-center text-gray-400 dark:text-dk-muted">{t('adminDeliveryMonitor.reasons.empty')}</td></tr>
-          ) : reasons.map((item, index) => (
-            <tr key={`${item.channel}-${item.reason ?? 'none'}-${index}`} data-testid="reason-row">
-              <td className="px-5 py-3">
-                <span className={`badge mr-2 text-xs ${categoryClass[item.category] || 'badge-gray'}`}>
-                  {t(`adminDeliveryMonitor.failureCategory.${item.category}`)}
-                </span>
-                <span className="text-gray-700 dark:text-dk-text" title={item.reason || ''}>
-                  {item.reason || t('adminDeliveryMonitor.reasons.unknown')}
-                </span>
-              </td>
-              <td className="whitespace-nowrap px-5 py-3 text-gray-700 dark:text-dk-text">{t(`adminDeliveryMonitor.channel.${item.channel}`)}</td>
-              <td className="whitespace-nowrap px-5 py-3 font-medium text-red-600 dark:text-red-400" data-testid="reason-count">{fmt(item.count)}</td>
-              <td className="whitespace-nowrap px-5 py-3 text-gray-500 dark:text-dk-text2">{formatVnDayMonthTime(item.lastAt)}</td>
-            </tr>
-          ))}
+          ) : reasons.map((item, index) => {
+            const friendly = formatDeliveryFailureReason(
+              item.reason,
+              t('adminDeliveryMonitor.reasons.unknown')
+            );
+            return (
+              <tr key={`${item.channel}-${item.reason ?? 'none'}-${index}`} data-testid="reason-row">
+                <td className="px-5 py-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`badge text-xs ${categoryClass[item.category] || 'badge-gray'}`}>
+                      {t(`adminDeliveryMonitor.failureCategory.${item.category}`)}
+                    </span>
+                    <span className="text-gray-700 dark:text-dk-text" title={item.reason || ''}>
+                      {friendly.label}
+                    </span>
+                  </div>
+                  {friendly.hint && (
+                    <p className="mt-1 text-xs text-gray-500 dark:text-dk-text2">
+                      {friendly.hint}
+                    </p>
+                  )}
+                </td>
+                <td className="whitespace-nowrap px-5 py-3 text-gray-700 dark:text-dk-text">{t(`adminDeliveryMonitor.channel.${item.channel}`)}</td>
+                <td className="whitespace-nowrap px-5 py-3 font-medium text-red-600 dark:text-red-400" data-testid="reason-count">{fmt(item.count)}</td>
+                <td className="whitespace-nowrap px-5 py-3 text-gray-500 dark:text-dk-text2">{formatVnDayMonthTime(item.lastAt)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

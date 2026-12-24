@@ -31,6 +31,7 @@ import {
   formatVnTime,
   getWaitReasonI18nKey,
 } from '../../features/campaigns/utils/deliveryMonitor.helpers';
+import { formatDeliveryFailureReason } from '../../features/campaigns/utils/deliveryFailureReason.helpers';
 import {
   buildEstimateView,
   describeEstimateDuration,
@@ -221,7 +222,10 @@ const FailuresDetail = ({ state, failedCount, t }) => {
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-dk-border text-gray-700 dark:text-dk-text" data-testid="failures-table-body">
                 {items.map((item, idx) => {
-                  const reasonText = item.reason || t('userDeliveryMonitor.failures.reasonUnknown');
+                  const friendly = formatDeliveryFailureReason(
+                    item.reason,
+                    t('userDeliveryMonitor.failures.reasonUnknown')
+                  );
                   return (
                     <tr key={`${item.channel}-${item.recipient}-${idx}`} className="hover:bg-gray-50/60 dark:hover:bg-dk-raised/40" data-testid="failure-item-row">
                       <td className="px-4 py-2 font-mono font-medium text-gray-900 dark:text-dk-text">
@@ -243,11 +247,16 @@ const FailuresDetail = ({ state, failedCount, t }) => {
                       </td>
                       <td className="px-4 py-2">
                         <span
-                          title={reasonText}
+                          title={item.reason || friendly.label}
                           className="inline-flex max-w-[28rem] items-center rounded-md border border-red-200/60 dark:border-red-800/40 bg-red-50 dark:bg-red-950/30 px-2 py-0.5 text-xs font-medium text-red-700 dark:text-red-300"
                         >
-                          <span className="truncate">{reasonText}</span>
+                          <span className="truncate">{friendly.label}</span>
                         </span>
+                        {friendly.hint && (
+                          <p className="mt-1 text-[11px] text-gray-500 dark:text-dk-text2">
+                            {friendly.hint}
+                          </p>
+                        )}
                       </td>
                       <td className="px-4 py-2 font-medium text-gray-800 dark:text-dk-text">
                         {t('userDeliveryMonitor.failures.countText', { count: item.attempts || 1 })}

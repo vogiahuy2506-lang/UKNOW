@@ -82,7 +82,8 @@ describe('UserDeliveryMonitorPage — danh sách người chưa gửi được c
     expect(button).toHaveAttribute('aria-expanded', 'true');
     const [zaloRow, emailRow] = screen.getAllByTestId('failure-item-row');
     expect(zaloRow).toHaveTextContent('0388180856');
-    expect(within(zaloRow).getByText('Tham số không hợp lệ')).toBeInTheDocument();
+    expect(within(zaloRow).getByText('Số này chưa dùng Zalo hoặc thông tin người nhận không hợp lệ')).toBeInTheDocument();
+    expect(within(zaloRow).getByTitle('Tham số không hợp lệ')).toBeInTheDocument();
     expect(zaloRow).toHaveTextContent('2 lần');
     expect(zaloRow).toHaveTextContent('29/09 18:00'); // 11:00 UTC = 18:00 VN
     expect(emailRow).toHaveTextContent('bounce@test.com');

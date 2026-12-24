@@ -26,6 +26,20 @@ class ZaloCampaignRecipientService {
    * @param {number|string} userId
    * @param {string} rawPhone
    * @param {{ excludedReasons?: string[], maxAgeMs?: number }} [options]
+   * @returns {Promise<{ unreachable: boolean, reason: string|null, updatedAt: Date|null, unblockAt: Date|null, ttlDays: number|null }>}
+   */
+  async getPhoneUnreachableInfo(userId, rawPhone, options = {}) {
+    const normalized = this.normalizePhone(rawPhone);
+    if (!normalized) {
+      return { unreachable: false, reason: null, updatedAt: null, unblockAt: null, ttlDays: null };
+    }
+    return zaloCampaignRecipientRepository.getPhoneUnreachableInfo(userId, normalized, options);
+  }
+
+  /**
+   * @param {number|string} userId
+   * @param {string} rawPhone
+   * @param {{ excludedReasons?: string[], maxAgeMs?: number }} [options]
    * @returns {Promise<boolean>}
    */
   async isPhoneUnreachable(userId, rawPhone, options = {}) {

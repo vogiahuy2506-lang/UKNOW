@@ -14,6 +14,7 @@ import campaignShutdownGate from './campaignShutdownGate.js';
 import campaignZaloSenderService from './campaignZaloSender.service.js';
 import zaloCampaignRecipientService from './zaloCampaignRecipient.service.js';
 import { getSharedZaloRateLimiter } from './zaloOutboundRateLimiterSingleton.js';
+import { reconcileUncertainZaloGroupSend } from './zaloGroupUncertainReconcile.service.js';
 import {
   isZaloAccountStrangerBanError,
   isZaloGroupUnreachableError,
@@ -5897,10 +5898,25 @@ class CampaignRunService {
               syncZaloPersonalTemplateProgress();
               if (recipientType === 'phone') {
                 // eslint-disable-next-line no-await-in-loop
-                const unreachable = await zaloCampaignRecipientService.isPhoneUnreachable(userId, recipient);
-                if (unreachable) {
+                const unreachableInfo = typeof zaloCampaignRecipientService.getPhoneUnreachableInfo === 'function'
+                  ? await zaloCampaignRecipientService.getPhoneUnreachableInfo(userId, recipient)
+                  : { unreachable: await zaloCampaignRecipientService.isPhoneUnreachable(userId, recipient), reason: null, unblockAt: null };
+                if (unreachableInfo?.unreachable) {
                   skippedSends += 1;
                   skippedUnreachableCount += 1;
+                  const unblockDateText = unreachableInfo.unblockAt
+                    ? new Date(unreachableInfo.unblockAt).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+                    : null;
+                  const reasonLabelMap = {
+                    stranger_blocked: 'khách chặn tin người lạ (vẫn có thể gửi lời mời kết bạn)',
+                    sender_blocked: 'tài khoản gửi bị khách chặn',
+                    policy_violation: 'Zalo tạm chặn theo chính sách',
+                    not_found: 'số này chưa dùng Zalo',
+                  };
+                  const readableReason = reasonLabelMap[unreachableInfo.reason] || 'chưa gửi được Zalo';
+                  const friendlySkipDetail = unblockDateText
+                    ? `Tạm chặn (${readableReason}), tự mở lại ngày ${unblockDateText}.`
+                    : `Tạm chặn (${readableReason}), không tốn lượt gửi.`;
                   const progressMessage = buildZaloPersonalProgressMessage();
                   const sentAt = toHoChiMinhIso();
                   const accForLog = workingAccount;
@@ -5925,7 +5941,7 @@ class CampaignRunService {
                     message,
                     status: 'skipped',
                     skipReason: 'zalo_unreachable_cached',
-                    skipDetail: 'SĐT đã đánh dấu không gửi được Zalo — bỏ qua, không tốn slot gửi.',
+                    skipDetail: friendlySkipDetail,
                     messageText: progressMessage,
                     sentAt,
                     templateId: stepMeta?.templateId || null,
@@ -7823,12 +7839,26 @@ class CampaignRunService {
               customerId = customerSync.customerId;
             }
             // eslint-disable-next-line no-await-in-loop
-            const unreachableFriend = await zaloCampaignRecipientService.isPhoneUnreachable(userId, phone, {
-              excludedReasons: ['stranger_blocked', 'sender_blocked'],
-            });
-            if (unreachableFriend) {
+            const unreachableFriendInfo = typeof zaloCampaignRecipientService.getPhoneUnreachableInfo === 'function'
+              ? await zaloCampaignRecipientService.getPhoneUnreachableInfo(userId, phone, {
+                excludedReasons: ['stranger_blocked', 'sender_blocked'],
+              })
+              : {
+                unreachable: await zaloCampaignRecipientService.isPhoneUnreachable(userId, phone, {
+                  excludedReasons: ['stranger_blocked', 'sender_blocked'],
+                }),
+                reason: null,
+                unblockAt: null,
+              };
+            if (unreachableFriendInfo?.unreachable) {
               skippedSends += 1;
               skippedUnreachableFriendCount += 1;
+              const friendUnblockDate = unreachableFriendInfo.unblockAt
+                ? new Date(unreachableFriendInfo.unblockAt).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+                : null;
+              const friendSkipDetail = friendUnblockDate
+                ? `Số này chưa dùng Zalo — tạm bỏ qua lời mời kết bạn, tự mở lại ngày ${friendUnblockDate}.`
+                : 'Số này chưa dùng Zalo — tạm bỏ qua lời mời kết bạn, không tốn slot.';
               const progressMessage = `Đã xử lý ${successfulSends + failedSends + skippedSends}/${totalRecipients}`;
               const skipPayload = {
                 channel: 'zalo_friend_request',
@@ -7839,7 +7869,7 @@ class CampaignRunService {
                 status: 'skipped',
                 contentMode,
                 skipReason: 'zalo_unreachable_cached',
-                skipDetail: 'SĐT đã đánh dấu không gửi được Zalo — bỏ qua lời mời kết bạn, không tốn slot.',
+                skipDetail: friendSkipDetail,
                 customerId: Number.parseInt(customerId, 10) || null,
                 zaloMessageId: null,
                 trackingToken: '',
@@ -8634,7 +8664,7 @@ class CampaignRunService {
                 shutdownErr.code = 'RUN_YIELD_SLOT';
                 throw shutdownErr;
               }
-              const sendResult = await campaignShutdownGate.trackInFlight(() => campaignZaloSenderService.sendGroupMessageQueued({
+              const sendGroupPayload = {
                 userId,
                 accountId: account.id,
                 groupId,
@@ -8646,7 +8676,34 @@ class CampaignRunService {
                 zaloMessageId,
                 message: trackedMessage,
                 attachments,
-              }));
+              };
+              let sendResult;
+              try {
+                sendResult = await campaignShutdownGate.trackInFlight(
+                  () => campaignZaloSenderService.sendGroupMessageQueued(sendGroupPayload)
+                );
+              } catch (sendErr) {
+                if (sendErr?.code === 'RESERVATION_UNCERTAIN' && sendErr?.reservationId) {
+                  const reconciled = await reconcileUncertainZaloGroupSend({
+                    reservationId: sendErr.reservationId,
+                    zaloMessageId,
+                    groupId,
+                  });
+                  if (reconciled.resolved && reconciled.outcome === 'sent') {
+                    // Bằng chứng xác nhận tin đã tới nhóm → coi như đã gửi thành công, không bỏ luôn
+                    sendResult = { success: true, reconciledSent: true, source: reconciled.source };
+                  } else if (reconciled.resolved && reconciled.outcome === 'not_sent') {
+                    // Xác nhận chưa gửi → đặt chỗ đã release, thử gửi lại một lần ngay
+                    sendResult = await campaignShutdownGate.trackInFlight(
+                      () => campaignZaloSenderService.sendGroupMessageQueued(sendGroupPayload)
+                    );
+                  } else {
+                    throw sendErr;
+                  }
+                } else {
+                  throw sendErr;
+                }
+              }
               if (isZaloPartialDeliveryResult(sendResult)) {
                 failedSends += 1;
                 const mapped = mapZaloPartialDelivery(sendResult);
