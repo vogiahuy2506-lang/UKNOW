@@ -28,4 +28,13 @@ describe('formatDeliveryFailureReason', () => {
     expect(out.label).toBe('Không rõ lý do');
     expect(out.translated).toBe(false);
   });
+
+  it('chuyển lỗi Gmail 534-5.7.9 / Invalid login sang tiếng Việt hướng dẫn kết nối lại', () => {
+    const out = formatDeliveryFailureReason(
+      'Invalid login: 534-5.7.9 Please log in with your web browser and then try again.'
+    );
+    expect(out.translated).toBe(true);
+    expect(out.label).toContain('Gmail');
+    expect(out.hint).toContain('Quản lý kênh gửi');
+  });
 });

@@ -80,6 +80,30 @@ const EXACT_PATTERNS = [
     label: 'Đã chạm hạn mức gửi tin của tài khoản hoặc gói dịch vụ',
     hint: 'Chờ qua kỳ hạn mức mới hoặc nâng cấp gói.',
   },
+  // ── Email / Gmail / SMTP ───────────────────────────────────────────────────
+  {
+    test: (text) => text.includes('454 4.7.0') || text.includes('temporary authentication failure'),
+    label: 'Máy chủ email tạm thời từ chối đăng nhập',
+    hint: 'Hệ thống sẽ tự thử lại; nếu lặp lại nhiều lần hãy kiểm tra kết nối email.',
+  },
+  {
+    test: (text) =>
+      text.includes('534-5.7.9')
+      || text.includes('webloginrequired')
+      || text.includes('log in with your web browser')
+      || text.includes('application-specific password')
+      || text.includes('invalid login')
+      || text.includes('535')
+      || text.includes('username and password not accepted')
+      || text.includes('authentication failed'),
+    label: 'Gmail hoặc email gửi tin đã bị đăng xuất / sai mật khẩu ứng dụng',
+    hint: 'Vào Quản lý kênh gửi để kiểm tra mật khẩu ứng dụng hoặc kết nối lại Gmail.',
+  },
+  {
+    test: (text) => text.includes('daily user sending quota') || text.includes('550 5.4.5') || text.includes('sending limit'),
+    label: 'Tài khoản Gmail/email đã hết hạn mức gửi trong ngày',
+    hint: 'Chờ qua ngày mới hoặc giảm số lượng gửi mỗi ngày.',
+  },
 ];
 
 /**

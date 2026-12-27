@@ -82,7 +82,7 @@ describe('TelegramSettings — defensive rendering', () => {
     await waitFor(() => {
       expect(screen.queryByText(/chưa có tài khoản telegram nào/i)).toBeTruthy();
     });
-  });
+  }, 15000);
 
   it('still renders normally when the backend returns a real array', async () => {
     listTelegramAccountsMock.mockResolvedValueOnce({

@@ -1157,6 +1157,34 @@ export const initScheduler = () => {
 
   console.log('[Scheduler] Đã khởi tạo bộ dọn đặt chỗ hạn mức gửi tin: mỗi phút (giây 40)');
 
+  // Quét đối soát các tin Zalo nhóm bị kẹt ở trạng thái `uncertain` (mỗi 15 phút + chạy bù sau khởi động 60s)
+  let zaloGroupUncertainSweepRunning = false;
+  const runZaloGroupUncertainSweep = async () => {
+    if (zaloGroupUncertainSweepRunning) return;
+    zaloGroupUncertainSweepRunning = true;
+    try {
+      const { sweepPendingUncertainZaloGroups } = await import('../services/campaign/zaloGroupUncertainReconcile.service.js');
+      const res = await sweepPendingUncertainZaloGroups();
+      if (res.scanned > 0) {
+        console.log(`[Scheduler] Đối soát Zalo nhóm uncertain: scanned=${res.scanned}, sent=${res.sent}, notSent=${res.notSent}, errors=${res.errors}`);
+      }
+    } catch (error) {
+      console.error('[Scheduler] Lỗi đối soát Zalo nhóm uncertain:', error?.message || error);
+    } finally {
+      zaloGroupUncertainSweepRunning = false;
+    }
+  };
+
+  cron.schedule('*/15 * * * *', async () => {
+    await runZaloGroupUncertainSweep();
+  }, { timezone: HANOI_TIME_ZONE });
+
+  if (process.env.NODE_ENV !== 'test') {
+    setTimeout(() => {
+      runZaloGroupUncertainSweep().catch(() => {});
+    }, 60_000);
+  }
+
   // ── Zalo Account Session Restoration - Khôi phục các tài khoản bị ngắt kết nối ────
   // Chạy mỗi 15 phút để thử khôi phục các tài khoản Zalo bị out (do server restart hoặc cookie hết hạn)
   const restoreZaloSessions = async () => {

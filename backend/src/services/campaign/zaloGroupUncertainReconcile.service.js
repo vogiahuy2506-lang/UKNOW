@@ -113,4 +113,93 @@ export async function reconcileUncertainZaloGroupSend({
   }
 }
 
-export default { reconcileUncertainZaloGroupSend };
+export const RECONCILED_NOT_SENT_MESSAGE =
+  'Đã đối soát xong: tin chưa được gửi tới nhóm Zalo — bạn có thể gửi lại cho nhóm này.';
+
+/**
+ * Quét nền các tin Zalo nhóm bị kẹt ở trạng thái `uncertain` (kể cả tin cũ từ những ngày trước)
+ * để đối soát dứt điểm trong ngày thay vì để mãi trạng thái "Hệ thống đang tự kiểm tra đối soát".
+ *
+ * @param {{ limit?: number, dbClient?: object, reconcileFn?: Function|null }} [options]
+ * @returns {Promise<{ scanned: number, sent: number, notSent: number, errors: number }>}
+ */
+export async function sweepPendingUncertainZaloGroups({
+  limit = 50,
+  dbClient = db,
+  reconcileFn = null,
+} = {}) {
+  const safeLimit = Math.max(1, Math.min(200, Math.floor(Number(limit)) || 50));
+  const summary = { scanned: 0, sent: 0, notSent: 0, errors: 0 };
+
+  const { rows } = await dbClient.query(
+    `SELECT zm.id AS zalo_message_id,
+            zm.group_id,
+            zm.quota_reservation_id,
+            zm.tracking_metadata,
+            r.status AS reservation_status
+     FROM zalo_messages zm
+     LEFT JOIN send_quota_reservations r ON r.id = zm.quota_reservation_id
+     WHERE zm.channel = 'zalo_group'
+       AND (
+         zm.error_message ILIKE '%uncertain state%'
+         OR zm.error_message ILIKE '%reservation_uncertain%'
+         OR r.status = 'uncertain'
+       )
+       AND COALESCE(zm.updated_at, zm.created_at) < NOW() - INTERVAL '5 minutes'
+     ORDER BY zm.id ASC
+     LIMIT $1::int`,
+    [safeLimit]
+  );
+
+  for (const row of rows) {
+    summary.scanned += 1;
+    try {
+      let outcome = null;
+      if (row.quota_reservation_id && String(row.reservation_status || '').toLowerCase() === 'uncertain') {
+        const reconciled = await reconcileUncertainZaloGroupSend({
+          reservationId: row.quota_reservation_id,
+          zaloMessageId: row.zalo_message_id,
+          groupId: row.group_id,
+          dbClient,
+          reconcileFn,
+        });
+        outcome = reconciled.resolved ? reconciled.outcome : null;
+      } else {
+        const meta = row.tracking_metadata && typeof row.tracking_metadata === 'object'
+          ? row.tracking_metadata
+          : {};
+        const hasEvidence = Boolean(
+          meta.zaloMsgId
+          || meta.zalo_message_id
+          || meta.providerMessageId
+          || (Array.isArray(meta.deliveredMsgIds) && meta.deliveredMsgIds.length > 0)
+        );
+        outcome = hasEvidence ? 'sent' : 'not_sent';
+      }
+
+      if (outcome === 'sent') {
+        await dbClient.query(
+          `UPDATE zalo_messages
+           SET status = 'sent', error_message = NULL, updated_at = CURRENT_TIMESTAMP
+           WHERE id = $1`,
+          [row.zalo_message_id]
+        );
+        summary.sent += 1;
+      } else if (outcome === 'not_sent') {
+        await dbClient.query(
+          `UPDATE zalo_messages
+           SET status = 'failed', error_message = $2, updated_at = CURRENT_TIMESTAMP
+           WHERE id = $1`,
+          [row.zalo_message_id, RECONCILED_NOT_SENT_MESSAGE]
+        );
+        summary.notSent += 1;
+      }
+    } catch {
+      summary.errors += 1;
+    }
+  }
+
+  return summary;
+}
+
+export default { reconcileUncertainZaloGroupSend, sweepPendingUncertainZaloGroups };
