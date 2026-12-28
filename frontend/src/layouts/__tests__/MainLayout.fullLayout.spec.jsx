@@ -56,7 +56,7 @@ describe('MainLayout — trình dựng chiến dịch là full-screen editor (is
     renderAt('/app/campaigns/123/builder');
 
     const main = screen.getByRole('main');
-    expect(main.className.split(' ')).not.toContain('p-2');
+    expect(main.className.split(' ')).not.toContain('p-4');
     expect(main.className.split(' ')).toContain('rounded-none');
     expect(main.className.split(' ')).toContain('border-0');
     expect(screen.queryByTestId('credit-banner')).not.toBeInTheDocument();
@@ -67,7 +67,7 @@ describe('MainLayout — trình dựng chiến dịch là full-screen editor (is
     renderAt('/app/campaigns/new');
 
     const main = screen.getByRole('main');
-    expect(main.className.split(' ')).not.toContain('p-2');
+    expect(main.className.split(' ')).not.toContain('p-4');
     expect(main.className.split(' ')).toContain('rounded-none');
     expect(main.className.split(' ')).toContain('border-0');
     expect(screen.queryByTestId('credit-banner')).not.toBeInTheDocument();
@@ -77,7 +77,7 @@ describe('MainLayout — trình dựng chiến dịch là full-screen editor (is
   it('/app/campaigns (danh sách) → trang thường: có padding, có header và banner credit', () => {
     renderAt('/app/campaigns');
 
-    expect(screen.getByRole('main').className.split(' ')).toContain('p-2');
+    expect(screen.getByRole('main').className.split(' ')).toContain('p-4');
     expect(screen.getByTestId('credit-banner')).toBeInTheDocument();
     expect(screen.getByTestId('global-header')).toBeInTheDocument();
   });
@@ -94,7 +94,7 @@ describe('MainLayout — trình soạn Biểu mẫu là trang soạn tràn màn 
       renderAt(path);
 
       const classes = screen.getByRole('main').className.split(' ');
-      expect(classes).not.toContain('p-2');
+      expect(classes).not.toContain('p-4');
       expect(classes).toContain('rounded-none');
       expect(classes).toContain('border-0');
       expect(screen.queryByTestId('credit-banner')).not.toBeInTheDocument();
@@ -107,7 +107,7 @@ describe('MainLayout — trình soạn Biểu mẫu là trang soạn tràn màn 
       renderAt(path);
 
       const classes = screen.getByRole('main').className.split(' ');
-      expect(classes).toContain('p-2');
+      expect(classes).toContain('p-4');
       expect(classes).not.toContain('rounded-none');
       expect(screen.getByTestId('credit-banner')).toBeInTheDocument();
     }
@@ -125,7 +125,7 @@ describe('MainLayout — các trang soạn quản trị là editor tràn màn (i
       renderAt(path);
 
       const classes = screen.getByRole('main').className.split(' ');
-      expect(classes).not.toContain('p-2');
+      expect(classes).not.toContain('p-4');
       expect(classes).toContain('rounded-none');
       expect(classes).toContain('border-0');
       expect(screen.queryByTestId('credit-banner')).not.toBeInTheDocument();
@@ -236,7 +236,7 @@ describe('MainLayout — trang chiến dịch toàn màn hình (wizard, chi ti�
     renderAt(path);
     expect(screen.getByTestId('global-header')).toBeInTheDocument();
     expect(screen.getByTestId('credit-banner')).toBeInTheDocument();
-    expect(screen.getByRole('main').className.split(' ')).toContain('p-2');
+    expect(screen.getByRole('main').className.split(' ')).toContain('p-4');
     expect(sidebarW()).toBe('220px');
   });
 

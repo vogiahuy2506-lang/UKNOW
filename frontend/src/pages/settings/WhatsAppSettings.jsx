@@ -59,7 +59,7 @@ function StatusPill({ status, t }) {
 function PhoneAvatar({ name, phone }) {
   const letter = (name || phone || '?').trim().charAt(0).toUpperCase();
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-400 to-primary-600 text-white font-semibold shadow-sm text-lg">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E85A1B] text-white font-semibold shadow-sm text-lg">
       {letter}
     </div>
   );

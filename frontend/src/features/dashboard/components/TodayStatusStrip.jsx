@@ -112,9 +112,9 @@ export default function TodayStatusStrip() {
   return (
     <section
       data-testid="today-status-strip"
-      className="shrink-0 px-3 sm:px-5 pt-2.5 pb-1 bg-[#FBF8F3] dark:bg-dk-surface"
+      className="shrink-0 px-4 sm:px-6 pt-3 pb-2 bg-transparent"
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <div className="flex items-center justify-between gap-2 mb-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-text2">
             Tình trạng hôm nay
@@ -122,7 +122,7 @@ export default function TodayStatusStrip() {
           <button
             type="button"
             onClick={toggleCollapsed}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B645C] dark:text-dk-text2 hover:text-[#181614] dark:hover:text-dk-text"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B645C] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text"
           >
             {collapsed ? 'Hiện tổng quan' : 'Thu gọn'}
             {collapsed ? <HiOutlineChevronDown className="h-3.5 w-3.5" /> : <HiOutlineChevronUp className="h-3.5 w-3.5" />}
@@ -150,7 +150,7 @@ export default function TodayStatusStrip() {
                   />
                   <span>Kênh gửi Zalo</span>
                 </div>
-                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#181614] dark:text-dk-text truncate">
+                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text truncate">
                   {zaloLabel}
                 </p>
               </div>
@@ -166,7 +166,7 @@ export default function TodayStatusStrip() {
             >
               <div className="min-w-0">
                 <p className="text-[11px] font-medium text-[#6B645C] dark:text-dk-text2">Hộp thư khách hàng</p>
-                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#181614] dark:text-dk-text truncate">
+                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text truncate">
                   {stats.unreadCount > 0 ? `${stats.unreadCount} tin chưa đọc` : 'Đã trả lời hết'}
                 </p>
               </div>
@@ -182,7 +182,7 @@ export default function TodayStatusStrip() {
             >
               <div className="min-w-0">
                 <p className="text-[11px] font-medium text-[#6B645C] dark:text-dk-text2">Gửi tin hôm nay</p>
-                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#181614] dark:text-dk-text truncate">
+                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text truncate">
                   Đã gửi {stats.sentToday.toLocaleString('vi-VN')}
                   {stats.failedToday > 0 && (
                     <span className="text-rose-600 dark:text-rose-400"> · {stats.failedToday} lỗi</span>
@@ -208,7 +208,7 @@ export default function TodayStatusStrip() {
                   <Link
                     key={`${f.conversationType}-${f.conversationId}`}
                     to={appPath(`/settings/inbox?conversation=${f.conversationId}&type=${encodeURIComponent(f.conversationType)}`)}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white dark:bg-dk-surface border border-[#FDE68A] dark:border-amber-800/50 text-[11px] font-medium text-[#181614] dark:text-dk-text hover:border-[#E85A1B]"
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white dark:bg-dk-surface border border-[#FDE68A] dark:border-amber-800/50 text-[11px] font-medium text-[#2C2825] dark:text-dk-text hover:border-[#E85A1B]"
                   >
                     <span className="truncate max-w-[150px]">{f.followUpNote || `Hội thoại #${f.conversationId}`}</span>
                     <span className="text-[#E85A1B]">→</span>

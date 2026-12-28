@@ -6,17 +6,19 @@ describe('hostMode — tách domain founderai.biz (marketing) và app.founderai.
     expect(getHostMode('founderai.biz')).toBe('marketing');
     expect(getHostMode('www.founderai.biz')).toBe('marketing');
     expect(getHostMode('app.founderai.biz')).toBe('app');
+    expect(getHostMode('app.localhost')).toBe('app');
     expect(getHostMode('localhost')).toBe('combined');
     expect(getHostMode('127.0.0.1')).toBe('combined');
     expect(getHostMode('spa-minh-anh.founderai.biz')).toBe('customer_landing');
     expect(getHostMode('customshop.vn')).toBe('customer_landing');
   });
 
-  it('appPath bỏ /app trên app.founderai.biz và giữ /app trên localhost', () => {
+  it('appPath bỏ /app trên app.founderai.biz / app.localhost và giữ /app trên localhost', () => {
     expect(appPath('/', 'app.founderai.biz')).toBe('/');
     expect(appPath('/app', 'app.founderai.biz')).toBe('/');
     expect(appPath('/campaigns', 'app.founderai.biz')).toBe('/campaigns');
     expect(appPath('/app/settings/inbox', 'app.founderai.biz')).toBe('/settings/inbox');
+    expect(appPath('/app/products', 'app.localhost')).toBe('/products');
 
     expect(appPath('/', 'localhost')).toBe('/app');
     expect(appPath('/campaigns', 'localhost')).toBe('/app/campaigns');

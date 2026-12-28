@@ -68,8 +68,8 @@ export default function NotificationsPage() {
   };
 
   const filterPillClass = (active) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-      active ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-600 dark:text-dk-text2 hover:bg-slate-100 dark:hover:bg-dk-strong'
+    `rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
+      active ? 'bg-[#E85A1B] text-white shadow-sm' : 'bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border text-[#57514A] dark:text-dk-text2 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong'
     }`;
 
   return (
@@ -83,7 +83,7 @@ export default function NotificationsPage() {
             type="button"
             onClick={() => markAllRead.mutate()}
             disabled={unreadCount === 0 || markAllRead.isPending}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-surface px-3 py-2 text-sm font-medium text-slate-700 dark:text-dk-text transition-colors hover:bg-slate-50 dark:hover:bg-dk-raised disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-2 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text transition-colors hover:bg-[#FBF8F3] dark:hover:bg-dk-raised disabled:cursor-not-allowed disabled:opacity-50"
           >
             <HiOutlineCheck className="h-4 w-4" aria-hidden="true" />
             {t('notifications.markAllRead')}
@@ -93,7 +93,7 @@ export default function NotificationsPage() {
     >
       <div className="space-y-4">
         {/* Tab chuyển đổi: Thông báo / Tuỳ chọn thông báo */}
-        <div className="flex border-b border-slate-200 dark:border-dk-border gap-2" role="tablist" aria-label={t('notifications.title')}>
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border" role="tablist" aria-label={t('notifications.title')}>
           <button
             type="button"
             role="tab"
@@ -101,16 +101,20 @@ export default function NotificationsPage() {
             aria-selected={activeTab === 'inbox'}
             aria-controls="tabpanel-notifications"
             onClick={() => changeTab('inbox')}
-            className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'inbox'
-                ? 'border-orange-500 text-orange-600 dark:text-orange-400'
-                : 'border-transparent text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text'
+                ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
             }`}
           >
             <HiOutlineBell className="w-4 h-4" aria-hidden="true" />
             <span>{t('notifications.title')}</span>
             {unreadCount > 0 && (
-              <span className="rounded-full bg-orange-100 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 px-2 py-0.5 text-xs font-bold">
+              <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                activeTab === 'inbox'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-[#FFF3EC] dark:bg-orange-950/40 text-[#E85A1B] dark:text-orange-300'
+              }`}>
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
@@ -123,10 +127,10 @@ export default function NotificationsPage() {
             aria-selected={activeTab === 'preferences'}
             aria-controls="tabpanel-preferences"
             onClick={() => changeTab('preferences')}
-            className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'preferences'
-                ? 'border-orange-500 text-orange-600 dark:text-orange-400'
-                : 'border-transparent text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text'
+                ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
             }`}
           >
             <HiOutlineCog className="w-4 h-4" aria-hidden="true" />

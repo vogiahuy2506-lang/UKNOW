@@ -153,21 +153,21 @@ const MarketplaceAnalytics = () => {
         </div>
       </div>
 
-      {/* Quick Stats Summary */}
+      {/* Quick Stats Summary — Warm Editorial */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="card p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white">
-          <p className="text-blue-100 text-sm">Trung bình credits/listing</p>
-          <p className="text-3xl font-bold mt-1">{avgCreditsPerListing}</p>
+        <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-6">
+          <p className="text-xs font-medium text-[#78726A] dark:text-dk-text2">Trung bình credits/listing</p>
+          <p className="font-editorial text-3xl font-semibold text-[#2C2825] dark:text-dk-text mt-1 tabular-nums">{avgCreditsPerListing}</p>
         </div>
 
-        <div className="card p-6 bg-gradient-to-br from-green-500 to-green-600 text-white">
-          <p className="text-green-100 text-sm">Tỷ lệ đăng thành công</p>
-          <p className="text-3xl font-bold mt-1">{publishedPercent}%</p>
+        <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-6">
+          <p className="text-xs font-medium text-[#78726A] dark:text-dk-text2">Tỷ lệ đăng thành công</p>
+          <p className="font-editorial text-3xl font-semibold text-[#E85A1B] dark:text-orange-400 mt-1 tabular-nums">{publishedPercent}%</p>
         </div>
 
-        <div className="card p-6 bg-gradient-to-br from-amber-500 to-amber-600 text-white">
-          <p className="text-amber-100 text-sm">Top seller</p>
-          <p className="text-xl font-bold mt-1 truncate">
+        <div className="rounded-2xl border border-white/10 bg-[#E85A1B] p-6 text-white">
+          <p className="text-xs font-medium text-stone-400">Top seller</p>
+          <p className="font-editorial text-xl font-semibold text-white mt-1 truncate">
             {topSellers[0]?.full_name || topSellers[0]?.username || 'N/A'}
           </p>
         </div>

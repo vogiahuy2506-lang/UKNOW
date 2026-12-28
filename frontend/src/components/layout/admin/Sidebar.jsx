@@ -137,6 +137,7 @@ function SubmenuPanel({ item, onClose }) {
 
 const SIDEBAR_SIMPLE_MODE_KEY = 'founder_ai_sidebar_simple_mode';
 const CORE_SIMPLE_MENU_KEYS = new Set([
+  'home',
   'ai_assistant',
   'inbox',
   'campaign_management',
@@ -522,7 +523,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
       )}
 
       <aside
-        className={`fixed left-0 h-full bg-white dark:bg-dk-bg border-r border-gray-200 dark:border-dk-border z-50 flex flex-col transition-all duration-300 ${isMobile ? 'top-0' : ''} ${mobileHidden ? '-translate-x-full' : 'translate-x-0'}`}
+        className={`fixed left-0 h-full ${isSuperAdmin ? 'bg-white border-gray-200' : 'bg-[#FBF8F3] border-[#ECE6DC]'} dark:bg-dk-bg border-r dark:border-dk-border z-50 flex flex-col transition-all duration-300 ${isMobile ? 'top-0' : ''} ${mobileHidden ? '-translate-x-full' : 'translate-x-0'}`}
         style={{
           width: sidebarWidth,
           top: isMobile ? 0 : topOffset,
@@ -577,10 +578,12 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
                 const isFloatingOpen = floatingItem && getMenuItemKey(floatingItem) === itemKey;
                 const iconButtonClassName = `w-full flex items-center justify-center rounded-xl py-2.5 transition-all ${
                   isFloatingOpen
-                    ? 'bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400'
+                    ? 'bg-white dark:bg-orange-950/60 text-[#E85A1B] dark:text-orange-400 border border-[#ECE6DC] dark:border-orange-800/60 shadow-sm'
                     : isItemActive
-                    ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400'
-                    : 'text-gray-400 dark:text-dk-text2 hover:bg-gray-50 dark:hover:bg-dk-raised/60 hover:text-gray-900 dark:hover:text-dk-text'
+                    ? isSuperAdmin
+                      ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400'
+                      : 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#ECE6DC] dark:border-dk-border shadow-sm'
+                    : 'text-[#78716C] dark:text-dk-text2 hover:bg-[#F3EFE8] dark:hover:bg-dk-raised/60 hover:text-[#2C2825] dark:hover:text-dk-text'
                 }`;
 
                 if (item.external) {
@@ -709,13 +712,15 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
                     title={item.name}
                     data-menu-level="item"
                     aria-current={isLeafActive ? 'page' : undefined}
-                    className={`w-full flex items-center rounded-xl py-2 px-3 text-[13px] transition-colors ${
+                    className={`w-full flex items-center rounded-full py-2 px-3 text-[13px] transition-colors ${
                       isLeafActive
-                        ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-medium'
-                        : 'text-gray-600 dark:text-dk-text hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/50'
+                        ? isSuperAdmin
+                          ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-medium'
+                          : 'bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text font-semibold border border-[#ECE6DC] dark:border-dk-border shadow-sm'
+                        : 'text-[#57514A] dark:text-dk-text hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F3EFE8] dark:hover:bg-dk-raised/50'
                     }`}
                   >
-                    <item.icon className={`w-4 h-4 flex-shrink-0 mr-2.5 ${isLeafActive ? 'text-orange-600 dark:text-orange-400' : 'text-gray-400 dark:text-dk-muted'}`} />
+                    <item.icon className={`w-4 h-4 flex-shrink-0 mr-2.5 ${isLeafActive ? 'text-[#E85A1B] dark:text-orange-400' : 'text-[#8A8177] dark:text-dk-muted'}`} />
                     <span className="flex-1 text-left truncate">{item.name}</span>
                   </button>
                 </div>
@@ -737,7 +742,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
               type="button"
               onClick={toggleSimpleMode}
               data-testid="sidebar-simple-mode-toggle"
-              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-3 py-2 text-xs font-semibold text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-3 py-2 text-xs font-semibold text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors"
             >
               {simpleMode ? 'Mở rộng tất cả tính năng' : 'Thu gọn còn 5 mục chính'}
             </button>
@@ -750,7 +755,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
               }
               onClick={handleNavClose}
             >
-              <div className={`w-8 h-8 rounded-full ${isSuperAdmin ? 'bg-[#141413]' : 'bg-[#E85A1B]'} flex items-center justify-center shrink-0`}>
+              <div className={`w-8 h-8 rounded-full ${isSuperAdmin ? 'bg-[#E85A1B]' : 'bg-[#E85A1B]'} flex items-center justify-center shrink-0`}>
                 <span className="text-white font-semibold text-[11px] leading-none">{avatarInitial}</span>
               </div>
               <div className="ml-2.5 flex flex-col min-w-0">

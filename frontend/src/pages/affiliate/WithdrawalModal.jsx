@@ -152,7 +152,7 @@ export default function WithdrawalModal({ isOpen, onClose, currentBalance, onSuc
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
       <div className="relative w-full max-w-2xl bg-white dark:bg-dk-raised rounded-2xl shadow-2xl border border-gray-200 dark:border-dk-border/80 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-dk-border flex items-center justify-between bg-gradient-to-r from-orange-50 to-amber-50 dark:from-dk-raised dark:to-dk-raised">
+        <div className="px-6 py-4 border-b border-[#ECE6DC] dark:border-dk-border flex items-center justify-between bg-[#FBF8F3] dark:bg-dk-raised">
           <div>
             <h3 className="text-lg font-bold text-gray-900 dark:text-dk-text">
               {t('affiliate.modalWithdrawalTitle')}

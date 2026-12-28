@@ -76,11 +76,11 @@ const ReferralPromptModal = ({ isOpen, onClose, onSuccess }) => {
         className="modal-content modal-content-animate w-full max-w-md mx-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 px-6 py-4 border-b border-gray-100 dark:border-dk-border">
-          <div className="w-8 h-8 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+        <div className="flex items-center gap-3 px-6 py-4 border-b border-[#F0EAE0] dark:border-dk-border">
+          <div className="w-9 h-9 rounded-2xl bg-[#FEF3C7] dark:bg-amber-950/40 border border-[#FDE68A] dark:border-amber-800/50 text-[#E85A1B] dark:text-amber-300 flex items-center justify-center flex-shrink-0">
             <HiOutlineGift className="w-5 h-5" />
           </div>
-          <h2 className="text-base font-semibold text-gray-900 dark:text-dk-text">
+          <h2 className="font-editorial text-lg font-semibold text-[#141413] dark:text-dk-text">
             {t('referralPromptModal.title')}
           </h2>
         </div>
@@ -119,10 +119,10 @@ const ReferralPromptModal = ({ isOpen, onClose, onSuccess }) => {
             </p>
           )}
 
-          <div className="flex justify-end items-center gap-2 pt-2">
+          <div className="flex justify-end items-center gap-2.5 pt-3 border-t border-[#F0EAE0] dark:border-dk-border">
             <button
               type="button"
-              className="btn btn-secondary"
+              className="px-4 py-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-xs sm:text-sm font-semibold text-[#524E47] dark:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
               onClick={onClose}
               disabled={loading}
             >
@@ -130,7 +130,7 @@ const ReferralPromptModal = ({ isOpen, onClose, onSuccess }) => {
             </button>
             <button
               type="submit"
-              className="btn btn-primary"
+              className="px-5 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
               disabled={loading || !code.trim()}
             >
               {loading ? t('referralPromptModal.submitting') : t('referralPromptModal.submit')}

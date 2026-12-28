@@ -292,7 +292,7 @@ function AccountCard({ account, onLogout, onDelete, onRelogin, canRelogin, readO
     <div className="rounded-2xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-raised/40 p-4 sm:p-5 hover:border-slate-300 dark:hover:border-dk-border hover:shadow-sm transition-all duration-200">
       <div className="flex items-start gap-3 sm:gap-4">
         {/* Avatar */}
-        <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white font-bold text-lg shadow-sm shadow-orange-200 dark:shadow-none">
+        <div className="w-12 h-12 shrink-0 rounded-full bg-[#E85A1B] flex items-center justify-center text-white font-semibold text-lg shadow-sm">
           {avatarChar}
         </div>
 
@@ -696,7 +696,7 @@ export default function TelegramSettings({ readOnly = false } = {}) {
         ) : safeAccounts.length === 0 ? (
           /* Empty state */
           <div className="flex flex-col items-center justify-center text-center px-6 py-16 gap-3">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-50 dark:from-dk-raised dark:to-dk-bg flex items-center justify-center">
+            <div className="w-16 h-16 rounded-2xl bg-[#FFF3EC] dark:bg-dk-raised border border-[#F5CBB6] dark:border-dk-border flex items-center justify-center">
               <FaTelegramPlane className="w-8 h-8 text-slate-300 dark:text-dk-muted" />
             </div>
             <div>

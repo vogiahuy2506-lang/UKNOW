@@ -594,7 +594,7 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
 
       {!readOnly && (
         <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 text-[#141413] dark:text-dk-text">
+          <div className="flex items-center gap-2.5 text-[#2C2825] dark:text-dk-text">
             <HiOutlineQrcode className="w-5 h-5 text-[#E85A1B]" />
             <h2 className="text-sm sm:text-base font-semibold">{t('zaloSettings.loginByQr')}</h2>
           </div>

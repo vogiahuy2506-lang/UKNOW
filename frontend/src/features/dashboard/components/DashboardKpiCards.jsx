@@ -83,7 +83,7 @@ const KpiCard = ({
             {item.caption && (
               <p className="text-[11px] font-medium text-[#7A7269] dark:text-dk-text2 leading-tight">{item.caption}</p>
             )}
-            <p className={`${values.length > 1 ? 'text-[26px]' : 'text-[32px]'} font-bold tabular-nums leading-none tracking-tight text-[#181614] dark:text-dk-text ${item.caption ? 'mt-1' : ''}`}>
+            <p className={`font-editorial ${values.length > 1 ? 'text-[26px]' : 'text-[32px]'} font-semibold tabular-nums leading-none tracking-tight text-[#2C2825] dark:text-dk-text ${item.caption ? 'mt-1' : ''}`}>
               {item.rawNumber !== undefined ? (
                 <CountingNumber number={item.rawNumber} formatter={item.formatter} />
               ) : (

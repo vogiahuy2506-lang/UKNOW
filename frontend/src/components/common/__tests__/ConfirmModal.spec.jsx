@@ -124,7 +124,7 @@ describe('ConfirmModal', () => {
         confirmText="Xác nhận"
       />
     );
-    expect(screen.getByRole('button', { name: 'Xác nhận' })).toHaveClass('bg-amber-600');
+    expect(screen.getByRole('button', { name: 'Xác nhận' })).toHaveClass('bg-[#E85A1B]');
 
     rerender(
       <ConfirmModal
@@ -134,6 +134,6 @@ describe('ConfirmModal', () => {
         confirmText="Xác nhận"
       />
     );
-    expect(screen.getByRole('button', { name: 'Xác nhận' })).toHaveClass('bg-primary-600');
+    expect(screen.getByRole('button', { name: 'Xác nhận' })).toHaveClass('bg-[#E85A1B]');
   });
 });

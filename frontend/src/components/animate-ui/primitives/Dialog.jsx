@@ -30,7 +30,7 @@ export const DialogOverlay = forwardRef(function DialogOverlay({ className, ...p
         exit={{ opacity: 0 }}
         transition={EASE_OUT_EXPO}
         className={cn(
-          'fixed inset-0 z-50 bg-slate-900/50 dark:bg-dk-inset/80 backdrop-blur-sm',
+          'fixed inset-0 z-50 bg-[#141413]/45 dark:bg-dk-inset/80 backdrop-blur-sm',
           className,
         )}
       />
@@ -56,7 +56,7 @@ export const DialogContent = forwardRef(function DialogContent(
             exit={{ opacity: 0, scale: 0.96, y: 6 }}
             transition={SPRING_SMOOTH}
             className={cn(
-              'pointer-events-auto relative w-full max-w-lg rounded-2xl bg-white dark:bg-dk-surface border border-gray-200 dark:border-dk-border text-gray-900 dark:text-dk-text shadow-xl outline-none',
+              'pointer-events-auto relative w-full max-w-lg rounded-3xl bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border text-[#141413] dark:text-dk-text shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] outline-none',
               className,
             )}
           >
@@ -64,7 +64,7 @@ export const DialogContent = forwardRef(function DialogContent(
             {showCloseButton && (
               <DialogPrimitive.Close
                 aria-label={closeLabel}
-                className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-gray-400 dark:text-dk-muted hover:text-gray-600 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised transition-colors"
+                className="absolute top-4 right-4 p-2 rounded-full text-[#78726A] dark:text-dk-muted hover:text-[#141413] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
               >
                 <X className="w-4 h-4" />
               </DialogPrimitive.Close>
@@ -84,7 +84,7 @@ export function DialogHeader({ className, ...props }) {
   return (
     <div
       className={cn(
-        'flex flex-col space-y-1.5 px-6 py-4 border-b border-gray-200 dark:border-dk-border',
+        'flex flex-col space-y-1.5 px-6 py-4 border-b border-[#F0EAE0] dark:border-dk-border',
         className,
       )}
       {...props}
@@ -96,7 +96,7 @@ export function DialogFooter({ className, ...props }) {
   return (
     <div
       className={cn(
-        'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 sm:gap-0 px-6 py-4 border-t border-gray-200 dark:border-dk-border',
+        'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 sm:gap-0 px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-t border-[#F0EAE0] dark:border-dk-border rounded-b-3xl',
         className,
       )}
       {...props}
@@ -108,7 +108,7 @@ export const DialogTitle = forwardRef(function DialogTitle({ className, ...props
   return (
     <DialogPrimitive.Title
       ref={ref}
-      className={cn('text-lg font-semibold leading-none tracking-tight text-gray-900 dark:text-dk-text', className)}
+      className={cn('font-editorial text-lg sm:text-xl font-semibold leading-snug tracking-[-0.015em] text-[#141413] dark:text-dk-text', className)}
       {...props}
     />
   );
@@ -118,7 +118,7 @@ export const DialogDescription = forwardRef(function DialogDescription({ classNa
   return (
     <DialogPrimitive.Description
       ref={ref}
-      className={cn('text-sm text-gray-500 dark:text-dk-text2', className)}
+      className={cn('text-sm text-[#66625B] dark:text-dk-text2', className)}
       {...props}
     />
   );

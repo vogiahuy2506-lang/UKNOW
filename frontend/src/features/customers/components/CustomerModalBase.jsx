@@ -37,18 +37,19 @@ const BaseModal = ({ isOpen, onClose, title, children, contentStyle }) => {
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
-        className="modal-content-animate relative flex flex-col bg-white dark:bg-dk-surface rounded-xl shadow-2xl border border-slate-200 dark:border-dk-border overflow-hidden"
-        style={{ width: '80vw', maxWidth: '1100px', height: '80vh', ...contentStyle }}
+        className="modal-content-animate relative flex flex-col bg-white dark:bg-dk-surface rounded-3xl shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] border border-[#ECE6DC] dark:border-dk-border overflow-hidden"
+        style={{ width: '92vw', maxWidth: '1100px', height: '82vh', ...contentStyle }}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-dk-border shrink-0 bg-white dark:bg-dk-surface">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-dk-text truncate pr-4">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#F0EAE0] dark:border-dk-border shrink-0 bg-white dark:bg-dk-surface">
+          <h2 className="font-editorial text-lg sm:text-xl font-semibold text-[#141413] dark:text-dk-text truncate pr-4">{title}</h2>
           <button
             ref={closeBtnRef}
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dk-raised text-gray-500 dark:text-dk-text2 transition-colors shrink-0"
+            className="p-2 rounded-full hover:bg-[#F4EFE6] dark:hover:bg-dk-raised text-[#78726A] hover:text-[#141413] dark:text-dk-text2 dark:hover:text-dk-text transition-colors shrink-0"
             aria-label={t('common.close')}
           >
-            <HiOutlineX className="w-5 h-5" />
+            <HiOutlineX className="w-4 h-4" />
           </button>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto">

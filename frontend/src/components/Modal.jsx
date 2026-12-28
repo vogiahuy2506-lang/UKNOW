@@ -26,19 +26,17 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose?.(); }}>
       <DialogContent
-        className={`modal-content w-full ${maxWidthClass} p-6 m-4`}
+        className={`modal-content w-full ${maxWidthClass} p-6 sm:p-7 m-4`}
         closeLabel="Close dialog"
       >
-        <div className="flex items-center justify-between mb-4 pr-8">
-          {title ? (
-            <DialogTitle className="text-xl font-bold text-gray-900 dark:text-dk-text">
+        {title && (
+          <div className="flex items-center justify-between pb-4 mb-5 pr-9 border-b border-[#F0EAE0] dark:border-dk-border">
+            <DialogTitle className="font-editorial text-xl font-semibold text-[#141413] dark:text-dk-text">
               {title}
             </DialogTitle>
-          ) : (
-            <span />
-          )}
-        </div>
-        <div className="max-h-[calc(90vh-8rem)] overflow-y-auto custom-scrollbar">
+          </div>
+        )}
+        <div className="max-h-[calc(90vh-8.5rem)] overflow-y-auto custom-scrollbar">
           {children}
         </div>
       </DialogContent>

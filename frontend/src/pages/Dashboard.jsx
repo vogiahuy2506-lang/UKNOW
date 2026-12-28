@@ -365,7 +365,7 @@ const Dashboard = () => {
             {canOpen('campaigns_view') && (
               <Link
                 to="/app/delivery-monitor"
-                className="inline-flex items-center rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-3.5 py-1.5 text-xs font-semibold text-[#181614] dark:text-dk-text hover:border-[#E85A1B]/50 transition-colors"
+                className="inline-flex items-center rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-3.5 py-1.5 text-xs font-semibold text-[#2C2825] dark:text-dk-text hover:border-[#E85A1B]/50 transition-colors"
               >
                 Xem tiến độ gửi hôm nay →
               </Link>

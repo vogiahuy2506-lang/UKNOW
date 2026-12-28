@@ -481,10 +481,10 @@ const ReviewForm = ({ listingId, hasPurchased, onReviewSubmitted }) => {
             onClick={handleSubmit}
             disabled={isSubmitting || !hasPurchased || rating < 1}
             className={`
-              px-5 py-2 rounded-lg text-sm font-semibold transition-all
+              px-5 py-2 rounded-full text-sm font-semibold transition-colors
               ${isSubmitting || !hasPurchased || rating < 1
-                ? 'bg-gray-100 dark:bg-dk-raised text-gray-400 dark:text-dk-muted cursor-not-allowed'
-                : 'bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:shadow-lg hover:scale-105'
+                ? 'bg-[#F4EFE6] dark:bg-dk-raised text-[#8A847A] dark:text-dk-muted cursor-not-allowed'
+                : 'bg-[#E85A1B] hover:bg-[#D14C12] text-white'
               }
             `}
           >
@@ -553,7 +553,7 @@ const ReviewsSection = ({ listingId, listing, reviews, onReviewSubmitted }) => {
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-100 dark:from-amber-950/40 to-orange-100 dark:to-orange-950/40 text-orange-600 dark:text-orange-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#FEF3C7] dark:bg-amber-950/40 border border-[#FDE68A] dark:border-amber-800/50 text-[#E85A1B] dark:text-orange-400 flex items-center justify-center">
             <HiOutlineChatAlt2 className="w-5 h-5" />
           </div>
           <div>
@@ -564,7 +564,7 @@ const ReviewsSection = ({ listingId, listing, reviews, onReviewSubmitted }) => {
       </div>
       
       {/* Rating summary card */}
-      <div className="mb-6 rounded-xl bg-gradient-to-br from-amber-50 dark:from-amber-950/40 to-orange-50 dark:to-orange-950/40 p-5 border border-amber-100 dark:border-amber-800">
+      <div className="mb-6 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised p-5 border border-[#ECE6DC] dark:border-dk-border">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Average rating */}
           <div className="flex items-center gap-4">

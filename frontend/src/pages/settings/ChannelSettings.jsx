@@ -72,7 +72,7 @@ const ChannelSettings = () => {
     <div className="space-y-5">
       {/* Tab switcher */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto max-w-full sm:w-fit gap-1.5 p-1.5 bg-[#FBF9F6] dark:bg-dk-inset rounded-xl border border-stone-200/90 dark:border-dk-border">
+        <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto max-w-full sm:w-fit gap-1 p-1 bg-[#F3EFE8] dark:bg-dk-inset rounded-full border border-[#ECE6DC] dark:border-dk-border">
           {TABS.map(({ key, label, icon: Icon, color, bg }) => {
             const isActive = active === key;
             return (
@@ -85,19 +85,19 @@ const ChannelSettings = () => {
                     window.location.hash = `#${key}`;
                   }
                 }}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                   isActive
-                    ? 'bg-orange-500 text-white shadow-xs'
-                    : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-white dark:hover:bg-dk-raised'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-white/70 dark:hover:bg-dk-raised'
                 }`}
               >
                 <span
-                  className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
-                    isActive ? 'bg-white/20 text-white border-white/20' : `${bg} ${color}`
+                  className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
+                    isActive ? 'bg-white/15 text-white border-white/20' : `${bg} ${color}`
                   }`}
                   aria-hidden="true"
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3 h-3" />
                 </span>
                 <span>{label}</span>
               </button>
@@ -107,7 +107,7 @@ const ChannelSettings = () => {
 
         <a
           href="/app/delivery-monitor"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface px-3.5 py-1.5 text-xs font-semibold text-[#E85A1B] dark:text-orange-400 hover:border-[#E85A1B]/50 transition-colors w-fit shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-3.5 py-1.5 text-xs font-semibold text-[#E85A1B] dark:text-orange-400 hover:border-[#E85A1B]/50 transition-colors w-fit shrink-0"
         >
           Vừa kết nối lại? Gửi tiếp tin bị gián đoạn →
         </a>
@@ -115,7 +115,7 @@ const ChannelSettings = () => {
 
       {/* Low-tech quick hint strip */}
       {activeHint && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-stone-200/90 dark:border-dk-border bg-[#FBF9F6] dark:bg-dk-surface px-4 py-3 text-xs sm:text-sm text-slate-600 dark:text-dk-text2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3 text-xs sm:text-sm text-[#57514A] dark:text-dk-text2">
           <span>{activeHint}</span>
           {active === 'zalo' && (
             <button

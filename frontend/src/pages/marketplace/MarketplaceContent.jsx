@@ -6,7 +6,7 @@ import {
   HiOutlineViewGrid,
   HiOutlineViewList,
   HiOutlinePlus,
-  HiOutlineSparkles,
+  HiOutlineShoppingBag,
   HiOutlineChevronDown,
 } from 'react-icons/hi';
 import marketplaceService from '../../services/marketplace.service';
@@ -192,85 +192,95 @@ const TYPE_OPTIONS = [
     !isLoading && !isLoadingMore && listings.length > 0 && pagination.page >= pagination.totalPages;
 
   return (
-    <div className="flex flex-col h-full bg-gray-50 dark:bg-dk-bg">
-      {/* Header */}
-      <header className="flex-shrink-0 bg-white dark:bg-dk-surface border-b border-gray-200 dark:border-dk-border">
-        <div className="px-6 pt-5 pb-3">
-          {/* Top row */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center">
-                <HiOutlineSparkles className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h1 className="text-lg font-bold text-gray-900 dark:text-dk-text leading-tight">
-                  {t('browse.headerTitle') || 'Marketplace'}
-                </h1>
-                <p className="text-xs text-gray-500 dark:text-dk-text2 leading-tight">
-                  {t('browse.headerSubtitle') || 'Khám phá và chia sẻ template'}
-                </p>
-              </div>
+    <div className="flex flex-col h-full bg-[#FBF8F3] dark:bg-dk-bg">
+      {/* Warm Editorial Header */}
+      <header className="flex-shrink-0 bg-white dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border">
+        <div className="px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          {/* Left: Brand & Title */}
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5CBB6] dark:border-orange-800/60 flex items-center justify-center shrink-0">
+              <HiOutlineShoppingBag className="w-5 h-5 text-[#E85A1B] dark:text-orange-400" />
             </div>
-            <div className="flex items-center gap-2">
-              <button onClick={handleCreateListing} className="btn btn-primary">
-                <HiOutlinePlus className="w-4 h-4 mr-1.5" />
-                {t('browse.postListing') || 'Chia sẻ template'}
-              </button>
-              {onClose && (
-                <button
-                  onClick={onClose}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-dk-strong rounded-lg text-gray-500 dark:text-dk-text2 transition-colors"
-                  aria-label={t('browse.close') || 'Đóng'}
-                >
-                  <HiOutlineX className="w-5 h-5" />
-                </button>
-              )}
+            <div className="min-w-0">
+              <h1 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2C2825] dark:text-dk-text leading-tight truncate">
+                {t('browse.headerTitle') || 'Marketplace'}
+              </h1>
+              <p className="text-xs text-[#6B645C] dark:text-dk-text2 leading-tight mt-0.5 truncate">
+                {t('browse.headerSubtitle') || 'Khám phá và chia sẻ template'}
+              </p>
             </div>
           </div>
 
-          {/* Tabs */}
-          <div className="flex items-center gap-1 border-b border-gray-200 dark:border-dk-border -mb-px">
-            {TABS.map((tab) => (
+          {/* Center: Pill Tabs */}
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border">
+            {TABS.map((tab) => {
+              const isActive = currentTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleTabChange(tab.id)}
+                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                    isActive
+                      ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                      : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text border border-transparent'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: CTA + Close */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleCreateListing}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+            >
+              <HiOutlinePlus className="w-4 h-4" />
+              <span>{t('browse.postListing') || 'Chia sẻ template'}</span>
+            </button>
+            {onClose && (
               <button
-                key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
-                  currentTab === tab.id
-                    ? 'border-orange-500 text-orange-600 dark:text-orange-400'
-                    : 'border-transparent text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text'
-                }`}
+                type="button"
+                onClick={onClose}
+                className="p-2 rounded-full bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:border-[#D5CEC2] text-[#6B645C] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text transition-colors"
+                aria-label={t('browse.close') || 'Đóng'}
               >
-                {tab.label}
+                <HiOutlineX className="w-5 h-5" />
               </button>
-            ))}
+            )}
           </div>
         </div>
       </header>
 
       {/* Body */}
       <div className="flex-1 overflow-y-auto">
-        <div className="max-w-7xl mx-auto px-6 py-5">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 py-5">
           {/* Search & Filters Bar */}
-          <div className="bg-white dark:bg-dk-surface rounded-xl border border-gray-100 dark:border-dk-border p-4 mb-5">
+          <div className="bg-white dark:bg-dk-surface rounded-2xl border border-[#ECE6DC] dark:border-dk-border p-4 mb-5 shadow-sm">
             {/* Top row: Search + Actions */}
             <div className="flex flex-col lg:flex-row lg:items-center gap-3">
               {/* Search */}
               <div className="flex-1 relative">
-                <HiOutlineSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-dk-muted" />
+                <HiOutlineSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8177] dark:text-dk-muted" />
                 <input
                   type="text"
                   placeholder={t('browse.searchPlaceholder') || 'Tìm kiếm template...'}
                   value={filters.search}
                   onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
-                  className="h-10 w-full pl-9 pr-9 text-sm bg-gray-50 dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted border border-gray-200 dark:border-dk-border rounded-lg focus:bg-white dark:focus:bg-dk-raised focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 focus:outline-none transition-all"
+                  className="h-10 w-full pl-10 pr-9 text-sm bg-[#FBF8F3] dark:bg-dk-inset text-[#2C2825] dark:text-dk-text placeholder-[#8A8177] dark:placeholder-dk-muted border border-[#E5DDD0] dark:border-dk-border rounded-full focus:bg-white dark:focus:bg-dk-raised focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15 focus:outline-none transition-all"
                 />
                 {filters.search && (
                   <button
+                    type="button"
                     onClick={() => setFilters((prev) => ({ ...prev, search: '' }))}
                     aria-label={t('browse.clearSearch') || 'Xóa'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 dark:hover:bg-dk-strong rounded transition-colors"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 hover:bg-[#F3EFE8] dark:hover:bg-dk-strong rounded-full transition-colors"
                   >
-                    <HiOutlineX className="w-4 h-4 text-gray-400 dark:text-dk-muted" />
+                    <HiOutlineX className="w-4 h-4 text-[#8A8177] dark:text-dk-muted" />
                   </button>
                 )}
               </div>
@@ -281,29 +291,31 @@ const TYPE_OPTIONS = [
                   <select
                     value={filters.sort}
                     onChange={(e) => setFilters((prev) => ({ ...prev, sort: e.target.value }))}
-                    className="h-10 pl-3 pr-9 text-sm bg-gray-50 dark:bg-dk-inset dark:text-dk-text border border-gray-200 dark:border-dk-border rounded-lg focus:bg-white dark:focus:bg-dk-raised focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 focus:outline-none transition-all appearance-none cursor-pointer min-w-[160px]"
+                    className="h-10 pl-4 pr-9 text-xs sm:text-sm font-medium bg-[#FBF8F3] dark:bg-dk-inset text-[#2C2825] dark:text-dk-text border border-[#E5DDD0] dark:border-dk-border rounded-full focus:bg-white dark:focus:bg-dk-raised focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15 focus:outline-none transition-all appearance-none cursor-pointer min-w-[165px]"
                   >
                     {SORT_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
                     ))}
                   </select>
-                  <HiOutlineChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-dk-muted" />
+                  <HiOutlineChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8177] dark:text-dk-muted" />
                 </div>
 
-                <div className="flex items-center gap-0.5 p-1 bg-gray-100 dark:bg-dk-raised rounded-lg flex-shrink-0">
+                <div className="flex items-center gap-0.5 p-1 bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-full flex-shrink-0">
                   <button
+                    type="button"
                     onClick={() => setViewMode('grid')}
-                    className={`h-8 w-8 inline-flex items-center justify-center rounded-md transition-all ${
-                      viewMode === 'grid' ? 'bg-white dark:bg-dk-surface shadow-sm text-gray-900 dark:text-dk-text' : 'text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text'
+                    className={`h-8 w-8 inline-flex items-center justify-center rounded-full transition-all ${
+                      viewMode === 'grid' ? 'bg-white dark:bg-dk-surface shadow-sm text-[#E85A1B] dark:text-orange-400' : 'text-[#6B645C] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
                     }`}
                     aria-label={t('browse.viewGrid') || 'Lưới'}
                   >
                     <HiOutlineViewGrid className="w-4 h-4" />
                   </button>
                   <button
+                    type="button"
                     onClick={() => setViewMode('list')}
-                    className={`h-8 w-8 inline-flex items-center justify-center rounded-md transition-all ${
-                      viewMode === 'list' ? 'bg-white dark:bg-dk-surface shadow-sm text-gray-900 dark:text-dk-text' : 'text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text'
+                    className={`h-8 w-8 inline-flex items-center justify-center rounded-full transition-all ${
+                      viewMode === 'list' ? 'bg-white dark:bg-dk-surface shadow-sm text-[#E85A1B] dark:text-orange-400' : 'text-[#6B645C] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
                     }`}
                     aria-label={t('browse.viewList') || 'Danh sách'}
                   >
@@ -314,18 +326,19 @@ const TYPE_OPTIONS = [
             </div>
 
             {/* Filter chips row */}
-            <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-gray-100 dark:border-dk-border">
+            <div className="flex flex-wrap items-center gap-2 mt-3.5 pt-3.5 border-t border-[#F0EAE0] dark:border-dk-border">
               {/* Type filter */}
-              <span className="text-xs text-gray-400 dark:text-dk-muted font-medium mr-1">Loại:</span>
-              <div className="flex items-center gap-1">
+              <span className="text-xs text-[#8A8177] dark:text-dk-muted font-medium mr-1">Loại:</span>
+              <div className="flex flex-wrap items-center gap-1.5">
                 {TYPE_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
+                    type="button"
                     onClick={() => setFilters((prev) => ({ ...prev, type: opt.value }))}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
+                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all ${
                       filters.type === opt.value
-                        ? 'bg-orange-500 text-white shadow-sm'
-                        : 'bg-gray-100 dark:bg-dk-raised text-gray-600 dark:text-dk-text2 hover:bg-gray-200 dark:hover:bg-dk-strong'
+                        ? 'bg-[#E85A1B] text-white shadow-sm'
+                        : 'bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border text-[#57514A] dark:text-dk-text2 hover:border-[#F5CBB6] hover:text-[#E85A1B]'
                     }`}
                   >
                     {opt.label}
@@ -336,8 +349,9 @@ const TYPE_OPTIONS = [
               {/* Clear filters */}
               {hasActiveFilters && (
                 <button
+                  type="button"
                   onClick={clearFilters}
-                  className="ml-auto text-xs text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 font-medium flex items-center gap-1"
+                  className="ml-auto text-xs text-[#E85A1B] dark:text-orange-400 hover:underline font-semibold flex items-center gap-1"
                 >
                   <HiOutlineX className="w-3.5 h-3.5" />
                   Xóa lọc
@@ -348,8 +362,8 @@ const TYPE_OPTIONS = [
 
           {/* Results count */}
           <div className="flex items-center justify-between mb-4">
-            <p className="text-sm text-gray-500 dark:text-dk-text2">
-              <span className="font-semibold text-gray-900 dark:text-dk-text">{pagination.total || 0}</span> template
+            <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2">
+              <span className="font-semibold text-[#2C2825] dark:text-dk-text tabular-nums">{pagination.total || 0}</span> template sẵn sàng dùng ngay
             </p>
           </div>
 
@@ -360,18 +374,17 @@ const TYPE_OPTIONS = [
               : 'space-y-2'
             }>
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="bg-white dark:bg-dk-surface rounded-xl overflow-hidden animate-pulse border border-gray-100 dark:border-dk-border">
+                <div key={i} className="bg-white dark:bg-dk-surface rounded-2xl overflow-hidden animate-pulse border border-[#ECE6DC] dark:border-dk-border">
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex gap-2">
-                        <div className="h-5 w-20 bg-gray-100 dark:bg-dk-raised rounded" />
-                        <div className="h-5 w-16 bg-gray-100 dark:bg-dk-raised rounded" />
+                        <div className="h-5 w-20 bg-[#F3EFE8] dark:bg-dk-raised rounded-full" />
+                        <div className="h-5 w-16 bg-[#F3EFE8] dark:bg-dk-raised rounded-full" />
                       </div>
-                      <div className="h-7 w-7 bg-gray-100 dark:bg-dk-raised rounded" />
                     </div>
-                    <div className="h-5 bg-gray-100 dark:bg-dk-raised rounded w-3/4 mb-3" />
-                    <div className="h-3 bg-gray-100 dark:bg-dk-raised rounded w-full mb-2" />
-                    <div className="h-3 bg-gray-100 dark:bg-dk-raised rounded w-2/3" />
+                    <div className="h-5 bg-[#F3EFE8] dark:bg-dk-raised rounded-lg w-3/4 mb-3" />
+                    <div className="h-3 bg-[#F3EFE8] dark:bg-dk-raised rounded w-full mb-2" />
+                    <div className="h-3 bg-[#F3EFE8] dark:bg-dk-raised rounded w-2/3" />
                   </div>
                 </div>
               ))}
@@ -380,25 +393,25 @@ const TYPE_OPTIONS = [
 
           {/* Empty state */}
           {!isLoading && listings.length === 0 && (
-            <div className="bg-white dark:bg-dk-surface rounded-xl p-12 text-center border border-gray-100 dark:border-dk-border">
-              <div className="w-16 h-16 bg-orange-50 dark:bg-orange-950/40 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <HiOutlineSparkles className="w-8 h-8 text-orange-500 dark:text-orange-400" />
+            <div className="bg-white dark:bg-dk-surface rounded-3xl p-12 text-center border border-[#ECE6DC] dark:border-dk-border shadow-sm">
+              <div className="w-14 h-14 bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] dark:border-orange-800/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <HiOutlineShoppingBag className="w-7 h-7 text-[#E85A1B] dark:text-orange-400" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-dk-text mb-2">
+              <h3 className="font-editorial text-xl font-semibold text-[#2C2825] dark:text-dk-text mb-1.5">
                 {filters.search || filters.type !== 'all' ? 'Không tìm thấy kết quả' : 'Chưa có template nào'}
               </h3>
-              <p className="text-gray-500 dark:text-dk-text2 mb-5 max-w-sm mx-auto text-sm">
+              <p className="text-[#6B645C] dark:text-dk-text2 mb-5 max-w-sm mx-auto text-sm">
                 {filters.search || filters.type !== 'all'
                   ? 'Thử tìm kiếm với từ khóa khác hoặc xóa bộ lọc'
                   : 'Hãy là người đầu tiên chia sẻ template của bạn'}
               </p>
               {!(filters.search || filters.type !== 'all') ? (
-                <button onClick={handleCreateListing} className="btn btn-primary">
-                  <HiOutlinePlus className="w-4 h-4 mr-2" />
+                <button type="button" onClick={handleCreateListing} className="btn btn-primary">
+                  <HiOutlinePlus className="w-4 h-4 mr-1.5" />
                   Tạo template đầu tiên
                 </button>
               ) : (
-                <button onClick={clearFilters} className="btn btn-secondary">
+                <button type="button" onClick={clearFilters} className="btn btn-secondary">
                   Xóa bộ lọc
                 </button>
               )}

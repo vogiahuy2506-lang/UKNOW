@@ -462,8 +462,8 @@ const Campaigns = () => {
           onClick={() => handleTabChange('campaigns')}
           className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center gap-2 ${
             activeTab === 'campaigns'
-              ? 'bg-white dark:bg-dk-raised text-[#141413] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
-              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
+              ? 'bg-white dark:bg-dk-raised text-[#2C2825] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
           }`}
         >
           <HiOutlineViewList className={`w-4 h-4 ${activeTab === 'campaigns' ? 'text-[#E85A1B]' : ''}`} aria-hidden="true" />
@@ -474,8 +474,8 @@ const Campaigns = () => {
           onClick={() => handleTabChange('schedules')}
           className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center gap-2 ${
             activeTab === 'schedules'
-              ? 'bg-white dark:bg-dk-raised text-[#141413] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
-              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
+              ? 'bg-white dark:bg-dk-raised text-[#2C2825] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
           }`}
         >
           <HiOutlineClock className={`w-4 h-4 ${activeTab === 'schedules' ? 'text-[#E85A1B]' : ''}`} aria-hidden="true" />
@@ -486,8 +486,8 @@ const Campaigns = () => {
           onClick={() => handleTabChange('calendar')}
           className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center gap-2 ${
             activeTab === 'calendar'
-              ? 'bg-white dark:bg-dk-raised text-[#141413] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
-              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
+              ? 'bg-white dark:bg-dk-raised text-[#2C2825] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
           }`}
         >
           <HiOutlineCalendar className={`w-4 h-4 ${activeTab === 'calendar' ? 'text-[#E85A1B]' : ''}`} aria-hidden="true" />
@@ -524,17 +524,17 @@ const Campaigns = () => {
           {/* Subheader Toolbar: Origin Selector + Operational State Pills */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* Origin Tabs */}
-            <div className="inline-flex rounded-xl bg-[#FBF8F3] dark:bg-dk-inset p-0.5 border border-[#ECE6DC] dark:border-dk-border shrink-0">
+            <div className="inline-flex rounded-full bg-[#F3EFE8] dark:bg-dk-inset p-1 border border-[#ECE6DC] dark:border-dk-border shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setOriginTab('self_created');
                   setPagination((prev) => ({ ...prev, page: 1 }));
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   originTab === 'self_created'
-                    ? 'bg-white dark:bg-dk-raised text-slate-900 dark:text-dk-text shadow-xs'
-                    : 'text-slate-500 dark:text-dk-text2 hover:text-slate-800 dark:hover:text-dk-text'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
                 }`}
               >
                 {t('campaigns.selfCreated') || 'Tự tạo'}
@@ -545,10 +545,10 @@ const Campaigns = () => {
                   setOriginTab('marketplace_purchased');
                   setPagination((prev) => ({ ...prev, page: 1 }));
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   originTab === 'marketplace_purchased'
-                    ? 'bg-white dark:bg-dk-raised text-slate-900 dark:text-dk-text shadow-xs'
-                    : 'text-slate-500 dark:text-dk-text2 hover:text-slate-800 dark:hover:text-dk-text'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
                 }`}
               >
                 {t('campaigns.purchased') || 'Đã mua từ Marketplace'}
@@ -559,10 +559,10 @@ const Campaigns = () => {
                   setOriginTab('shared_with_me');
                   setPagination((prev) => ({ ...prev, page: 1 }));
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   originTab === 'shared_with_me'
-                    ? 'bg-white dark:bg-dk-raised text-slate-900 dark:text-dk-text shadow-xs'
-                    : 'text-slate-500 dark:text-dk-text2 hover:text-slate-800 dark:hover:text-dk-text'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
                 }`}
               >
                 {t('campaigns.sharedWithMe') || 'Được chia sẻ'}
@@ -584,10 +584,10 @@ const Campaigns = () => {
                     key={item.key}
                     type="button"
                     onClick={() => handleStateChange(item.key)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all ${
                       isSelected
-                        ? 'bg-orange-500 text-white shadow-xs font-semibold'
-                        : 'bg-slate-100 dark:bg-dk-surface hover:bg-slate-200/80 dark:hover:bg-dk-raised text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text font-medium border border-transparent dark:border-dk-border/60'
+                        ? 'bg-[#E85A1B] text-white shadow-sm font-semibold'
+                        : 'bg-white dark:bg-dk-surface hover:bg-[#FBF8F3] dark:hover:bg-dk-raised text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text font-medium border border-[#ECE6DC] dark:border-dk-border/60'
                     }`}
                   >
                     {item.dot && !isSelected && (
@@ -601,11 +601,11 @@ const Campaigns = () => {
           </div>
 
           {/* Filters Bar: Search + Status + Type in a single neat row */}
-          <div className="rounded-2xl border border-slate-200/90 dark:border-dk-border/90 bg-white dark:bg-dk-surface p-3.5 shadow-2xs flex flex-col md:flex-row items-stretch md:items-center gap-3">
+          <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border/90 bg-white dark:bg-dk-surface p-3.5 shadow-sm flex flex-col md:flex-row items-stretch md:items-center gap-3">
             {/* Search */}
             <form onSubmit={handleSearch} className="flex-1 min-w-[200px]">
               <div className="relative flex items-center">
-                <span className="absolute left-3.5 flex items-center text-slate-400 dark:text-dk-muted pointer-events-none" aria-hidden="true">
+                <span className="absolute left-3.5 flex items-center text-[#8A8177] dark:text-dk-muted pointer-events-none" aria-hidden="true">
                   <HiOutlineSearch className="w-4 h-4" />
                 </span>
                 <input
@@ -613,7 +613,7 @@ const Campaigns = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t('campaigns.searchPlaceholder')}
-                  className="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 dark:bg-dk-inset hover:bg-slate-100/70 dark:hover:bg-dk-bg focus:bg-white dark:focus:bg-dk-inset border border-slate-200 dark:border-dk-border rounded-xl text-slate-800 dark:text-dk-text placeholder:text-slate-400 dark:placeholder:text-dk-muted focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all"
+                  className="w-full pl-9 pr-8 py-2 text-xs bg-[#FBF8F3] dark:bg-dk-inset hover:bg-[#F3EFE8]/70 dark:hover:bg-dk-bg focus:bg-white dark:focus:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border rounded-full text-[#2C2825] dark:text-dk-text placeholder:text-[#8A8177] dark:placeholder:text-dk-muted focus:outline-none focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15 transition-all"
                 />
                 {search && (
                   <button

@@ -26,6 +26,7 @@ import HelpDocsRoute from './layouts/HelpDocsRoute';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 const AiHomePage = lazyWithRetry(() => import('./pages/AiHomePage'));
+const AiAssistantPage = lazyWithRetry(() => import('./pages/AiAssistantPage'));
 const Dashboard = lazyWithRetry(() => import('./pages/Dashboard'));
 const Campaigns = lazyWithRetry(() => import('./pages/campaigns/Campaigns'));
 const CampaignBuilder = lazyWithRetry(() => import('./pages/campaigns/CampaignBuilder'));
@@ -277,6 +278,7 @@ function AppContent() {
   const userWorkspaceChildRoutes = (
     <>
       <Route index element={<AiHomePage />} />
+      <Route path="assistant" element={<AiAssistantPage />} />
       <Route path="reports" element={<PermissionRoute permission="reports_view"><Dashboard /></PermissionRoute>} />
 
       {/* Campaigns */}
@@ -314,7 +316,7 @@ function AppContent() {
       <Route path="chatbot-studio" element={<PermissionRoute permission="chatbots_manage"><ChatbotStudioPage /></PermissionRoute>} />
       <Route path="settings/inbox" element={<PermissionRoute permission="inbox_view"><InboxOutboxPage /></PermissionRoute>} />
       <Route path="settings/media-library" element={<PermissionRoute permission="media_library_view"><MediaLibraryPage /></PermissionRoute>} />
-      <Route path="orders" element={<FeatureFlagRoute flag="VITE_FEATURE_ORDERS"><OwnerRoute><Orders /></OwnerRoute></FeatureFlagRoute>} />
+      <Route path="orders" element={<OwnerRoute><Orders /></OwnerRoute>} />
       <Route path="billing" element={<OwnerRoute><BillingHubPage /></OwnerRoute>} />
       <Route path="topup" element={<OwnerRoute><TopupPage /></OwnerRoute>} />
       <Route path="affiliate" element={<OwnerRoute><AffiliatePage /></OwnerRoute>} />
@@ -332,7 +334,7 @@ function AppContent() {
 
       {/* Courses / Products / Leads / Forms / Marketplace */}
       <Route path="courses" element={<FeatureFlagRoute flag="VITE_FEATURE_COURSES"><PermissionRoute permission="courses"><Courses /></PermissionRoute></FeatureFlagRoute>} />
-      <Route path="products" element={<FeatureFlagRoute flag="VITE_FEATURE_PRODUCTS"><PermissionRoute permission="courses"><Products /></PermissionRoute></FeatureFlagRoute>} />
+      <Route path="products" element={<PermissionRoute permission="courses"><Products /></PermissionRoute>} />
       <Route path="landing-leads" element={<PermissionRoute permission={['leads', 'forms']}><LandingLeadsListPage /></PermissionRoute>} />
       <Route path="forms" element={<PermissionRoute permission="forms"><FormsListPage /></PermissionRoute>} />
       <Route path="forms/new" element={<PermissionRoute permission="forms"><FormEditorPage /></PermissionRoute>} />

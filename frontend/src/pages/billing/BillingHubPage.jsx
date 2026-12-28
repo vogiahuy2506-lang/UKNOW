@@ -90,7 +90,7 @@ const BillingHubPage = () => {
         <p className="rounded-lg border border-red-100 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 px-3 py-2 text-sm text-red-600 dark:text-red-400">{error}</p>
       )}
 
-      <div className="flex gap-1 border-b border-gray-100 dark:border-dk-border">
+      <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F4EFE6] dark:bg-dk-raised border border-[#E5DDD0] dark:border-dk-border">
         {[
           { key: 'overview', label: t('billingHub.tabOverview') },
           { key: 'locks', label: t('billingHub.tabLocks') },
@@ -100,10 +100,10 @@ const BillingHubPage = () => {
             key={tab.key}
             type="button"
             onClick={() => setActiveTab(tab.key)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
+            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
               activeTab === tab.key
-                ? 'border-primary-500 text-primary-600 dark:text-primary-400'
-                : 'border-transparent text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text'
+                ? 'bg-[#E85A1B] text-white dark:bg-orange-500'
+                : 'text-[#66625B] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
             }`}
           >
             {tab.label}
@@ -120,21 +120,35 @@ const BillingHubPage = () => {
           <PlanSection data={profileData} t={t} />
           <SavedInvoiceProfileSection />
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <Link
-              to="/app/topup"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3.5 text-sm font-semibold text-white hover:bg-primary-700 transition"
-            >
-              <HiOutlineCurrencyDollar className="h-5 w-5" />
-              {t('billingHub.ctaTopup')}
-            </Link>
-            <Link
-              to="/pricing"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-raised px-4 py-3.5 text-sm font-semibold text-slate-800 dark:text-dk-text hover:bg-slate-50 dark:hover:bg-dk-strong transition"
-            >
-              <HiOutlineTag className="h-5 w-5" />
-              {t('billingHub.ctaUpgrade')}
-            </Link>
+          {/* Warm Sunlit Upgrade / Topup Strip */}
+          <div className="rounded-3xl bg-[#FFF7ED] dark:bg-dk-surface border border-[#F5CBB6] dark:border-dk-border p-6 sm:p-7 text-[#2C2825] dark:text-dk-text flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="max-w-lg">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E85A1B] dark:text-orange-400 mb-1.5">
+                MỞ RỘNG HẠN MỨC LINH HOẠT
+              </p>
+              <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2C2825] dark:text-dk-text">
+                Cần thêm lượt gửi Zalo, AI credit hoặc kênh mới?
+              </h3>
+              <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2 mt-1">
+                Mua thêm đúng phần bạn cần mà không phải đổi gói, hoặc nâng gói bất kỳ lúc nào.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                to="/app/topup"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors"
+              >
+                <HiOutlineCurrencyDollar className="h-4 w-4" />
+                {t('billingHub.ctaTopup')}
+              </Link>
+              <Link
+                to="/pricing"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised hover:bg-[#FBF8F3] dark:hover:bg-dk-strong px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text transition-colors"
+              >
+                <HiOutlineTag className="h-4 w-4 text-[#E85A1B]" />
+                {t('billingHub.ctaUpgrade')}
+              </Link>
+            </div>
           </div>
         </div>
       )}

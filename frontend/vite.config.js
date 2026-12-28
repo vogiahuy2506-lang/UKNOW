@@ -31,6 +31,9 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-query': ['@tanstack/react-query', 'axios', 'zustand'],
+          'vendor-radix': ['@radix-ui/react-dialog', '@radix-ui/react-accordion'],
           'react-icons': [
             'react-icons/hi',
             'react-icons/hi2',
@@ -74,7 +77,7 @@ export default defineConfig(({ mode }) => ({
   server: mode === 'test' || process.env.VITEST ? { port: 0 } : {
     port: 5174,
     host: true,
-    allowedHosts: ["v1.haitrn.id.vn", "founderai.biz", "www.founderai.biz", "localhost"],
+    allowedHosts: ["v1.haitrn.id.vn", "founderai.biz", "www.founderai.biz", "app.founderai.biz", "app.localhost", "localhost"],
     proxy: {
       '/api': {
         target: 'http://localhost:5001',

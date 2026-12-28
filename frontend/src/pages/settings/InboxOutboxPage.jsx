@@ -1225,72 +1225,74 @@ const InboxPage = () => {
   };
 
   return (
-    <div className="h-full min-h-0 flex overflow-hidden overscroll-none bg-[#FBF8F3] dark:bg-dk-bg">
-      {/* Left Sidebar */}
+    <div className="h-full min-h-0 flex overflow-hidden overscroll-none bg-[#FBF8F3] dark:bg-dk-bg lg:p-3 lg:gap-3">
+      {/* Left Sidebar — Floating Editorial Card */}
       <div
-        className={`h-full min-h-0 bg-white dark:bg-dk-surface flex flex-col flex-shrink-0 overflow-hidden border-r border-[#ECE6DC] dark:border-dk-border ${
+        className={`h-full min-h-0 bg-white dark:bg-dk-surface flex flex-col flex-shrink-0 overflow-hidden lg:rounded-3xl lg:border lg:border-[#ECE6DC] dark:lg:border-dk-border lg:shadow-sm border-r border-[#ECE6DC] dark:border-dk-border ${
           !isResizing && 'transition-all duration-200'
         } ${(selectedConversation || activeView !== 'chat') ? 'hidden lg:flex' : 'flex w-full lg:w-auto'}`}
         style={{ width: isMobile && !selectedConversation && activeView === 'chat' ? '100%' : `${sidebarWidth}px` }}
       >
-        {/* Sidebar toolbar — compact so list gets most of the height */}
+        {/* Sidebar toolbar — compact so list gets most of the height (H-23) */}
         <div className="shrink-0 border-b border-[#F0EAE0] dark:border-dk-border">
-          {/* View Toggle Tabs: Chat vs AI Report vs Contact Alerts */}
-          <div className="flex items-center gap-1 p-1 bg-[#F4EFE6] dark:bg-dk-raised rounded-xl mx-3 my-2 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => setActiveView('chat')}
-              title={unreadCount > 0 ? t('inbox.unreadConversationsTooltip', { n: unreadCount }) : undefined}
-              className={`flex-1 py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
-                activeView === 'chat'
-                  ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm'
-                  : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
-              }`}
-            >
-              <HiOutlineInbox className={`w-4 h-4 shrink-0 ${activeView === 'chat' ? 'text-[#E85A1B]' : ''}`} />
-              <span className="truncate">{t('inbox.title')}</span>
-              {unreadCount > 0 && (
-                <span className="text-[10px] bg-[#E85A1B] text-white px-1.5 py-0.5 rounded-full font-bold shrink-0">
-                  {unreadCount > 99 ? '99+' : unreadCount}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('ai_report')}
-              className={`flex-1 py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
-                activeView === 'ai_report'
-                  ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm'
-                  : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
-              }`}
-            >
-              <HiOutlineChartBar className="w-4 h-4 text-[#E85A1B] shrink-0" />
-              <span className="truncate">{t('inbox.aiReportTab')}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('contact_alerts')}
-              className={`flex-1 py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
-                activeView === 'contact_alerts'
-                  ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm'
-                  : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
-              }`}
-            >
-              <HiOutlinePhone className="w-4 h-4 text-rose-500 shrink-0" />
-              <span className="truncate">{t('inbox.contactAlertsTab')}</span>
-              {contactAlertsOpenCount > 0 && (
-                <span className="text-[10px] bg-rose-500 text-white px-1.5 py-0.5 rounded-full font-bold shrink-0">
-                  {contactAlertsOpenCount}
-                </span>
-              )}
-            </button>
+          {/* View Toggle Pills: Chat vs AI Report vs Contact Alerts + Bell */}
+          <div className="flex items-center gap-1.5 mx-3.5 mt-3 mb-2">
+            <div className="flex-1 min-w-0 flex items-center gap-1 p-1 bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-full text-[11px] font-semibold">
+              <button
+                type="button"
+                onClick={() => setActiveView('chat')}
+                title={unreadCount > 0 ? t('inbox.unreadConversationsTooltip', { n: unreadCount }) : undefined}
+                className={`flex-1 py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition-all ${
+                  activeView === 'chat'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
+                }`}
+              >
+                <HiOutlineInbox className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t('inbox.title')}</span>
+                {unreadCount > 0 && (
+                  <span className="text-[10px] bg-[#E85A1B] text-white px-1.5 py-px rounded-full font-bold shrink-0 tabular-nums">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveView('ai_report')}
+                className={`flex-1 py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition-all ${
+                  activeView === 'ai_report'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
+                }`}
+              >
+                <HiOutlineChartBar className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t('inbox.aiReportTab')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveView('contact_alerts')}
+                className={`flex-1 py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition-all ${
+                  activeView === 'contact_alerts'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
+                }`}
+              >
+                <HiOutlinePhone className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t('inbox.contactAlertsTab')}</span>
+                {contactAlertsOpenCount > 0 && (
+                  <span className="text-[10px] bg-rose-500 text-white px-1.5 py-px rounded-full font-bold shrink-0">
+                    {contactAlertsOpenCount}
+                  </span>
+                )}
+              </button>
+            </div>
             <button
               type="button"
               onClick={toggleNotifications}
-              className={`shrink-0 p-1.5 rounded-lg transition-colors ${
+              className={`shrink-0 p-2 rounded-full border transition-colors ${
                 notificationsEnabled
-                  ? 'text-[#E85A1B] dark:text-orange-400 bg-white dark:bg-dk-surface shadow-sm'
-                  : 'text-[#8A847A] dark:text-dk-muted hover:text-[#141413] dark:hover:text-dk-text hover:bg-white/70 dark:hover:bg-dk-raised'
+                  ? 'text-[#E85A1B] dark:text-orange-400 bg-[#FFF3EC] dark:bg-orange-950/40 border-[#F5CBB6] dark:border-orange-800/60'
+                  : 'text-[#8A8177] dark:text-dk-muted bg-[#FBF8F3] dark:bg-dk-raised border-[#ECE6DC] dark:border-dk-border hover:text-[#2C2825] dark:hover:text-dk-text'
               }`}
               title={notificationsEnabled ? t('inbox.notificationsOff') : t('inbox.notificationsOn')}
               aria-label={notificationsEnabled ? t('inbox.notificationsOff') : t('inbox.notificationsOn')}
@@ -1335,22 +1337,22 @@ const InboxPage = () => {
             </div>
           )}
 
-          <div className="px-3 pb-2">
+          <div className="px-3.5 pb-2.5">
             <div className="relative">
-              <HiOutlineSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+              <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8A8177]" />
               <input
                 ref={searchInputRef}
                 type="text"
                 placeholder={t('inbox.searchConversations')}
                 value={searchInput}
                 onChange={(e) => handleSearch(e.target.value)}
-                className="w-full pl-8 pr-8 py-1.5 bg-gray-50 dark:bg-dk-inset border border-gray-200 dark:border-dk-border dark:text-dk-text dark:placeholder-dk-muted rounded-lg text-xs focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500/20"
+                className="w-full pl-8 pr-8 py-1.5 bg-[#FBF8F3] dark:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border text-[#2C2825] dark:text-dk-text placeholder-[#8A8177] dark:placeholder-dk-muted rounded-full text-xs focus:outline-none focus:bg-white dark:focus:bg-dk-surface focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15 transition-all"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => handleSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-gray-400 hover:text-gray-600 rounded"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-[#8A8177] hover:text-[#2C2825] rounded-full"
                 >
                   <HiX className="w-3.5 h-3.5" />
                 </button>
@@ -1358,7 +1360,7 @@ const InboxPage = () => {
             </div>
           </div>
 
-          <div className="px-3 pb-2 space-y-2">
+          <div className="px-3.5 pb-2.5 space-y-2">
             <ConversationFilters
               filters={filters}
               onChange={handleFilterChange}
@@ -1427,9 +1429,9 @@ const InboxPage = () => {
         />
       )}
 
-      {/* Right panel */}
+      {/* Right panel — Floating Editorial Thread Card */}
       <div
-        className={`h-full min-h-0 flex-1 min-w-0 overflow-hidden bg-[#FBF8F3] dark:bg-dk-bg ${
+        className={`h-full min-h-0 flex-1 min-w-0 overflow-hidden bg-white dark:bg-dk-surface lg:rounded-3xl lg:border lg:border-[#ECE6DC] dark:lg:border-dk-border lg:shadow-sm ${
           (selectedConversation || activeView === 'ai_report' || activeView === 'contact_alerts')
             ? (activeView === 'ai_report' || activeView === 'contact_alerts' ? 'flex flex-col' : 'grid grid-rows-[auto,minmax(0,1fr),auto]')
             : 'hidden lg:flex lg:flex-col'
@@ -1463,27 +1465,27 @@ const InboxPage = () => {
         ) : selectedConversation ? (
           <>
             {/* Message header */}
-            <div className="shrink-0 px-3 sm:px-5 py-3 sm:py-4 bg-white dark:bg-dk-surface border-b border-gray-200 dark:border-dk-border flex items-center gap-2.5 sm:gap-4 shadow-sm">
+            <div className="shrink-0 px-4 sm:px-5 py-3 sm:py-3.5 bg-white dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border flex items-center gap-2.5 sm:gap-3.5">
               <button
                 onClick={handleBack}
-                className="lg:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] -ml-1 text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised rounded-xl transition-all"
+                className="lg:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] -ml-1 text-[#6B645C] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised rounded-full transition-all"
               >
                 <HiArrowLeft className="w-5 h-5" />
               </button>
 
-              <div className="w-10 h-10 rounded-full bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-800/50 flex items-center justify-center text-[#451A03] dark:text-orange-300 font-semibold text-base">
+              <div className="w-10 h-10 rounded-full bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-800/50 flex items-center justify-center text-[#451A03] dark:text-orange-300 font-semibold text-base shrink-0">
                 {selectedConversation.visitorName?.[0]?.toUpperCase() || '?'}
               </div>
 
               <div className="flex-1 min-w-0">
-                <h2 className="font-bold text-gray-900 dark:text-dk-text truncate text-lg">
+                <h2 className="font-editorial font-semibold text-[#2C2825] dark:text-dk-text truncate text-lg sm:text-xl leading-tight">
                   {selectedConversation.visitorName || t('inbox.anonymousCustomer')}
                 </h2>
-                <p className="text-sm text-gray-500 dark:text-dk-text2">
+                <p className="text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5">
                   {getChannelLabel(selectedConversation.channel, selectedConversation)}
                   <AiPauseStatusText conversation={selectedConversation} t={t} />
                   {selectedConversation.channelDisplayName && (
-                    <span className="block text-xs text-gray-400 dark:text-dk-muted mt-0.5">
+                    <span className="block text-[11px] text-[#8A8177] dark:text-dk-muted mt-0.5">
                       {selectedConversation.channelDisplayName}
                     </span>
                   )}
@@ -1658,20 +1660,22 @@ const InboxPage = () => {
               </button>}
 
               <button
+                type="button"
                 onClick={() => setShowDetails(!showDetails)}
-                className={`p-2.5 rounded-xl transition-all ${
-                  showDetails 
-                    ? 'text-primary-600 bg-primary-50 dark:bg-primary-950/40 shadow-sm' 
-                    : 'text-gray-400 hover:text-gray-600 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised'
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all shrink-0 ${
+                  showDetails
+                    ? 'bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'bg-[#FBF8F3] dark:bg-dk-raised text-[#2C2825] dark:text-dk-text border-[#ECE6DC] dark:border-dk-border hover:border-[#D5CEC2]'
                 }`}
                 title={t('common.details')}
               >
-                <HiOutlineInformationCircle className="w-5 h-5" />
+                <HiOutlineInformationCircle className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Chi tiết &amp; CRM</span>
               </button>
             </div>
 
             {/* Messages */}
-            <div className="min-h-0 min-w-0 overflow-hidden">
+            <div className="min-h-0 min-w-0 overflow-hidden bg-[#FBF8F3]/60 dark:bg-dk-bg">
               <MessageThread 
                 messages={messages} 
                 isLoading={isLoadingMessages}
@@ -1702,23 +1706,48 @@ const InboxPage = () => {
                 onSaveQuickReplies={handleSaveQuickReplies}
                 onSuggestReplies={handleSuggestReplies}
                 visitorName={selectedConversation?.visitorName || ''}
+                onMarkWaitingPayment={(noteLine) => {
+                  const key = `${selectedConversation.type}-${selectedConversation.id}`;
+                  const existingNote = crmMetaMap[key]?.internalNote || '';
+                  const combinedNote = existingNote ? `${existingNote}\n${noteLine}` : noteLine;
+                  handleSaveCrmMeta({
+                    crmTag: 'waiting_payment',
+                    internalNote: combinedNote.slice(0, 2000),
+                    followUpAt: crmMetaMap[key]?.followUpAt || null,
+                    followUpNote: crmMetaMap[key]?.followUpNote || '',
+                  }).catch(() => {});
+                }}
               />
             )}
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center bg-[#FBF8F3] dark:bg-dk-bg">
-            <div className="text-center max-w-sm px-8">
-              <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-white dark:bg-dk-surface border border-[#E7DFD3] dark:border-dk-border flex items-center justify-center">
-                <HiOutlineMail className="w-8 h-8 text-[#E85A1B] dark:text-orange-400" />
+          <div className="flex-1 flex items-center justify-center bg-[#FBF8F3]/50 dark:bg-dk-bg p-6">
+            <div className="text-center max-w-md px-6 py-8 rounded-3xl bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border shadow-sm">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] dark:border-orange-800/50 flex items-center justify-center">
+                <HiOutlineMail className="w-7 h-7 text-[#E85A1B] dark:text-orange-400" />
               </div>
-              <h2 className="text-xl font-bold text-gray-800 dark:text-dk-text mb-2">
+              <h2 className="font-editorial text-2xl font-semibold text-[#2C2825] dark:text-dk-text mb-2">
                 {t('inbox.selectConversation')}
               </h2>
-              <p className="text-gray-500 dark:text-dk-text2 leading-relaxed">
+              <p className="text-sm text-[#6B645C] dark:text-dk-text2 leading-relaxed">
                 {t('inbox.selectConversationHint')}
               </p>
+              <div className="mt-5 grid grid-cols-1 gap-2 text-left text-xs text-[#57514A] dark:text-dk-text2">
+                <div className="flex items-center gap-2.5 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border px-3.5 py-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E85A1B] shrink-0" aria-hidden="true" />
+                  <span>Gõ <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-dk-surface border border-[#ECE6DC] font-mono text-[10px]">/</kbd> trong ô nhắn tin để chọn nhanh câu trả lời mẫu</span>
+                </div>
+                <div className="flex items-center gap-2.5 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border px-3.5 py-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E85A1B] shrink-0" aria-hidden="true" />
+                  <span>Bấm <strong>Gửi QR thanh toán</strong> để tạo mã chuyển khoản VietQR ngay trong chat</span>
+                </div>
+                <div className="flex items-center gap-2.5 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border px-3.5 py-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E85A1B] shrink-0" aria-hidden="true" />
+                  <span>Mở <strong>Chi tiết &amp; CRM</strong> để gắn nhãn chốt đơn, hẹn lịch chăm lại và nhờ AI tóm tắt</span>
+                </div>
+              </div>
               {filters.channel === 'zalo_personal' && !sessionStatus.connected && (
-                <div className="mt-6 p-4 bg-amber-50 dark:bg-amber-950/20 rounded-2xl border border-amber-200 dark:border-amber-900/40">
+                <div className="mt-5 p-4 bg-amber-50 dark:bg-amber-950/20 rounded-2xl border border-amber-200 dark:border-amber-900/40">
                   <div className="flex items-start gap-3 text-left">
                     <HiOutlineExclamation className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
                     <div>

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { HiOutlineSparkles } from 'react-icons/hi';
+import { HiOutlinePaperAirplane } from 'react-icons/hi';
 import { useI18n } from '../../i18n';
 import PageHeader from '../../components/common/PageHeader';
 import SimpleCampaignWizard from '../../features/campaigns/simple/SimpleCampaignWizard';
@@ -16,7 +16,7 @@ const SimpleCampaign = () => {
   return (
     <div className="mx-auto w-full max-w-[1800px] space-y-6 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <PageHeader
-        icon={HiOutlineSparkles}
+        icon={HiOutlinePaperAirplane}
         title={t('simpleCampaign.title')}
         subtitle={t('simpleCampaign.subtitle')}
         onBack={() => navigate('/app/campaigns')}

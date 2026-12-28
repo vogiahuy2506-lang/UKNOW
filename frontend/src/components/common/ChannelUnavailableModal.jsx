@@ -177,35 +177,35 @@ export default function ChannelUnavailableModal({ channel, info, onClose }) {
       data-channel={channel}
       data-reason={reason || ''}
     >
-      <div className="fixed inset-0" onClick={() => onClose?.()} aria-hidden="true" data-testid="channel-unavailable-backdrop" />
+      <div className="fixed inset-0 bg-[#E85A1B]/45 backdrop-blur-sm" onClick={() => onClose?.()} aria-hidden="true" data-testid="channel-unavailable-backdrop" />
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xl outline-none animate-in fade-in zoom-in-95 duration-150 dark:border-dk-border/90 dark:bg-dk-surface"
+        className="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#ECE6DC] bg-white shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] outline-none modal-content-animate dark:border-dk-border dark:bg-dk-surface"
       >
         <div className="px-5 pb-5 pt-6 sm:px-6">
           <div className="flex flex-col items-center text-center">
             <div className="relative" aria-hidden="true">
-              <div className={`flex h-14 w-14 items-center justify-center rounded-2xl border shadow-xs ${visual.tint}`}>
+              <div className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${visual.tint}`}>
                 <ChannelIcon className="h-7 w-7" />
               </div>
-              <span className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-slate-600 text-white dark:border-dk-surface dark:bg-dk-strong dark:text-dk-text2">
+              <span className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#E85A1B] text-white dark:border-dk-surface dark:bg-dk-strong dark:text-dk-text2">
                 <HiOutlineLockClosed className="h-3 w-3" />
               </span>
             </div>
-            <h3 id="channel-unavailable-title" className="mt-4 text-lg font-bold leading-snug text-slate-900 dark:text-dk-text">
+            <h3 id="channel-unavailable-title" className="mt-4 font-editorial text-xl font-semibold leading-snug text-[#2C2825] dark:text-dk-text">
               {title}
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-dk-text2">{hint}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#66625B] dark:text-dk-text2">{hint}</p>
             {keepHistory && (
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-dk-text2/80" data-testid="channel-unavailable-keep-history">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#78726A] dark:text-dk-text2/80" data-testid="channel-unavailable-keep-history">
                 {t('channelUnavailable.keepHistory')}
               </p>
             )}
           </div>
 
           {isEmployee ? (
-            <p className="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-600 dark:bg-dk-raised dark:text-dk-text2" data-testid="channel-unavailable-owner-only">
+            <p className="mt-5 rounded-2xl bg-[#FBF8F3] border border-[#ECE6DC] px-4 py-3 text-sm leading-relaxed text-[#524E47] dark:bg-dk-raised dark:border-dk-border dark:text-dk-text2" data-testid="channel-unavailable-owner-only">
               {t('channelUnavailable.ownerOnlyHint')}
             </p>
           ) : (
@@ -216,18 +216,18 @@ export default function ChannelUnavailableModal({ channel, info, onClose }) {
                   type="button"
                   data-testid={`channel-unavailable-action-${option.key}`}
                   onClick={() => go(option.to)}
-                  className={`group flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                  className={`group flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
                     option.primary
-                      ? 'border-primary-300 bg-primary-50/70 hover:bg-primary-50 dark:border-primary-500/50 dark:bg-primary-950/30 dark:hover:bg-primary-950/50'
-                      : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-dk-border dark:bg-dk-surface dark:hover:bg-dk-raised'
+                      ? 'border-[#FDE68A] bg-[#FEF3C7]/60 hover:bg-[#FEF3C7] dark:border-orange-800/60 dark:bg-orange-950/30 dark:hover:bg-orange-950/50'
+                      : 'border-[#ECE6DC] bg-white hover:bg-[#FBF8F3] dark:border-dk-border dark:bg-dk-surface dark:hover:bg-dk-raised'
                   }`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-slate-900 dark:text-dk-text">{option.title}</span>
-                    <span className="mt-0.5 block text-xs leading-snug text-slate-500 dark:text-dk-text2">{option.desc}</span>
+                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text">{option.title}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-[#66625B] dark:text-dk-text2">{option.desc}</span>
                   </span>
                   <HiOutlineChevronRight
-                    className={`h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 ${option.primary ? 'text-primary-600 dark:text-primary-400' : 'text-slate-400 dark:text-dk-text2'}`}
+                    className={`h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 ${option.primary ? 'text-[#E85A1B] dark:text-orange-400' : 'text-[#8A847A] dark:text-dk-text2'}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -239,7 +239,7 @@ export default function ChannelUnavailableModal({ channel, info, onClose }) {
             type="button"
             data-testid="channel-unavailable-close"
             onClick={() => onClose?.()}
-            className="mt-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-dk-border dark:bg-dk-surface dark:text-dk-text dark:hover:bg-dk-raised"
+            className="mt-4 w-full rounded-full border border-[#E5DDD0] bg-[#FBF8F3] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#524E47] transition-colors hover:bg-[#F2ECE1] dark:border-dk-border dark:bg-dk-raised dark:text-dk-text dark:hover:bg-dk-strong"
           >
             {isEmployee ? t('channelUnavailable.gotIt') : t('channelUnavailable.later')}
           </button>

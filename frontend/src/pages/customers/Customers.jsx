@@ -37,26 +37,28 @@ const Customers = () => {
         </Link>
       )}
     >
-      <div className="flex gap-1 border-b border-slate-200 dark:border-dk-border" role="tablist">
-        {TABS.map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => selectTab(key)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${
-              tab === key
-                ? 'border-orange-500 text-orange-600 dark:text-orange-400'
-                : 'border-transparent text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text'
-            }`}
-          >
-            {t(`customers.tabs.${key}`)}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border" role="tablist">
+          {TABS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => selectTab(key)}
+              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                tab === key
+                  ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                  : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
+              }`}
+            >
+              {t(`customers.tabs.${key}`)}
+            </button>
+          ))}
+        </div>
         <Link
           to={appPath('/landing-leads')}
-          className="-mb-px border-b-2 border-transparent px-4 py-2 text-sm font-semibold text-slate-500 dark:text-dk-text2 hover:text-[#E85A1B] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors whitespace-nowrap"
         >
           Khách từ Biểu mẫu / Landing →
         </Link>

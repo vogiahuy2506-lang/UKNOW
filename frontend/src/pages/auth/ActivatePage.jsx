@@ -5,7 +5,7 @@ import {
   HiOutlineEye, 
   HiOutlineEyeOff, 
   HiOutlineShieldCheck, 
-  HiOutlineSparkles,
+  HiOutlineCheckCircle,
   HiOutlineCheck,
   HiOutlineExclamationCircle,
   HiOutlineArrowLeft
@@ -152,7 +152,7 @@ const ActivatePage = () => {
           <HiOutlineCheck className="w-9 h-9 text-white stroke-[2.5]" />
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-3">
-          <HiOutlineSparkles className="w-3.5 h-3.5" />
+          <HiOutlineCheckCircle className="w-3.5 h-3.5" />
           <span>Thành công</span>
         </div>
         <h2 className="text-2xl font-bold text-slate-900 dark:text-dk-text tracking-tight mb-2">
@@ -239,14 +239,14 @@ const ActivatePage = () => {
       </div>
 
       {/* Gợi ý đăng ký đầy đủ thông tin */}
-      <div className="mb-6 p-3.5 rounded-xl bg-gradient-to-r from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40 border border-orange-200/80 dark:border-orange-800 flex items-center justify-between gap-3 text-xs text-orange-950 dark:text-orange-300">
+      <div className="mb-6 p-4 rounded-2xl bg-[#FEF3C7]/60 dark:bg-orange-950/30 border border-[#FDE68A] dark:border-orange-800/60 flex items-center justify-between gap-3 text-xs text-[#451A03] dark:text-orange-300">
         <div>
           <p className="font-semibold">Bạn muốn cập nhật đầy đủ thông tin cá nhân?</p>
-          <p className="text-orange-800/80 dark:text-orange-300 mt-0.5">Điền họ tên, tên đăng nhập, số điện thoại ngay từ đầu.</p>
+          <p className="text-[#9A3412] dark:text-orange-300/80 mt-0.5">Điền họ tên, tên đăng nhập, số điện thoại ngay từ đầu.</p>
         </div>
         <Link
           to={`/register?invite=${token}`}
-          className="shrink-0 px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-lg transition-colors shadow-sm"
+          className="shrink-0 px-3.5 py-1.5 bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold rounded-full transition-colors"
         >
           Trang đăng ký →
         </Link>

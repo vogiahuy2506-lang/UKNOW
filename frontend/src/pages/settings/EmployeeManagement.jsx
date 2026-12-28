@@ -675,7 +675,7 @@ const EmployeeManagement = () => {
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-150"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors"
               onClick={openCreateModal}
             >
               <HiOutlinePlus className="w-4 h-4" />
@@ -809,7 +809,7 @@ const EmployeeManagement = () => {
             <button
               type="submit"
               disabled={thresholdLoading || isSavingThreshold}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-150 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
             >
               {isSavingThreshold ? t('employee.saving') : t('employee.save')}
             </button>

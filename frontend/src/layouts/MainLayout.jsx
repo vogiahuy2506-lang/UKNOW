@@ -154,7 +154,12 @@ const MainLayout = ({ children = null }) => {
 
   const isInboxPage = location.pathname.includes('/settings/inbox');
   const isChatbotStudio = location.pathname.includes('/chatbot-studio');
-  const isAiHomePage = location.pathname === '/' || location.pathname === '/app' || location.pathname === '/app/';
+  const isAiHomePage =
+    location.pathname === '/' ||
+    location.pathname === '/app' ||
+    location.pathname === '/app/' ||
+    location.pathname === '/assistant' ||
+    location.pathname === '/app/assistant';
   // Gemini Canvas landing-page editor: dashboard chrome vẫn hiện, nhưng AI panel phải ẩn
   // để nhường chỗ cho chat panel riêng của canvas.
   const isLandingCanvas = /^(\/app)?\/settings\/landing-pages\/(new|\d+\/edit)$/.test(
@@ -345,7 +350,7 @@ const MainLayout = ({ children = null }) => {
       : 'overflow-auto';
 
     return (
-      <div className="h-screen overflow-hidden bg-gray-50 dark:bg-dk-inset flex flex-col transition-colors" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <div className={`h-screen overflow-hidden ${user?.role === 'admin' ? 'bg-gray-50' : 'bg-[#FBF8F3]'} dark:bg-dk-inset flex flex-col transition-colors`} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <Header onToggleSidebar={() => setMobileDrawerOpen(true)} />
 
         <AnimatePresence>
@@ -423,7 +428,7 @@ const MainLayout = ({ children = null }) => {
               onClick={() => setAiPanelOpen(true)}
               className={`fixed ${
                 !isSpecialPage && !location.pathname.startsWith('/admin') ? 'bottom-20' : 'bottom-5'
-              } right-4 inline-flex items-center gap-1.5 rounded-full bg-[#181614] dark:bg-orange-500 text-white px-3.5 py-2.5 text-xs font-semibold shadow-md z-30 border border-white/10`}
+              } right-4 inline-flex items-center gap-1.5 rounded-full bg-[#E85A1B] dark:bg-orange-500 text-white px-3.5 py-2.5 text-xs font-semibold shadow-md z-30 border border-white/10`}
             >
               <HiOutlineChatAlt2 className="w-4 h-4 text-[#E85A1B] dark:text-orange-50" aria-hidden="true" />
               <span>Trợ lý</span>
@@ -435,12 +440,13 @@ const MainLayout = ({ children = null }) => {
   }
 
   // Desktop layout
+  const isUserWorkspace = user?.role !== 'admin';
   return (
-    <div className="h-screen overflow-hidden bg-[#f9fafb] dark:bg-dk-inset flex flex-col transition-colors" style={{ zoom: 1 }}>
+    <div className={`h-screen overflow-hidden ${isUserWorkspace ? 'bg-[#FBF8F3]' : 'bg-[#f9fafb]'} dark:bg-dk-inset flex flex-col transition-colors`} style={{ zoom: 1 }}>
       {/* Topbar: full-width, fixed top (ẩn khi ở Studio Landing Canvas hoặc trang soạn mẫu quản trị để giải phóng không gian dọc) */}
       {!shouldHideHeader && (
         <div
-          className="fixed top-0 left-0 right-0 z-40 bg-white dark:bg-dk-bg flex items-center border-b border-gray-200/80 dark:border-dk-border/80 transition-all duration-300"
+          className={`fixed top-0 left-0 right-0 z-40 ${isUserWorkspace ? 'bg-[#FBF8F3] border-[#ECE6DC]' : 'bg-white border-gray-200/80'} dark:bg-dk-bg flex items-center border-b dark:border-dk-border/80 transition-all duration-300`}
           style={{
             height: HEADER_HEIGHT,
             paddingRight: showAiSidePanel && !isMobile ? aiPanelWidth : 0,
@@ -484,9 +490,13 @@ const MainLayout = ({ children = null }) => {
 
         <main
           ref={mainContentRef}
-          className={`flex-1 min-w-0 overflow-auto bg-white dark:bg-dk-inset ${
-            isFullLayout || isLandingCanvas || isAdminEditor || isFormEditor || isTemplateEditorOpen ? 'rounded-none border-0 shadow-none' : 'rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.04)] border border-gray-200/70 dark:border-dk-border/80 text-slate-900 dark:text-dk-text'
-          } relative ${isSpecialPage ? '' : 'p-2 md:p-3'}`}
+          className={`flex-1 min-w-0 overflow-auto ${isUserWorkspace ? 'bg-[#FBF8F3]' : 'bg-white'} dark:bg-dk-inset ${
+            isFullLayout || isLandingCanvas || isAdminEditor || isFormEditor || isTemplateEditorOpen
+              ? 'rounded-none border-0 shadow-none'
+              : isUserWorkspace
+                ? 'rounded-2xl border border-[#ECE6DC] dark:border-dk-border/80 text-[#2C2825] dark:text-dk-text'
+                : 'rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.04)] border border-gray-200/70 dark:border-dk-border/80 text-slate-900 dark:text-dk-text'
+          } relative ${isSpecialPage ? '' : isUserWorkspace ? 'p-4 md:p-6' : 'p-2 md:p-3'}`}
         >
           <div className="relative h-full flex flex-col min-h-0">
             <Suspense fallback={<MainContentFallback />}>{children ?? <Outlet />}</Suspense>

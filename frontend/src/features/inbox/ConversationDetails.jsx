@@ -194,17 +194,17 @@ const ConversationDetails = ({
   };
 
   return (
-    <div className="w-full sm:w-80 bg-white dark:bg-dk-surface border-l border-[#ECE6DC] dark:border-dk-border flex flex-col h-full shrink-0">
+    <div className="w-full sm:w-80 bg-white dark:bg-dk-surface lg:rounded-3xl lg:border lg:border-[#ECE6DC] dark:lg:border-dk-border lg:shadow-sm border-l border-[#ECE6DC] dark:border-dk-border flex flex-col h-full shrink-0 overflow-hidden">
       {/* Header */}
       <div className="px-4 py-3.5 border-b border-[#ECE6DC] dark:border-dk-border flex items-center justify-between">
-        <h3 className="font-semibold text-sm text-[#141413] dark:text-dk-text">
+        <h3 className="font-editorial font-semibold text-base text-[#2C2825] dark:text-dk-text tracking-tight">
           {t('inbox.conversationDetails')}
         </h3>
         <button
           type="button"
           onClick={onClose}
           aria-label={t('common.close')}
-          className="p-1.5 text-[#78726A] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised rounded-lg transition-colors"
+          className="p-1.5 text-[#78726A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F3EFE8] dark:hover:bg-dk-raised rounded-full transition-colors"
         >
           <HiX className="w-4 h-4" />
         </button>
@@ -218,7 +218,7 @@ const ConversationDetails = ({
               {visitorName?.[0]?.toUpperCase() || '?'}
             </div>
             <div className="min-w-0">
-              <h4 className="font-semibold text-sm text-[#141413] dark:text-dk-text truncate">
+              <h4 className="font-semibold text-sm text-[#2C2825] dark:text-dk-text truncate">
                 {visitorName || t('inbox.anonymousCustomer')}
               </h4>
               <p className="text-xs text-[#78726A] dark:text-dk-text2 mt-0.5">
@@ -233,7 +233,7 @@ const ConversationDetails = ({
               <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 min-w-0">
                   <HiPhone className="w-3.5 h-3.5 text-[#E85A1B] shrink-0" />
-                  <span className="text-[#141413] dark:text-dk-text font-medium truncate">
+                  <span className="text-[#2C2825] dark:text-dk-text font-medium truncate">
                     {visitorInfo.phone}
                   </span>
                 </div>
@@ -270,7 +270,7 @@ const ConversationDetails = ({
                 type="button"
                 disabled={savingCustomer}
                 onClick={handleQuickSaveCustomer}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#181614] hover:bg-[#2B2926] dark:bg-orange-500 dark:hover:bg-orange-600 text-white text-[11px] font-semibold transition-colors disabled:opacity-50"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E85A1B] hover:bg-[#2B2926] dark:bg-orange-500 dark:hover:bg-orange-600 text-white text-[11px] font-semibold transition-colors disabled:opacity-50"
               >
                 <HiOutlineUserAdd className="w-3.5 h-3.5" />
                 <span>{savingCustomer ? 'Đang lưu...' : 'Lưu vào Khách hàng'}</span>
@@ -278,7 +278,7 @@ const ConversationDetails = ({
               {visitorInfo.phone && (
                 <a
                   href={`tel:${visitorInfo.phone}`}
-                  className="inline-flex items-center justify-center px-3 py-1.5 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text text-[11px] font-semibold hover:border-[#E85A1B]"
+                  className="inline-flex items-center justify-center px-3 py-1.5 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text text-[11px] font-semibold hover:border-[#E85A1B]"
                 >
                   Gọi
                 </a>
@@ -291,7 +291,7 @@ const ConversationDetails = ({
         {crmEnabled && onSummarizeConversation && (
           <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#141413] dark:text-dk-text flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[#2C2825] dark:text-dk-text flex items-center gap-1.5">
                 <HiOutlineDocumentText className="w-4 h-4 text-[#E85A1B]" />
                 Tóm tắt nhanh
               </span>
@@ -324,7 +324,7 @@ const ConversationDetails = ({
         {/* CRM Sales Stage Tags */}
         {crmEnabled && onSaveCrmMeta && (
           <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-3.5 space-y-2.5">
-            <div className="text-xs font-semibold text-[#141413] dark:text-dk-text flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-[#2C2825] dark:text-dk-text flex items-center gap-1.5">
               <HiOutlineTag className="w-4 h-4 text-[#E85A1B]" />
               Nhãn chốt đơn
             </div>
@@ -356,7 +356,7 @@ const ConversationDetails = ({
         {crmEnabled && onSaveCrmMeta && (
           <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#141413] dark:text-dk-text flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[#2C2825] dark:text-dk-text flex items-center gap-1.5">
                 <HiClock className="w-4 h-4 text-[#E85A1B]" />
                 Hẹn nhắc chăm lại
               </span>
@@ -399,7 +399,7 @@ const ConversationDetails = ({
         {/* Internal Note */}
         {crmEnabled && onSaveCrmMeta && (
           <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-3.5 space-y-2">
-            <div className="text-xs font-semibold text-[#141413] dark:text-dk-text flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-[#2C2825] dark:text-dk-text flex items-center gap-1.5">
               <HiOutlinePencilAlt className="w-4 h-4 text-[#E85A1B]" />
               Ghi chú nội bộ
             </div>
@@ -408,13 +408,13 @@ const ConversationDetails = ({
               value={noteDraft}
               onChange={(e) => setNoteDraft(e.target.value)}
               placeholder="Ghi chú nhu cầu, size, hẹn giao hàng..."
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-[#141413] dark:text-dk-text placeholder-[#9A948A] focus:outline-none focus:bg-white dark:focus:bg-dk-surface focus:border-[#E85A1B] resize-none"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-[#2C2825] dark:text-dk-text placeholder-[#9A948A] focus:outline-none focus:bg-white dark:focus:bg-dk-surface focus:border-[#E85A1B] resize-none"
             />
             <button
               type="button"
               disabled={savingMeta}
               onClick={handleSaveNote}
-              className="w-full py-1.5 rounded-full bg-[#F4EFE6] hover:bg-[#ECE4D6] dark:bg-dk-raised dark:hover:bg-dk-strong text-[#141413] dark:text-dk-text text-xs font-semibold transition-colors disabled:opacity-50"
+              className="w-full py-1.5 rounded-full bg-[#F4EFE6] hover:bg-[#ECE4D6] dark:bg-dk-raised dark:hover:bg-dk-strong text-[#2C2825] dark:text-dk-text text-xs font-semibold transition-colors disabled:opacity-50"
             >
               {savingMeta ? 'Đang lưu...' : 'Lưu ghi chú'}
             </button>
@@ -423,18 +423,18 @@ const ConversationDetails = ({
 
         {/* Timeline */}
         <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-3.5">
-          <h4 className="text-xs font-semibold text-[#141413] dark:text-dk-text mb-2.5 flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-2.5 flex items-center gap-1.5">
             <HiClock className="w-4 h-4 text-[#78726A] dark:text-dk-muted" />
             {t('inbox.timeline')}
           </h4>
           <div className="space-y-2 text-xs">
             <div className="flex justify-between gap-2">
               <span className="text-[#78726A] dark:text-dk-text2">{t('inbox.startedAt')}</span>
-              <span className="text-[#141413] dark:text-dk-text font-mono">{formatDate(startedAt)}</span>
+              <span className="text-[#2C2825] dark:text-dk-text font-mono">{formatDate(startedAt)}</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-[#78726A] dark:text-dk-text2">{t('inbox.lastMessage')}</span>
-              <span className="text-[#141413] dark:text-dk-text font-mono">{formatDate(lastMessageAt)}</span>
+              <span className="text-[#2C2825] dark:text-dk-text font-mono">{formatDate(lastMessageAt)}</span>
             </div>
             {conversation.unreadCount > 0 && (
               <div className="flex justify-between gap-2">

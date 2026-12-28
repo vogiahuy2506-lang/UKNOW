@@ -82,7 +82,7 @@ const Header = ({ onToggleSidebar }) => {
 
   return (
     <>
-      <header className="w-full h-[44px] bg-white dark:bg-dk-bg flex items-center pl-3 pr-3 border-b border-gray-200 dark:border-dk-border/80 transition-colors">
+      <header className={`w-full h-[44px] ${isSuperAdmin ? 'bg-white border-gray-200' : 'bg-[#FBF8F3] border-[#ECE6DC]'} dark:bg-dk-bg flex items-center pl-3 pr-3 border-b dark:border-dk-border/80 transition-colors`}>
         {/* Mobile Menu Button */}
         {onToggleSidebar && (
           <button
@@ -172,14 +172,14 @@ const Header = ({ onToggleSidebar }) => {
               <button
                 type="button"
                 onClick={() => setCommandOpen(true)}
-                className="hidden md:inline-flex items-center justify-between gap-2 w-48 xl:w-64 h-7 px-2.5 rounded-lg border border-gray-200 dark:border-dk-border bg-gray-50/80 dark:bg-dk-surface text-xs text-gray-500 dark:text-dk-text2 hover:border-primary-300 dark:hover:border-primary-700 hover:text-gray-800 dark:hover:text-dk-text transition-colors"
+                className="hidden md:inline-flex items-center justify-between gap-2 w-48 xl:w-64 h-7 px-3 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface text-xs text-[#6B645C] dark:text-dk-text2 hover:border-[#D5CEC2] dark:hover:border-dk-strong hover:text-[#2C2825] dark:hover:text-dk-text transition-colors"
                 title="Tìm nhanh tính năng (Ctrl+K)"
               >
                 <span className="flex items-center gap-1.5 truncate">
-                  <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                  <HiOutlineSearch className="w-3.5 h-3.5 text-[#8A8177] shrink-0" />
                   <span className="truncate">Tìm nhanh...</span>
                 </span>
-                <kbd className="px-1 py-0.5 text-[10px] font-medium bg-white dark:bg-dk-raised rounded border border-gray-200 dark:border-dk-border shrink-0">
+                <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-[#FBF8F3] dark:bg-dk-raised rounded-full border border-[#ECE6DC] dark:border-dk-border shrink-0">
                   Ctrl K
                 </kbd>
               </button>
@@ -254,7 +254,7 @@ const Header = ({ onToggleSidebar }) => {
                 const accentClass =
                   item.accent === 'primary'
                     ? 'border border-[#FDE68A] dark:border-orange-800/60 bg-[#FEF3C7]/80 dark:bg-orange-950/40 text-[#451A03] dark:text-orange-300 hover:bg-[#FEF3C7] dark:hover:bg-orange-950/70'
-                    : 'text-[#66625B] hover:text-[#141413] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised';
+                    : 'text-[#66625B] hover:text-[#2C2825] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised';
                 return (
                   <button
                     key={item.key}
@@ -274,7 +274,7 @@ const Header = ({ onToggleSidebar }) => {
             <button
               type="button"
               onClick={() => showMarketplace()}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F3ECE1] text-[#141413] hover:bg-[#E7DFD3] dark:bg-dk-raised dark:text-dk-text transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F3ECE1] text-[#2C2825] hover:bg-[#E7DFD3] dark:bg-dk-raised dark:text-dk-text transition-colors"
               aria-label="Marketplace"
             >
               <HiOutlineShoppingCart className="w-4 h-4" />
@@ -303,7 +303,7 @@ const Header = ({ onToggleSidebar }) => {
             className="flex items-center gap-1.5 h-8 px-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-dk-raised transition-colors"
           >
             <div
-              className={`w-7 h-7 rounded-full ${isSuperAdmin ? 'bg-[#141413]' : 'bg-[#E85A1B]'} flex items-center justify-center shrink-0`}
+              className={`w-7 h-7 rounded-full ${isSuperAdmin ? 'bg-[#E85A1B]' : 'bg-[#E85A1B]'} flex items-center justify-center shrink-0`}
             >
               <span className="text-white font-semibold text-[11px] leading-none">{avatarInitial}</span>
             </div>

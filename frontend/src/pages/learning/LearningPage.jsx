@@ -161,43 +161,44 @@ const CourseCard = ({ course, onEnroll, index }) => {
       style={{ transitionDelay: `${index * 150}ms` }}
     >
       {course.popular && (
-        <div className="absolute top-0 inset-x-0 bg-gradient-to-r from-orange-500 to-red-500 text-white text-center py-2 text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2">
-          <FaFire className="w-4 h-4" /> Lựa chọn phổ biến
+        <div className="absolute top-0 inset-x-0 bg-[#E85A1B] text-white text-center py-2 text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2">
+          <FaFire className="w-3.5 h-3.5" /> Lựa chọn phổ biến
         </div>
       )}
       
       <div className={`p-8 ${course.popular ? 'pt-12' : ''} flex-1 flex flex-col`}>
         <div className="flex justify-between items-start mb-6">
-          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${course.color} p-0.5`}>
-            <div className="w-full h-full bg-white dark:bg-dk-surface rounded-xl flex items-center justify-center">
-              <IconComponent className={`w-8 h-8 text-transparent bg-clip-text bg-gradient-to-br ${course.color}`} />
-            </div>
+          <div className="w-14 h-14 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-800/50 flex items-center justify-center">
+            <IconComponent className="w-7 h-7 text-[#E85A1B] dark:text-orange-400" />
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold text-gray-900 dark:text-dk-text mb-2">{course.title}</h3>
-        <p className="text-gray-500 dark:text-dk-muted mb-6 min-h-[48px]">{course.description}</p>
+        <h3 className="font-editorial text-2xl font-semibold text-[#2C2825] dark:text-dk-text mb-2">{course.title}</h3>
+        <p className="text-[#66625B] dark:text-dk-muted mb-6 min-h-[48px] text-sm">{course.description}</p>
 
         <div className="space-y-4 mb-8 flex-1">
           {course.features.map((feat, i) => (
             <div key={i} className="flex items-start gap-3">
-              <FaCheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-              <span className="text-gray-700 dark:text-dk-text2">{feat}</span>
+              <FaCheckCircle className="w-4 h-4 text-[#E85A1B] shrink-0 mt-1" />
+              <span className="text-sm text-[#4A4640] dark:text-dk-text2">{feat}</span>
             </div>
           ))}
         </div>
 
-        <div className="border-t border-gray-100 dark:border-dk-border pt-6 mt-auto">
+        <div className="border-t border-[#F0EAE0] dark:border-dk-border pt-6 mt-auto">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <p className={`text-3xl font-black bg-gradient-to-r ${course.color} text-transparent bg-clip-text`}>
+              <p className="font-editorial text-3xl font-semibold text-[#2C2825] dark:text-dk-text tabular-nums">
                 {formatPrice(course.price)}
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => onEnroll(course)}
-            className={`w-full py-4 rounded-xl font-bold text-white text-lg transition-all hover:shadow-lg hover:-translate-y-1 bg-gradient-to-r ${course.color}`}
+            className={`w-full py-3.5 rounded-full font-semibold text-white text-sm transition-colors ${
+              course.popular ? 'bg-[#E85A1B] hover:bg-[#D14C12]' : 'bg-[#E85A1B] hover:bg-[#E85A1B] dark:bg-orange-500 dark:hover:bg-orange-600'
+            }`}
           >
             Đăng ký ngay
           </button>
@@ -231,10 +232,10 @@ const EnrollmentModal = ({ course, isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onClick={onClose} />
       
-      <div className="relative bg-white dark:bg-dk-surface rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-[slideUp_0.3s_ease-out]">
-        <div className={`bg-gradient-to-r ${course.color} p-8 text-white text-center`}>
-          <h2 className="text-3xl font-bold mb-2">Đăng ký khóa học</h2>
-          <p className="text-white/80">{course.title}</p>
+      <div className="relative bg-white dark:bg-dk-surface rounded-3xl shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] border border-[#ECE6DC] dark:border-dk-border w-full max-w-lg overflow-hidden modal-content-animate">
+        <div className="bg-[#E85A1B] p-7 text-white text-center border-b border-white/10">
+          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold mb-1.5">Đăng ký khóa học</h2>
+          <p className="text-stone-300 text-sm">{course.title}</p>
         </div>
 
         {showSuccess ? (
@@ -308,28 +309,22 @@ export default function LearningPage() {
   return (
     <div className="min-h-screen bg-[#FAFAFA] dark:bg-dk-bg font-sans selection:bg-orange-500 selection:text-white">
       
-      {/* 1. HERO SECTION (High Conversion) */}
-      <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white dark:bg-dk-bg">
-        {/* Abstract Background Shapes */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-          <div className="absolute -top-[20%] -right-[10%] w-[70%] h-[70%] rounded-full bg-gradient-to-b from-orange-50 dark:from-orange-950/40 to-orange-100/50 dark:to-orange-950/50 blur-3xl opacity-70" />
-          <div className="absolute top-[40%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-tr from-rose-50 dark:from-rose-950/40 to-transparent blur-3xl opacity-60" />
-        </div>
-
+      {/* 1. HERO SECTION — Warm Editorial */}
+      <div className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-[#FBF8F3] dark:bg-dk-bg border-b border-[#ECE6DC] dark:border-dk-border">
         <div className="max-w-7xl mx-auto px-4 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             
             {/* Left Content */}
             <div className="lg:w-3/5 text-center lg:text-left">
               <AnimatedSection>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-bold text-sm mb-6 uppercase tracking-wide border border-orange-200 dark:border-orange-800 shadow-sm">
-                  <FaRocket className="w-4 h-4" /> Giải pháp cho Doanh nghiệp & Cá nhân
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-dk-raised text-[#451A03] dark:text-orange-300 font-semibold text-xs mb-6 border border-[#E7DFD3] dark:border-dk-border">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E85A1B]" /> Giải pháp cho Doanh nghiệp & Cá nhân
                 </div>
-                <h1 className="text-5xl lg:text-7xl font-black text-gray-900 dark:text-dk-text leading-[1.1] mb-6">
+                <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#2C2825] dark:text-dk-text leading-[1.08] tracking-[-0.025em] mb-6">
                   Đừng Để AI Thay Thế Bạn.<br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-500">
+                  <em className="italic font-normal text-[#E85A1B]">
                     Hãy Làm Chủ Nó.
-                  </span>
+                  </em>
                 </h1>
                 <p className="text-xl text-gray-600 dark:text-dk-text2 mb-10 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                   Khóa học thực chiến <strong className="text-gray-900 dark:text-dk-text">1 ngày làm chủ AI</strong> giúp bạn tối ưu quy trình, tự động hóa công việc và <span className="underline decoration-orange-500 decoration-4 underline-offset-4">nâng năng suất làm việc</span>.
@@ -351,7 +346,7 @@ export default function LearningPage() {
               <AnimatedSection delay={400}>
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-dk-border-strong transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
                   <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Team working with AI" className="w-full h-auto" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent flex items-end p-8">
+                  <div className="absolute inset-x-0 bottom-0 bg-[#E85A1B]/80 p-6 backdrop-blur-sm">
                     <div>
                       <div className="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-block mb-3">Thực chiến 100%</div>
                       <p className="text-white text-lg font-medium leading-snug">"Khóa học không lý thuyết suông. Chúng tôi cầm tay chỉ việc cho đến khi bạn làm được."</p>
@@ -402,8 +397,7 @@ export default function LearningPage() {
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="lg:w-1/2 relative">
               <AnimatedSection>
-                <div className="relative rounded-[2rem] overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/20 to-transparent mix-blend-multiply z-10"></div>
+                <div className="relative rounded-[2rem] overflow-hidden border border-[#ECE6DC] dark:border-dk-border">
                   <img src={instructor.avatar} alt={instructor.name} className="w-full h-auto object-cover rounded-[2rem]" />
                   <div className="absolute bottom-6 left-6 right-6 bg-white/90 dark:bg-dk-surface/90 backdrop-blur-md p-6 rounded-2xl z-20 shadow-xl border border-white/50 dark:border-dk-border">
                     <p className="font-black text-2xl text-gray-900 dark:text-dk-text">{instructor.name}</p>
@@ -466,23 +460,21 @@ export default function LearningPage() {
         </div>
       </div>
 
-      {/* 6. FINAL CTA SECTION */}
-      <div className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-orange-600 to-red-600"></div>
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
-        
+      {/* 6. FINAL CTA SECTION — Deep Dark Architectural Contrast */}
+      <div className="py-24 relative overflow-hidden bg-[#E85A1B] border-t border-white/10">
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 leading-tight">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-white mb-6 leading-tight">
               Sẵn sàng nâng năng suất làm việc?
             </h2>
-            <p className="text-2xl text-orange-100 mb-10 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-stone-300 mb-10 max-w-2xl mx-auto">
               Cơ hội không chờ đợi ai. Tham gia ngay hôm nay để nhận trọn bộ template AI.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button 
+                type="button"
                 onClick={scrollToCourses}
-                className="w-full sm:w-auto px-12 py-5 rounded-2xl bg-white text-orange-600 font-bold text-xl hover:bg-gray-50 transition-all shadow-2xl hover:-translate-y-1"
+                className="w-full sm:w-auto px-10 py-4 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold text-base transition-colors"
               >
                 Đăng Ký Ngay
               </button>

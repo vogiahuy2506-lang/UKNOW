@@ -19,19 +19,19 @@ function useSafeI18n() {
 
 const VARIANT_CONFIG = {
   danger: {
-    bg: 'bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-800 text-rose-600 dark:text-rose-400',
+    bg: 'bg-rose-50 dark:bg-rose-950/40 border-rose-200/80 dark:border-rose-800/60 text-rose-600 dark:text-rose-400',
     icon: HiOutlineTrash,
-    btn: 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/20',
+    btn: 'bg-rose-600 hover:bg-rose-700 text-white',
   },
   warning: {
-    bg: 'bg-amber-50 dark:bg-amber-950/40 border-amber-100 dark:border-amber-800 text-amber-600 dark:text-amber-400',
+    bg: 'bg-[#FEF3C7] dark:bg-amber-950/40 border-[#FDE68A] dark:border-amber-800/60 text-[#9A3412] dark:text-amber-300',
     icon: HiOutlineExclamation,
-    btn: 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20',
+    btn: 'bg-[#E85A1B] hover:bg-[#D14C12] text-white',
   },
   primary: {
-    bg: 'bg-primary-50 dark:bg-primary-950/40 border-primary-100 dark:border-primary-800 text-primary-600 dark:text-primary-400',
+    bg: 'bg-[#FEF3C7] dark:bg-orange-950/40 border-[#FDE68A] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-300',
     icon: HiOutlineInformationCircle,
-    btn: 'bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/20',
+    btn: 'bg-[#E85A1B] hover:bg-[#D14C12] text-white',
   },
 };
 
@@ -85,21 +85,21 @@ export default function ConfirmModal({
         onPointerDownOutside={(e) => {
           if (isLoading) e.preventDefault();
         }}
-        className="w-full max-w-md overflow-hidden p-0 rounded-2xl border border-slate-200/90 dark:border-dk-border/90 shadow-2xl"
+        className="w-full max-w-md overflow-hidden p-0 rounded-3xl border border-[#ECE6DC] dark:border-dk-border shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)]"
       >
         <div className="p-6">
           <div className="flex items-start gap-4">
             <div
-              className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 shadow-xs ${iconConfig.bg}`}
+              className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${iconConfig.bg}`}
             >
-              <IconComponent className="w-6 h-6" />
+              <IconComponent className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
-              <DialogTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-dk-text leading-snug">
+              <DialogTitle className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text leading-snug">
                 {title}
               </DialogTitle>
               {message && (
-                <DialogDescription className="mt-2 text-sm text-slate-600 dark:text-dk-text2 leading-relaxed whitespace-pre-line">
+                <DialogDescription className="mt-2 text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed whitespace-pre-line">
                   {message}
                 </DialogDescription>
               )}
@@ -107,13 +107,13 @@ export default function ConfirmModal({
           </div>
         </div>
 
-        <div className="px-6 py-4 bg-slate-50/80 dark:bg-dk-raised/80 border-t border-slate-100 dark:border-dk-border flex items-center justify-end gap-2.5">
+        <div className="px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-t border-[#F0EAE0] dark:border-dk-border flex items-center justify-end gap-2.5">
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={onCancel}
             disabled={isLoading}
-            className="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-dk-text bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border hover:bg-slate-50 dark:hover:bg-dk-raised transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
+            className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#524E47] dark:text-dk-text bg-white dark:bg-dk-surface border border-[#E5DDD0] dark:border-dk-border hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors disabled:opacity-50 cursor-pointer"
           >
             {cancelText || defaultCancel}
           </motion.button>
@@ -122,7 +122,7 @@ export default function ConfirmModal({
             whileTap={{ scale: 0.97 }}
             onClick={onConfirm}
             disabled={isLoading}
-            className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-md transition-all disabled:opacity-50 cursor-pointer ${iconConfig.btn}`}
+            className={`inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all disabled:opacity-50 cursor-pointer ${iconConfig.btn}`}
           >
             {isLoading && (
               <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />

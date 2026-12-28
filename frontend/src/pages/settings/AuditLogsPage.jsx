@@ -140,7 +140,7 @@ export default function AuditLogsPage() {
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-150"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
           >
             <HiOutlineSearch className="h-4 w-4" />
             {t('common.filter') || 'Lọc'}

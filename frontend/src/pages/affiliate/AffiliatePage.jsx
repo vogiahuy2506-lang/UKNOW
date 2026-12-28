@@ -190,8 +190,8 @@ export default function AffiliatePage() {
             </div>
             <div className="space-y-3">
               <div>
-                <span className="text-xs text-gray-500 dark:text-dk-text2">{t('affiliate.referralCode')}</span>
-                <div className="mt-1 flex items-center justify-between p-2.5 bg-gray-50 dark:bg-dk-bg rounded-lg border border-gray-200 dark:border-dk-border/80 font-mono font-bold text-gray-800 dark:text-dk-text">
+                <span className="text-xs text-[#6B645C] dark:text-dk-text2">{t('affiliate.referralCode')}</span>
+                <div className="mt-1 flex items-center justify-between p-2.5 bg-[#FBF8F3] dark:bg-dk-bg rounded-xl border border-[#ECE6DC] dark:border-dk-border/80 font-mono font-bold text-[#2C2825] dark:text-dk-text">
                   <span className="tracking-wide text-sm">{referralCode || '—'}</span>
                   {referralCode && (
                     <CopyButton
@@ -205,8 +205,8 @@ export default function AffiliatePage() {
               </div>
 
               <div>
-                <span className="text-xs text-gray-500 dark:text-dk-text2">{t('affiliate.referralLink')}</span>
-                <div className="mt-1 flex items-center justify-between p-2.5 bg-gray-50 dark:bg-dk-bg rounded-lg border border-gray-200 dark:border-dk-border/80 text-xs text-gray-700 dark:text-dk-text min-w-0">
+                <span className="text-xs text-[#6B645C] dark:text-dk-text2">{t('affiliate.referralLink')}</span>
+                <div className="mt-1 flex items-center justify-between p-2.5 bg-[#FBF8F3] dark:bg-dk-bg rounded-xl border border-[#ECE6DC] dark:border-dk-border/80 text-xs text-[#57514A] dark:text-dk-text min-w-0">
                   <span className="truncate mr-2 font-mono">{referralLink || '—'}</span>
                   {referralLink && (
                     <CopyButton
@@ -235,12 +235,12 @@ export default function AffiliatePage() {
             </div>
             <div className="space-y-2.5">
               <div className="flex justify-between items-baseline">
-                <span className="text-xs text-gray-500 dark:text-dk-text2">{t('affiliate.monthRevenue')}</span>
-                <span className="text-lg font-bold text-gray-900 dark:text-dk-text">{formatVnd(currentMonthGross)}</span>
+                <span className="text-xs text-[#6B645C] dark:text-dk-text2">{t('affiliate.monthRevenue')}</span>
+                <span className="font-editorial text-xl font-semibold tabular-nums text-[#2C2825] dark:text-dk-text">{formatVnd(currentMonthGross)}</span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-xs text-gray-500 dark:text-dk-text2">{t('affiliate.estimatedCommission')}</span>
-                <span className="text-base font-bold text-orange-600 dark:text-orange-400">{formatVnd(estimatedCommission)}</span>
+                <span className="text-xs text-[#6B645C] dark:text-dk-text2">{t('affiliate.estimatedCommission')}</span>
+                <span className="font-editorial text-lg font-semibold tabular-nums text-[#E85A1B] dark:text-orange-400">{formatVnd(estimatedCommission)}</span>
               </div>
 
               <div className="pt-3 border-t border-gray-100 dark:border-dk-border/60">
@@ -271,7 +271,7 @@ export default function AffiliatePage() {
                 {t('affiliate.minWithdrawalChip', { amount: formatVnd(MIN_WITHDRAWAL_AMOUNT) })}
               </StatusChip>
             </div>
-            <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{formatVnd(currentBalance)}</div>
+            <div className="font-editorial text-3xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">{formatVnd(currentBalance)}</div>
           </div>
 
           <div className="mt-4 pt-3 border-t border-gray-100 dark:border-dk-border/60 space-y-2">

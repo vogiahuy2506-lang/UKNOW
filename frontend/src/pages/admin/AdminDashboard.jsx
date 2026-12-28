@@ -4,7 +4,7 @@ import { useReactToPrint } from 'react-to-print';
 import {
   HiOutlineRefresh, HiOutlineUsers, HiOutlineCurrencyDollar, HiOutlineClipboardList, HiOutlinePrinter,
   HiOutlineReceiptTax, HiOutlineClock, HiOutlineExclamationCircle, HiOutlineChartSquareBar,
-  HiOutlineTrendingUp, HiOutlineFilter, HiOutlineSparkles, HiOutlineServer, HiOutlineBell,
+  HiOutlineTrendingUp, HiOutlineFilter, HiOutlineChip, HiOutlineServer, HiOutlineBell,
 } from 'react-icons/hi';
 import PageContainer from '../../components/common/PageContainer';
 import { AdminKpiCard } from '../../features/admin/components/kit';
@@ -190,7 +190,7 @@ const AdminDashboard = () => {
         {[
           { to: '/admin/traffic', label: 'Traffic Website', icon: HiOutlineTrendingUp },
           { to: '/admin/funnel', label: 'Phễu kích hoạt', icon: HiOutlineFilter },
-          { to: '/admin/ai-ops/usage', label: 'AI Ops', icon: HiOutlineSparkles },
+          { to: '/admin/ai-ops/usage', label: 'AI Ops', icon: HiOutlineChip },
           { to: '/admin/health/system', label: 'Sức khỏe hệ thống', icon: HiOutlineServer },
           { to: '/admin/alerts', label: 'Cảnh báo', icon: HiOutlineBell },
         ].map(({ to, label, icon: ShortcutIcon }) => (

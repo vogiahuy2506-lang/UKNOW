@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { HiOutlineSparkles, HiOutlineTemplate, HiOutlineX } from 'react-icons/hi';
+import { HiOutlinePaperAirplane, HiOutlineTemplate, HiOutlineX } from 'react-icons/hi';
 import { useI18n } from '../../../i18n';
 import SimpleChoiceCard from './SimpleChoiceCard';
 
@@ -31,32 +31,32 @@ export default function CreateMethodModal({ open, onClose, onStepByStep, onBlock
 
   if (!open) return null;
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" data-testid="create-method-modal">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/45 p-4 backdrop-blur-sm" data-testid="create-method-modal">
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-method-title"
-        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-100 bg-white shadow-2xl dark:border-dk-border dark:bg-dk-surface"
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#ECE6DC] bg-white shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] modal-content-animate dark:border-dk-border dark:bg-dk-surface"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 dark:border-dk-border/80 sm:px-6 sm:py-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[#F0EAE0] px-6 py-5 dark:border-dk-border">
           <div>
-            <h3 id="create-method-title" className="text-lg font-bold text-slate-900 dark:text-dk-text">{t('simpleCampaign.entry.title')}</h3>
-            <p className="mt-0.5 text-sm text-slate-500 dark:text-dk-text2">{t('simpleCampaign.entry.subtitle')}</p>
+            <h3 id="create-method-title" className="font-editorial text-xl font-semibold text-[#141413] dark:text-dk-text">{t('simpleCampaign.entry.title')}</h3>
+            <p className="mt-0.5 text-sm text-[#66625B] dark:text-dk-text2">{t('simpleCampaign.entry.subtitle')}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-dk-raised dark:hover:text-dk-text"
+            className="rounded-full p-2 text-[#78726A] transition-colors hover:bg-[#F4EFE6] hover:text-[#141413] dark:hover:bg-dk-raised dark:hover:text-dk-text"
             aria-label={t('common.close')}
           >
-            <HiOutlineX className="h-5 w-5" />
+            <HiOutlineX className="h-4 w-4" />
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 sm:p-6">
+        <div className="grid grid-cols-1 gap-3.5 p-6 sm:grid-cols-2 bg-[#FBF8F3]/50 dark:bg-dk-bg/40">
           <SimpleChoiceCard
             testId="create-method-step"
-            icon={HiOutlineSparkles}
+            icon={HiOutlinePaperAirplane}
             tone="orange"
             title={t('simpleCampaign.entry.step.title')}
             badge={t('simpleCampaign.entry.step.badge')}

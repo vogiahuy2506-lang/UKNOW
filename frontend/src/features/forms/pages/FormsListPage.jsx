@@ -90,7 +90,7 @@ export default function FormsListPage() {
         actions={
           <button
             onClick={() => navigate('/app/forms/new')}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-150 shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors shrink-0"
           >
             <HiOutlinePlus className="w-4 h-4" />
             <span>{t('forms.createNew')}</span>
@@ -113,44 +113,44 @@ export default function FormsListPage() {
 
       {/* Loading state */}
       {isLoading ? (
-        <div className="rounded-2xl border border-slate-200/90 dark:border-dk-border bg-white dark:bg-dk-surface shadow-2xs p-16 flex flex-col items-center justify-center gap-3">
-          <div className="w-7 h-7 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs text-slate-500 dark:text-dk-text2 font-medium">{t('forms.listPage.loading')}</p>
+        <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-sm p-16 flex flex-col items-center justify-center gap-3">
+          <div className="w-7 h-7 border-2 border-[#E85A1B] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs text-[#6B645C] dark:text-dk-text2 font-medium">{t('forms.listPage.loading')}</p>
         </div>
       ) : forms.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200/90 dark:border-dk-border bg-white dark:bg-dk-surface shadow-2xs py-16 text-center px-4">
-          <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/60 dark:border-orange-800/60 text-orange-400 dark:text-orange-300 flex items-center justify-center shadow-xs">
+        <div className="rounded-3xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-sm py-16 text-center px-4">
+          <div className="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center">
             <HiOutlinePlus className="w-7 h-7" />
           </div>
-          <h3 className="text-sm font-semibold text-slate-700 dark:text-dk-text mb-1">{t('forms.listPage.empty')}</h3>
-          <p className="text-xs text-slate-400 dark:text-dk-muted mb-4 max-w-md mx-auto leading-relaxed">
+          <h3 className="font-editorial text-xl font-semibold text-[#2C2825] dark:text-dk-text mb-1.5">{t('forms.listPage.empty')}</h3>
+          <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-muted mb-5 max-w-md mx-auto leading-relaxed">
             {t('forms.listPage.emptyDescription')}
           </p>
           <button
             onClick={() => navigate('/app/forms/new')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-xs hover:shadow transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
           >
             <HiOutlinePlus className="w-4 h-4" />
             <span>{t('forms.createNew')}</span>
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200/90 dark:border-dk-border bg-white dark:bg-dk-surface shadow-2xs overflow-hidden">
+        <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-100 dark:divide-dk-border">
-              <thead className="bg-slate-50/80 dark:bg-dk-raised/50">
+            <table className="min-w-full divide-y divide-[#ECE6DC] dark:divide-dk-border">
+              <thead className="bg-[#FBF8F3] dark:bg-dk-raised/50">
                 <tr>
-                  <th className="px-6 py-3.5 text-left text-[11px] font-bold text-slate-500 dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colForm')}</th>
-                  <th className="px-6 py-3.5 text-left text-[11px] font-bold text-slate-500 dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colStatus')}</th>
-                  <th className="px-6 py-3.5 text-left text-[11px] font-bold text-slate-500 dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colSubmissions')}</th>
-                  <th className="px-6 py-3.5 text-right text-[11px] font-bold text-slate-500 dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colActions')}</th>
+                  <th className="px-6 py-3.5 text-left text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colForm')}</th>
+                  <th className="px-6 py-3.5 text-left text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colStatus')}</th>
+                  <th className="px-6 py-3.5 text-left text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colSubmissions')}</th>
+                  <th className="px-6 py-3.5 text-right text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 uppercase tracking-wider">{t('forms.listPage.colActions')}</th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-dk-surface divide-y divide-slate-100 dark:divide-dk-border">
+              <tbody className="bg-white dark:bg-dk-surface divide-y divide-[#F3EFE8] dark:divide-dk-border">
                 {forms.map((form) => {
                   const submissionCount = Number(form.submissionCount) || 0;
                   return (
-                    <tr key={form.id} className="hover:bg-slate-50/70 dark:hover:bg-dk-raised/40 transition-colors">
+                    <tr key={form.id} className="hover:bg-[#FBF8F3]/70 dark:hover:bg-dk-raised/40 transition-colors">
                       <td className="px-6 py-4">
                         <div className="font-semibold text-sm text-slate-900 dark:text-dk-text break-words line-clamp-1">
                           {form.title}

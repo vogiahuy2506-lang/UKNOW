@@ -3,7 +3,7 @@ import {
   HiOutlineX,
   HiOutlineSave,
   HiOutlineRefresh,
-  HiOutlineSparkles,
+  HiOutlineAdjustments,
   HiOutlineChatAlt2,
   HiOutlineQuestionMarkCircle,
   HiOutlineShieldCheck,
@@ -31,7 +31,7 @@ import { useI18n } from '../../i18n';
 
 const ANCHOR_SECTIONS = [
   { id: 'basic',     labelKey: 'chatbot.studio.secBasic',  icon: HiOutlineChatAlt2 },
-  { id: 'ai',        labelKey: 'chatbot.studio.secAi',      icon: HiOutlineSparkles },
+  { id: 'ai',        labelKey: 'chatbot.studio.secAi',      icon: HiOutlineAdjustments },
   { id: 'knowledge', labelKey: 'chatbot.studio.secKnowledge',          icon: HiOutlineBookOpen },
   { id: 'questions', labelKey: 'chatbot.studio.secQuestions',     icon: HiOutlineQuestionMarkCircle },
   { id: 'limits',    labelKey: 'chatbot.studio.secLimits',          icon: HiOutlineShieldCheck },
@@ -212,34 +212,34 @@ export default function ChatbotConfigModal({ open, chatbot, onClose, onUpdate, i
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-2 md:p-4">
-      <div className="bg-white dark:bg-dk-surface rounded-2xl shadow-2xl w-full h-full md:h-[90vh] md:w-[90vw] max-w-[1400px] overflow-hidden flex flex-col border border-slate-200 dark:border-dk-border">
+      <div className="bg-white dark:bg-dk-surface rounded-3xl shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] w-full h-full md:h-[90vh] md:w-[90vw] max-w-[1400px] overflow-hidden flex flex-col border border-[#ECE6DC] dark:border-dk-border modal-content-animate">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-dk-border shrink-0 bg-white dark:bg-dk-surface">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#F0EAE0] dark:border-dk-border shrink-0 bg-white dark:bg-dk-surface">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-primary-500 flex items-center justify-center text-white text-base font-bold shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#FEF3C7] dark:bg-orange-950/50 border border-[#FDE68A] dark:border-orange-800/60 flex items-center justify-center text-[#451A03] dark:text-orange-200 text-base font-semibold shrink-0">
               {chatbot.name?.[0]?.toUpperCase() || '?'}
             </div>
             <div className="min-w-0">
-              <h2 className="text-base md:text-lg font-semibold text-slate-900 dark:text-dk-text truncate">
+              <h2 className="font-editorial text-lg md:text-xl font-semibold text-[#2C2825] dark:text-dk-text truncate">
                 {t('chatbot.studio.configModalTitle')}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-dk-text2 truncate">{chatbot.name}</p>
+              <p className="text-xs text-[#78726A] dark:text-dk-text2 truncate">{chatbot.name}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleCancel}
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-dk-text hover:bg-slate-100 dark:hover:bg-dk-raised transition-colors"
+            className="p-2 rounded-full text-[#78726A] hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
             title={t('chatbot.studio.close')}
           >
-            <HiOutlineX className="w-5 h-5" />
+            <HiOutlineX className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
         <div className="flex flex-1 min-h-0">
-          <nav className="hidden md:flex flex-col w-60 lg:w-64 border-r border-slate-100 dark:border-dk-border bg-slate-50/50 dark:bg-dk-bg px-3 py-4 gap-0.5 overflow-y-auto shrink-0">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-dk-muted px-3 mb-2">
+          <nav className="hidden md:flex flex-col w-60 lg:w-64 border-r border-[#F0EAE0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-bg px-3 py-4 gap-1 overflow-y-auto shrink-0">
+            <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8A847A] dark:text-dk-muted px-3 mb-2">
               {t('chatbot.studio.configNavLabel')}
             </p>
             {ANCHOR_SECTIONS.map((section) => {
@@ -250,13 +250,13 @@ export default function ChatbotConfigModal({ open, chatbot, onClose, onUpdate, i
                   key={section.id}
                   type="button"
                   onClick={() => scrollToAnchor(section.id)}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors text-left ${
                     isActive
-                      ? 'bg-white dark:bg-dk-raised text-primary-700 dark:text-primary-400 shadow-sm border border-slate-200 dark:border-dk-border'
-                      : 'text-slate-600 dark:text-dk-text2 hover:bg-white dark:hover:bg-dk-raised hover:text-slate-900 dark:hover:text-dk-text'
+                      ? 'bg-white dark:bg-dk-raised text-[#2C2825] dark:text-dk-text border border-[#E5DDD0] dark:border-dk-border'
+                      : 'text-[#66625B] dark:text-dk-text2 hover:bg-white/70 dark:hover:bg-dk-raised hover:text-[#2C2825] dark:hover:text-dk-text'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#E85A1B] dark:text-orange-400' : 'text-[#8A847A]'}`} />
                   <span className="truncate">{t(section.labelKey)}</span>
                 </button>
               );
@@ -350,7 +350,7 @@ export default function ChatbotConfigModal({ open, chatbot, onClose, onUpdate, i
               {/* Hướng dẫn AI */}
               <section id="config-anchor-ai">
                 <SectionCard
-                  icon={HiOutlineSparkles}
+                  icon={HiOutlineAdjustments}
                   title={t('chatbot.studio.secAi')}
                   subtitle={t('chatbot.studio.aiSubtitle')}
                   accent="blue"

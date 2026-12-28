@@ -29,19 +29,19 @@ export default function PageHeader({ icon: Icon, title, subtitle, actions, actio
           </button>
         )}
         {Icon && (
-          <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#E85A1B] dark:bg-orange-500 text-white shrink-0">
-            <Icon className="w-5 h-5 text-white" aria-hidden="true" />
+          <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5CBB6] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-400 shrink-0">
+            <Icon className="w-5 h-5" aria-hidden="true" />
           </div>
         )}
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-dk-text">
+          <h1 className="font-editorial text-2xl sm:text-[28px] font-semibold tracking-tight text-[#2C2825] dark:text-dk-text leading-tight">
             {title}
           </h1>
           {subtitle && (
             typeof subtitle === 'string' ? (
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-dk-text2 mt-0.5">{subtitle}</p>
+              <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2 mt-0.5">{subtitle}</p>
             ) : (
-              <div className="text-xs sm:text-sm text-slate-500 dark:text-dk-text2 mt-0.5">{subtitle}</div>
+              <div className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2 mt-0.5">{subtitle}</div>
             )
           )}
         </div>

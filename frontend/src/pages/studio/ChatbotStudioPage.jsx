@@ -466,7 +466,7 @@ function ChatMessageArea({ chatbot, onOpenConfig, canUseAi = true }) {
                   key={i}
                   type="button"
                   onClick={() => handleSuggestionClick(q)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#181614] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:border-[#E85A1B]/50 hover:bg-[#FEF3C7]/40 dark:hover:bg-dk-strong transition-colors"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#2C2825] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:border-[#E85A1B]/50 hover:bg-[#FEF3C7]/40 dark:hover:bg-dk-strong transition-colors"
                 >
                   {q}
                 </button>

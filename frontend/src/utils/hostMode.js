@@ -6,7 +6,7 @@
  * - 'customer_landing': <slug>.founderai.biz hoặc custom domain của khách hàng.
  */
 
-const DEFAULT_APP_HOSTS = ['app.founderai.biz'];
+const DEFAULT_APP_HOSTS = ['app.founderai.biz', 'app.localhost'];
 const DEFAULT_MARKETING_HOSTS = ['founderai.biz', 'www.founderai.biz'];
 
 function parseHostList(raw, fallback) {

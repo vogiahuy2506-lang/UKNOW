@@ -1050,31 +1050,31 @@ export const AskCampaignDetailsCard = ({
   };
 
   return (
-    <div className={`mt-4 bg-[#FBF8F3] dark:bg-orange-950/30 border border-[#ECE6DC] dark:border-orange-800 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
+    <div className={`mt-3 bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border rounded-3xl p-5 shadow-sm space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
       <div className="flex items-center gap-2">
-        <HiOutlineSparkles className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-        <span className="font-black text-[10px] uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400">
+        <span className="w-2 h-2 rounded-full bg-[#E85A1B] shrink-0" aria-hidden="true" />
+        <span className="font-semibold text-[11px] uppercase tracking-[0.12em] text-[#E85A1B] dark:text-orange-400">
           {t('aiChatbot.designCampaign')}
         </span>
       </div>
 
       {data.campaignName && (
-        <p className="text-sm font-bold text-slate-800 dark:text-dk-text">{data.campaignName}</p>
+        <p className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text">{data.campaignName}</p>
       )}
 
       {data.questions.map((q) => (
         <div key={q.id}>
-          <p className="text-xs font-semibold text-slate-600 dark:text-dk-text2 mb-2">{q.label}</p>
+          <p className="text-xs font-semibold text-[#57514A] dark:text-dk-text2 mb-2">{q.label}</p>
           <div className="flex flex-wrap gap-2">
             {q.options.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => pick(q.id, opt.value)}
-                className={`max-w-full px-3 py-2 rounded-xl text-left text-xs font-medium border transition-all ${
+                className={`max-w-full px-4 py-2 rounded-full text-left text-xs font-semibold border transition-all ${
                   answers[q.id] === opt.value
-                    ? 'bg-orange-500 text-white border-orange-500 shadow-sm'
-                    : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-orange-300 dark:hover:border-orange-700 hover:bg-orange-50 dark:hover:bg-orange-950/60'
+                    ? 'bg-[#E85A1B] text-white border-[#E85A1B] shadow-sm'
+                    : 'bg-[#FBF8F3] dark:bg-dk-raised text-[#2C2825] dark:text-dk-text border-[#ECE6DC] dark:border-dk-border hover:border-[#F5CBB6] hover:text-[#E85A1B]'
                 }`}
               >
                 <span className="font-semibold">{opt.label}</span>
@@ -1525,7 +1525,7 @@ export const AskCampaignDetailsCard = ({
       <button
         onClick={handleSubmit}
         disabled={!allAnswered}
-        className="w-full py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-orange-500 hover:bg-orange-600 text-white"
+        className="w-full py-2.5 rounded-full text-sm font-semibold transition-all disabled:bg-[#F3EFE8] dark:disabled:bg-dk-raised disabled:text-[#A39B91] dark:disabled:text-dk-muted disabled:cursor-not-allowed bg-[#E85A1B] hover:bg-[#D14C12] text-white shadow-sm disabled:shadow-none"
       >
         {allAnswered ? `✓ ${submitLabel}` : submitLabel}
       </button>

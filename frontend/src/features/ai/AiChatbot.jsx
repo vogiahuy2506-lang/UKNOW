@@ -363,7 +363,18 @@ const normalizeContentPlanData = (rawData) => {
   };
 };
 
-const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResizeStart, onResizeEnd, variant = 'panel' }) => {
+const AiChatbot = ({
+  isOpen,
+  onToggle,
+  panelWidth = 420,
+  onWidthChange,
+  onResizeStart,
+  onResizeEnd,
+  variant = 'panel',
+  backTo = null,
+  initialPrompt = '',
+  initialPendingLandingPrompt = null,
+}) => {
   const { t, locale } = useI18n();
   const { usage: storageQuota } = useStorageQuota();
   const { user, fetchAiCredits, aiCredits, billingStatus, addons, activeContext } = useAuthStore();
@@ -396,7 +407,7 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
     role: 'assistant',
     content: welcomeMessage,
   }]);
-  const [inputText, setInputText] = useState('');
+  const [inputText, setInputText] = useState(initialPrompt || '');
   const [isTyping, setIsTyping] = useState(false);
   // PR-9 (B-4): tiến độ lượt sinh / sửa landing do server báo trên luồng ('generating' | 'fixing' | 'checking') — chỉ để hiện chữ
   // dưới dấu chấm "đang gõ"; null = không có lượt landing nào đang chạy.
@@ -409,8 +420,17 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
   const [campaignConfirmation, setCampaignConfirmation] = useState(null);
   const [hasProfile, setHasProfile] = useState(true);
   const [templatePickerContext, setTemplatePickerContext] = useState(null);
-  const [pendingLandingPrompt, setPendingLandingPrompt] = useState(null);
+  const [pendingLandingPrompt, setPendingLandingPrompt] = useState(initialPendingLandingPrompt || null);
   const [pendingLandingData, setPendingLandingData] = useState(null);
+
+  useEffect(() => {
+    if (initialPrompt) {
+      setInputText(initialPrompt);
+    }
+    if (initialPendingLandingPrompt) {
+      setPendingLandingPrompt(initialPendingLandingPrompt);
+    }
+  }, [initialPrompt, initialPendingLandingPrompt]);
   const [editingLandingPageIndex, setEditingLandingPageIndex] = useState(null);
   const [_creatingCampaign, setCreatingCampaign] = useState(false);
   const createAndRunInFlightRef = useRef(false);
@@ -3398,12 +3418,16 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
     && !currentSessionId;
 
   const renderInputSection = ({ centered = false } = {}) => (
-    <div className={centered ? 'w-full' : `flex-shrink-0 ${isFullscreen ? 'px-4 pb-6 bg-gray-50 dark:bg-dk-surface' : 'px-4 pt-3 pb-4 border-t border-slate-100 dark:border-dk-border bg-white dark:bg-dk-surface'}`}>
+    <div className={centered ? 'w-full' : `flex-shrink-0 ${isFullscreen ? 'px-4 pb-5 pt-2 bg-transparent' : 'px-4 pt-3 pb-4 border-t border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface'}`}>
       <div className={isFullscreen ? 'max-w-3xl mx-auto w-full' : 'w-full'}>
         {isFullscreen && <CreditWarningBanner placement="composer" />}
-        <div className={`rounded-2xl border transition-all outline-none shadow-sm ${centered ? 'bg-white dark:bg-dk-surface border-slate-200 dark:border-dk-border' : ''} ${isDragging ? 'border-orange-300 dark:border-orange-700 bg-orange-50/40 dark:bg-orange-950/20' : centered ? '' : 'border-slate-200 dark:border-dk-border bg-slate-50 dark:bg-dk-surface focus-within:bg-white dark:focus-within:bg-dk-raised'}`}>
+        <div className={`rounded-3xl border transition-all outline-none ${
+          isDragging
+            ? 'border-[#E85A1B] dark:border-orange-700 bg-[#FFF3EC]/60 dark:bg-orange-950/20 shadow-md'
+            : 'border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface shadow-md focus-within:border-[#E85A1B] focus-within:ring-4 focus-within:ring-[#E85A1B]/10'
+        }`}>
           {uploadedFiles.length > 0 && !cardShowingFiles && (
-            <div className="flex flex-wrap gap-1.5 px-3 pt-3">
+            <div className="flex flex-wrap gap-1.5 px-4 pt-3">
               {uploadedFiles.map(f => {
                 const { bg, text } = fileChipMeta(f);
                 return (
@@ -3412,9 +3436,9 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
                       ? <img src={f.previewUrl} alt="" className="w-7 h-7 object-cover rounded-lg shrink-0 ml-1" />
                       : <span className={`ml-2 text-[10px] font-bold uppercase ${text}`}>{fileChipMeta(f).label}</span>
                     }
-                    <span className="truncate max-w-[100px] text-xs font-medium text-slate-700 dark:text-dk-text ml-1">{f.originalName}</span>
+                    <span className="truncate max-w-[100px] text-xs font-medium text-[#2C2825] dark:text-dk-text ml-1">{f.originalName}</span>
                     <button onClick={() => setUploadedFiles(p => p.filter(x => x.tempId !== f.tempId))}
-                      className="p-0.5 ml-0.5 text-slate-400 dark:text-dk-muted hover:text-red-500 dark:hover:text-red-400 transition-colors shrink-0">
+                      className="p-0.5 ml-0.5 text-[#8A8177] dark:text-dk-muted hover:text-red-500 dark:hover:text-red-400 transition-colors shrink-0">
                       <HiOutlineX className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -3431,15 +3455,15 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
               : (isDragging ? t('aiChatbot.dropFilePlaceholder') : (centered ? t('aiChatbot.homeAskAnything') : t('aiChatbot.inputPlaceholder')))}
             rows={centered ? 1 : 2}
             disabled={Boolean(aiBillingBlock)}
-            className={`w-full bg-transparent outline-none focus:outline-none focus:ring-0 resize-none text-slate-800 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted disabled:opacity-60 ${centered ? 'px-5 py-4 text-base' : 'px-3.5 pt-3 pb-1 text-sm'}`}
+            className={`w-full bg-transparent outline-none focus:outline-none focus:ring-0 resize-none text-[#2C2825] dark:text-dk-text placeholder-[#9A948A] dark:placeholder-dk-muted disabled:opacity-60 ${centered ? 'px-5 py-4 text-base' : 'px-5 pt-3.5 pb-1.5 text-sm leading-relaxed'}`}
             style={{ WebkitAppearance: 'none', boxShadow: 'none' }}
           />
-          <div className={`flex items-center justify-between ${centered ? 'px-3 pb-3' : 'px-2 pb-2'}`}>
-            <div className="flex items-center gap-1">
+          <div className={`flex items-center justify-between ${centered ? 'px-3.5 pb-3' : 'px-3.5 pb-3'}`}>
+            <div className="flex items-center gap-1.5">
               <button onClick={() => fileInputRef.current?.click()} disabled={isUploading || isTyping}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-slate-400 dark:text-dk-muted hover:text-orange-500 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40 rounded-xl transition-all disabled:opacity-50">
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#6B645C] dark:text-dk-muted bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:text-[#E85A1B] dark:hover:text-orange-400 hover:border-[#F5CBB6] rounded-full transition-colors disabled:opacity-50">
                 {isUploading
-                  ? <div className="w-3.5 h-3.5 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
+                  ? <div className="w-3.5 h-3.5 border-2 border-[#E85A1B]/30 border-t-[#E85A1B] rounded-full animate-spin" />
                   : <HiOutlinePaperClip className="w-3.5 h-3.5" />}
                 {!centered && <span>{t('aiChatbot.attach')}</span>}
               </button>
@@ -3449,14 +3473,13 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
                 onTranscript={(spoken) => setInputText((prev) => (prev ? `${prev} ${spoken}` : spoken))}
               />
             </div>
-            <div className="flex items-center gap-2">
-              {!centered && <span className="text-[10px] text-slate-300 dark:text-dk-muted">{isTyping ? t('aiChatbot.processingPrevious') : t('aiChatbot.enterToSend')}</span>}
+            <div className="flex items-center gap-2.5">
+              {!centered && <span className="hidden sm:inline text-[11px] text-[#9A948A] dark:text-dk-muted">{isTyping ? t('aiChatbot.processingPrevious') : t('aiChatbot.enterToSend')}</span>}
               <button onClick={handleSend} disabled={Boolean(aiBillingBlock) || isTyping || (!inputText.trim() && !uploadedFiles.length)}
                 title={isTyping ? t('aiChatbot.processingPreviousTitle') : undefined}
-                className={`flex items-center justify-center bg-slate-800 dark:bg-dk-strong text-white rounded-xl hover:bg-orange-500 disabled:bg-slate-200 dark:disabled:bg-dk-raised disabled:text-slate-400 dark:disabled:text-dk-muted transition-all ${centered ? 'w-9 h-9' : 'w-8 h-8'}`}>
+                className={`flex items-center justify-center bg-[#E85A1B] hover:bg-[#D14C12] text-white rounded-full shadow-sm disabled:bg-[#F3EFE8] dark:disabled:bg-dk-raised disabled:text-[#A39B91] dark:disabled:text-dk-muted disabled:shadow-none transition-all ${centered ? 'w-10 h-10' : 'w-9 h-9'}`}>
                 {isTyping ? (
-                  // giữ sáng: vòng xoay (ring slate-400, đỉnh trắng) nằm trên nút nền đậm slate-800/dk-strong ở cả hai chế độ
-                  <div className="w-3.5 h-3.5 border-2 border-slate-400 border-t-white rounded-full animate-spin" />
+                  <div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                 ) : (
                   <HiOutlineChevronRight className="w-4 h-4" />
                 )}
@@ -3464,7 +3487,11 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
             </div>
           </div>
         </div>
-        {!centered && <p className="mt-2 text-[10px] text-center text-slate-400 dark:text-dk-muted">{t('aiChatbot.poweredBy')}</p>}
+        {!centered && (
+          <p className="mt-2 text-[11px] text-center text-[#9A948A] dark:text-dk-muted">
+            Kéo thả tệp PDF, Word, Excel hoặc ảnh vào đây để Trợ lý AI đọc giúp bạn
+          </p>
+        )}
       </div>
     </div>
   );
@@ -3482,7 +3509,7 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
     <div
       className={
         isFullscreen
-          ? 'relative w-full h-full min-h-0 bg-gray-50 dark:bg-dk-surface flex flex-col overflow-hidden'
+          ? 'relative w-full flex-1 min-h-0 bg-transparent dark:bg-dk-bg flex flex-col'
           : `fixed top-0 right-0 h-full bg-white dark:bg-dk-surface border-l border-slate-200 dark:border-dk-border shadow-2xl z-40 flex flex-col overflow-hidden ${isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'}`
       }
       style={
@@ -3512,32 +3539,132 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
           <p className="text-xs text-orange-400">{t('aiChatbot.supportedFormats')}</p>
         </div>
       )}
-      {/* Header */}
-      <div className={`flex-shrink-0 border-b border-slate-100 dark:border-dk-border flex items-center justify-between ${isFullscreen ? 'h-14 px-4 bg-white/80 dark:bg-dk-surface/90 backdrop-blur-sm' : 'h-16 px-5 bg-white dark:bg-dk-surface'}`}>
+      {/* Header — chỉ hiển thị ở panel mode (fullscreen nằm gọn trong Today Command Center) */}
+      {!isFullscreen && (
+      <div className="flex-shrink-0 border-b border-slate-100 dark:border-dk-border flex items-center justify-between h-16 px-5 bg-white dark:bg-dk-surface">
         <div className="flex items-center gap-3">
-          <div className={`${isFullscreen ? 'w-7 h-7 rounded-lg' : 'w-8 h-8 rounded-lg'} bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/20`}>
-            <HiOutlineChatAlt2 className={`${isFullscreen ? 'w-4 h-4' : 'w-5 h-5'} text-white`} />
+          <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
+            <HiOutlineChatAlt2 className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h3 className={`font-bold text-slate-800 dark:text-dk-text ${isFullscreen ? 'text-base' : 'text-sm'}`}>{t('aiChatbot.title')}</h3>
-            {!isFullscreen && (
-              <div className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-                <span className="text-[10px] text-slate-400 dark:text-dk-muted font-bold uppercase tracking-wider">{t('aiChatbot.ready')}</span>
-              </div>
-            )}
+            <h3 className="font-bold text-slate-800 dark:text-dk-text text-sm">{t('aiChatbot.title')}</h3>
+            <div className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+              <span className="text-[10px] text-slate-400 dark:text-dk-muted font-bold uppercase tracking-wider">{t('aiChatbot.ready')}</span>
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {!isFullscreen && (
-            <button onClick={onToggle} className="p-2 hover:bg-slate-50 dark:hover:bg-dk-raised rounded-xl text-slate-400 dark:text-dk-muted hover:text-slate-600 dark:hover:text-dk-text2">
-              <HiOutlineArrowRight className="w-5 h-5" />
-            </button>
-          )}
+          <button onClick={onToggle} className="p-2 hover:bg-slate-50 dark:hover:bg-dk-raised rounded-xl text-slate-400 dark:text-dk-muted hover:text-slate-600 dark:hover:text-dk-text2">
+            <HiOutlineArrowRight className="w-5 h-5" />
+          </button>
         </div>
       </div>
+      )}
 
-      {/* Session tabs — session list scrolls, New stays pinned */}
+      {/* Session bar: Fullscreen dùng 1 thanh sticky gọn duy nhất có viền mảnh dưới (không bao giờ che chữ tin nhắn) */}
+      {isFullscreen ? (
+        !showHomeHero && (
+        <div className="flex-shrink-0 w-full border-b border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3]/95 dark:bg-dk-bg/95 backdrop-blur-sm">
+          <div className="w-full max-w-4xl mx-auto flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5">
+            <div className="min-w-0 flex items-center gap-2.5">
+              {backTo && (
+                <Link
+                  to={backTo}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-dk-surface text-[#57514A] dark:text-dk-text2 border border-[#ECE6DC] dark:border-dk-border hover:text-[#E85A1B] hover:border-[#F5CBB6] transition-colors shrink-0"
+                >
+                  <span aria-hidden="true">←</span>
+                  <span className="hidden sm:inline">Trang chủ</span>
+                </Link>
+              )}
+              <div className="min-w-0 flex items-center gap-2 text-xs text-[#6B645C] dark:text-dk-text2">
+                <span className="w-2 h-2 rounded-full bg-[#E85A1B] shrink-0" aria-hidden="true" />
+                <span className="truncate font-semibold text-[#2C2825] dark:text-dk-text">
+                  {currentSessionId
+                    ? (sessions.find((s) => s.id === currentSessionId)?.title || t('aiChatbot.newConversation'))
+                    : t('aiChatbot.newConversation')}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              {!isSuperAdmin && !hasProfile && (
+                <Link
+                  to="/app/settings/ai-profile"
+                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF7ED] dark:bg-orange-950/40 text-[#C2410C] dark:text-orange-300 border border-[#F5CBB6] dark:border-orange-800/60 hover:bg-[#FFF3EC] transition-colors"
+                  title={t('aiChatbot.noProfile')}
+                >
+                  <span>Thiết lập hồ sơ AI →</span>
+                </Link>
+              )}
+            {sessions.length > 0 && (
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#2C2825] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:border-[#D5CEC2] dark:hover:border-dk-strong transition-colors"
+                    title="Xem lịch sử trò chuyện"
+                  >
+                    <HiOutlineClock className="w-3.5 h-3.5 text-[#6B645C] dark:text-dk-text2" />
+                    <span>Lịch sử ({sessions.length})</span>
+                    <HiOutlineChevronDown className="w-3 h-3 text-[#6B645C] dark:text-dk-text2" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-80 p-2 max-h-80 overflow-y-auto rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-lg">
+                  <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-muted">
+                    Lịch sử trò chuyện ({sessions.length})
+                  </p>
+                  <div className="mt-1 space-y-0.5">
+                    {sessions.map((session) => (
+                      <div
+                        key={session.id}
+                        className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition-colors ${
+                          currentSessionId === session.id
+                            ? 'bg-[#FFF3EC] text-[#E85A1B] dark:bg-orange-950/40 dark:text-orange-300 font-semibold'
+                            : 'text-[#2C2825] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised'
+                        }`}
+                        onClick={() => loadSession(session.id)}
+                      >
+                        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                          {pendingTabIds.has(session.id) && currentSessionId !== session.id && (
+                            <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" title="Đang xử lý ngầm..." />
+                          )}
+                          <span className="truncate">{session.title}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            requestDeleteSession(session.id, e);
+                          }}
+                          className="p-1 rounded-full text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          aria-label="Xoá phiên chat"
+                        >
+                          <HiOutlineX className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </PopoverContent>
+              </Popover>
+            )}
+            <button
+              type="button"
+              onClick={() => startNewChat()}
+              title={t('aiChatbot.newConversation')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                !currentSessionId
+                  ? 'bg-[#FFF3EC] text-[#E85A1B] border border-[#F5CBB6] dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-800/60'
+                  : 'bg-[#E85A1B] text-white hover:bg-[#D14C12] dark:bg-dk-raised dark:text-dk-text dark:hover:bg-dk-strong'
+              }`}
+            >
+              <HiOutlinePlus className="w-3.5 h-3.5 shrink-0" />
+              <span>{t('aiChatbot.newChat')}</span>
+            </button>
+          </div>
+          </div>
+        </div>
+        )
+      ) : (
       <div className="flex-shrink-0 flex items-center gap-2 px-3 py-2 border-b border-slate-100 dark:border-dk-border">
         <div
           ref={tabsScrollRef}
@@ -3651,6 +3778,7 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
           {t('aiChatbot.newChat')}
         </button>
       </div>
+      )}
 
       {/* Gói hết hạn / hết credit AI — ở fullscreen đã có banner ngay trên khung nhập */}
       {!isSuperAdmin && !isFullscreen && aiBillingBlock && (
@@ -3684,20 +3812,22 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
         </div>
       )}
 
-      {/* Banner hồ sơ doanh nghiệp — chỉ hiện cho user_admin */}
-      {!isSuperAdmin && !showHomeHero && (
-        <div className={`flex-shrink-0 mx-4 mt-3 flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 ${hasProfile ? 'bg-slate-50 dark:bg-dk-raised border border-slate-200 dark:border-dk-border' : 'bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/50'}`}>
-          <HiOutlineChatAlt2 className={`w-3.5 h-3.5 shrink-0 ${hasProfile ? 'text-slate-400 dark:text-dk-muted' : 'text-orange-500 dark:text-orange-400'}`} />
-          <p className={`flex-1 text-xs ${hasProfile ? 'text-slate-500 dark:text-dk-text2' : 'text-orange-700 dark:text-orange-300 font-medium'}`}>
-            {hasProfile ? t('aiChatbot.usingBusinessProfile') : t('aiChatbot.noProfile')}
-          </p>
-          <Link
-            to="/app/settings/ai-profile"
-            onClick={() => { if (!isFullscreen) onToggle?.(); }}
-            className={`shrink-0 text-xs font-semibold whitespace-nowrap ${hasProfile ? 'text-slate-500 dark:text-dk-text2 hover:text-orange-500 dark:hover:text-orange-400' : 'text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300'}`}
-          >
-            {hasProfile ? t('aiChatbot.view') : t('aiChatbot.setup')}
-          </Link>
+      {/* Banner hồ sơ doanh nghiệp — ở panel mode giữ banner; ở fullscreen đã tích hợp gọn trên top bar */}
+      {!isSuperAdmin && !isFullscreen && !showHomeHero && (
+        <div className={`flex-shrink-0 ${isFullscreen ? 'w-full max-w-3xl mx-auto px-4 mt-1' : 'mx-4 mt-3'}`}>
+          <div className={`flex items-center gap-2.5 rounded-2xl px-4 py-2.5 ${hasProfile ? 'bg-white/80 dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border' : 'bg-[#FFF7ED] dark:bg-orange-950/30 border border-[#F5CBB6] dark:border-orange-900/50'}`}>
+            <HiOutlineChatAlt2 className={`w-4 h-4 shrink-0 ${hasProfile ? 'text-[#8A8177] dark:text-dk-muted' : 'text-[#E85A1B] dark:text-orange-400'}`} />
+            <p className={`flex-1 text-xs ${hasProfile ? 'text-[#6B645C] dark:text-dk-text2' : 'text-[#9A3412] dark:text-orange-300 font-medium'}`}>
+              {hasProfile ? t('aiChatbot.usingBusinessProfile') : t('aiChatbot.noProfile')}
+            </p>
+            <Link
+              to="/app/settings/ai-profile"
+              onClick={() => { if (!isFullscreen) onToggle?.(); }}
+              className={`shrink-0 text-xs font-semibold whitespace-nowrap ${hasProfile ? 'text-[#6B645C] dark:text-dk-text2 hover:text-[#E85A1B]' : 'text-[#E85A1B] dark:text-orange-400 hover:underline'}`}
+            >
+              {hasProfile ? t('aiChatbot.view') : t('aiChatbot.setup')}
+            </Link>
+          </div>
         </div>
       )}
 
@@ -3764,77 +3894,158 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
       )}
 
       {showHomeHero ? (
-        <div className="flex-1 flex flex-col items-center justify-center px-4 pb-10">
-          <h1 className="text-3xl sm:text-4xl font-semibold text-slate-800 dark:text-dk-text mb-8 text-center tracking-tight">
-            {t('aiChatbot.homeHeadline')}
-          </h1>
-          <div className="w-full max-w-3xl">
-            {renderInputSection({ centered: true })}
-          </div>
-          {!isSuperAdmin && (
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-3xl w-full" data-testid="ai-lowtech-need-cards">
-              <button
-                type="button"
-                onClick={() => setInputText('Viết giúp tôi tin nhắn Zalo ngắn gọn, thân thiện để chăm sóc khách cũ cuối tuần cho [tên shop/sản phẩm]')}
-                className="flex items-start gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised p-3.5 hover:border-[#E85A1B]/50 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong transition-colors"
+        <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
+          {/* Clean top bar on empty state */}
+          <div className="shrink-0 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2">
+            {backTo ? (
+              <Link
+                to={backTo}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-dk-surface text-[#57514A] dark:text-dk-text2 border border-[#ECE6DC] dark:border-dk-border hover:text-[#E85A1B] hover:border-[#F5CBB6] transition-colors"
               >
-                <span className="p-2 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                  <HiOutlineChat className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#181614] dark:text-dk-text">Viết tin nhắn Zalo chăm sóc khách</span>
-                  <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5">Nhắc lịch, ưu đãi khách cũ hoặc hỏi thăm sau mua</span>
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setInputText('Lập kịch bản chiến dịch marketing cho [tên sản phẩm/dịch vụ], gửi qua Email và Zalo')}
-                className="flex items-start gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised p-3.5 hover:border-[#E85A1B]/50 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong transition-colors"
-              >
-                <span className="p-2 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                  <HiOutlineClipboardList className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#181614] dark:text-dk-text">{t('aiChatbot.homeSuggestionCampaign')}</span>
-                  <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5">Dựng sẵn chuỗi tin nhắn theo từng bước gửi</span>
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setInputText('Viết template email chào mừng khách hàng mới')}
-                className="flex items-start gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised p-3.5 hover:border-[#E85A1B]/50 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong transition-colors"
-              >
-                <span className="p-2 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                  <HiOutlineMail className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#181614] dark:text-dk-text">{t('aiChatbot.homeSuggestionEmail')}</span>
-                  <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5">Có sẵn tiêu đề hấp dẫn và lời chào chuyên nghiệp</span>
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setInputText('Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]');
-                  setPendingLandingPrompt('Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]');
-                }}
-                className="flex items-start gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised p-3.5 hover:border-[#E85A1B]/50 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong transition-colors"
-              >
-                <span className="p-2 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                  <HiOutlineGlobeAlt className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#181614] dark:text-dk-text">{t('aiChatbot.homeSuggestionLanding')}</span>
-                  <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5">Tự dựng trang giới thiệu + form nhận thông tin khách</span>
-                </span>
-              </button>
+                <span aria-hidden="true">←</span>
+                <span>Trang chủ</span>
+              </Link>
+            ) : <div />}
+            <div className="flex items-center gap-2">
+              {!isSuperAdmin && !hasProfile && (
+                <Link
+                  to="/app/settings/ai-profile"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF7ED] dark:bg-orange-950/40 text-[#C2410C] dark:text-orange-300 border border-[#F5CBB6] dark:border-orange-800/60 hover:bg-[#FFF3EC] transition-colors"
+                >
+                  <span>Thiết lập hồ sơ AI →</span>
+                </Link>
+              )}
+              {sessions.length > 0 && (
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#2C2825] dark:text-dk-text bg-white dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:border-[#F5CBB6] hover:text-[#E85A1B] transition-colors"
+                      title="Xem lịch sử trò chuyện"
+                    >
+                      <HiOutlineClock className="w-3.5 h-3.5 text-[#E85A1B]" />
+                      <span>Lịch sử ({sessions.length})</span>
+                      <HiOutlineChevronDown className="w-3 h-3 text-[#6B645C] dark:text-dk-text2" />
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent align="end" className="w-80 p-2 max-h-80 overflow-y-auto rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-lg">
+                    <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-muted">
+                      Lịch sử trò chuyện ({sessions.length})
+                    </p>
+                    <div className="mt-1 space-y-0.5">
+                      {sessions.map((session) => (
+                        <div
+                          key={session.id}
+                          className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition-colors ${
+                            currentSessionId === session.id
+                              ? 'bg-[#FFF3EC] text-[#E85A1B] dark:bg-orange-950/40 dark:text-orange-300 font-semibold'
+                              : 'text-[#2C2825] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised'
+                          }`}
+                          onClick={() => loadSession(session.id)}
+                        >
+                          <span className="truncate flex-1">{session.title}</span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              requestDeleteSession(session.id, e);
+                            }}
+                            className="p-1 rounded-full text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                            aria-label="Xoá phiên chat"
+                          >
+                            <HiOutlineX className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </PopoverContent>
+                </Popover>
+              )}
             </div>
-          )}
-          {!isSuperAdmin && (
-            <p className="mt-3 max-w-3xl text-center text-xs text-slate-400 dark:text-dk-muted">
-              {t('aiChatbot.landingPasteHint')}
+          </div>
+
+          {/* Breathable Claude-style Editorial Hero directly on #FBF8F3 canvas (NO box-in-a-box) */}
+          <div className="flex-1 flex flex-col items-center justify-center w-full max-w-2xl mx-auto px-4 py-8 pb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 mb-4 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E85A1B]" aria-hidden="true" />
+              <span>Trợ lý Founder AI</span>
+            </div>
+            <h1 className="font-editorial text-3xl sm:text-[42px] font-semibold text-[#2C2825] dark:text-dk-text tracking-tight text-center leading-tight">
+              {t('aiChatbot.homeHeadline')}
+            </h1>
+            <p className="text-sm text-[#6B645C] dark:text-dk-text2 text-center max-w-lg mt-2.5 mb-7 leading-relaxed">
+              Viết tin nhắn Zalo/Email, lập kịch bản chăm khách hoặc dựng trang bán hàng chỉ trong vài giây.
             </p>
-          )}
+
+            <div className="w-full">
+              {renderInputSection({ centered: true })}
+            </div>
+
+            {!isSuperAdmin && (
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full" data-testid="ai-lowtech-need-cards">
+                <button
+                  type="button"
+                  onClick={() => setInputText('Viết giúp tôi tin nhắn Zalo ngắn gọn, thân thiện để chăm sóc khách cũ cuối tuần cho [tên shop/sản phẩm]')}
+                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
+                >
+                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
+                    <HiOutlineChat className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">Viết tin Zalo chăm khách</span>
+                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Nhắc lịch, ưu đãi khách cũ hoặc hỏi thăm</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInputText('Lập kịch bản chiến dịch marketing cho [tên sản phẩm/dịch vụ], gửi qua Email và Zalo')}
+                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
+                >
+                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
+                    <HiOutlineClipboardList className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">{t('aiChatbot.homeSuggestionCampaign')}</span>
+                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Dựng chuỗi tin tự động theo từng bước</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInputText('Viết template email chào mừng khách hàng mới')}
+                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
+                >
+                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
+                    <HiOutlineMail className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">{t('aiChatbot.homeSuggestionEmail')}</span>
+                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Tiêu đề thu hút &amp; lời chào chuyên nghiệp</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInputText('Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]');
+                    setPendingLandingPrompt('Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]');
+                  }}
+                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
+                >
+                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
+                    <HiOutlineGlobeAlt className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">{t('aiChatbot.homeSuggestionLanding')}</span>
+                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Trang giới thiệu + form nhận thông tin khách</span>
+                  </span>
+                </button>
+              </div>
+            )}
+            {!isSuperAdmin && (
+              <p className="mt-4 text-center text-xs text-[#8A8177] dark:text-dk-muted">
+                {t('aiChatbot.landingPasteHint')}
+              </p>
+            )}
+          </div>
         </div>
       ) : (
         <>
@@ -3849,18 +4060,26 @@ const AiChatbot = ({ isOpen, onToggle, panelWidth = 420, onWidthChange, onResize
           if (msg.role === 'user' && !String(userDisplayText || '').trim()) return null;
           return (
           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[92%] min-w-0 break-words ${msg.role === 'user' ? 'bg-slate-100 dark:bg-dk-raised text-slate-800 dark:text-dk-text rounded-2xl px-4 py-3' : ''}`}>
+            <div
+              className={`min-w-0 break-words ${
+                msg.role === 'user'
+                  ? 'max-w-[82%] bg-[#FFF3EC] dark:bg-orange-950/40 text-[#2C2825] dark:text-dk-text border border-[#F5CBB6] dark:border-orange-800/50 rounded-3xl rounded-br-md px-4 py-2.5 shadow-2xs'
+                  : msg.type
+                    ? 'w-full max-w-full text-[#2C2825] dark:text-dk-text'
+                    : 'max-w-[94%] bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text border border-[#ECE6DC] dark:border-dk-border rounded-3xl rounded-tl-md px-5 py-4 shadow-sm'
+              }`}
+            >
               {msg.role === 'assistant' && (
-                <div className="flex items-center gap-2 mb-1.5">
-                  <div className="w-5 h-5 bg-orange-100 dark:bg-orange-950/40 rounded-md flex items-center justify-center">
-                    <HiOutlineChatAlt2 className="w-3 h-3 text-orange-500 dark:text-orange-400" />
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] dark:border-orange-800/50 rounded-full flex items-center justify-center">
+                    <HiOutlineChatAlt2 className="w-3.5 h-3.5 text-[#E85A1B] dark:text-orange-400" />
                   </div>
-                  <span className="text-[10px] font-black text-slate-400 dark:text-dk-muted uppercase tracking-widest">AI</span>
+                  <span className="text-[11px] font-semibold text-[#6B645C] dark:text-dk-muted">Trợ lý Founder AI</span>
                 </div>
               )}
               <AiContent text={userDisplayText} />
 
-              {msg.role === 'assistant' && !isSuperAdmin && String(userDisplayText || '').trim().length > 20 && (
+              {msg.role === 'assistant' && idx > 0 && !msg.type && !isSuperAdmin && String(userDisplayText || '').trim().length > 20 && (
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5" data-testid="ai-quick-refine-bar">
                   <button
                     type="button"

@@ -87,23 +87,25 @@ export default function SupportTicketsPage() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-surface shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-sm">
         {loading && !data ? (
-          <div className="p-10 text-center text-sm text-slate-400 dark:text-dk-muted">{t('common.loading')}</div>
+          <div className="p-10 text-center text-sm text-[#8A8177] dark:text-dk-muted">{t('common.loading')}</div>
         ) : items.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 p-14 text-center text-slate-400 dark:text-dk-muted">
-            <HiOutlineChatAlt2 className="h-10 w-10" aria-hidden="true" />
-            <p className="text-sm font-medium text-slate-600 dark:text-dk-text2">{t('support.empty')}</p>
-            <p className="text-xs">{t('support.emptyHint')}</p>
+          <div className="flex flex-col items-center gap-2 p-14 text-center text-[#8A8177] dark:text-dk-muted">
+            <div className="w-12 h-12 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border flex items-center justify-center text-[#E85A1B] mb-1">
+              <HiOutlineChatAlt2 className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <p className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text">{t('support.empty')}</p>
+            <p className="text-xs text-[#6B645C] dark:text-dk-text2">{t('support.emptyHint')}</p>
           </div>
         ) : (
-          <ul className="divide-y divide-slate-100 dark:divide-dk-border">
+          <ul className="divide-y divide-[#F3EFE8] dark:divide-dk-border">
             {items.map((ticket) => (
               <li key={ticket.id}>
                 <Link
                   to={`/app/support/${ticket.id}`}
                   data-testid="support-ticket-row"
-                  className="flex flex-col gap-1 px-5 py-4 hover:bg-slate-50 dark:hover:bg-dk-raised"
+                  className="flex flex-col gap-1 px-5 py-4 hover:bg-[#FBF8F3]/70 dark:hover:bg-dk-raised transition-colors"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium text-slate-900 dark:text-dk-text">{ticket.subject}</span>

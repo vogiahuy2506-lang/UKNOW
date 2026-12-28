@@ -87,12 +87,12 @@ const SummaryCard = ({ testId, icon: Icon, label, value, tone = 'green', childre
   <div className="card p-5" data-testid={testId}>
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <p className="truncate text-sm text-gray-500 dark:text-dk-text2">{label}</p>
-        <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-dk-text">{value}</p>
-        <div className="mt-1 space-y-1 text-xs text-gray-500 dark:text-dk-text2">{children}</div>
+        <p className="truncate text-xs font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-text2">{label}</p>
+        <p className="font-editorial mt-1.5 text-3xl font-semibold tabular-nums text-[#2C2825] dark:text-dk-text">{value}</p>
+        <div className="mt-1.5 space-y-1 text-xs text-[#6B645C] dark:text-dk-text2">{children}</div>
       </div>
-      <div className={`rounded-xl p-3 ${toneMap[tone] || toneMap.green}`}>
-        <Icon className="h-6 w-6" />
+      <div className={`rounded-2xl p-3 ${toneMap[tone] || toneMap.green}`}>
+        <Icon className="h-5 w-5" />
       </div>
     </div>
   </div>
@@ -624,11 +624,11 @@ const RunsTable = ({ runs, now, generatedAt, onRetrySuccess, t }) => {
             className="w-full max-w-md rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-bold text-[#181614] dark:text-dk-text">
+            <h3 className="text-base font-bold text-[#2C2825] dark:text-dk-text">
               Gửi tiếp các tin chưa thành công?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#57514A] dark:text-dk-text2">
-              Chiến dịch <strong className="text-[#181614] dark:text-dk-text">{retryConfirmRun.campaignName || `#${retryConfirmRun.runId}`}</strong> sẽ chạy lại. Hệ thống tự động bỏ qua khách đã nhận thành công và chỉ gửi tiếp các số chưa gửi được.
+              Chiến dịch <strong className="text-[#2C2825] dark:text-dk-text">{retryConfirmRun.campaignName || `#${retryConfirmRun.runId}`}</strong> sẽ chạy lại. Hệ thống tự động bỏ qua khách đã nhận thành công và chỉ gửi tiếp các số chưa gửi được.
             </p>
             <p className="mt-2 text-xs text-[#7A7269] dark:text-dk-muted">
               Mẹo: Hãy đảm bảo tài khoản Zalo / Gmail của bạn đã được kết nối lại trong mục Quản lý kênh gửi trước khi bấm xác nhận.

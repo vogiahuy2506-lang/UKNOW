@@ -96,8 +96,9 @@ export const superAdminMenuItems = (t) => [
 // giữ NGUYÊN giá trị so với cây cũ — đây là chỗ rủi ro nhất của PR (nhân viên thấy mục ngoài
 // quyền nếu rơi mất một cổng).
 export const userMenuItems = (t) => [
-  { key: 'ai_assistant', name: t('nav.aiAssistant'), defaultCategory: 'main', path: appPath('/'), icon: HiOutlineChatAlt2, end: true },
-  { key: 'dashboard', name: t('nav.reports'), defaultCategory: 'main', path: appPath('/reports'), icon: HiOutlineHome, permission: ['reports_view'] },
+  { key: 'home', name: 'Trang chủ', defaultCategory: 'main', path: appPath('/'), icon: HiOutlineHome, end: true },
+  { key: 'ai_assistant', name: t('nav.aiAssistant'), defaultCategory: 'main', path: appPath('/assistant'), icon: HiOutlineChatAlt2 },
+  { key: 'dashboard', name: t('nav.reports'), defaultCategory: 'main', path: appPath('/reports'), icon: HiOutlineChartBar, permission: ['reports_view'] },
   { key: 'products', name: t('nav.products'), defaultCategory: 'main', path: appPath('/products'), icon: HiOutlineCube, permission: ['courses'] },
   { key: 'chatbot_studio', name: t('nav.chatbotStudio'), defaultCategory: 'ai_chatbot', path: appPath('/chatbot-studio'), icon: HiOutlineChatAlt2, permission: ['chatbots_manage'] },
   { key: 'inbox', name: t('nav.inbox'), defaultCategory: 'ai_chatbot', path: appPath('/settings/inbox'), icon: HiOutlineInbox, permission: ['inbox_view'] },

@@ -75,41 +75,41 @@ const GettingStartedCard = () => {
     <section
       data-testid="getting-started-card"
       aria-label={t('gettingStarted.title')}
-      className="flex-shrink-0 px-3 sm:px-4 pt-2 bg-[#FBF9F6] dark:bg-dk-surface"
+      className="flex-shrink-0 px-4 sm:px-6 pt-2 bg-transparent"
     >
-      <div className="max-w-5xl mx-auto w-full rounded-xl border border-stone-200/90 dark:border-dk-border bg-white dark:bg-dk-raised px-3.5 py-2 flex flex-col lg:flex-row lg:items-center gap-2">
+      <div className="max-w-5xl mx-auto w-full rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-4 py-3 flex flex-col lg:flex-row lg:items-center gap-2.5">
         <div className="flex items-center gap-2 shrink-0">
-          <h2 className="text-xs font-bold text-slate-800 dark:text-dk-text whitespace-nowrap">{t('gettingStarted.title')}</h2>
+          <h2 className="text-xs font-semibold text-[#2C2825] dark:text-dk-text whitespace-nowrap">{t('gettingStarted.title')}</h2>
           <span
             data-testid="getting-started-progress"
-            className="flex-shrink-0 rounded-full border border-orange-200/80 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 text-[11px] font-semibold text-orange-700 dark:text-orange-300"
+            className="flex-shrink-0 rounded-full border border-[#FDE68A] dark:border-orange-800/60 bg-[#FEF3C7] dark:bg-orange-950/40 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-[#9A3412] dark:text-orange-300"
           >
             {t('gettingStarted.progress', { done: doneCount, total: STEPS.length })}
           </span>
         </div>
-        <ol className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 flex-1 min-w-0">
+        <ol className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
           {STEPS.map(({ key, to }, index) => {
             const isDone = status[key] === true;
             return (
               <li key={key} data-testid={`getting-started-step-${index + 1}`} data-done={isDone ? 'true' : 'false'} className="min-w-0 sm:flex-1">
                 {isDone ? (
-                  <div className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-slate-400 dark:text-dk-muted">
+                  <div className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs text-[#8A847A] dark:text-dk-muted">
                     <span className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
                       <HiCheck className="w-2.5 h-2.5" aria-hidden="true" />
                     </span>
-                    <span className="truncate">{labels[index]}</span>
+                    <span className="truncate line-through">{labels[index]}</span>
                     <span className="sr-only">{t('gettingStarted.done')}</span>
                   </div>
                 ) : (
                   <Link
                     to={to}
-                    className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-slate-700 dark:text-dk-text bg-slate-50/80 dark:bg-dk-surface/70 hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-colors"
+                    className="flex items-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border px-3 py-1 text-xs font-medium text-[#2C2825] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-surface/80 hover:border-[#E85A1B] hover:text-[#E85A1B] dark:hover:text-orange-400 transition-colors"
                   >
-                    <span className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-dk-border text-[10px] font-bold text-slate-500 dark:text-dk-text2">
+                    <span className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-[#E85A1B] dark:bg-orange-500 text-[10px] font-bold text-white">
                       {index + 1}
                     </span>
                     <span className="truncate">{labels[index]}</span>
-                    <HiChevronRight className="ml-auto w-3.5 h-3.5 flex-shrink-0 text-slate-400 dark:text-dk-muted" aria-hidden="true" />
+                    <HiChevronRight className="ml-auto w-3.5 h-3.5 flex-shrink-0 text-[#8A847A] dark:text-dk-muted" aria-hidden="true" />
                   </Link>
                 )}
               </li>

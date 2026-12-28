@@ -103,11 +103,11 @@ function StorageObjectCard({ item, onDeleteClick, t, locale = 'vi' }) {
     : '';
 
   return (
-    <div className="border border-slate-200 dark:border-dk-border rounded-xl p-3 bg-white dark:bg-dk-surface flex flex-col justify-between gap-3 hover:shadow-sm transition-shadow">
+    <div className="border border-[#ECE6DC] dark:border-dk-border rounded-2xl p-3.5 bg-white dark:bg-dk-surface flex flex-col justify-between gap-3 hover:border-[#D5CEC2] dark:hover:border-dk-strong transition-colors shadow-sm">
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
           <CategoryBadge category={item.category} t={t} />
-          <span className="text-[11px] font-semibold text-slate-600 dark:text-dk-text bg-slate-100 dark:bg-dk-raised px-2 py-0.5 rounded">
+          <span className="text-[11px] font-semibold text-[#57514A] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border px-2.5 py-0.5 rounded-full">
             {formatBytes(item.sizeBytes || item.size)}
           </span>
         </div>

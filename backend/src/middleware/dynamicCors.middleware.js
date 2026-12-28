@@ -29,8 +29,10 @@ const ALLOWED_HEADERS = 'Content-Type, Authorization, X-Requested-With, X-Owner-
 const DEV_APP_ORIGINS = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'http://app.localhost:5173',
   'http://localhost:5174',
   'http://127.0.0.1:5174',
+  'http://app.localhost:5174',
   'http://localhost:5175',
   'http://127.0.0.1:5175',
   'http://localhost:5176',

@@ -33,7 +33,7 @@ const fmtMoney = (v) => Number(v || 0).toLocaleString('vi-VN');
  * - Chọn nhanh Sản phẩm có sẵn hoặc nhập số tiền + nội dung CK
  * - Sinh ảnh VietQR chuẩn img.vietqr.io và chèn thông tin chuyển khoản vào ô chat trong 1 bấm
  */
-export default function VietQrModal({ open, onClose, visitorName = '', onInsertMessage }) {
+export default function VietQrModal({ open, onClose, visitorName = '', onInsertMessage, onMarkWaitingPayment }) {
   const [bankConfig, setBankConfig] = useState(null);
   const [loadingBank, setLoadingBank] = useState(false);
   const [editingBank, setEditingBank] = useState(false);
@@ -48,6 +48,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
   const [products, setProducts] = useState([]);
   const [amount, setAmount] = useState('');
   const [memo, setMemo] = useState('');
+  const [autoMarkWaiting, setAutoMarkWaiting] = useState(true);
 
   useEffect(() => {
     if (!open) return;
@@ -151,6 +152,10 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
     }
     lines.push('Chuyển xong anh/chị chụp màn hình gửi em xác nhận đơn ngay nhé ạ!');
     onInsertMessage?.(lines.join('\n'));
+    if (autoMarkWaiting && typeof onMarkWaitingPayment === 'function') {
+      const noteLine = `[VietQR] ${numericAmount > 0 ? `${fmtMoney(numericAmount)}đ · ` : ''}${memo.trim() || 'Chờ thanh toán'}`;
+      onMarkWaitingPayment(noteLine);
+    }
     onClose?.();
   };
 
@@ -164,7 +169,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
       <div className="w-full max-w-md rounded-3xl bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 bg-[#0F1115] text-white flex items-center justify-between">
+        <div className="px-5 py-4 bg-[#E85A1B] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-[#E85A1B] flex items-center justify-center">
               <HiOutlineQrcode className="w-4 h-4 text-white" />
@@ -212,7 +217,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                 Cài đặt 1 lần tài khoản nhận tiền của shop — lần sau chỉ cần chọn sản phẩm hoặc nhập số tiền là gửi ngay.
               </p>
               <div>
-                <label className="block text-xs font-semibold text-[#141413] dark:text-dk-text mb-1">
+                <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-1">
                   Ngân hàng
                 </label>
                 <select
@@ -225,7 +230,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                       bankName: b?.name || e.target.value,
                     }));
                   }}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#141413] dark:text-dk-text"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#2C2825] dark:text-dk-text"
                 >
                   {VN_BANKS.map((b) => (
                     <option key={b.bin} value={b.bin}>
@@ -235,7 +240,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#141413] dark:text-dk-text mb-1">
+                <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-1">
                   Số tài khoản
                 </label>
                 <input
@@ -244,11 +249,11 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                   value={bankForm.accountNo}
                   onChange={(e) => setBankForm((p) => ({ ...p, accountNo: e.target.value }))}
                   placeholder="VD: 0901234567 hoặc 1903..."
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#141413] dark:text-dk-text"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#2C2825] dark:text-dk-text"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#141413] dark:text-dk-text mb-1">
+                <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-1">
                   Tên chủ tài khoản (không dấu)
                 </label>
                 <input
@@ -257,7 +262,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                   value={bankForm.accountName}
                   onChange={(e) => setBankForm((p) => ({ ...p, accountName: e.target.value }))}
                   placeholder="VD: NGUYEN VAN A"
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#141413] dark:text-dk-text uppercase"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#2C2825] dark:text-dk-text uppercase"
                 />
               </div>
               <div className="flex items-center justify-end gap-2 pt-2">
@@ -284,7 +289,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
               {/* Quick pick product */}
               {products.length > 0 && (
                 <div>
-                  <label className="block text-xs font-semibold text-[#141413] dark:text-dk-text mb-1.5">
+                  <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-1.5">
                     Chọn nhanh từ Sản phẩm (tuỳ chọn)
                   </label>
                   <select
@@ -296,7 +301,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                       if (priceNum > 0) setAmount(String(priceNum));
                       setMemo(`TT ${p.productName || p.product_name || 'Don hang'}`.slice(0, 60));
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-xs text-[#141413] dark:text-dk-text"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-xs text-[#2C2825] dark:text-dk-text"
                   >
                     <option value="">— Chọn sản phẩm để tự điền giá —</option>
                     {products.map((p) => (
@@ -310,7 +315,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#141413] dark:text-dk-text mb-1">
+                  <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-1">
                     Số tiền (VNĐ)
                   </label>
                   <input
@@ -319,11 +324,11 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                     value={amount}
                     onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))}
                     placeholder="VD: 299000"
-                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm font-mono text-[#141413] dark:text-dk-text"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm font-mono text-[#2C2825] dark:text-dk-text"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#141413] dark:text-dk-text mb-1">
+                  <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text mb-1">
                     Nội dung chuyển khoản
                   </label>
                   <input
@@ -331,7 +336,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                     value={memo}
                     onChange={(e) => setMemo(e.target.value)}
                     placeholder="Thanh toan don hang"
-                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#141413] dark:text-dk-text"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset text-sm text-[#2C2825] dark:text-dk-text"
                   />
                 </div>
               </div>
@@ -346,7 +351,7 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                   />
                 )}
                 <div className="mt-2.5 text-xs text-[#524E47] dark:text-dk-text2 space-y-0.5">
-                  <p className="font-semibold text-[#141413] dark:text-dk-text">
+                  <p className="font-semibold text-[#2C2825] dark:text-dk-text">
                     {bankConfig.bankName} · {bankConfig.accountNo}
                   </p>
                   <p className="font-mono text-[11px]">{bankConfig.accountName}</p>
@@ -358,11 +363,23 @@ export default function VietQrModal({ open, onClose, visitorName = '', onInsertM
                 </div>
               </div>
 
+              {typeof onMarkWaitingPayment === 'function' && (
+                <label className="flex items-center gap-2 text-xs text-[#524E47] dark:text-dk-text2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={autoMarkWaiting}
+                    onChange={(e) => setAutoMarkWaiting(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#D9CFC0] text-[#E85A1B] focus:ring-[#E85A1B]"
+                  />
+                  <span>Tự gắn nhãn <strong>Chờ thanh toán</strong> &amp; lưu ghi chú đơn vào CRM Mini</span>
+                </label>
+              )}
+
               <div className="flex items-center gap-2 pt-1">
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised text-xs font-semibold text-[#141413] dark:text-dk-text hover:border-[#E85A1B]"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised text-xs font-semibold text-[#2C2825] dark:text-dk-text hover:border-[#E85A1B]"
                 >
                   <HiOutlineClipboardCopy className="w-4 h-4" />
                   Copy link QR

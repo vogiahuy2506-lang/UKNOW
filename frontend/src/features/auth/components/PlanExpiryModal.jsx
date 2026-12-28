@@ -51,9 +51,8 @@ const PlanExpiryModal = ({ isOpen, billingStatus, onClose, locked = false, isEmp
         ? t(isEmployee ? 'planExpiryModal.lockedEmployeeDesc' : 'planExpiryModal.lockedDesc')
         : t('planExpiryModal.expiredDesc'),
       badge: t('planExpiryModal.badgeExpired'),
-      badgeClass: 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800',
-      iconContainerClass: 'bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 border-red-200 dark:border-red-800',
-      accentGradient: 'from-red-500 via-orange-500 to-amber-500',
+      badgeClass: 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+      iconContainerClass: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-800',
       Icon: HiOutlineShieldExclamation,
     };
   } else if (isInGrace) {
@@ -62,9 +61,8 @@ const PlanExpiryModal = ({ isOpen, billingStatus, onClose, locked = false, isEmp
       title: t('planExpiryModal.graceTitle'),
       description: t('planExpiryModal.graceDesc', { days: graceDays }),
       badge: t('planExpiryModal.badgeGrace'),
-      badgeClass: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
-      iconContainerClass: 'bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800',
-      accentGradient: 'from-amber-500 via-orange-500 to-red-500',
+      badgeClass: 'bg-[#FEF3C7] dark:bg-amber-950/40 text-[#9A3412] dark:text-amber-300 border-[#FDE68A] dark:border-amber-800',
+      iconContainerClass: 'bg-[#FEF3C7] dark:bg-amber-950/40 text-[#E85A1B] dark:text-amber-400 border-[#FDE68A] dark:border-amber-800',
       Icon: HiOutlineClock,
     };
   } else if (isExpiringSoon) {
@@ -72,9 +70,8 @@ const PlanExpiryModal = ({ isOpen, billingStatus, onClose, locked = false, isEmp
       title: t('planExpiryModal.expiringTitle'),
       description: t('planExpiryModal.expiringDesc', { days: daysUntilExpiry }),
       badge: t('planExpiryModal.badgeExpiring'),
-      badgeClass: 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800',
-      iconContainerClass: 'bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-800',
-      accentGradient: 'from-orange-500 via-amber-500 to-yellow-500',
+      badgeClass: 'bg-[#FEF3C7] dark:bg-orange-950/40 text-[#9A3412] dark:text-orange-300 border-[#FDE68A] dark:border-orange-800',
+      iconContainerClass: 'bg-[#FEF3C7] dark:bg-orange-950/40 text-[#E85A1B] dark:text-orange-400 border-[#FDE68A] dark:border-orange-800',
       Icon: HiOutlineExclamation,
     };
   } else {
@@ -104,74 +101,71 @@ const PlanExpiryModal = ({ isOpen, billingStatus, onClose, locked = false, isEmp
 
   return createPortal(
     <div
-      className="modal-overlay z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm fixed inset-0"
+      className="modal-overlay z-50 flex items-center justify-center p-4 bg-[#141413]/45 backdrop-blur-sm fixed inset-0"
       onClick={locked ? undefined : onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="plan-expiry-modal-title"
     >
       <div
-        className="modal-content modal-content-animate relative w-full max-w-md bg-white dark:bg-dk-surface rounded-2xl shadow-2xl border border-gray-100 dark:border-dk-border overflow-hidden"
+        className="modal-content modal-content-animate relative w-full max-w-md bg-white dark:bg-dk-surface rounded-3xl shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] border border-[#ECE6DC] dark:border-dk-border overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Decorative Top Accent Banner */}
-        <div className={`h-2 bg-gradient-to-r ${config.accentGradient}`} />
-
         {/* Close Button — chế độ khoá không có lối thoát ngoài gia hạn / hỗ trợ */}
         {!locked && (
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-xl text-gray-400 dark:text-dk-muted hover:text-gray-600 dark:hover:text-dk-text2 hover:bg-gray-100 dark:hover:bg-dk-strong transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-full text-[#78726A] dark:text-dk-muted hover:text-[#141413] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
             aria-label={t('common.close') || 'Đóng'}
           >
-            <HiOutlineX className="w-5 h-5" />
+            <HiOutlineX className="w-4 h-4" />
           </button>
         )}
 
-        <div className="p-6 text-center">
+        <div className="p-6 sm:p-7 text-center">
           {/* Header Icon */}
           <div className="flex justify-center mb-4">
-            <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center shadow-sm ${config.iconContainerClass}`}>
-              <Icon className="w-8 h-8" />
+            <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center ${config.iconContainerClass}`}>
+              <Icon className="w-7 h-7" />
             </div>
           </div>
 
           {/* Badge */}
-          <div className="mb-2">
-            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${config.badgeClass}`}>
+          <div className="mb-2.5">
+            <span className={`inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-semibold border ${config.badgeClass}`}>
               {config.badge}
             </span>
           </div>
 
           {/* Title */}
-          <h2 id="plan-expiry-modal-title" className="text-xl font-bold text-gray-900 dark:text-dk-text mb-2">
+          <h2 id="plan-expiry-modal-title" className="font-editorial text-2xl font-semibold tracking-[-0.02em] text-[#141413] dark:text-dk-text mb-2">
             {config.title}
           </h2>
 
           {/* Description */}
-          <p className="text-sm text-gray-600 dark:text-dk-text2 mb-6 leading-relaxed">
+          <p className="text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">
             {config.description}
           </p>
+        </div>
 
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row-reverse gap-3">
-            <button
-              type="button"
-              onClick={handleUpgrade}
-              className="w-full flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-xl shadow-md hover:shadow-lg transition-all"
-            >
-              <span>{primaryLabel}</span>
-              <HiOutlineArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={locked ? handleSupport : onClose}
-              className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-strong rounded-xl transition-colors border border-gray-200 dark:border-dk-border"
-            >
-              {locked ? t('planExpiryModal.needSupport') : t('planExpiryModal.remindLater')}
-            </button>
-          </div>
+        {/* Warm Editorial Footer Actions */}
+        <div className="px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-t border-[#F0EAE0] dark:border-dk-border flex flex-col sm:flex-row-reverse gap-2.5">
+          <button
+            type="button"
+            onClick={handleUpgrade}
+            className="w-full flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold rounded-full transition-colors"
+          >
+            <span>{primaryLabel}</span>
+            <HiOutlineArrowRight className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={locked ? handleSupport : onClose}
+            className="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-[#524E47] dark:text-dk-text bg-white dark:bg-dk-surface hover:bg-[#F4EFE6] dark:hover:bg-dk-raised rounded-full transition-colors border border-[#E5DDD0] dark:border-dk-border"
+          >
+            {locked ? t('planExpiryModal.needSupport') : t('planExpiryModal.remindLater')}
+          </button>
         </div>
       </div>
     </div>,

@@ -98,7 +98,7 @@ html.dark {
 
 /* Button base styles */
 .btn {
-  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200;
+  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200;
   min-height: 44px; /* Touch target size cho mobile */
 }
 
@@ -113,7 +113,7 @@ html.dark {
 }
 
 .btn-secondary {
-  @apply bg-white dark:bg-dk-surface text-gray-700 dark:text-dk-text border border-gray-300 dark:border-dk-border/80 hover:bg-gray-50 dark:hover:bg-dk-raised active:bg-gray-100 dark:active:bg-dk-strong;
+  @apply bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text border border-[#ECE6DC] dark:border-dk-border/80 hover:bg-[#FBF8F3] hover:border-[#D5CEC2] dark:hover:bg-dk-raised active:bg-[#F3EFE8] dark:active:bg-dk-strong;
 }
 
 .btn-warning {
@@ -126,7 +126,7 @@ html.dark {
 
 /* Input base styles */
 .input {
-  @apply w-full px-3 py-2 text-base md:text-sm border border-gray-300 dark:border-dk-border/80 rounded-lg dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all;
+  @apply w-full px-3.5 py-2 text-base md:text-sm bg-white border border-[#E5DDD0] dark:border-dk-border/80 rounded-xl dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15 transition-all;
 }
 
 .input-error {
@@ -158,7 +158,7 @@ input[type='number'] {
 
 /* Card styles */
 .card {
-  @apply bg-white dark:bg-dk-surface rounded-xl border border-[#ECE6DC] dark:border-dk-border/90 dark:text-dk-text transition-colors;
+  @apply bg-white dark:bg-dk-surface rounded-2xl border border-[#ECE6DC] dark:border-dk-border/90 dark:text-dk-text shadow-sm transition-colors;
 }
 
 .card-body {
@@ -175,15 +175,15 @@ input[type='number'] {
 }
 
 .table th {
-  @apply px-4 py-3 text-left font-medium text-[#66625B] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border;
+  @apply px-4 py-3 text-left text-[11px] uppercase tracking-wider font-semibold text-[#6B645C] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border;
 }
 
 .table td {
-  @apply px-4 py-3 border-b border-gray-100 dark:border-dk-border/80 dark:text-dk-text;
+  @apply px-4 py-3.5 border-b border-[#F3EFE8] dark:border-dk-border/80 dark:text-dk-text;
 }
 
 .table tbody tr:hover {
-  @apply bg-gray-50 dark:bg-dk-raised/60;
+  @apply bg-[#FBF8F3]/70 dark:bg-dk-raised/60;
 }
 
 /* Status badges */
@@ -260,7 +260,7 @@ input[type='number'] {
   @apply w-5 h-5 mr-3;
 }
 
-/* Modal overlay */
+/* Modal overlay — Warm Editorial ink scrim */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -270,9 +270,9 @@ input[type='number'] {
   width: 100vw;
   height: 100vh;
   margin: 0;
-  padding: 0;
-  background-color: rgba(17, 24, 39, 0.5);
-  backdrop-filter: blur(2px);
+  padding: 16px;
+  background-color: rgba(20, 20, 19, 0.48);
+  backdrop-filter: blur(4px);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -282,7 +282,7 @@ input[type='number'] {
 
 html.dark .modal-overlay {
   background-color: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(6px);
 }
 
 @keyframes modal-backdrop-in {
@@ -291,16 +291,16 @@ html.dark .modal-overlay {
 }
 
 @keyframes modal-content-in {
-  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
   to   { opacity: 1; transform: scale(1)    translateY(0); }
 }
 
 .modal-content-animate {
-  animation: modal-content-in 0.2s ease-out both;
+  animation: modal-content-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .modal-content {
-  @apply bg-white dark:bg-dk-raised dark:border dark:border-dk-border/80 rounded-xl shadow-xl max-h-[90vh] overflow-auto dark:text-dk-text;
+  @apply bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border rounded-3xl shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] max-h-[90vh] overflow-auto text-[#2C2825] dark:text-dk-text;
 }
 
 /* Loading spinner */

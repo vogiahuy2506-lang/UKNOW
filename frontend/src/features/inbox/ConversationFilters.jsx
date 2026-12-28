@@ -43,7 +43,7 @@ const FIXED_INBOX_CHANNELS = ['web', 'zalo_personal', 'whatsapp_baileys', 'teleg
 const MAX_TABS = 4;
 
 const ChannelTabs = ({ channels, value, onChange, notConnectedLabel }) => (
-  <div className="flex gap-1 rounded-xl bg-[#F4EFE6] dark:bg-dk-raised p-1">
+  <div className="flex gap-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised p-1 border border-[#ECE6DC] dark:border-dk-border">
     {channels.map((channel) => {
       const active = value === channel.value;
       const Icon = channel.Icon;
@@ -53,10 +53,10 @@ const ChannelTabs = ({ channels, value, onChange, notConnectedLabel }) => (
           type="button"
           onClick={() => onChange(channel.value)}
           title={channel.notConnected ? `${channel.label} — ${notConnectedLabel}` : channel.label}
-          className={`relative flex min-w-0 flex-auto items-center justify-center gap-1 px-1.5 py-1.5 text-[11px] font-semibold rounded-lg whitespace-nowrap transition-all ${
+          className={`relative flex min-w-0 flex-auto items-center justify-center gap-1 px-2 py-1 text-[11px] font-semibold rounded-full whitespace-nowrap transition-all ${
             active
-              ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm ring-1 ring-[#E5DDD0] dark:ring-dk-border'
-              : 'text-[#66625B] dark:text-dk-text2 hover:bg-white/70 dark:hover:bg-dk-surface/60 hover:text-[#141413] dark:hover:text-dk-text'
+              ? 'bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text shadow-sm ring-1 ring-[#E5DDD0] dark:ring-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:bg-white/70 dark:hover:bg-dk-surface/60 hover:text-[#2C2825] dark:hover:text-dk-text'
           }`}
         >
           {Icon && <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#E85A1B] dark:text-orange-400' : ''}`} />}
@@ -97,10 +97,10 @@ const FilterDropdown = ({ options, value, onChange, label }) => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex min-w-0 items-center gap-1.5 px-2.5 py-1.5 text-[11px] rounded-lg border transition-colors ${
+        className={`flex min-w-0 items-center gap-1.5 px-3 py-1.5 text-[11px] rounded-full border transition-colors ${
           hasValue
-            ? 'bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 border-primary-200 dark:border-primary-800'
-            : 'bg-white dark:bg-dk-raised text-gray-600 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-strong border-gray-200 dark:border-dk-border'
+            ? 'bg-[#FFF3EC] dark:bg-orange-950/40 text-[#E85A1B] dark:text-orange-300 border-[#F5CBB6] dark:border-orange-800'
+            : 'bg-white dark:bg-dk-raised text-[#57514A] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-strong border-[#E5DDD0] dark:border-dk-border'
         }`}
       >
         <span className="text-gray-400 dark:text-dk-muted">{label}:</span>
@@ -141,7 +141,7 @@ const Chip = ({ active, onClick, children }) => (
     aria-pressed={active}
     className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-full border transition-colors ${
       active
-        ? 'bg-[#141413] text-white border-[#141413] dark:bg-orange-500 dark:border-orange-500'
+        ? 'bg-[#E85A1B] text-white border-[#E85A1B] dark:bg-orange-500 dark:border-orange-500'
         : 'bg-white dark:bg-dk-raised text-[#524E47] dark:text-dk-text border-[#E5DDD0] dark:border-dk-border hover:bg-[#FBF8F3] dark:hover:bg-dk-strong'
     }`}
   >
@@ -223,7 +223,7 @@ const ConversationFilters = ({ filters, onChange, availableChannels = [], channe
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
               filters.needsReply === true
                 ? 'border-[#E85A1B] bg-[#E85A1B] text-white'
-                : 'border-[#ECE6DC] bg-[#FBF8F3] text-[#181614] hover:border-[#E85A1B]/50 dark:border-dk-border dark:bg-dk-raised dark:text-dk-text'
+                : 'border-[#ECE6DC] bg-[#FBF8F3] text-[#2C2825] hover:border-[#E85A1B]/50 dark:border-dk-border dark:bg-dk-raised dark:text-dk-text'
             }`}
           >
             <span

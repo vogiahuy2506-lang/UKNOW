@@ -154,7 +154,7 @@ const CampaignListTab = () => {
                 className="w-full flex items-center px-6 py-4 hover:bg-slate-50/70 dark:hover:bg-dk-raised/60 transition-colors text-left group"
               >
                 {/* Icon */}
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/10 via-amber-500/10 to-orange-500/5 border border-orange-200/60 dark:border-orange-900/40 text-orange-600 dark:text-orange-400 shrink-0 mr-4 shadow-2xs">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] dark:border-orange-900/40 text-[#E85A1B] dark:text-orange-400 shrink-0 mr-4">
                   <HiOutlineLightningBolt className="w-5 h-5" />
                 </div>
 

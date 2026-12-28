@@ -250,6 +250,20 @@ const BusinessProfilePage = () => {
     finally { setIsSaving(false); }
   };
 
+  const aiReadiness = (() => {
+    const checks = [
+      { ok: Boolean(form.company_name?.trim()), label: 'Tên cửa hàng / doanh nghiệp' },
+      { ok: Boolean(form.industry?.trim()), label: 'Ngành hàng kinh doanh' },
+      { ok: Boolean(logoPreview || form.logo_url), label: 'Logo thương hiệu' },
+      { ok: Array.isArray(form.target_audience) && form.target_audience.some((s) => s?.name?.trim()), label: 'Nhóm khách hàng mục tiêu' },
+      { ok: Boolean(form.extra_context?.trim() && form.extra_context.trim().length >= 30), label: 'Chính sách bán hàng / giờ làm việc' },
+    ];
+    const done = checks.filter((c) => c.ok).length;
+    const pct = Math.round((done / checks.length) * 100);
+    const missing = checks.filter((c) => !c.ok).map((c) => c.label);
+    return { pct, done, total: checks.length, missing };
+  })();
+
   if (isLoading) return (
     <div className="flex items-center justify-center h-40 text-slate-400 text-sm">{t('common.loading')}</div>
   );
@@ -262,6 +276,37 @@ const BusinessProfilePage = () => {
         title={t('businessProfile.title')}
         subtitle={t('businessProfile.description')}
       />
+
+      {/* AI Readiness Progress Card — Warm Editorial */}
+      <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface p-4 sm:p-5 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-xs font-semibold text-[#2C2825] dark:text-dk-text">
+              Độ hoàn thiện hồ sơ để Trợ lý AI hiểu shop của bạn
+            </p>
+            <p className="text-[11px] text-[#66625B] dark:text-dk-text2 mt-0.5">
+              {aiReadiness.missing.length === 0
+                ? 'Hồ sơ đã đầy đủ! Trợ lý AI đã nắm rõ thông tin shop để tư vấn tự nhiên.'
+                : `Còn thiếu: ${aiReadiness.missing.slice(0, 3).join(' · ')}`}
+            </p>
+          </div>
+          <span className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
+            aiReadiness.pct >= 80
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
+              : 'bg-[#FEF3C7] text-[#9A3412] border-[#FDE68A] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60'
+          }`}>
+            {aiReadiness.pct}% ({aiReadiness.done}/{aiReadiness.total})
+          </span>
+        </div>
+        <div className="h-2 w-full rounded-full bg-[#EAE2D6] dark:bg-dk-inset overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-all duration-300 ${
+              aiReadiness.pct >= 80 ? 'bg-emerald-500' : 'bg-[#E85A1B]'
+            }`}
+            style={{ width: `${aiReadiness.pct}%` }}
+          />
+        </div>
+      </div>
 
       {hasProfile && (
         <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl px-4 py-2.5">

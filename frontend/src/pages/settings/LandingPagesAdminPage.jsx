@@ -573,7 +573,7 @@ export default function LandingPagesAdminPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-raised hover:bg-slate-50 dark:hover:bg-dk-strong text-xs font-semibold text-slate-700 dark:text-dk-text transition-colors shadow-2xs"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised hover:bg-[#FBF8F3] dark:hover:bg-dk-strong text-xs font-semibold text-[#2C2825] dark:text-dk-text transition-colors"
               onClick={() => {
                 if (activeTab === 'mine') reloadMine();
                 else if (activeTab === 'purchased') reloadPurchased();
@@ -587,7 +587,7 @@ export default function LandingPagesAdminPage() {
             {activeTab === 'mine' && (
               <button
                 type="button"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-150 shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors shrink-0"
                 onClick={openCreate}
               >
                 <HiOutlinePlus className="w-4 h-4" />
@@ -599,9 +599,9 @@ export default function LandingPagesAdminPage() {
       />
 
       {/* ── Toolbar: Sub-tabs Pills & Search ── */}
-      <div className="rounded-2xl border border-slate-200/90 dark:border-dk-border bg-white dark:bg-dk-surface p-3.5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-3.5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Sub-tabs switcher */}
-        <div className="inline-flex rounded-xl bg-slate-100 dark:bg-dk-raised p-0.5 border border-slate-200/80 dark:border-dk-border/80 shrink-0">
+        <div className="inline-flex rounded-full bg-[#F3EFE8] dark:bg-dk-raised p-1 border border-[#ECE6DC] dark:border-dk-border/80 shrink-0">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
@@ -616,10 +616,10 @@ export default function LandingPagesAdminPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all ${
                   isActive
-                    ? 'bg-white dark:bg-dk-inset text-slate-900 dark:text-dk-text shadow-xs'
-                    : 'text-slate-500 dark:text-dk-text2 hover:text-slate-800 dark:hover:text-dk-text'
+                    ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -631,7 +631,7 @@ export default function LandingPagesAdminPage() {
 
         {/* Live Search Input */}
         <div className="relative flex-1 sm:max-w-xs">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#8A8177]">
             <HiOutlineSearch className="w-4 h-4" />
           </div>
           <input
@@ -639,7 +639,7 @@ export default function LandingPagesAdminPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm theo tên, slug, domain…"
-            className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-dk-inset hover:bg-slate-100/70 dark:hover:bg-dk-surface focus:bg-white dark:focus:bg-dk-inset border border-slate-200 dark:border-dk-border rounded-xl focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all placeholder:text-slate-400 dark:placeholder:text-dk-muted text-slate-800 dark:text-dk-text"
+            className="w-full pl-9 pr-8 py-2 text-xs bg-[#FBF8F3] dark:bg-dk-inset hover:bg-[#F3EFE8]/70 dark:hover:bg-dk-surface focus:bg-white dark:focus:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border rounded-full focus:outline-none focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15 transition-all placeholder:text-[#8A8177] dark:placeholder:text-dk-muted text-[#2C2825] dark:text-dk-text"
           />
           {search && (
             <button

@@ -18,7 +18,7 @@ export function StudioEmptyState() {
         <div className="w-14 h-14 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/50 border border-[#FDE68A] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center mb-5">
           <HiOutlineChatAlt2 className="w-7 h-7" aria-hidden="true" />
         </div>
-        <p className="text-sm sm:text-base font-medium text-[#181614] dark:text-dk-text leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-[#2C2825] dark:text-dk-text leading-relaxed">
           {t('chatbot.studio.emptySelectBot')}
         </p>
         <p className="mt-2 text-xs text-[#6B645C] dark:text-dk-text2 leading-relaxed">

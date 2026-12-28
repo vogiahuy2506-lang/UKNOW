@@ -45,7 +45,7 @@ export default function LandingLeadsListPage() {
     >
       {visibleTabs.length > 1 ? (
         <div
-          className="flex gap-1 border-b border-slate-200 dark:border-dk-border"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border"
           role="tablist"
           aria-label={t('landingLeads.tabsLabel')}
         >
@@ -58,10 +58,10 @@ export default function LandingLeadsListPage() {
               aria-selected={activeTab === tab.key}
               aria-controls={`leads-tabpanel-${tab.key}`}
               onClick={() => selectTab(tab.key)}
-              className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === tab.key
-                  ? 'border-orange-500 text-orange-600 dark:text-orange-400'
-                  : 'border-transparent text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                  : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
               }`}
             >
               {t(tab.labelKey)}

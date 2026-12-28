@@ -367,30 +367,35 @@ export default function ContactAlertsPanel({
   };
 
   return (
-    <div className={`flex flex-col h-full bg-white dark:bg-dk-bg ${className}`}>
+    <div className={`flex flex-col h-full bg-[#FBF8F3]/50 dark:bg-dk-bg ${className}`}>
       {/* Header */}
-      <div className="shrink-0 p-4 border-b border-gray-200 dark:border-dk-border flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-dk-surface">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-dk-text">
-              {t('inbox.contactAlerts.title') || 'Liên hệ khách để lại'}
-            </h2>
-            {openCount > 0 && (
-              <span className="px-2 py-0.5 bg-rose-500 text-white rounded-full text-xs font-bold">
-                {openCount} {t('inbox.contactAlerts.unhandledCount') || 'chưa xử lý'}
-              </span>
-            )}
+      <div className="shrink-0 px-4 py-3.5 sm:px-6 border-b border-[#ECE6DC] dark:border-dk-border flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-dk-surface">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5CBB6] dark:border-orange-800/60 flex items-center justify-center text-[#E85A1B] dark:text-orange-400 shrink-0">
+            <HiOutlinePhone className="w-5 h-5" />
           </div>
-          <p className="text-xs text-gray-500 dark:text-dk-text2 mt-0.5">
-            {t('inbox.contactAlerts.subtitle') || 'SĐT và email khách hàng gửi trong hội thoại chatbot tự động'}
-          </p>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h2 className="font-editorial text-lg sm:text-xl font-semibold text-[#2C2825] dark:text-dk-text leading-tight">
+                {t('inbox.contactAlerts.title') || 'Liên hệ khách để lại'}
+              </h2>
+              {openCount > 0 && (
+                <span className="px-2.5 py-0.5 bg-[#E85A1B] text-white rounded-full text-[11px] font-semibold tabular-nums">
+                  {openCount} {t('inbox.contactAlerts.unhandledCount') || 'chưa xử lý'}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5">
+              {t('inbox.contactAlerts.subtitle') || 'SĐT và email khách hàng gửi trong hội thoại chatbot tự động'}
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Settings: Email Opt-in/out & Digest Frequency (Hidden for employees) */}
           {!isEmployeeContext && (
             <div className="flex flex-wrap items-center gap-2">
-              <label className="flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-gray-700 dark:text-dk-text bg-gray-50 dark:bg-dk-raised px-3 py-1.5 rounded-lg border border-gray-200 dark:border-dk-border hover:bg-gray-100 dark:hover:bg-dk-strong transition-all">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-[#57514A] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-raised px-3.5 py-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border hover:border-[#F5CBB6] transition-colors">
                 <span>{t('inbox.contactAlerts.emailNotification') || 'Nhận email khi khách để lại liên hệ'}</span>
                 <button
                   type="button"
@@ -399,7 +404,7 @@ export default function ContactAlertsPanel({
                   disabled={isLoadingSettings || isUpdatingSettings}
                   onClick={handleToggleEmailSetting}
                   className={`relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    emailEnabled ? 'bg-primary-600' : 'bg-gray-300 dark:bg-dk-strong'
+                    emailEnabled ? 'bg-[#E85A1B]' : 'bg-[#D5CEC2] dark:bg-dk-strong'
                   }`}
                 >
                   <span
@@ -411,8 +416,8 @@ export default function ContactAlertsPanel({
                 </button>
               </label>
 
-              <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-dk-raised px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-dk-border text-xs font-medium text-gray-700 dark:text-dk-text">
-                <label htmlFor="digest-frequency-select" className="text-gray-600 dark:text-dk-text2 select-none">
+              <div className="flex items-center gap-1.5 bg-[#FBF8F3] dark:bg-dk-raised px-3.5 py-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border text-xs font-medium text-[#57514A] dark:text-dk-text">
+                <label htmlFor="digest-frequency-select" className="text-[#6B645C] dark:text-dk-text2 select-none">
                   {t('inbox.contactAlerts.digestFrequency') || 'Thư tổng hợp'}:
                 </label>
                 <select
@@ -421,7 +426,7 @@ export default function ContactAlertsPanel({
                   value={digestFrequency}
                   disabled={isLoadingSettings || isUpdatingSettings}
                   onChange={handleChangeDigestFrequency}
-                  className="bg-transparent text-xs font-semibold text-gray-800 dark:text-dk-text focus:outline-none cursor-pointer"
+                  className="bg-transparent text-xs font-semibold text-[#2C2825] dark:text-dk-text focus:outline-none cursor-pointer"
                 >
                   <option value="weekly" className="dark:bg-dk-raised dark:text-dk-text">{t('inbox.contactAlerts.digestWeekly') || 'Hàng tuần'}</option>
                   <option value="monthly" className="dark:bg-dk-raised dark:text-dk-text">{t('inbox.contactAlerts.digestMonthly') || 'Hàng tháng'}</option>
@@ -435,7 +440,7 @@ export default function ContactAlertsPanel({
             type="button"
             onClick={fetchAlerts}
             disabled={isLoading}
-            className="p-2 text-gray-500 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised rounded-lg transition-all"
+            className="p-2 text-[#6B645C] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface transition-colors"
             title={t('common.refresh') || 'Làm mới'}
           >
             <HiOutlineRefresh className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -444,16 +449,16 @@ export default function ContactAlertsPanel({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="shrink-0 px-4 py-2.5 bg-gray-50/80 dark:bg-dk-surface/90 border-b border-gray-200 dark:border-dk-border flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1 bg-gray-200/80 dark:bg-dk-raised p-1 rounded-lg text-xs font-semibold">
+      <div className="shrink-0 px-4 sm:px-6 py-3 bg-[#FBF8F3]/80 dark:bg-dk-surface/90 border-b border-[#ECE6DC] dark:border-dk-border flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1 bg-[#F3EFE8] dark:bg-dk-raised p-1 rounded-full border border-[#ECE6DC] dark:border-dk-border text-xs font-semibold">
             <button
               type="button"
               onClick={() => setStatusFilter('open')}
-              className={`px-3 py-1 rounded-md transition-all ${
+              className={`px-3.5 py-1 rounded-full transition-all ${
                 statusFilter === 'open'
-                  ? 'bg-white dark:bg-dk-bg text-primary-700 dark:text-primary-400 shadow-sm'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                  : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text border border-transparent'
               }`}
             >
               {t('inbox.contactAlerts.filterOpen') || 'Chưa xử lý'} ({openCount})
@@ -461,10 +466,10 @@ export default function ContactAlertsPanel({
             <button
               type="button"
               onClick={() => setStatusFilter('handled')}
-              className={`px-3 py-1 rounded-md transition-all ${
+              className={`px-3.5 py-1 rounded-full transition-all ${
                 statusFilter === 'handled'
-                  ? 'bg-white dark:bg-dk-bg text-primary-700 dark:text-primary-400 shadow-sm'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                  : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text border border-transparent'
               }`}
             >
               {t('inbox.contactAlerts.filterHandled') || 'Đã xử lý'}
@@ -472,10 +477,10 @@ export default function ContactAlertsPanel({
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
-              className={`px-3 py-1 rounded-md transition-all ${
+              className={`px-3.5 py-1 rounded-full transition-all ${
                 statusFilter === 'all'
-                  ? 'bg-white dark:bg-dk-bg text-primary-700 dark:text-primary-400 shadow-sm'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
+                  : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text border border-transparent'
               }`}
             >
               {t('inbox.contactAlerts.filterAll') || 'Tất cả'} ({total})
@@ -483,8 +488,8 @@ export default function ContactAlertsPanel({
           </div>
 
           {/* Channel filter dropdown */}
-          <div className="flex items-center gap-1.5 bg-white dark:bg-dk-raised px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-dk-border text-xs text-gray-700 dark:text-dk-text shadow-sm">
-            <label htmlFor="channel-filter-select" className="text-gray-400 dark:text-dk-text2 font-medium whitespace-nowrap">
+          <div className="flex items-center gap-1.5 bg-white dark:bg-dk-raised px-3.5 py-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border text-xs text-[#57514A] dark:text-dk-text">
+            <label htmlFor="channel-filter-select" className="text-[#8A8177] dark:text-dk-text2 font-medium whitespace-nowrap">
               {t('inbox.contactAlerts.filterChannel') || 'Kênh'}:
             </label>
             <select
@@ -492,7 +497,7 @@ export default function ContactAlertsPanel({
               aria-label={t('inbox.contactAlerts.filterChannel') || 'Kênh'}
               value={channelFilter}
               onChange={(e) => setChannelFilter(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-gray-800 dark:text-dk-text focus:outline-none cursor-pointer pr-1"
+              className="bg-transparent text-xs font-semibold text-[#2C2825] dark:text-dk-text focus:outline-none cursor-pointer pr-1"
             >
               <option value="all" className="dark:bg-dk-raised dark:text-dk-text">{t('inbox.contactAlerts.filterChannelAll') || 'Tất cả kênh'}</option>
               <option value="zalo_personal" className="dark:bg-dk-raised dark:text-dk-text">{t('inbox.contactAlerts.filterChannelZaloAll') || 'Zalo cá nhân (Tất cả)'}</option>
@@ -520,8 +525,8 @@ export default function ContactAlertsPanel({
           </div>
 
           {/* Contact type filter dropdown */}
-          <div className="flex items-center gap-1.5 bg-white dark:bg-dk-raised px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-dk-border text-xs text-gray-700 dark:text-dk-text shadow-sm">
-            <label htmlFor="contact-type-filter-select" className="text-gray-400 dark:text-dk-text2 font-medium whitespace-nowrap">
+          <div className="flex items-center gap-1.5 bg-white dark:bg-dk-raised px-3.5 py-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border text-xs text-[#57514A] dark:text-dk-text">
+            <label htmlFor="contact-type-filter-select" className="text-[#8A8177] dark:text-dk-text2 font-medium whitespace-nowrap">
               {t('inbox.contactAlerts.filterContactType') || 'Loại'}:
             </label>
             <select
@@ -529,7 +534,7 @@ export default function ContactAlertsPanel({
               aria-label={t('inbox.contactAlerts.filterContactType') || 'Loại liên hệ'}
               value={contactTypeFilter}
               onChange={(e) => setContactTypeFilter(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-gray-800 dark:text-dk-text focus:outline-none cursor-pointer pr-1"
+              className="bg-transparent text-xs font-semibold text-[#2C2825] dark:text-dk-text focus:outline-none cursor-pointer pr-1"
             >
               <option value="all" className="dark:bg-dk-raised dark:text-dk-text">{t('inbox.contactAlerts.filterContactTypeAll') || 'Tất cả thông tin'}</option>
               <option value="phone" className="dark:bg-dk-raised dark:text-dk-text">📞 {t('inbox.contactAlerts.filterContactTypePhone') || 'Số điện thoại'}</option>
@@ -539,39 +544,42 @@ export default function ContactAlertsPanel({
         </div>
 
         <div className="relative w-64 max-w-full">
-          <HiOutlineSearch className="w-4 h-4 text-gray-400 dark:text-dk-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <HiOutlineSearch className="w-4 h-4 text-[#8A8177] dark:text-dk-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t('inbox.contactAlerts.searchPlaceholder') || 'Tìm theo SĐT, email, tên...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-dk-inset border border-gray-300 dark:border-dk-border text-gray-900 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border text-[#2C2825] dark:text-dk-text placeholder-[#8A8177] dark:placeholder-dk-muted rounded-full focus:outline-none focus:ring-2 focus:ring-[#E85A1B]/15 focus:border-[#E85A1B]"
           />
         </div>
       </div>
 
       {/* Table Content */}
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-auto p-4 sm:p-5">
         {isLoading && alerts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-400 dark:text-dk-muted">
-            <HiOutlineRefresh className="w-8 h-8 animate-spin text-primary-500 mb-2" />
+          <div className="flex flex-col items-center justify-center h-64 text-[#8A8177] dark:text-dk-muted">
+            <HiOutlineRefresh className="w-8 h-8 animate-spin text-[#E85A1B] mb-2" />
             <p className="text-xs">{t('common.loading') || 'Đang tải danh sách...'}</p>
           </div>
         ) : filteredAlerts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-400 dark:text-dk-muted p-4 text-center">
-            <HiOutlineCheckCircle className="w-12 h-12 text-gray-300 dark:text-dk-border mb-2" />
-            <p className="text-sm font-semibold text-gray-600 dark:text-dk-text">
+          <div className="flex flex-col items-center justify-center h-64 bg-white dark:bg-dk-surface rounded-3xl border border-[#ECE6DC] dark:border-dk-border p-6 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] flex items-center justify-center text-[#E85A1B] mb-3">
+              <HiOutlineCheckCircle className="w-6 h-6" />
+            </div>
+            <p className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text">
               {t('inbox.contactAlerts.emptyTitle') || 'Không có thông tin liên hệ nào'}
             </p>
-            <p className="text-xs text-gray-400 dark:text-dk-muted mt-1 max-w-sm">
+            <p className="text-xs text-[#6B645C] dark:text-dk-text2 mt-1 max-w-sm">
               {statusFilter === 'open'
                 ? (t('inbox.contactAlerts.emptyOpenDesc') || 'Tuyệt vời! Bạn đã liên hệ hết tất cả khách hàng để lại thông tin.')
                 : (t('inbox.contactAlerts.emptyDesc') || 'Khi khách hàng để lại số điện thoại hoặc email trong chat, hệ thống sẽ tự động lưu vào sổ này.')}
             </p>
           </div>
         ) : (
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-dk-border text-left text-xs">
-            <thead className="bg-gray-50 dark:bg-dk-raised text-gray-500 dark:text-dk-text2 font-semibold sticky top-0 z-10 shadow-sm">
+          <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface overflow-hidden shadow-sm">
+          <table className="min-w-full divide-y divide-[#ECE6DC] dark:divide-dk-border text-left text-xs">
+            <thead className="bg-[#FBF8F3] dark:bg-dk-raised text-[11px] uppercase tracking-wider text-[#6B645C] dark:text-dk-text2 font-semibold sticky top-0 z-10">
               <tr>
                 <th className="py-3 px-4">{t('inbox.contactAlerts.colChannel') || 'Kênh'}</th>
                 <th className="py-3 px-4">{t('inbox.contactAlerts.colVisitor') || 'Khách hàng'}</th>
@@ -582,12 +590,12 @@ export default function ContactAlertsPanel({
                 <th className="py-3 px-4 text-right">{t('inbox.contactAlerts.colActions') || 'Thao tác'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-dk-border/80 bg-white dark:bg-dk-bg">
+            <tbody className="divide-y divide-[#F3EFE8] dark:divide-dk-border/80 bg-white dark:bg-dk-surface">
               {filteredAlerts.map((alert) => (
                 <tr
                   key={alert.id}
-                  className={`hover:bg-gray-50/80 dark:hover:bg-dk-raised/60 transition-colors ${
-                    alert.handled_at ? 'opacity-70 bg-gray-50/30 dark:bg-dk-raised/20' : ''
+                  className={`hover:bg-[#FBF8F3]/70 dark:hover:bg-dk-raised/60 transition-colors ${
+                    alert.handled_at ? 'opacity-70 bg-[#FBF8F3]/40 dark:bg-dk-raised/20' : ''
                   }`}
                 >
                   {/* Kênh */}
@@ -661,7 +669,7 @@ export default function ContactAlertsPanel({
                       <button
                         type="button"
                         onClick={() => handleOpenConversation(alert)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40 hover:bg-primary-100 dark:hover:bg-primary-900/50 rounded-md transition-all"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#E85A1B] dark:text-orange-300 bg-[#FFF3EC] dark:bg-orange-950/40 hover:bg-[#E85A1B] hover:text-white border border-[#F5CBB6] dark:border-orange-800/60 rounded-full transition-colors"
                         title={t('inbox.contactAlerts.openConversation') || 'Mở hội thoại'}
                       >
                         <HiOutlineExternalLink className="w-3.5 h-3.5" />
@@ -672,9 +680,9 @@ export default function ContactAlertsPanel({
                         type="button"
                         disabled={updatingId === alert.id}
                         onClick={() => handleToggleHandled(alert)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
                           alert.handled_at
-                            ? 'text-gray-600 dark:text-dk-text bg-gray-100 dark:bg-dk-raised hover:bg-gray-200 dark:hover:bg-dk-strong'
+                            ? 'text-[#57514A] dark:text-dk-text bg-[#F3EFE8] dark:bg-dk-raised hover:bg-[#ECE6DC] dark:hover:bg-dk-strong'
                             : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800'
                         }`}
                       >
@@ -693,6 +701,7 @@ export default function ContactAlertsPanel({
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
     </div>

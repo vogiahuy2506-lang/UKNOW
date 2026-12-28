@@ -40,18 +40,18 @@ const DashboardHeader = ({
   return (
     <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
       {/* Title block */}
-      <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+      <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
         {Icon && (
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-md shadow-orange-500/20 shrink-0 mt-0.5">
-            <Icon className="w-6 h-6" aria-hidden="true" />
+          <div className="w-11 h-11 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5CBB6] dark:border-orange-800/60 flex items-center justify-center text-[#E85A1B] dark:text-orange-400 shrink-0 mt-0.5">
+            <Icon className="w-5 h-5" aria-hidden="true" />
           </div>
         )}
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-dk-text">
+          <h1 className="font-editorial text-2xl sm:text-[28px] font-semibold tracking-tight text-[#2C2825] dark:text-dk-text leading-tight">
             {_title}
           </h1>
           {_description && (
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-dk-text2 mt-0.5 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2 mt-0.5 leading-relaxed">
               {_description}
             </p>
           )}
@@ -61,8 +61,8 @@ const DashboardHeader = ({
       {/* Actions */}
       <div className="flex flex-wrap items-center gap-2">
         {/* Active date range pill */}
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-surface text-xs sm:text-sm text-slate-600 dark:text-dk-text shadow-2xs font-medium">
-          <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface text-xs sm:text-sm text-[#57514A] dark:text-dk-text font-medium">
+          <svg className="w-4 h-4 text-[#8A8177] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -78,11 +78,11 @@ const DashboardHeader = ({
         {/* Filter button */}
         <button
           type="button"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-surface hover:bg-slate-50 dark:hover:bg-dk-raised text-xs sm:text-sm font-semibold text-slate-700 dark:text-dk-text transition-colors shadow-2xs disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface hover:bg-[#FBF8F3] hover:border-[#D5CEC2] dark:hover:bg-dk-raised text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text transition-colors disabled:opacity-50"
           onClick={onOpenFilter}
           disabled={isLoading}
         >
-          <svg className="w-4 h-4 text-slate-500 dark:text-dk-text2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-4 h-4 text-[#6B645C] dark:text-dk-text2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"

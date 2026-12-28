@@ -32,39 +32,45 @@ const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel, confirmText
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/50" onClick={onCancel} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-[#E85A1B]/45 backdrop-blur-sm" onClick={onCancel} />
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="relative bg-white dark:bg-dk-surface rounded-xl shadow-2xl border border-transparent dark:border-dk-border w-full max-w-md mx-4 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="relative bg-white dark:bg-dk-surface rounded-3xl shadow-[0_24px_64px_-20px_rgba(20,20,19,0.28)] border border-[#ECE6DC] dark:border-dk-border w-full max-w-md overflow-hidden modal-content-animate"
         role="dialog"
         aria-modal="true"
       >
         <div className="p-6">
           <div className="flex items-start gap-4">
-            <div className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center ${danger ? 'bg-red-100 dark:bg-red-950/50' : 'bg-primary-100 dark:bg-primary-950/50'}`}>
-              <HiOutlineExclamation className={`w-6 h-6 ${danger ? 'text-red-600 dark:text-red-400' : 'text-primary-600 dark:text-primary-400'}`} />
+            <div className={`flex-shrink-0 w-11 h-11 rounded-2xl border flex items-center justify-center ${
+              danger
+                ? 'bg-rose-50 border-rose-200/80 dark:bg-rose-950/50 dark:border-rose-800/60'
+                : 'bg-[#FEF3C7] border-[#FDE68A] dark:bg-orange-950/50 dark:border-orange-800/60'
+            }`}>
+              <HiOutlineExclamation className={`w-5 h-5 ${danger ? 'text-rose-600 dark:text-rose-400' : 'text-[#E85A1B] dark:text-orange-300'}`} />
             </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-dk-text">{title}</h3>
-              {message && <p className="mt-2 text-sm text-gray-600 dark:text-dk-text">{message}</p>}
+            <div className="flex-1 min-w-0">
+              <h3 className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text leading-snug">{title}</h3>
+              {message && <p className="mt-2 text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">{message}</p>}
             </div>
           </div>
         </div>
-        <div className="flex justify-end gap-3 px-6 pb-5 pt-3 bg-gray-50 dark:bg-dk-raised/60 border-t border-transparent dark:border-dk-border">
+        <div className="flex justify-end gap-2.5 px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-t border-[#F0EAE0] dark:border-dk-border">
           <button
+            type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-dk-text bg-white dark:bg-dk-raised border border-gray-300 dark:border-dk-border rounded-lg hover:bg-gray-50 dark:hover:bg-dk-strong focus:outline-none focus:ring-2 focus:ring-gray-300 transition-colors"
+            className="px-4 py-2 text-xs sm:text-sm font-semibold text-[#524E47] dark:text-dk-text bg-white dark:bg-dk-surface border border-[#E5DDD0] dark:border-dk-border rounded-full hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
           >
             {cancelText || t('common.cancel') || 'Hủy'}
           </button>
           <button
+            type="button"
             onClick={onConfirm}
-            className={`px-4 py-2 text-sm font-medium text-white rounded-lg focus:outline-none focus:ring-2 transition-colors ${
+            className={`px-5 py-2 text-xs sm:text-sm font-semibold text-white rounded-full transition-colors ${
               danger
-                ? 'bg-red-600 hover:bg-red-700 focus:ring-red-300'
-                : 'bg-primary-600 hover:bg-primary-700 focus:ring-primary-300'
+                ? 'bg-rose-600 hover:bg-rose-700'
+                : 'bg-[#E85A1B] hover:bg-[#D14C12]'
             }`}
           >
             {confirmText || t('common.confirm') || 'Xác nhận'}

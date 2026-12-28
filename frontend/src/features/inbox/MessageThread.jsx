@@ -156,8 +156,8 @@ const MessageBubble = ({
   return (
     <>
       {showDate && (
-        <div className="flex items-center justify-center my-6">
-          <span className="text-xs font-medium text-gray-400 dark:text-dk-text2 bg-gray-100/80 dark:bg-dk-raised/80 px-4 py-1.5 rounded-full backdrop-blur-sm">
+        <div className="flex items-center justify-center my-5">
+          <span className="text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border px-3.5 py-1 rounded-full shadow-2xs">
             {formatMessageDate(message.createdAt, t, locale)}
           </span>
         </div>
@@ -198,8 +198,8 @@ const MessageBubble = ({
                 : isBot
                   ? 'bg-[#FEF3C7]/85 dark:bg-amber-950/40 text-[#451A03] dark:text-amber-100 rounded-2xl rounded-br-sm border border-[#FDE68A] dark:border-amber-800/50'
                 : isAgentMessage
-                  ? 'bg-[#181614] dark:bg-orange-600 text-white rounded-2xl rounded-br-sm'
-                : 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text rounded-2xl rounded-bl-sm border border-[#ECE6DC] dark:border-dk-border'
+                  ? 'bg-[#E85A1B] dark:bg-orange-600 text-white rounded-2xl rounded-br-sm'
+                : 'bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text rounded-2xl rounded-bl-sm border border-[#ECE6DC] dark:border-dk-border'
             }`}
           >
             

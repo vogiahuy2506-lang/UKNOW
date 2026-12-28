@@ -86,13 +86,13 @@ const MarketplaceModal = ({
       aria-label="Marketplace"
     >
       <div
-        className={`absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-[#2C2825]/45 backdrop-blur-sm transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         onClick={onClose}
         aria-hidden="true"
       />
       <div
         ref={modalRef}
-        className={`relative w-full max-w-6xl h-full max-h-[90vh] bg-white dark:bg-dk-surface rounded-xl shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+        className={`relative w-full max-w-6xl h-full max-h-[90vh] bg-[#FBF8F3] dark:bg-dk-bg border border-[#ECE6DC] dark:border-dk-border rounded-3xl shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
       >
         {showCreateForm && (
           <CreateListing onClose={onClose} onSuccess={handleCreateSuccess} />

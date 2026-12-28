@@ -23,7 +23,7 @@ import {
   HiOutlineX,
   HiOutlineTag,
   HiOutlineCurrencyDollar,
-  HiOutlineSparkles,
+  HiOutlineCheckCircle,
   HiOutlineLink,
   HiOutlinePhotograph,
   HiOutlineEye,
@@ -533,7 +533,7 @@ function ProductDetailModal({ product, funnel, canViewFunnel, onClose, onEdit })
               {/* Thông tin mô tả & AI Chatbot */}
               <div className="bg-slate-50/70 dark:bg-dk-raised border border-slate-200/80 dark:border-dk-border rounded-2xl p-4.5 space-y-3">
                 <div className="flex items-center gap-2">
-                  <HiOutlineSparkles className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+                  <HiOutlineCheckCircle className="w-4 h-4 text-[#E85A1B] dark:text-orange-400" />
                   <span className="text-xs font-bold text-slate-700 dark:text-dk-text uppercase tracking-wider">
                     {t('products.marketingAi')}
                   </span>
@@ -1538,7 +1538,7 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
                   {/* Cột phải: Thông tin tiếp thị & AI */}
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 pb-1 border-b border-slate-100 dark:border-dk-border">
-                      <HiOutlineSparkles className="w-4 h-4 text-orange-500" />
+                      <HiOutlineCheckCircle className="w-4 h-4 text-[#E85A1B]" />
                       <span className="text-xs font-bold text-slate-800 dark:text-dk-text uppercase tracking-wider">
                         {t('products.sectionMarketing')}
                       </span>

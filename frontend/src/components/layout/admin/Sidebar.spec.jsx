@@ -125,7 +125,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     // 4 mục lá "main" (không tiêu đề nhóm) LUÔN đứng trước, rồi đúng 5 nhóm theo thứ tự
     // DEFAULT_APP_MENU_CATEGORIES (cụm "Quản trị" đã được ẩn, "Sản phẩm" hiển thị thành mục độc lập).
     expect(titles).toEqual([
-      'Trợ lý AI', 'Báo cáo', 'Sản phẩm', 'Chương trình đối tác',
+      'Trang chủ', 'Trợ lý AI', 'Báo cáo', 'Sản phẩm', 'Chương trình đối tác',
       'AI Chatbot', 'Chiến dịch', 'Landing page', 'Gói & Thanh toán', 'Cài đặt',
     ]);
   });
@@ -175,7 +175,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     // nhóm "Chiến dịch". "Báo cáo" (menu /app/reports, trước 30/09 ghi "Tổng quan") từng hiện ở đây dù route /app/reports đòi reports_view (nhân viên bấm
     // vào là bị chặn) — PLAN_NHAN_VIEN PR-3 mục 5 (P2) đã gắn permission reports_view cho mục này.
     // + nhóm "Cài đặt" chỉ chứa "Góp ý & hỗ trợ" (key `support`, không permission/ownerOnly: nhân viên cũng gửi được góp ý).
-    expect(titles).toEqual(['Trợ lý AI', 'Chiến dịch', 'Cài đặt']);
+    expect(titles).toEqual(['Trang chủ', 'Trợ lý AI', 'Chiến dịch', 'Cài đặt']);
 
     const campaignsButton = screen.getByRole('button', { name: 'Chiến dịch' });
     fireEvent.click(campaignsButton);
@@ -203,17 +203,17 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
       return screen.getAllByRole('link').map((l) => l.textContent);
     };
 
-    it('không có quyền nào: "Trợ lý AI" + nhóm Cài đặt chỉ có "Thông báo" & "Góp ý & hỗ trợ" — không có "Báo cáo", không nhóm nào khác', () => {
-      expect(employeeTitles({})).toEqual(['Trợ lý AI', 'Cài đặt']);
+    it('không có quyền nào: "Trang chủ", "Trợ lý AI" + nhóm Cài đặt chỉ có "Thông báo" & "Góp ý & hỗ trợ" — không có "Báo cáo", không nhóm nào khác', () => {
+      expect(employeeTitles({})).toEqual(['Trang chủ', 'Trợ lý AI', 'Cài đặt']);
       expect(openGroupLinks('Cài đặt')).toEqual(['Thông báo', 'Góp ý & hỗ trợ']);
     });
 
     it('reports_view → hiện "Báo cáo" (tên menu = tiêu đề trang /app/reports)', () => {
-      expect(employeeTitles({ reports_view: true })).toEqual(['Trợ lý AI', 'Báo cáo', 'Cài đặt']);
+      expect(employeeTitles({ reports_view: true })).toEqual(['Trang chủ', 'Trợ lý AI', 'Báo cáo', 'Cài đặt']);
     });
 
     it('inbox_view → nhóm AI Chatbot chỉ có "Hộp thư"', () => {
-      expect(employeeTitles({ inbox_view: true })).toEqual(['Trợ lý AI', 'AI Chatbot', 'Cài đặt']);
+      expect(employeeTitles({ inbox_view: true })).toEqual(['Trang chủ', 'Trợ lý AI', 'AI Chatbot', 'Cài đặt']);
       expect(openGroupLinks('AI Chatbot')).toEqual(['Hộp thư']);
     });
 
@@ -225,22 +225,22 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     // 04/10/2026: "Thư viện media" đổi tên "Tệp & dung lượng" và chuyển từ nhóm AI Chatbot sang Cài đặt — nhưng vẫn gắn đúng
     // quyền media_library_view (nhân viên có quyền này thấy nhóm Cài đặt với ĐÚNG một mục, không thấy Hồ sơ/Nhân viên/Nhật ký).
     it('media_library_view → nhóm Cài đặt chỉ có "Tệp & dung lượng" (+ Thông báo, Góp ý & hỗ trợ, ai cũng thấy)', () => {
-      expect(employeeTitles({ media_library_view: true })).toEqual(['Trợ lý AI', 'Cài đặt']);
+      expect(employeeTitles({ media_library_view: true })).toEqual(['Trang chủ', 'Trợ lý AI', 'Cài đặt']);
       expect(openGroupLinks('Cài đặt')).toEqual(['Tệp & dung lượng', 'Thông báo', 'Góp ý & hỗ trợ']);
     });
 
     it('quyền sai chỗ không mở nhầm mục: inbox_reply đơn lẻ (không có inbox_view) không hiện "Hộp thư"', () => {
-      expect(employeeTitles({ inbox_reply: true })).toEqual(['Trợ lý AI', 'Cài đặt']);
+      expect(employeeTitles({ inbox_reply: true })).toEqual(['Trang chủ', 'Trợ lý AI', 'Cài đặt']);
     });
 
     it('courses → hiện "Sản phẩm"', () => {
-      expect(employeeTitles({ courses: true })).toEqual(['Trợ lý AI', 'Sản phẩm', 'Cài đặt']);
+      expect(employeeTitles({ courses: true })).toEqual(['Trang chủ', 'Trợ lý AI', 'Sản phẩm', 'Cài đặt']);
     });
 
     // Màn "Khách để lại thông tin" gộp 2 tab (leads + forms): mục menu hiện khi có MỘT TRONG HAI quyền,
     // không phải cả hai — nhân viên chỉ được cấp `forms` vẫn phải vào được tab "Từ biểu mẫu".
     it('chỉ có forms (không có leads) → vẫn thấy "Khách để lại thông tin" cạnh "Biểu mẫu"', () => {
-      expect(employeeTitles({ forms: true })).toEqual(['Trợ lý AI', 'Landing page', 'Cài đặt']);
+      expect(employeeTitles({ forms: true })).toEqual(['Trang chủ', 'Trợ lý AI', 'Landing page', 'Cài đặt']);
       expect(openGroupLinks('Landing page')).toEqual(['Khách để lại thông tin', 'Biểu mẫu']);
     });
 

@@ -167,10 +167,10 @@ const ConversationItem = ({
       tabIndex={0}
       onClick={handleSelect}
       onKeyDown={handleKeyDown}
-      className={`w-full cursor-pointer px-3.5 py-3 text-left transition-colors group relative border-b border-[#F2ECE2] dark:border-dk-border/60 ${
+      className={`mx-2 my-1 cursor-pointer px-3 py-2.5 text-left transition-all group relative rounded-2xl border ${
         isSelected
-          ? 'bg-[#FEF3C7]/45 dark:bg-orange-950/25 border-l-[3px] border-l-[#E85A1B]'
-          : 'hover:bg-[#FBF8F3] dark:hover:bg-dk-raised/60 border-l-[3px] border-l-transparent'
+          ? 'bg-[#FFF3EC]/85 dark:bg-orange-950/30 border-[#F5CBB6] dark:border-orange-800/60 shadow-2xs'
+          : 'border-transparent hover:bg-[#FBF8F3] dark:hover:bg-dk-raised/60 hover:border-[#ECE6DC] dark:hover:border-dk-border/60'
       }`}
     >
       <div className="flex items-start gap-3">
@@ -203,7 +203,7 @@ const ConversationItem = ({
           <div className="flex items-center justify-between gap-2 mb-0.5">
             <div className="flex items-center gap-1.5 min-w-0">
               <span className={`font-semibold text-[13.5px] truncate ${
-                isSelected ? 'text-[#141413] dark:text-dk-text' : hasUnread ? 'text-[#141413] dark:text-dk-text' : 'text-[#2B2926] dark:text-dk-text'
+                isSelected ? 'text-[#2C2825] dark:text-dk-text' : hasUnread ? 'text-[#2C2825] dark:text-dk-text' : 'text-[#2B2926] dark:text-dk-text'
               }`}>
                 {displayName || t('inbox.customer')}
               </span>
@@ -244,7 +244,7 @@ const ConversationItem = ({
 
           {preview && (
             <p className={`text-xs truncate ${
-              hasUnread ? 'text-[#141413] dark:text-dk-text font-semibold' : 'text-[#78726A] dark:text-dk-text2'
+              hasUnread ? 'text-[#2C2825] dark:text-dk-text font-semibold' : 'text-[#78726A] dark:text-dk-text2'
             }`}>
               {truncateMessage(preview, 52)}
             </p>
@@ -269,7 +269,7 @@ const EmptyState = ({ title, hint, actionLabel, onAction }) => (
       <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border flex items-center justify-center">
         <HiOutlineChatAlt2 className="w-8 h-8 text-[#E85A1B] dark:text-orange-400" />
       </div>
-      <p className="text-base font-semibold text-[#141413] dark:text-dk-text">{title}</p>
+      <p className="text-base font-semibold text-[#2C2825] dark:text-dk-text">{title}</p>
       <p className="text-sm text-[#78726A] dark:text-dk-muted mt-1.5">{hint}</p>
       {actionLabel && onAction && (
         <button
@@ -364,7 +364,7 @@ const ConversationList = ({
                 </a>
                 <a
                   href="/app/chatbot-studio"
-                  className="inline-flex items-center rounded-full border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-4 py-2 text-xs font-semibold text-[#181614] dark:text-dk-text hover:border-[#E85A1B]/50 transition-colors"
+                  className="inline-flex items-center rounded-full border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-4 py-2 text-xs font-semibold text-[#2C2825] dark:text-dk-text hover:border-[#E85A1B]/50 transition-colors"
                 >
                   Tạo trợ lý Website →
                 </a>

@@ -72,6 +72,7 @@ const ReplyInput = ({
   onSaveQuickReplies = null,
   onSuggestReplies = null,
   visitorName = '',
+  onMarkWaitingPayment = null,
 }) => {
   const { t, locale } = useI18n();
   const [message, setMessage] = useState('');
@@ -318,7 +319,7 @@ const ReplyInput = ({
                   <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#FEF3C7] dark:bg-orange-950/40 text-[#9A3412] dark:text-orange-300">
                     /{item.shortcut}
                   </span>
-                  <span className="text-xs font-semibold text-[#141413] dark:text-dk-text truncate">
+                  <span className="text-xs font-semibold text-[#2C2825] dark:text-dk-text truncate">
                     {item.label}
                   </span>
                 </div>
@@ -341,7 +342,7 @@ const ReplyInput = ({
             <button
               type="button"
               onClick={() => setAiSuggestions([])}
-              className="p-0.5 text-[#78726A] hover:text-[#141413] dark:hover:text-dk-text"
+              className="p-0.5 text-[#78726A] hover:text-[#2C2825] dark:hover:text-dk-text"
               aria-label="Đóng gợi ý"
             >
               <HiX className="w-3.5 h-3.5" />
@@ -419,7 +420,7 @@ const ReplyInput = ({
           <button
             type="button"
             onClick={onCancelReply}
-            className="p-1.5 text-[#8A847A] hover:text-[#141413] dark:hover:text-dk-text rounded-lg"
+            className="p-1.5 text-[#8A847A] hover:text-[#2C2825] dark:hover:text-dk-text rounded-lg"
             title={t('common.cancel') || 'Hủy'}
           >
             <HiX className="w-4 h-4" />
@@ -443,7 +444,7 @@ const ReplyInput = ({
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-[#141413] dark:text-dk-text truncate max-w-[110px]">
+                <p className="text-xs font-semibold text-[#2C2825] dark:text-dk-text truncate max-w-[110px]">
                   {file.name}
                 </p>
                 <p className="text-[11px] text-[#78726A] dark:text-dk-muted">{formatSize(file.size)}</p>
@@ -468,7 +469,7 @@ const ReplyInput = ({
             <button
               type="button"
               onClick={() => setShowFileMenu(!showFileMenu)}
-              className="p-2.5 text-[#78726A] hover:text-[#141413] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised rounded-xl transition-colors"
+              className="p-2.5 text-[#78726A] hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised rounded-xl transition-colors"
               title={t('inbox.attachments') || 'Đính kèm'}
             >
               <HiPaperClip className="w-5 h-5" />
@@ -484,7 +485,7 @@ const ReplyInput = ({
                     className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#FBF8F3] dark:hover:bg-dk-surface transition-colors"
                   >
                     <HiOutlinePhotograph className="w-5 h-5 text-[#E85A1B]" />
-                    <span className="text-sm font-medium text-[#141413] dark:text-dk-text">
+                    <span className="text-sm font-medium text-[#2C2825] dark:text-dk-text">
                       {t('inbox.uploadImage') || 'Gửi hình ảnh'}
                     </span>
                   </button>
@@ -494,7 +495,7 @@ const ReplyInput = ({
                     className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#FBF8F3] dark:hover:bg-dk-surface transition-colors"
                   >
                     <HiDocument className="w-5 h-5 text-sky-600 dark:text-sky-400" />
-                    <span className="text-sm font-medium text-[#141413] dark:text-dk-text">
+                    <span className="text-sm font-medium text-[#2C2825] dark:text-dk-text">
                       {t('inbox.uploadFile') || 'Gửi tệp đính kèm'}
                     </span>
                   </button>
@@ -529,7 +530,7 @@ const ReplyInput = ({
           <button
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-            className="p-2.5 text-[#78726A] hover:text-[#141413] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised rounded-xl transition-colors"
+            className="p-2.5 text-[#78726A] hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised rounded-xl transition-colors"
             title="Emoji"
           >
             <HiOutlineEmojiHappy className="w-5 h-5" />
@@ -586,7 +587,7 @@ const ReplyInput = ({
               className={`p-2.5 rounded-xl transition-colors ${
                 showQuickReplies
                   ? 'text-[#E85A1B] bg-[#FEF3C7]'
-                  : 'text-[#78726A] hover:text-[#141413] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised'
+                  : 'text-[#78726A] hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised'
               }`}
               title={locale === 'en' ? 'Quick replies' : 'Mẫu trả lời nhanh'}
             >
@@ -599,7 +600,7 @@ const ReplyInput = ({
               <div className="fixed inset-0 z-10" onClick={() => setShowQuickReplies(false)} />
               <div className="absolute bottom-full left-0 mb-2 w-80 sm:w-96 bg-white dark:bg-dk-surface rounded-2xl shadow-xl border border-[#ECE6DC] dark:border-dk-border z-20 overflow-hidden">
                 <div className="px-3.5 py-2.5 border-b border-[#F0EAE0] dark:border-dk-border flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#141413] dark:text-dk-text flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-[#2C2825] dark:text-dk-text flex items-center gap-1.5">
                     <HiOutlineLightningBolt className="w-3.5 h-3.5 text-[#E85A1B]" />
                     Mẫu trả lời nhanh của shop
                   </span>
@@ -623,14 +624,14 @@ const ReplyInput = ({
                         value={newReply.shortcut}
                         onChange={(e) => setNewReply((p) => ({ ...p, shortcut: e.target.value }))}
                         placeholder="Lệnh tắt (vd: stk)"
-                        className="px-2.5 py-1.5 text-xs rounded-lg border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-inset text-[#141413] dark:text-dk-text"
+                        className="px-2.5 py-1.5 text-xs rounded-lg border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-inset text-[#2C2825] dark:text-dk-text"
                       />
                       <input
                         type="text"
                         value={newReply.label}
                         onChange={(e) => setNewReply((p) => ({ ...p, label: e.target.value }))}
                         placeholder="Tên mẫu (vd: Số tài khoản)"
-                        className="px-2.5 py-1.5 text-xs rounded-lg border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-inset text-[#141413] dark:text-dk-text"
+                        className="px-2.5 py-1.5 text-xs rounded-lg border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-inset text-[#2C2825] dark:text-dk-text"
                       />
                     </div>
                     <textarea
@@ -638,7 +639,7 @@ const ReplyInput = ({
                       value={newReply.content}
                       onChange={(e) => setNewReply((p) => ({ ...p, content: e.target.value }))}
                       placeholder="Nội dung tin nhắn mẫu..."
-                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-inset text-[#141413] dark:text-dk-text resize-none"
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-inset text-[#2C2825] dark:text-dk-text resize-none"
                     />
                     <button
                       type="button"
@@ -666,7 +667,7 @@ const ReplyInput = ({
                           <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#FEF3C7] dark:bg-orange-950/40 text-[#9A3412] dark:text-orange-300">
                             /{item.shortcut || `mau${idx + 1}`}
                           </span>
-                          <p className="text-xs font-semibold text-[#141413] dark:text-dk-text truncate">
+                          <p className="text-xs font-semibold text-[#2C2825] dark:text-dk-text truncate">
                             {item.label}
                           </p>
                         </div>
@@ -702,7 +703,7 @@ const ReplyInput = ({
             placeholder={placeholderText}
             disabled={disabled || isSending}
             rows={1}
-            className="w-full px-4 py-2.5 bg-[#FBF8F3] dark:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border rounded-2xl resize-none focus:outline-none focus:bg-white dark:focus:bg-dk-surface focus:border-[#E85A1B] disabled:opacity-60 disabled:cursor-not-allowed text-sm text-[#141413] dark:text-dk-text placeholder-[#9A948A] dark:placeholder-dk-muted"
+            className="w-full px-4 py-2.5 bg-[#FBF8F3] dark:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border rounded-2xl resize-none focus:outline-none focus:bg-white dark:focus:bg-dk-surface focus:border-[#E85A1B] disabled:opacity-60 disabled:cursor-not-allowed text-sm text-[#2C2825] dark:text-dk-text placeholder-[#9A948A] dark:placeholder-dk-muted"
             style={{ minHeight: '44px', maxHeight: '120px' }}
           />
         </div>
@@ -720,20 +721,20 @@ const ReplyInput = ({
         <button
           type="submit"
           disabled={!canSend}
-          className={`p-2.5 rounded-full transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center ${
+          className={`px-4 py-2.5 rounded-full transition-colors min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-1.5 font-semibold text-xs ${
             canSend
-              ? 'bg-[#E85A1B] hover:bg-[#D14C12] text-white'
-              : 'bg-[#F4EFE6] dark:bg-dk-raised text-[#9A948A] dark:text-dk-muted cursor-not-allowed'
+              ? 'bg-[#E85A1B] hover:bg-[#D14C12] dark:bg-orange-500 dark:hover:bg-orange-600 text-white shadow-sm'
+              : 'bg-[#F3EFE8] dark:bg-dk-raised text-[#9A948A] dark:text-dk-muted cursor-not-allowed'
           }`}
           title={t('inbox.send') || 'Gửi tin nhắn'}
         >
           {isSending ? (
-            <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+            <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
             </svg>
           ) : (
-            <HiPaperAirplane className="w-5 h-5 rotate-90" />
+            <HiPaperAirplane className="w-4 h-4 rotate-90" />
           )}
         </button>
       </div>
@@ -742,6 +743,7 @@ const ReplyInput = ({
         open={showVietQr}
         onClose={() => setShowVietQr(false)}
         visitorName={visitorName}
+        onMarkWaitingPayment={onMarkWaitingPayment}
         onInsertMessage={(text) => {
           setMessage(text);
           textareaRef.current?.focus();

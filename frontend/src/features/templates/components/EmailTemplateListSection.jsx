@@ -53,7 +53,7 @@ const EmailTemplateListSection = ({
   <>
     <div className="space-y-4 mb-6">
       {channelTabs && onChannelChange && (
-        <div className="inline-flex items-center gap-1.5 p-1 bg-gray-100/90 dark:bg-dk-raised rounded-xl border border-gray-200/70 dark:border-dk-border shadow-xs">
+        <div className="inline-flex items-center gap-1 p-1 bg-[#F3EFE8] dark:bg-dk-raised rounded-full border border-[#ECE6DC] dark:border-dk-border">
           {channelTabs.map(({ key, label }) => {
             const isActive = activeChannel === key;
             return (
@@ -61,28 +61,16 @@ const EmailTemplateListSection = ({
                 key={key}
                 type="button"
                 onClick={() => onChannelChange(key)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
+                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 ${
                   isActive
-                    ? 'bg-white dark:bg-dk-inset text-gray-900 dark:text-dk-text shadow-xs ring-1 ring-gray-200/80 dark:ring-dk-border'
-                    : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-white/50 dark:hover:bg-dk-raised/50'
+                    ? 'bg-white dark:bg-dk-inset text-[#E85A1B] dark:text-orange-400 shadow-sm border border-[#F5CBB6] dark:border-dk-border'
+                    : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text border border-transparent'
                 }`}
               >
                 {key === 'email' ? (
-                  <span
-                    className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
-                      isActive ? 'bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400' : 'bg-gray-200/80 dark:bg-dk-raised text-gray-500 dark:text-dk-text2'
-                    }`}
-                  >
-                    <HiOutlineMail className="w-3.5 h-3.5" />
-                  </span>
+                  <HiOutlineMail className={`w-4 h-4 ${isActive ? 'text-[#E85A1B]' : 'text-[#8A8177]'}`} />
                 ) : (
-                  <span
-                    className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
-                      isActive ? 'bg-sky-100 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400' : 'bg-gray-200/80 dark:bg-dk-raised text-gray-500 dark:text-dk-text2'
-                    }`}
-                  >
-                    <HiOutlineChatAlt2 className="w-3.5 h-3.5" />
-                  </span>
+                  <HiOutlineChatAlt2 className={`w-4 h-4 ${isActive ? 'text-[#E85A1B]' : 'text-[#8A8177]'}`} />
                 )}
                 <span>{label}</span>
               </button>
@@ -111,9 +99,9 @@ const EmailTemplateListSection = ({
             <button
               type="button"
               onClick={onCreateTemplate}
-              className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-4 py-2 rounded-lg shadow-xs hover:shadow-md transition-all duration-200 flex items-center font-semibold text-sm"
+              className="bg-[#E85A1B] hover:bg-[#D14C12] text-white px-4 py-2 rounded-full shadow-sm transition-colors flex items-center font-semibold text-xs sm:text-sm"
             >
-              <HiOutlinePlus className="w-5 h-5 mr-1.5" />
+              <HiOutlinePlus className="w-4 h-4 mr-1.5" />
               <span>{t('templates.createTemplate')}</span>
             </button>
           </div>
@@ -121,7 +109,7 @@ const EmailTemplateListSection = ({
       />
     </div>
 
-    <div className="bg-white dark:bg-dk-surface p-3 sm:p-4 rounded-xl shadow-xs border border-gray-200/80 dark:border-dk-border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6">
+    <div className="bg-white dark:bg-dk-surface p-3.5 rounded-2xl shadow-sm border border-[#ECE6DC] dark:border-dk-border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6">
       <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none flex-1">
         {tabs.map((tab) => {
           const isSelected = filterCategory === tab.id;
@@ -130,10 +118,10 @@ const EmailTemplateListSection = ({
               key={tab.id}
               type="button"
               onClick={() => setFilterCategory(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-150 whitespace-nowrap flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 font-semibold ring-1 ring-orange-200 dark:ring-orange-800/50 shadow-2xs'
-                  : 'bg-gray-50 dark:bg-dk-raised hover:bg-gray-100 dark:hover:bg-dk-strong text-gray-600 dark:text-dk-text hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-[#FFF3EC] dark:bg-orange-950/40 text-[#C2410C] dark:text-orange-300 font-semibold border border-[#F5CBB6] dark:border-orange-800/50'
+                  : 'bg-[#FBF8F3] dark:bg-dk-raised hover:bg-[#F3EFE8] dark:hover:bg-dk-strong text-[#57514A] dark:text-dk-text border border-transparent'
               }`}
             >
               {tab.color && (
@@ -152,29 +140,29 @@ const EmailTemplateListSection = ({
           <button
             type="button"
             onClick={onManageLabels}
-            className="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-dashed border-gray-300 dark:border-dk-border hover:border-orange-400 dark:hover:border-orange-500 text-gray-500 dark:text-dk-text2 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50/50 dark:hover:bg-orange-950/30 transition-all duration-150 whitespace-nowrap flex items-center gap-1.5 shrink-0"
+            className="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-dashed border-[#D5CEC2] dark:border-dk-border hover:border-[#E85A1B] dark:hover:border-orange-500 text-[#6B645C] dark:text-dk-text2 hover:text-[#E85A1B] dark:hover:text-orange-400 hover:bg-[#FFF3EC]/60 dark:hover:bg-orange-950/30 transition-all duration-150 whitespace-nowrap flex items-center gap-1.5 shrink-0"
             title={t('templates.manageLabelsTooltip', 'Tạo nhãn mới hoặc quản lý danh sách nhãn')}
           >
-            <HiOutlineTag className="w-3.5 h-3.5 text-gray-400 dark:text-dk-muted group-hover:text-orange-500" />
+            <HiOutlineTag className="w-3.5 h-3.5 text-[#8A8177] dark:text-dk-muted" />
             <span>{t('templates.createLabel', 'Tạo nhãn mới')}</span>
           </button>
         )}
       </div>
 
       <div className="relative w-full md:w-80 group shrink-0">
-        <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-dk-muted group-focus-within:text-orange-500 transition-colors pointer-events-none" />
+        <HiOutlineSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8177] dark:text-dk-muted group-focus-within:text-[#E85A1B] transition-colors pointer-events-none" />
         <input
           type="text"
           placeholder={searchPlaceholder || t('templates.searchPlaceholder')}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-9 pr-8 py-2 bg-gray-50/60 dark:bg-dk-inset hover:bg-white dark:hover:bg-dk-surface focus:bg-white dark:focus:bg-dk-inset border border-gray-200 dark:border-dk-border rounded-lg text-sm text-gray-900 dark:text-dk-text placeholder:text-gray-400 dark:placeholder:text-dk-muted focus:outline-none focus:ring-2 focus:ring-orange-500/15 focus:border-orange-500 transition-all duration-200"
+          className="w-full pl-9 pr-8 py-2 bg-[#FBF8F3] dark:bg-dk-inset hover:bg-white dark:hover:bg-dk-surface focus:bg-white dark:focus:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border rounded-full text-xs sm:text-sm text-[#2C2825] dark:text-dk-text placeholder:text-[#8A8177] dark:placeholder:text-dk-muted focus:outline-none focus:ring-2 focus:ring-[#E85A1B]/15 focus:border-[#E85A1B] transition-all duration-200"
         />
         {searchTerm && (
           <button
             type="button"
             onClick={() => setSearchTerm('')}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-dk-muted hover:text-gray-600 dark:hover:text-dk-text p-0.5 rounded-full hover:bg-gray-200/60 dark:hover:bg-dk-raised transition-colors"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8A8177] dark:text-dk-muted hover:text-[#2C2825] dark:hover:text-dk-text p-0.5 rounded-full hover:bg-[#F3EFE8] dark:hover:bg-dk-raised transition-colors"
           >
             <HiOutlineX className="w-3.5 h-3.5" />
           </button>
@@ -184,21 +172,21 @@ const EmailTemplateListSection = ({
 
     {isLoading ? (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-2 border-orange-500 border-t-transparent"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-2 border-[#E85A1B] border-t-transparent"></div>
       </div>
     ) : filteredTemplates.length === 0 ? (
-      <div className="text-center py-16 bg-white dark:bg-dk-surface rounded-xl border border-gray-200/80 dark:border-dk-border shadow-xs">
-        <div className="w-16 h-16 bg-orange-50 dark:bg-orange-950/40 text-orange-500 dark:text-orange-400 rounded-full flex items-center justify-center mx-auto mb-4">
-          <HiOutlineTemplate className="w-8 h-8" />
+      <div className="text-center py-16 bg-white dark:bg-dk-surface rounded-3xl border border-[#ECE6DC] dark:border-dk-border shadow-sm">
+        <div className="w-14 h-14 bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] text-[#E85A1B] dark:text-orange-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <HiOutlineTemplate className="w-7 h-7" />
         </div>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-dk-text mb-1">{emptyTitle || t('templates.noTemplates')}</h3>
-        <p className="text-sm text-gray-500 dark:text-dk-text2 max-w-sm mx-auto mb-5">
+        <h3 className="font-editorial text-xl font-semibold text-[#2C2825] dark:text-dk-text mb-1.5">{emptyTitle || t('templates.noTemplates')}</h3>
+        <p className="text-sm text-[#6B645C] dark:text-dk-text2 max-w-sm mx-auto mb-5">
           {emptyDescription || t('templates.firstTemplateTip')}
         </p>
         <button
           type="button"
           onClick={onCreateTemplate}
-          className="bg-primary-500 hover:bg-primary-600 text-white font-medium px-4 py-2 rounded-lg text-sm shadow-xs transition-colors"
+          className="bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold px-5 py-2.5 rounded-full text-sm shadow-sm transition-colors"
         >
           {t('templates.createTemplateNow')}
         </button>
@@ -208,10 +196,10 @@ const EmailTemplateListSection = ({
         {filteredTemplates.map((template) => (
           <div
             key={template.id}
-            className="group relative bg-white dark:bg-dk-surface rounded-xl border border-gray-200/80 dark:border-dk-border shadow-xs hover:shadow-lg hover:border-orange-300 dark:hover:border-orange-500/50 transition-all duration-200 flex flex-col overflow-hidden"
+            className="group relative bg-white dark:bg-dk-surface rounded-2xl border border-[#ECE6DC] dark:border-dk-border shadow-sm hover:border-[#F5CBB6] dark:hover:border-orange-500/50 transition-all duration-200 flex flex-col overflow-hidden"
           >
             {/* Mockup Preview Area */}
-            <div className="bg-gradient-to-b from-slate-50 via-slate-50/80 to-white dark:from-dk-raised/60 dark:via-dk-raised/40 dark:to-dk-surface p-3.5 border-b border-gray-100 dark:border-dk-border relative">
+            <div className="bg-[#FBF8F3] dark:bg-dk-raised/50 p-3.5 border-b border-[#F0EAE0] dark:border-dk-border relative">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {getCategoryBadge(template.category)}
