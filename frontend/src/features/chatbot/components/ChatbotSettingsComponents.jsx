@@ -220,7 +220,7 @@ export function AIConfig({ config = {}, onChange, options = {} }) {
                 key={style.value}
                 type="button"
                 onClick={() => handlePickStyle(style)}
-                className={`relative p-2.5 rounded-xl border text-left transition-all bg-gradient-to-br ${
+                className={`relative p-2.5 rounded-xl border text-left transition-all ${
                   active
                     ? `border-primary-500 ${style.accent} ring-2 ${style.ring}`
                     : 'border-slate-200 dark:border-dk-border hover:border-slate-300 dark:hover:border-dk-border bg-white dark:bg-dk-raised/40 hover:bg-slate-50 dark:hover:bg-dk-strong'
@@ -371,7 +371,7 @@ export function AIConfig({ config = {}, onChange, options = {} }) {
               </button>
             )}
           </div>
-          <div className="border border-slate-200 dark:border-dk-border rounded-xl p-4 bg-gradient-to-br from-slate-50 dark:from-dk-raised to-emerald-50/30 dark:to-emerald-950/30">
+          <div className="border border-[#ECE6DC] dark:border-dk-border rounded-xl p-4 bg-[#FBF8F3] dark:bg-dk-raised">
             {options.knowledgeCount > 0 ? (
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -1295,7 +1295,7 @@ export function PublicLinkCard({ chatbot, form }) {
               <button
                 type="button"
                 onClick={copyLink}
-                className="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-5 py-3 rounded-xl transition-all font-semibold text-sm shadow-lg shadow-emerald-200 hover:shadow-emerald-300 whitespace-nowrap"
+                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-full transition-colors font-semibold text-sm shadow-sm whitespace-nowrap"
               >
                 {linkCopied ? (
                   <>
@@ -1395,7 +1395,7 @@ export function PublicLinkCard({ chatbot, form }) {
               type="button"
               onClick={downloadQR}
               disabled={!qrDataUrl}
-              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white px-4 py-2.5 rounded-xl transition-colors disabled:opacity-50 font-medium text-sm shadow-lg shadow-blue-200"
+              className="flex-1 flex items-center justify-center gap-2 bg-[#E85A1B] hover:bg-[#D14C12] text-white px-4 py-2.5 rounded-full transition-colors disabled:opacity-50 font-medium text-sm shadow-sm"
             >
               <HiOutlineDownload className="w-4 h-4" />
               Tải PNG

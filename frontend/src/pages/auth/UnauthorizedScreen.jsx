@@ -47,11 +47,11 @@ const UnauthorizedScreen = ({ reason = 'other' }) => {
       className="w-full max-w-md rounded-2xl bg-white dark:bg-dk-raised border border-gray-200/80 dark:border-dk-border shadow-xl dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)] overflow-hidden"
     >
       {/* Top accent bar */}
-      <div className="h-1.5 w-full bg-gradient-to-r from-red-500 via-orange-500 to-amber-500" />
+      <div className="h-1 w-full bg-[#E85A1B]" />
 
       {/* Header */}
-      <div className="px-6 pt-7 pb-5 text-center bg-gradient-to-b from-red-50/60 via-orange-50/30 to-white dark:from-red-950/20 dark:via-dk-raised dark:to-dk-raised border-b border-gray-100 dark:border-dk-border">
-        <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 text-white shadow-lg shadow-red-500/20 flex items-center justify-center mb-4">
+      <div className="px-6 pt-7 pb-5 text-center bg-[#FBF8F3] dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border">
+        <div className="mx-auto w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-900/50 flex items-center justify-center mb-4">
           <HiOutlineShieldExclamation className="w-7 h-7" />
         </div>
 
@@ -76,7 +76,7 @@ const UnauthorizedScreen = ({ reason = 'other' }) => {
       <div className="px-6 py-5 space-y-4">
         {user && (
           <div className="flex items-center gap-3 rounded-xl px-4 py-3 bg-gray-50 dark:bg-dk-surface border border-gray-200/80 dark:border-dk-border text-left">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-9 h-9 rounded-full bg-[#FEF3C7] dark:bg-orange-950/50 text-[#9A3412] dark:text-orange-300 text-xs font-bold flex items-center justify-center shrink-0">
               {userInitial}
             </div>
             <div className="min-w-0 flex-1">
@@ -98,7 +98,7 @@ const UnauthorizedScreen = ({ reason = 'other' }) => {
           <button
             type="button"
             onClick={() => navigate(homePath)}
-            className="w-full sm:flex-1 h-11 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 active:scale-[0.99] shadow-md shadow-orange-500/20 transition-all duration-150 inline-flex items-center justify-center gap-2"
+            className="w-full sm:flex-1 h-11 px-5 rounded-full font-semibold text-sm text-white bg-[#E85A1B] hover:bg-[#D14C12] active:scale-[0.99] shadow-sm transition-colors duration-150 inline-flex items-center justify-center gap-2"
           >
             <HiOutlineHome className="w-4 h-4" />
             <span>{t('unauthorized.goToMyPage')}</span>

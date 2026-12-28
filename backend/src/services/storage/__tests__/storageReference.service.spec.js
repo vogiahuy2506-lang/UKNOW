@@ -396,7 +396,14 @@ describe('REFERENCE_CONFIGS: url là route thật của frontend', () => {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const appSource = fs.readFileSync(path.resolve(__dirname, '../../../../../frontend/src/App.jsx'), 'utf8');
   const sectionOf = (marker) => {
-    const start = appSource.indexOf(`<Route path="${marker}"`);
+    if (marker === '/app') {
+      const varStart = appSource.indexOf('const userWorkspaceChildRoutes');
+      if (varStart >= 0) {
+        const varEnd = appSource.indexOf('</>', varStart);
+        return appSource.slice(varStart, varEnd > varStart ? varEnd : undefined);
+      }
+    }
+    const start = appSource.lastIndexOf(`<Route path="${marker}"`);
     const next = appSource.indexOf('<Route path="/', start + 1);
     return start >= 0 ? appSource.slice(start, next > start ? next : undefined) : '';
   };

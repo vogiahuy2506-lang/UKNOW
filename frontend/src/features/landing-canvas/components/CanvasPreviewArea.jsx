@@ -224,7 +224,7 @@ function EmptyPreviewCard({ heading, onPasteHtml, onAskAi, onPickTemplate }) {
     <div className="flex flex-col items-center justify-center max-w-3xl w-full my-auto py-10 px-4">
       {/* Welcome Header */}
       <div className="text-center mb-8 space-y-2">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-400 text-white shadow-lg shadow-orange-500/20 mb-2">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 mb-2">
           <HiOutlineSparkles className="w-7 h-7" />
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-dk-text tracking-tight">
@@ -238,8 +238,8 @@ function EmptyPreviewCard({ heading, onPasteHtml, onAskAi, onPickTemplate }) {
       {/* 3 Action Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
         {/* Card 1: Ask AI */}
-        <div className="relative group flex flex-col justify-between p-5 rounded-2xl border-2 border-orange-400/80 bg-gradient-to-b from-orange-50/70 dark:from-orange-950/40 via-white dark:via-dk-surface to-white dark:to-dk-surface shadow-xs hover:shadow-xl hover:border-orange-500 hover:-translate-y-1 transition-all duration-200">
-          <span className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-xs">
+        <div className="relative group flex flex-col justify-between p-5 rounded-2xl border-2 border-[#E85A1B]/70 bg-[#FBF8F3] dark:bg-dk-surface shadow-xs hover:shadow-md hover:border-[#E85A1B] hover:-translate-y-0.5 transition-all duration-200">
+          <span className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#E85A1B] text-white shadow-xs">
             {te('cardAiBadge')}
           </span>
           <div className="space-y-3">
@@ -254,7 +254,7 @@ function EmptyPreviewCard({ heading, onPasteHtml, onAskAi, onPickTemplate }) {
           <button
             type="button"
             onClick={onAskAi}
-            className="mt-5 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
+            className="mt-5 w-full py-2.5 px-3 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition-colors text-center cursor-pointer"
           >
             {te('cardAiAction')}
           </button>

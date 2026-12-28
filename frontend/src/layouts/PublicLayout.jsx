@@ -35,7 +35,7 @@ export function PublicLayoutLite() {
   }, [pathname, hash]);
 
   return (
-    <div style={{ fontFamily: 'Inter, system-ui, sans-serif' }} className="relative min-h-screen bg-slate-50 dark:bg-dk-bg text-slate-900 dark:text-dk-text transition-colors">
+    <div style={{ fontFamily: 'Inter, system-ui, sans-serif' }} className="relative min-h-screen bg-[#FBF8F3] dark:bg-dk-bg text-[#141413] dark:text-dk-text transition-colors">
       <HeroNavbar />
 
       <main>

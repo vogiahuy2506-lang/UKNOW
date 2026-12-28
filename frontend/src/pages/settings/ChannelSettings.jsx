@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { HiOutlineMail, HiOutlineChat } from 'react-icons/hi';
 import { FaFacebookF, FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 import { FaTiktok } from 'react-icons/fa6';
@@ -22,17 +23,24 @@ const TABS = [
 ];
 
 const ChannelSettings = () => {
+  const location = useLocation();
   // P9 — gói không có Telegram/WhatsApp/Zalo (trần 0): tab vẫn hiện nhưng nội dung là thông báo + nút mua, không có nút kết nối/quét QR.
   const entitlements = useChannelEntitlements();
   // Allow opening directly on a tab via /app/settings/channels#tab (used by the
-  // OAuth callback redirect after Embedded Signup).
+  // OAuth callback redirect after Embedded Signup and quick action links).
   const [active, setActive] = useState(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const tab = window.location.hash.replace(/^#/, '');
-      if (TABS.some((t) => t.key === tab)) return tab;
-    }
+    const rawHash = location.hash || (typeof window !== 'undefined' ? window.location.hash : '');
+    const tab = rawHash.replace(/^#/, '');
+    if (TABS.some((t) => t.key === tab)) return tab;
     return 'email';
   });
+
+  useEffect(() => {
+    const tab = (location.hash || '').replace(/^#/, '');
+    if (tab && TABS.some((t) => t.key === tab)) {
+      setActive(tab);
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -46,41 +54,80 @@ const ChannelSettings = () => {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  const activeHint = {
+    email: 'Kết nối Gmail hoặc máy chủ SMTP để gửi chiến dịch email. Nếu Gmail báo đăng xuất, hãy tạo lại mật khẩu ứng dụng và lưu lại.',
+    zalo: 'Quét mã QR để kết nối tài khoản Zalo gửi tin. Kéo xuống cuối trang để cài "Thời gian tạm nghỉ & tự mở khoá kết nối Zalo".',
+    facebook: 'Kết nối Fanpage Facebook để nhận và trả lời tin nhắn khách hàng ngay trong Hộp thư đa kênh.',
+    whatsapp: 'Quét mã QR để kết nối WhatsApp Business và chăm sóc khách hàng tập trung.',
+    telegram: 'Kết nối tài khoản Telegram để gửi thông báo và quản lý hội thoại cùng một nơi.',
+    tiktok: 'Kết nối TikTok Business để đồng bộ tin nhắn khách hàng.',
+  }[active];
+
+  const handleJumpToZaloSafety = () => {
+    const el = document.querySelector('[data-testid="zalo-cooldown-config-card"]');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Tab switcher */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 bg-gray-100/90 dark:bg-dk-inset rounded-xl w-fit border border-gray-200/60 dark:border-dk-border">
-        {TABS.map(({ key, label, icon: Icon, color, bg }) => {
-          const isActive = active === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                setActive(key);
-                if (typeof window !== 'undefined') {
-                  window.location.hash = `#${key}`;
-                }
-              }}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
-                isActive
-                  ? 'bg-orange-500 text-white shadow-sm ring-1 ring-orange-500/20'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-white/80 dark:hover:bg-dk-raised'
-              }`}
-            >
-              <span
-                className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
-                  isActive ? 'bg-white/20 text-white border-white/20' : `${bg} ${color}`
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto max-w-full sm:w-fit gap-1.5 p-1.5 bg-[#FBF9F6] dark:bg-dk-inset rounded-xl border border-stone-200/90 dark:border-dk-border">
+          {TABS.map(({ key, label, icon: Icon, color, bg }) => {
+            const isActive = active === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setActive(key);
+                  if (typeof window !== 'undefined') {
+                    window.location.hash = `#${key}`;
+                  }
+                }}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
+                  isActive
+                    ? 'bg-orange-500 text-white shadow-xs'
+                    : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-white dark:hover:bg-dk-raised'
                 }`}
-                aria-hidden="true"
               >
-                <Icon className="w-3.5 h-3.5" />
-              </span>
-              <span>{label}</span>
-            </button>
-          );
-        })}
+                <span
+                  className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
+                    isActive ? 'bg-white/20 text-white border-white/20' : `${bg} ${color}`
+                  }`}
+                  aria-hidden="true"
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </span>
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <a
+          href="/app/delivery-monitor"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface px-3.5 py-1.5 text-xs font-semibold text-[#E85A1B] dark:text-orange-400 hover:border-[#E85A1B]/50 transition-colors w-fit shrink-0"
+        >
+          Vừa kết nối lại? Gửi tiếp tin bị gián đoạn →
+        </a>
       </div>
+
+      {/* Low-tech quick hint strip */}
+      {activeHint && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-stone-200/90 dark:border-dk-border bg-[#FBF9F6] dark:bg-dk-surface px-4 py-3 text-xs sm:text-sm text-slate-600 dark:text-dk-text2">
+          <span>{activeHint}</span>
+          {active === 'zalo' && (
+            <button
+              type="button"
+              onClick={handleJumpToZaloSafety}
+              className="shrink-0 w-fit text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline"
+            >
+              Cài đặt tạm nghỉ ↓
+            </button>
+          )}
+        </div>
+      )}
 
       {active === 'email' && <EmailSettings />}
       {active === 'facebook' && <FacebookSettings />}

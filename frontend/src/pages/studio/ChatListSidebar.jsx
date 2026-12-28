@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import {
   HiOutlinePlus,
   HiOutlineTrash,
-  HiOutlineSparkles,
+  HiOutlineChatAlt2,
   HiOutlineX,
   HiOutlineChevronDoubleLeft,
   HiOutlineChevronDoubleRight,
@@ -238,7 +238,7 @@ function ChatListSidebar({ selectedBot, onSelectBot, searchQuery = '', onSearchC
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-primary-500 flex items-center justify-center">
-              <HiOutlineSparkles className="w-3.5 h-3.5 text-white" />
+              <HiOutlineChatAlt2 className="w-3.5 h-3.5 text-white" />
             </div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-dk-text tracking-tight">Chatbots</h2>
           </div>
@@ -405,7 +405,7 @@ function EmptyState({ isSearch = false, onCreate }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
       <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-dk-raised flex items-center justify-center mb-3">
-        <HiOutlineSparkles className="w-5 h-5 text-slate-400" />
+        <HiOutlineChatAlt2 className="w-5 h-5 text-slate-400" />
       </div>
       <p className="text-sm font-medium text-slate-700 dark:text-dk-text mb-1">{config.title}</p>
       <p className="text-xs text-slate-400 mb-4">{config.desc}</p>

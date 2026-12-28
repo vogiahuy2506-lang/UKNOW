@@ -1,67 +1,68 @@
-# DESIGN.md — FounderAI Design System & Animate UI Architecture
+# DESIGN.md — FounderAI v2 Design System (Refero Orange × Digistay × DigiPrint)
 
-Tài liệu quy chuẩn hệ thống thiết kế (Design System), ngôn ngữ hình ảnh và kiến trúc chuyển động (**Motion & Animate UI**) cho toàn bộ sản phẩm **FounderAI**.
-
----
-
-## 1. Triết lý Thiết kế (Design Principles)
-
-1. **Rõ ràng & Tốc độ tác nghiệp (Operational Clarity)**: Người dùng FounderAI là chủ doanh nghiệp, marketer và CSKH xử lý chiến dịch, inbox, CRM và billing hằng ngày. Giao diện ưu tiên phân cấp thông tin sắc nét, mật độ hợp lý, hành động chính nổi bật bằng màu **Cam thương hiệu (`#ee7518`)**.
-2. **Chuyển động có mục đích (Purposeful Motion với `animate-ui`)**: Áp dụng hệ thống [`imskyleen/animate-ui`](https://github.com/imskyleen/animate-ui) (xây dựng trên **Motion** + **Radix Primitives** + **Tailwind CSS**) để mang lại phản hồi xúc giác mượt mà (spring physics, layout transitions, micro-interactions), nhưng **không** làm chậm thao tác lặp lại hoặc gây nhiễu trên bảng dữ liệu dày đặc.
-3. **Nhất quán Light & Dark Mode**:
-   - **App Workspace (`/app/*`, `/admin/*`)**: Hỗ trợ chuyển đổi Light/Dark qua `darkMode: 'class'` (`themeStore.js`) với hệ token `dk-*` (`--dk-bg`, `--dk-surface`, `--dk-raised`, `--dk-border`, `--dk-text`, ...).
-   - **Public Marketing & Landing Pages**: Dùng bảng màu biên tập `founder.*` (Teal `#0b5563`, Gold `#d4900a`, Paper `#f7f5f0`, Ink `#0c0f1a`) hoặc `landing.*` (`#0a0c12`, `#111827`, `#eab308`) theo ngữ cảnh trang.
+Tài liệu quy chuẩn hệ thống thiết kế thống nhất cho **FounderAI** — kết hợp:
+- **Refero Styles (Orange)** (`styles.refero.design/?q=orange` — Mollie, Rulebase, Clears.ai): nền sáng ấm (chalk/paper), tương phản chữ cao, dùng **màu cam có tiết chế** chỉ cho CTA chính, trạng thái active và điểm nhấn quan trọng.
+- **Digistay** (`../Digistay/DESIGN.md`): bảng màu semantic ấm (`#FBF9F6` nền giấy ấm, viền mảnh trung tính, hệ trạng thái `ok`/`warn`/`err`/`info` rõ nghĩa), khoảng thở thoáng, nhịp chuyển động spring mượt.
+- **DigiPrint Studio** (`../digivectai/DESIGN.md`): chuẩn anti-slop (**không lạm dụng gradient text**, **không chồng bóng đổ mềm lên viền đậm**, **không lồng card trong card**), `tabular-nums` cho mọi con số/giá tiền/thống kê, ưu tiên độ sắc nét tiếng Việt.
+- **Low-Tech Friendly Marketing UX**: thiết kế cho chủ shop và người không rành kỹ thuật — mỗi màn hình trả lời rõ *"Đang ở đâu? Chuyện gì đang xảy ra? Bấm nút nào tiếp theo?"*.
 
 ---
 
-## 2. Design Tokens (Từ `frontend/tailwind.config.js` & `index.css`)
+## 1. Triết lý Thiết kế (Core Principles)
 
-### 2.1. Màu sắc thương hiệu & Ngữ nghĩa
-| Nhóm token | Giá trị tiêu biểu | Mục đích sử dụng |
-|---|---|---|
-| **Primary (Orange)** | `primary-500` (`#ee7518`), `primary-600` (`#df5c0e`), `primary-50` (`#fef7ee`) | CTA chính, focus ring (`#ee7518`), icon badge ở `PageHeader` (`from-amber-500 to-orange-500`), active state. |
-| **Secondary (Slate)** | `secondary-50`..`950` (`#f6f7f9` → `#22262f`) | Văn bản phụ, viền, nền trung tính. |
-| **Dark Surface (`dk-*`)** | `--dk-inset` (`10 16 28`), `--dk-bg` (`12 19 34`), `--dk-surface` (`27 37 55`), `--dk-raised` (`37 50 73`), `--dk-border` (`54 68 92`), `--dk-text` (`226 232 240`) | Toàn bộ nền, card, modal, dropdown, input khi `<html class="dark">`. |
-| **Founder / Public** | `founder-teal` (`#0b5563`), `founder-gold` (`#d4900a`), `founder-paper` (`#f7f5f0`), `founder-ink` (`#0c0f1a`) | HeroPage, Pricing, Public Marketing, Checkout. |
-| **Semantic** | Emerald (thành công/active), Amber (cảnh báo/pending), Red (lỗi/nguy hiểm), Sky/Blue (thông tin). | `StatusChip`, `Notice`, banners (`CreditWarningBanner`, `TopupExpiringBanner`). |
-
-### 2.2. Typography, Spacing & Elevation
-- **Font chữ**: `'Inter', system-ui, sans-serif`, bật `-webkit-font-smoothing: antialiased`.
-- **Tiêu đề trang (`PageHeader`)**: `text-xl sm:text-2xl font-bold tracking-tight` + icon box `w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-md shadow-orange-500/20`.
-- **Bo góc (Radius)**: Card `rounded-2xl` (16px) hoặc `rounded-xl` (12px); Button/Input `rounded-lg` (8px) hoặc `rounded-xl`; Badge/Chip `rounded-full`.
-- **Bóng đổ (Shadow)**: Chỉ dùng các cỡ Tailwind v3 + `xs` (`0 1px 2px 0 rgb(0 0 0 / 0.05)`) và `2xs` (`0 1px rgb(0 0 0 / 0.05)`) đã khai báo trong `tailwind.config.js`.
-- **Touch Target**: Nút `.btn` có `min-height: 44px` trên mobile (`< 768px`) và tự thu gọn trên desktop.
+1. **Ấm áp, Tin cậy & Chuyên nghiệp**: Tránh cảm giác "dashboard kỹ thuật lạnh lẽo". Nền sáng ấm (`#FBF9F6` cho public/marketing, `#F8FAFC` sạch cho workspace) + chữ đậm rõ ràng (`#1B1C1A` / `slate-900`) giúp đọc lâu không mỏi mắt.
+2. **Cam Thương hiệu Có Tiết Chế (Restrained Orange)**: `#EE7518` / `orange-500` chỉ xuất hiện ở: CTA chính, focus ring, tab/menu đang chọn, và số bước quan trọng. Không tô gradient cam rực lên mọi icon box.
+3. **1 Khối = 1 Độ nổi (Single Elevation)**: Dùng viền mảnh `1px` (`border-slate-200/80` / `dark:border-dk-border`) làm phân cấp chính; không vừa viền đậm vừa bóng đổ lớn, không lồng card trong card.
+4. **Dễ dùng cho người low-tech**:
+   - Không hiển thị mã lỗi/tiếng Anh kỹ thuật ra trực diện (luôn dịch tiếng Việt + gợi ý hành động + link bấm đi thẳng chỗ sửa).
+   - Mỗi vùng thao tác chỉ có **1 nút hành động chính (Primary CTA)**.
+   - Mọi số tiền, lượt gửi, phần trăm dùng `tabular-nums` để thẳng hàng, dễ so sánh.
+   - Empty state luôn có hướng dẫn 1 câu + 1 nút bắt đầu ngay.
 
 ---
 
-## 3. Hệ thống Animate UI (`imskyleen/animate-ui`) cho Toàn Hệ thống
+## 2. Design Tokens
 
-### 3.1. Kiến trúc Tích hợp vào FounderAI (React 18 + Vite + Tailwind 3 + JSX)
-`animate-ui` gốc phân phối qua Shadcn CLI dưới dạng TypeScript + Tailwind v4. Trong FounderAI, chuẩn tích hợp là **UI Layer nội bộ tại `frontend/src/components/animate-ui/`**:
-- **Thư viện lõi**: `motion` (`motion/react`), `@radix-ui/react-*` (hoặc `radix-ui`), `clsx`, `tailwind-merge`, `lucide-react` (song song hoặc bổ trợ `react-icons`).
-- **Global Wrapper**: Bọc toàn bộ `<App />` trong `<MotionConfig reducedMotion="user">` để tự động tắt/giảm chuyển động khi người dùng bật *Reduce Motion* ở OS.
-- **Quy tắc Tailwind v3**: Mọi component cài từ `@animate-ui/*` bắt buộc rà soát và quy đổi class v4 (nếu có) sang Tailwind v3 hợp lệ để vượt qua `tailwindClassesExist.spec.js`.
-
-### 3.2. Bản đồ Ánh xạ Component Animate UI → UKNOW
-
-| Nhóm | Component Animate UI | Thay thế / Nâng cấp trong FounderAI | Quy chuẩn sử dụng |
+### 2.1. Màu sắc
+| Vai trò | Light Mode | Dark Mode (`html.dark`) | Quy tắc sử dụng |
 |---|---|---|---|
-| **Layout & Navigation** | `Sidebar` (Animate UI Radix Sidebar), `Sheet` / `Drawer`, `NavigationMenu` | `MainLayout` (`Sidebar.jsx`, Mobile Drawer, AI Side Panel), `PublicLayout` | Đóng/mở sidebar mượt với spring transition; active menu item dùng `layoutId` pill highlight. |
-| **Overlays & Dialogs** | `Dialog`, `AlertDialog`, `Popover`, `DropdownMenu`, `Tooltip`, `HoverCard` | `Modal.jsx`, `ConfirmModal.jsx`, `ChannelUnavailableModal.jsx`, `NotificationBell.jsx`, menu action bảng | Thay thế `animate-in fade-in zoom-in-95` tĩnh bằng `AnimatePresence` + Radix Motion primitive; giữ nguyên focus trap & ESC. |
-| **Tabs & Disclosure** | `Tabs` (sliding indicator), `Accordion`, `Collapsible` | `ViewSwitcher.jsx`, tabs trong `ChannelSettings`, `BillingHubPage`, `ChatbotStudioPage`, FAQ ở `PricingPage` | Indicator trượt mượt (`layoutId`) giữa các tab; chiều cao `Accordion`/`Collapsible` co giãn tự nhiên không giật layout. |
-| **Buttons & Controls** | `Button` (Ripple / Liquid / Icon), `CopyButton`, `ThemeTogglerButton`, `Switch`, `Checkbox` | `.btn-primary`, `ThemeToggleButton.jsx`, nút copy link affiliate/API key/webhook, toggle bật/tắt chiến dịch & rule | Dùng `CopyButton` có trạng thái check morphing cho mọi mã giới thiệu, webhook URL, token; `ThemeTogglerButton` cho Light/Dark toggle. |
-| **Texts & Numbers** | `CountingNumber`, `SlidingNumber`, `TypingText`, `HighlightText`, `GradientText`, `ShimmeringText` | KPI cards ở `Dashboard`, `SellerDashboard`, `AdminDashboard`, `HeroPage` headline, AI streaming indicator | Dùng `CountingNumber` cho số liệu tổng quan (doanh thu, leads, credits); `ShimmeringText` cho trạng thái AI đang suy nghĩ/tạo trang. |
-| **Feedback & Loading** | `Progress`, `Skeleton` (shimmer motion), `Badge` | `Skeleton.jsx`, thanh tiến độ gửi campaign, quota credits bar | Nâng cấp `animate-pulse` đơn điệu thành shimmer gradient mượt; thanh quota dùng spring width transition. |
-| **Backgrounds (Public Only)** | `BubbleBackground`, `GradientBackground`, `Grid` / `Topography` | `HeroPage.jsx`, `Login.jsx`, `Register.jsx`, `TrialDemoPage.jsx`, `PricingPage.jsx` | **Chỉ dùng ở trang Public/Auth**, giới hạn 1 layer nền mỗi trang để giữ 60fps trên mobile. |
+| **Nền Public/Marketing** | `#FBF9F6` (Warm Paper) | `rgb(var(--dk-bg))` (`#0C1322`) | HeroPage, Pricing, Docs, Tin tức. |
+| **Nền Workspace** | `#F8FAFC` (Clean Slate) | `rgb(var(--dk-bg))` | `/app/*`, `/admin/*`. |
+| **Card / Panel** | `#FFFFFF` | `rgb(var(--dk-surface))` (`#1B2537`) | Dùng `1px` hairline border. |
+| **Primary Accent (Orange)** | `#EE7518` (`primary-500`) / hover `#DF5C0E` | `#F19342` / `#EE7518` | CTA chính, active indicator, focus ring. |
+| **Accent Soft** | `#FEF7EE` (`orange-50`) | `orange-950/40` | Nền pill nhấn nhẹ, icon container nhỏ. |
+| **Ink / Text chính** | `#111315` / `slate-900` | `rgb(var(--dk-text))` | Tiêu đề, số liệu chính. |
+| **Muted / Text phụ** | `#5C5852` / `slate-600` | `rgb(var(--dk-text2))` | Mô tả, chú thích (tối thiểu contrast AA). |
+| **Semantic Status** | Emerald (OK) · Amber (Chờ/Cảnh báo) · Rose/Red (Lỗi) · Sky/Blue (Thông tin) | Bản `/40` tương ứng | Đồng nhất ở mọi badge, banner, toast. |
 
-### 3.3. Motion Tokens & Presets Chuẩn
-Định nghĩa tập trung tại `frontend/src/lib/motion.js` để mọi trang dùng chung một "cảm giác vật lý":
-- **Spring nhanh (UI controls, tabs, tooltips, dropdowns)**: `type: 'spring', stiffness: 420, damping: 32, mass: 0.8`
-- **Spring vừa (Modal, Drawer, Card expand)**: `type: 'spring', stiffness: 320, damping: 28`
-- **Ease mượt (Fade, Page section reveal)**: `duration: 0.25, ease: [0.22, 1, 0.36, 1]`
-- **Danh sách stagger**: `staggerChildren: 0.04` (tối đa 8–10 item đầu tiên; không stagger bảng dữ liệu lớn).
+### 2.2. Typography & Spacing
+- **Font UI**: `'Inter', system-ui, sans-serif` (cân nhắc mở rộng `'Be Vietnam Pro'` cho display heading ở các trang public).
+- **Mono / Numbers**: `font-mono` chỉ cho mã đơn, SĐT, email gốc, phím tắt (`Ctrl+K`), và `tabular-nums` cho mọi bảng số liệu/KPI.
+- **Radius chuẩn**: Card `rounded-2xl` (16px) hoặc `rounded-xl` (12px) · Button/Input `rounded-xl` hoặc `rounded-lg` · Badge/Chip `rounded-full`.
+- **Touch Target**: Tối thiểu `44px` chiều cao cho nút bấm trên mobile (`< 768px`).
 
-### 3.4. Quy tắc Cấm (Anti-Patterns)
-- **Không** chạy animation entrance lại mỗi lần re-render do state cha đổi (phải đặt `key` ổn định hoặc `viewport={{ once: true }}`).
-- **Không** dùng Animate UI `Backgrounds` bên trong workspace `/app/*` hay `/admin/*` (giữ nền sạch `bg-slate-50` / `dark:bg-dk-bg` để tập trung đọc dữ liệu).
-- **Không** gắn motion layout lên từng node/edge của `Reactflow` (`CampaignBuilder`) hoặc DOM preview của `LandingCanvasPage`.
+---
+
+## 3. Quy tắc Đồng bộ Giao diện & Hoàn thiện Tính năng (Từng bước)
+
+1. **Public / Marketing (`HeroPage`, `PricingPage`, `HeroNavbar`, `PublicFooter`)**
+   - Nền giấy ấm `#FBF9F6` xen kẽ dải `#FFFFFF` có hairline `border-y`.
+   - Hero rõ thông điệp 1 câu, 1 CTA chính nổi bật, preview sản phẩm thật ngay dưới fold.
+   - Bento card tính năng tối giản: icon vuông nhẹ nền `orange-50` (không tô gradient cam toàn bộ 6 ô).
+2. **Core App Workspace (Ưu tiên Low-Tech)**
+   - **Onboarding & AI Home (`AiHomePage`, `Dashboard`)**: checklist 3 bước rõ ràng, ngôn ngữ gần gũi.
+   - **Quản lý kênh gửi (`ChannelSettings`)**: tách rõ *Kết nối* / *Tạm nghỉ an toàn* / *Trạng thái lỗi*.
+   - **Chiến dịch & Giám sát (`Campaigns`, `CampaignBuilder`, `UserDeliveryMonitorPage`)**: số liệu `tabular-nums`, badge đồng nhất, lỗi tiếng Việt + nút bấm đi thẳng chỗ sửa.
+   - **Hộp thư đa kênh (`ChatbotStudioPage` / `InboxOutboxPage`)**: bố cục phẳng, lọc nhanh *Chưa đọc* / *Cần người trả lời*.
+3. **Motion (`animate-ui` + `motion`)**
+   - Giữ `MotionConfig reducedMotion="user"`.
+   - Spring nhanh (`stiffness: 420, damping: 32`) cho tabs/dropdown; spring vừa (`stiffness: 320, damping: 28`) cho modal/drawer.
+   - Không stagger bảng dữ liệu lớn; không dùng background animation trong `/app/*` hay `/admin/*`.
+
+---
+
+## 4. Quy tắc Cấm (Anti-Slop Guardrails)
+- Không dùng `dark:` kèm màu trung tính viết cứng (`dark:text-white`, `dark:bg-slate-800`...) — luôn dùng token `dk-*` (`noDarkVariants.spec.js`).
+- Không dùng class Tailwind v4 không tồn tại trong v3 (`tailwindClassesExist.spec.js`).
+- Không lồng card trong card nhiều tầng gây rối mắt cho người dùng mới.
+- Không hiện thông báo lỗi tiếng Anh/mã kỹ thuật thô cho chủ shop.

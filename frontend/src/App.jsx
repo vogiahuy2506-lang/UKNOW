@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { MotionConfig } from 'motion/react';
 
 import { isPrimaryAppHostname } from './utils/isPrimaryAppHost.js';
+import { getHostMode, appPath, appUrl } from './utils/hostMode.js';
 import { lazyWithRetry } from './utils/lazyWithRetry.js';
 import { useI18n, I18nProvider } from './i18n';
 import RouteAnalytics from './components/RouteAnalytics';
@@ -177,10 +178,33 @@ const PublicRoute = ({ children }) => {
   return children;
 };
 
-// Link cũ `/app/campaigns/:id/simple` (tab "Từng bước" đã bỏ) → trang chi tiết `/app/campaigns/:id`.
+// Link cũ `/app/campaigns/:id/simple` (tab "Từng bước" đã bỏ) → trang chi tiết.
 const CampaignSimpleRedirect = () => {
   const { id } = useParams();
-  return <Navigate to={`/app/campaigns/${id}`} replace />;
+  return <Navigate to={appPath(`/campaigns/${id}`)} replace />;
+};
+
+// Khi chạy trên `app.founderai.biz`, tự chuyển hướng link cũ `/app` hoặc `/app/*` → `/*` để không bao giờ chết 404.
+const StripAppPrefixRedirect = () => {
+  const { pathname, search, hash } = useLocation();
+  const stripped = pathname === '/app'
+    ? '/'
+    : pathname.startsWith('/app/')
+      ? pathname.slice(4)
+      : pathname;
+  return <Navigate to={`${stripped || '/'}${search}${hash}`} replace />;
+};
+
+// Khi chạy trên domain marketing (`founderai.biz`), chuyển thẳng mọi route Auth / App / Admin sang `https://app.founderai.biz`.
+const ExternalAppRedirect = () => {
+  const { pathname, search, hash } = useLocation();
+  useEffect(() => {
+    const target = `${appUrl(pathname)}${search}${hash}`;
+    if (typeof window !== 'undefined' && /^https?:\/\//i.test(target)) {
+      window.location.replace(target);
+    }
+  }, [pathname, search, hash]);
+  return <LoadingScreen />;
 };
 
 // Modal phải nằm trong <Router> để MarketplaceContent (dùng useNavigate) hoạt động.
@@ -230,7 +254,12 @@ function AppContent() {
   const { t } = useI18n();
   const toaster = <SystemToaster />;
 
-  if (typeof window !== 'undefined' && !isPrimaryAppHostname(window.location.hostname)) {
+  const hostMode = typeof window !== 'undefined' ? getHostMode(window.location.hostname) : 'combined';
+  const isKnownPlatformHost =
+    hostMode === 'app' || hostMode === 'marketing' || hostMode === 'combined'
+    || (typeof window !== 'undefined' && isPrimaryAppHostname(window.location.hostname));
+
+  if (typeof window !== 'undefined' && !isKnownPlatformHost) {
     return (
       <>
         {toaster}
@@ -241,6 +270,86 @@ function AppContent() {
       </>
     );
   }
+
+  const isAppHost = hostMode === 'app';
+  const isMarketingOnly = hostMode === 'marketing';
+
+  const userWorkspaceChildRoutes = (
+    <>
+      <Route index element={<AiHomePage />} />
+      <Route path="reports" element={<PermissionRoute permission="reports_view"><Dashboard /></PermissionRoute>} />
+
+      {/* Campaigns */}
+      <Route path="campaigns" element={<PermissionRoute permission="campaigns_view"><Campaigns /></PermissionRoute>} />
+      <Route path="campaigns/simple" element={<PermissionRoute permission="campaigns_create"><SimpleCampaign /></PermissionRoute>} />
+      <Route path="campaigns/:id" element={<PermissionRoute permission="campaigns_view"><CampaignBuilder /></PermissionRoute>} />
+      <Route path="campaigns/:id/simple" element={<CampaignSimpleRedirect />} />
+      <Route path="campaigns/:id/builder" element={<PermissionRoute permission="campaigns_create"><CampaignBuilder /></PermissionRoute>} />
+      <Route path="campaigns/new" element={<PermissionRoute permission="campaigns_create"><CampaignBuilder /></PermissionRoute>} />
+      <Route path="campaign-run" element={<Navigate to={appPath('/campaigns?tab=schedules')} replace />} />
+      <Route path="quick-send" element={<Navigate to={appPath('/campaigns/simple')} replace />} />
+      <Route path="delivery-monitor" element={<PermissionRoute permission="campaigns_view"><UserDeliveryMonitorPage /></PermissionRoute>} />
+
+      {/* Customers */}
+      <Route path="customers" element={<PermissionRoute permission="customers"><Customers /></PermissionRoute>} />
+      <Route path="customers/:campaignId" element={<PermissionRoute permission="customers"><CampaignCustomers /></PermissionRoute>} />
+      <Route path="customers/:campaignId/:customerId" element={<PermissionRoute permission="customers"><CampaignCustomers /></PermissionRoute>} />
+
+      {/* Thông báo & Góp ý hỗ trợ */}
+      <Route path="notifications" element={<NotificationsPage />} />
+      <Route path="settings/notifications" element={<NotificationPreferencesPage />} />
+      <Route path="support" element={<SupportTicketsPage />} />
+      <Route path="support/:id" element={<SupportTicketDetailPage />} />
+
+      {/* Settings */}
+      <Route path="settings/channels" element={<PermissionRoute permission={['email_settings', 'zalo_settings', 'chatbot_channels_manage']}><ChannelSettings /></PermissionRoute>} />
+      <Route path="settings/employees" element={<OwnerRoute><EmployeeManagement /></OwnerRoute>} />
+      <Route path="settings/audit-logs" element={<OwnerRoute><AuditLogsPage /></OwnerRoute>} />
+      <Route path="settings/landing-featured-courses" element={<FeatureFlagRoute flag="VITE_FEATURE_LANDING_CMS"><OwnerRoute><LandingFeaturedCoursesPage /></OwnerRoute></FeatureFlagRoute>} />
+      <Route path="settings/landing-testimonials" element={<FeatureFlagRoute flag="VITE_FEATURE_LANDING_CMS"><OwnerRoute><LandingTestimonialsPage /></OwnerRoute></FeatureFlagRoute>} />
+      <Route path="settings/landing-pages" element={<PermissionRoute permission="landing_pages"><LandingPagesAdminPage /></PermissionRoute>} />
+      <Route path="settings/landing-pages/new" element={<PermissionRoute permission="landing_pages"><LandingCanvasPage /></PermissionRoute>} />
+      <Route path="settings/landing-pages/:id/edit" element={<PermissionRoute permission="landing_pages"><LandingCanvasPage /></PermissionRoute>} />
+      <Route path="settings/ai-profile" element={<OwnerRoute><BusinessProfilePage /></OwnerRoute>} />
+      <Route path="chatbot-studio" element={<PermissionRoute permission="chatbots_manage"><ChatbotStudioPage /></PermissionRoute>} />
+      <Route path="settings/inbox" element={<PermissionRoute permission="inbox_view"><InboxOutboxPage /></PermissionRoute>} />
+      <Route path="settings/media-library" element={<PermissionRoute permission="media_library_view"><MediaLibraryPage /></PermissionRoute>} />
+      <Route path="orders" element={<FeatureFlagRoute flag="VITE_FEATURE_ORDERS"><OwnerRoute><Orders /></OwnerRoute></FeatureFlagRoute>} />
+      <Route path="billing" element={<OwnerRoute><BillingHubPage /></OwnerRoute>} />
+      <Route path="topup" element={<OwnerRoute><TopupPage /></OwnerRoute>} />
+      <Route path="affiliate" element={<OwnerRoute><AffiliatePage /></OwnerRoute>} />
+      <Route path="settings/templates" element={<PermissionRoute permission={['email_templates', 'zalo_templates']}><ChannelTemplates /></PermissionRoute>} />
+
+      {/* Redirect các route cũ */}
+      <Route path="settings/email" element={<Navigate to={appPath('/settings/channels')} replace />} />
+      <Route path="settings/zalo" element={<Navigate to={appPath('/settings/channels')} replace />} />
+      <Route path="settings/email-templates" element={<Navigate to={appPath('/settings/templates')} replace />} />
+      <Route path="settings/zalo-templates" element={<Navigate to={appPath('/settings/templates')} replace />} />
+      <Route path="settings/knowledge-base" element={<Navigate to={appPath('/chatbot-studio')} replace />} />
+      <Route path="settings/sub-assistants" element={<Navigate to={appPath('/chatbot-studio')} replace />} />
+      <Route path="settings/chatbot-widget" element={<Navigate to={appPath('/chatbot-studio')} replace />} />
+      <Route path="settings/chatbot-channels" element={<Navigate to={appPath('/chatbot-studio')} replace />} />
+
+      {/* Courses / Products / Leads / Forms / Marketplace */}
+      <Route path="courses" element={<FeatureFlagRoute flag="VITE_FEATURE_COURSES"><PermissionRoute permission="courses"><Courses /></PermissionRoute></FeatureFlagRoute>} />
+      <Route path="products" element={<FeatureFlagRoute flag="VITE_FEATURE_PRODUCTS"><PermissionRoute permission="courses"><Products /></PermissionRoute></FeatureFlagRoute>} />
+      <Route path="landing-leads" element={<PermissionRoute permission={['leads', 'forms']}><LandingLeadsListPage /></PermissionRoute>} />
+      <Route path="forms" element={<PermissionRoute permission="forms"><FormsListPage /></PermissionRoute>} />
+      <Route path="forms/new" element={<PermissionRoute permission="forms"><FormEditorPage /></PermissionRoute>} />
+      <Route path="forms/:id/edit" element={<PermissionRoute permission="forms"><FormEditorPage /></PermissionRoute>} />
+      <Route path="forms/:id/submissions" element={<PermissionRoute permission="forms"><FormSubmissionsPage /></PermissionRoute>} />
+      <Route path="marketplace" element={<Marketplace />} />
+      <Route path="marketplace/my" element={<Marketplace />} />
+      <Route path="marketplace/my-purchases" element={<Marketplace />} />
+      <Route path="marketplace/my-favorites" element={<Marketplace />} />
+      <Route path="marketplace/create" element={<MarketplaceCreateRedirect />} />
+      <Route path="marketplace/:id" element={<MarketplaceListingRedirect />} />
+      <Route path="marketplace/listing/:id/settings" element={<ListingSettings />} />
+      <Route path="marketplace/seller-dashboard" element={<SellerDashboard />} />
+      <Route path="admin/marketplace" element={<AdminMarketplace />} />
+      <Route path="admin/marketplace/analytics" element={<MarketplaceAnalytics />} />
+    </>
+  );
 
   return (
     <>
@@ -255,31 +364,37 @@ function AppContent() {
               <Outlet /> để đổi trang không nháy mất sidebar/header. */}
           <Suspense fallback={<LoadingScreen />}>
           <Routes>
-          {/* Auth Routes */}
+          {/* Auth Routes — trên domain marketing tự chuyển sang app.founderai.biz */}
           <Route path="/login" element={
-            <PublicRoute>
-              <AuthLayout>
-                <Login />
-              </AuthLayout>
-            </PublicRoute>
+            isMarketingOnly ? <ExternalAppRedirect /> : (
+              <PublicRoute>
+                <AuthLayout>
+                  <Login />
+                </AuthLayout>
+              </PublicRoute>
+            )
           } />
           <Route path="/register" element={
-            <PublicRoute>
-              <AuthLayout>
-                <Register />
-              </AuthLayout>
-            </PublicRoute>
+            isMarketingOnly ? <ExternalAppRedirect /> : (
+              <PublicRoute>
+                <AuthLayout>
+                  <Register />
+                </AuthLayout>
+              </PublicRoute>
+            )
           } />
 
-          {/* Trang chủ — fullscreen hero, không dùng LandingLayout */}
-          <Route
-            path="/"
-            element={(
-              <LandingHtmlModeGate page="hero" title="Founder AI">
-                <HeroPage />
-              </LandingHtmlModeGate>
-            )}
-          />
+          {/* Trang chủ — trên app.founderai.biz là Không gian người dùng (bỏ /app), trên founderai.biz là Landing Hero */}
+          {!isAppHost && (
+            <Route
+              path="/"
+              element={(
+                <LandingHtmlModeGate page="hero" title="Founder AI">
+                  <HeroPage />
+                </LandingHtmlModeGate>
+              )}
+            />
+          )}
 
           {/* Trial Demo Page — standalone page, no layout */}
           <Route path="/trial-demo" element={<TrialDemoPage />} />
@@ -352,16 +467,16 @@ function AppContent() {
             <Route path="/policy-versions/:slug/:date" element={<PolicyArchivedVersionPage />} />
           </Route>
 
-          {/* Kích hoạt tài khoản nhân viên qua link email */}
-          <Route path="/activate" element={<AuthLayout><ActivatePage /></AuthLayout>} />
-
-          {/* Quên mật khẩu */}
+          {/* Kích hoạt tài khoản & Quên mật khẩu */}
+          <Route path="/activate" element={isMarketingOnly ? <ExternalAppRedirect /> : <AuthLayout><ActivatePage /></AuthLayout>} />
           <Route path="/forgot-password" element={
-            <PublicRoute>
-              <AuthLayout><ForgotPasswordPage /></AuthLayout>
-            </PublicRoute>
+            isMarketingOnly ? <ExternalAppRedirect /> : (
+              <PublicRoute>
+                <AuthLayout><ForgotPasswordPage /></AuthLayout>
+              </PublicRoute>
+            )
           } />
-          <Route path="/reset-password" element={<AuthLayout><ResetPasswordPage /></AuthLayout>} />
+          <Route path="/reset-password" element={isMarketingOnly ? <ExternalAppRedirect /> : <AuthLayout><ResetPasswordPage /></AuthLayout>} />
 
           {/* Điều hướng các URL cũ hoặc sai chính tả */}
           <Route path="/l" element={<Navigate to="/" replace />} />
@@ -376,101 +491,30 @@ function AppContent() {
           <Route path="/f/:publicKey/s/:accessToken" element={<FormSubmissionStatusPage />} />
           <Route path="/learning" element={<LearningPage />} />
 
-          {/* Protected Routes - prefix /app */}
-          <Route path="/app" element={
-            <ProtectedRoute>
-              <MainLayout />
-            </ProtectedRoute>
-          }>
-            <Route index element={<AiHomePage />} />
-            <Route path="reports" element={<PermissionRoute permission="reports_view"><Dashboard /></PermissionRoute>} />
-
-            {/* Campaigns */}
-            <Route path="campaigns" element={<PermissionRoute permission="campaigns_view"><Campaigns /></PermissionRoute>} />
-            {/* Tạo chiến dịch từng bước: đường tĩnh `campaigns/simple` thắng `campaigns/:id` (React Router xếp tĩnh trên động). */}
-            <Route path="campaigns/simple" element={<PermissionRoute permission="campaigns_create"><SimpleCampaign /></PermissionRoute>} />
-            {/* Chi tiết một chiến dịch = MỘT trang (CampaignBuilder) có hai tab Thiết lập | Sơ đồ khối, tab nằm trên `?tab=`.
-                Tab Thiết lập xem được với quyền xem; tab Sơ đồ khối trong trang tự khoá khi thiếu quyền tạo. `/builder` là link cũ (cùng trang);
-                `/simple` là link cũ của tab Từng bước (đã bỏ) → về trang chi tiết. */}
-            <Route path="campaigns/:id" element={<PermissionRoute permission="campaigns_view"><CampaignBuilder /></PermissionRoute>} />
-            <Route path="campaigns/:id/simple" element={<CampaignSimpleRedirect />} />
-            <Route path="campaigns/:id/builder" element={<PermissionRoute permission="campaigns_create"><CampaignBuilder /></PermissionRoute>} />
-            <Route path="campaigns/new" element={<PermissionRoute permission="campaigns_create"><CampaignBuilder /></PermissionRoute>} />
-            <Route path="campaign-run" element={<Navigate to="/app/campaigns?tab=schedules" replace />} />
-            {/* Gửi nhanh đã bỏ (23/10/2026): mọi lần gửi đi qua chiến dịch. Link/đánh dấu cũ về trình tạo từng bước. */}
-            <Route path="quick-send" element={<Navigate to="/app/campaigns/simple" replace />} />
-            <Route path="delivery-monitor" element={<PermissionRoute permission="campaigns_view"><UserDeliveryMonitorPage /></PermissionRoute>} />
-
-            {/* Customers */}
-            <Route path="customers" element={<PermissionRoute permission="customers"><Customers /></PermissionRoute>} />
-            <Route path="customers/:campaignId" element={<PermissionRoute permission="customers"><CampaignCustomers /></PermissionRoute>} />
-            <Route path="customers/:campaignId/:customerId" element={<PermissionRoute permission="customers"><CampaignCustomers /></PermissionRoute>} />
-
-            {/* Thông báo của CHÍNH người đăng nhập — mọi vai trò (kể cả nhân viên) vào được: KHÔNG bọc OwnerRoute/PermissionRoute */}
-            <Route path="notifications" element={<NotificationsPage />} />
-            <Route path="settings/notifications" element={<NotificationPreferencesPage />} />
-
-            {/* Góp ý & hỗ trợ: ticket thuộc NGƯỜI ĐĂNG NHẬP — nhân viên cũng gửi được, KHÔNG bọc OwnerRoute/PermissionRoute */}
-            <Route path="support" element={<SupportTicketsPage />} />
-            <Route path="support/:id" element={<SupportTicketDetailPage />} />
-
-            {/* Settings — owner only */}
-            <Route path="settings/channels" element={<PermissionRoute permission={['email_settings', 'zalo_settings', 'chatbot_channels_manage']}><ChannelSettings /></PermissionRoute>} />
-            <Route path="settings/employees" element={<OwnerRoute><EmployeeManagement /></OwnerRoute>} />
-            <Route path="settings/audit-logs" element={<OwnerRoute><AuditLogsPage /></OwnerRoute>} />
-            {/* Admin-only cluster: gác bằng cờ tính năng độc lập */}
-            <Route path="settings/landing-featured-courses" element={<FeatureFlagRoute flag="VITE_FEATURE_LANDING_CMS"><OwnerRoute><LandingFeaturedCoursesPage /></OwnerRoute></FeatureFlagRoute>} />
-            <Route path="settings/landing-testimonials" element={<FeatureFlagRoute flag="VITE_FEATURE_LANDING_CMS"><OwnerRoute><LandingTestimonialsPage /></OwnerRoute></FeatureFlagRoute>} />
-            <Route path="settings/landing-pages" element={<PermissionRoute permission="landing_pages"><LandingPagesAdminPage /></PermissionRoute>} />
-            <Route path="settings/landing-pages/new" element={<PermissionRoute permission="landing_pages"><LandingCanvasPage /></PermissionRoute>} />
-            <Route path="settings/landing-pages/:id/edit" element={<PermissionRoute permission="landing_pages"><LandingCanvasPage /></PermissionRoute>} />
-            <Route path="settings/ai-profile" element={<OwnerRoute><BusinessProfilePage /></OwnerRoute>} />
-            <Route path="chatbot-studio" element={<PermissionRoute permission="chatbots_manage"><ChatbotStudioPage /></PermissionRoute>} />
-            <Route path="settings/inbox" element={<PermissionRoute permission="inbox_view"><InboxOutboxPage /></PermissionRoute>} />
-            <Route path="settings/media-library" element={<PermissionRoute permission="media_library_view"><MediaLibraryPage /></PermissionRoute>} />
-            <Route path="orders" element={<FeatureFlagRoute flag="VITE_FEATURE_ORDERS"><OwnerRoute><Orders /></OwnerRoute></FeatureFlagRoute>} />
-            <Route path="billing" element={<OwnerRoute><BillingHubPage /></OwnerRoute>} />
-            <Route path="topup" element={<OwnerRoute><TopupPage /></OwnerRoute>} />
-            <Route path="affiliate" element={<OwnerRoute><AffiliatePage /></OwnerRoute>} />
-
-            {/* Settings — permission based (employee có thể vào nếu được cấp quyền) */}
-            <Route path="settings/templates" element={<PermissionRoute permission={['email_templates', 'zalo_templates']}><ChannelTemplates /></PermissionRoute>} />
-
-            {/* Redirect các route cũ */}
-            <Route path="settings/email" element={<Navigate to="/app/settings/channels" replace />} />
-            <Route path="settings/zalo" element={<Navigate to="/app/settings/channels" replace />} />
-            <Route path="settings/email-templates" element={<Navigate to="/app/settings/templates" replace />} />
-            <Route path="settings/zalo-templates" element={<Navigate to="/app/settings/templates" replace />} />
-            <Route path="settings/knowledge-base" element={<Navigate to="/app/chatbot-studio" replace />} />
-            <Route path="settings/sub-assistants" element={<Navigate to="/app/chatbot-studio" replace />} />
-            <Route path="settings/chatbot-widget" element={<Navigate to="/app/chatbot-studio" replace />} />
-            <Route path="settings/chatbot-channels" element={<Navigate to="/app/chatbot-studio" replace />} />
-
-            {/* Courses */}
-            <Route path="courses" element={<FeatureFlagRoute flag="VITE_FEATURE_COURSES"><PermissionRoute permission="courses"><Courses /></PermissionRoute></FeatureFlagRoute>} />
-            <Route path="products" element={<FeatureFlagRoute flag="VITE_FEATURE_PRODUCTS"><PermissionRoute permission="courses"><Products /></PermissionRoute></FeatureFlagRoute>} />
-            <Route path="landing-leads" element={<PermissionRoute permission={['leads', 'forms']}><LandingLeadsListPage /></PermissionRoute>} />
-
-            {/* Forms */}
-            <Route path="forms" element={<PermissionRoute permission="forms"><FormsListPage /></PermissionRoute>} />
-            <Route path="forms/new" element={<PermissionRoute permission="forms"><FormEditorPage /></PermissionRoute>} />
-            <Route path="forms/:id/edit" element={<PermissionRoute permission="forms"><FormEditorPage /></PermissionRoute>} />
-            <Route path="forms/:id/submissions" element={<PermissionRoute permission="forms"><FormSubmissionsPage /></PermissionRoute>} />
-
-            {/* Marketplace - unified page with tabs */}
-            <Route path="marketplace" element={<Marketplace />} />
-            <Route path="marketplace/my" element={<Marketplace />} />
-            <Route path="marketplace/my-purchases" element={<Marketplace />} />
-            <Route path="marketplace/my-favorites" element={<Marketplace />} />
-            <Route path="marketplace/create" element={<MarketplaceCreateRedirect />} />
-            <Route path="marketplace/:id" element={<MarketplaceListingRedirect />} />
-            <Route path="marketplace/listing/:id/settings" element={<ListingSettings />} />
-            <Route path="marketplace/seller-dashboard" element={<SellerDashboard />} />
-            <Route path="admin/marketplace" element={<AdminMarketplace />} />
-            <Route path="admin/marketplace/analytics" element={<MarketplaceAnalytics />} />
-          </Route>
+          {/* Protected Routes — trên app.founderai.biz mount thẳng ở `/` (bỏ `/app`), trên localhost giữ `/app`, trên marketing tự chuyển sang app.founderai.biz */}
+          {isMarketingOnly ? (
+            <>
+              <Route path="/app" element={<ExternalAppRedirect />} />
+              <Route path="/app/*" element={<ExternalAppRedirect />} />
+              <Route path="/admin" element={<ExternalAppRedirect />} />
+              <Route path="/admin/*" element={<ExternalAppRedirect />} />
+            </>
+          ) : isAppHost ? (
+            <>
+              <Route path="/app" element={<StripAppPrefixRedirect />} />
+              <Route path="/app/*" element={<StripAppPrefixRedirect />} />
+              <Route path="/" element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
+                {userWorkspaceChildRoutes}
+              </Route>
+            </>
+          ) : (
+            <Route path="/app" element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
+              {userWorkspaceChildRoutes}
+            </Route>
+          )}
 
           {/* Admin Routes - chỉ super_admin */}
+          {!isMarketingOnly && (
           <Route path="/admin" element={
             <AdminRoute>
               <MainLayout />
@@ -520,6 +564,7 @@ function AppContent() {
             <Route path="tickets/:id" element={<AdminSupportTicketDetailPage />} />
             <Route path="landing-customizer" element={<LandingPageCustomizer />} />
           </Route>
+          )}
 
           {/* 404 - Nếu gõ sai thì quay về trang chủ Landing */}
           <Route path="*" element={<Navigate to="/" replace />} />

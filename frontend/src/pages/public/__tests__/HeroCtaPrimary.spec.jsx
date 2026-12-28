@@ -45,7 +45,7 @@ describe('nút "Trải nghiệm miễn phí" trang chủ → /app', () => {
 
   it('menu di động (sau khi mở hamburger): cả hai nút nhãn Trải nghiệm miễn phí đều href /app', () => {
     wrap(<HeroNavbar />);
-    fireEvent.click(screen.getAllByRole('button').find((b) => b.className.includes('md:hidden')));
+    fireEvent.click(screen.getAllByRole('button').find((b) => b.className.includes('lg:hidden') || b.className.includes('md:hidden')));
     const links = screen.getAllByRole('link', { name: new RegExp(CTA) });
     expect(links).toHaveLength(2);
     links.forEach((a) => expect(a).toHaveAttribute('href', '/app'));

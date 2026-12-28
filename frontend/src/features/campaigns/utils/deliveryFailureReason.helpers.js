@@ -59,32 +59,46 @@ const EXACT_PATTERNS = [
     test: (text) => text.includes('account_disconnected') || text.includes('session') || text.includes('cookie') || text.includes('needs_reauth') || text.includes('mất kết nối'),
     label: 'Tài khoản Zalo bị mất kết nối',
     hint: 'Vào Quản lý kênh gửi để quét QR đăng nhập lại.',
+    action: { label: 'Mở quản lý Zalo', to: '/app/settings/channels#zalo' },
   },
   {
     test: (text) => text.includes('zalo_send_not_delivered') || text.includes('zalo_silent_drop') || text.includes('không xác nhận phát tin'),
     label: 'Zalo nhận lệnh nhưng chưa xác nhận tin đã tới người nhận',
     hint: 'Giảm tốc độ gửi hoặc kiểm tra lại tài khoản trong Quản lý kênh gửi.',
+    action: { label: 'Mở quản lý Zalo', to: '/app/settings/channels#zalo' },
   },
   {
     test: (text) => text.includes('zalo_account_mutex_timeout') || text.includes('tự mở khoá'),
     label: 'Kết nối Zalo bị treo quá 5 phút',
     hint: 'Hệ thống đã tự mở khoá kết nối và sẽ thử lại ở lượt kế tiếp.',
   },
+  // ── Telegram / WhatsApp ────────────────────────────────────────────────────
   {
-    test: (text) => text.includes('timeout') || text.includes('etimedout') || text.includes('econnreset'),
-    label: 'Kết nối Zalo bị chậm hoặc gián đoạn',
-    hint: 'Hệ thống sẽ tự thử lại.',
+    test: (text) =>
+      text.includes('auth_key_unregistered')
+      || text.includes('session_revoked')
+      || text.includes('telegram_not_connected')
+      || text.includes('user_deactivated'),
+    label: 'Tài khoản Telegram đã bị đăng xuất hoặc hết phiên',
+    hint: 'Vào Quản lý kênh gửi để kết nối lại tài khoản Telegram.',
+    action: { label: 'Mở quản lý Telegram', to: '/app/settings/channels#telegram' },
   },
   {
-    test: (text) => text.includes('quota') || text.includes('hạn mức'),
-    label: 'Đã chạm hạn mức gửi tin của tài khoản hoặc gói dịch vụ',
-    hint: 'Chờ qua kỳ hạn mức mới hoặc nâng cấp gói.',
+    test: (text) =>
+      text.includes('whatsapp_not_connected')
+      || text.includes('logged_out')
+      || text.includes('bad_mac')
+      || text.includes('connection closed'),
+    label: 'Tài khoản WhatsApp bị mất kết nối',
+    hint: 'Vào Quản lý kênh gửi để quét mã kết nối lại WhatsApp.',
+    action: { label: 'Mở quản lý WhatsApp', to: '/app/settings/channels#whatsapp' },
   },
   // ── Email / Gmail / SMTP ───────────────────────────────────────────────────
   {
     test: (text) => text.includes('454 4.7.0') || text.includes('temporary authentication failure'),
     label: 'Máy chủ email tạm thời từ chối đăng nhập',
     hint: 'Hệ thống sẽ tự thử lại; nếu lặp lại nhiều lần hãy kiểm tra kết nối email.',
+    action: { label: 'Kiểm tra Email', to: '/app/settings/channels#email' },
   },
   {
     test: (text) =>
@@ -98,11 +112,39 @@ const EXACT_PATTERNS = [
       || text.includes('authentication failed'),
     label: 'Gmail hoặc email gửi tin đã bị đăng xuất / sai mật khẩu ứng dụng',
     hint: 'Vào Quản lý kênh gửi để kiểm tra mật khẩu ứng dụng hoặc kết nối lại Gmail.',
+    action: { label: 'Kết nối lại Email', to: '/app/settings/channels#email' },
+  },
+  {
+    test: (text) =>
+      text.includes('530 5.7.0')
+      || text.includes('must issue a starttls')
+      || text.includes('econnrefused')
+      || text.includes('enotfound'),
+    label: 'Không kết nối được tới máy chủ gửi email (SMTP)',
+    hint: 'Kiểm tra lại địa chỉ máy chủ SMTP, cổng kết nối và bảo mật SSL/TLS trong Quản lý kênh gửi.',
+    action: { label: 'Kiểm tra cấu hình Email', to: '/app/settings/channels#email' },
+  },
+  {
+    test: (text) => text.includes('550 5.7.1') || text.includes('blocked using spamhaus') || text.includes('rejected as spam'),
+    label: 'Thư bị máy chủ người nhận từ chối do nghi ngờ spam',
+    hint: 'Giảm tốc độ gửi, làm gọn nội dung email và kiểm tra bản ghi SPF/DKIM của tên miền gửi.',
   },
   {
     test: (text) => text.includes('daily user sending quota') || text.includes('550 5.4.5') || text.includes('sending limit'),
     label: 'Tài khoản Gmail/email đã hết hạn mức gửi trong ngày',
     hint: 'Chờ qua ngày mới hoặc giảm số lượng gửi mỗi ngày.',
+    action: { label: 'Quản lý kênh Email', to: '/app/settings/channels#email' },
+  },
+  {
+    test: (text) => text.includes('timeout') || text.includes('etimedout') || text.includes('econnreset'),
+    label: 'Kết nối tới kênh gửi bị chậm hoặc gián đoạn',
+    hint: 'Hệ thống sẽ tự thử lại.',
+  },
+  {
+    test: (text) => text.includes('quota') || text.includes('hạn mức'),
+    label: 'Đã chạm hạn mức gửi tin của tài khoản hoặc gói dịch vụ',
+    hint: 'Chờ qua kỳ hạn mức mới hoặc nâng cấp gói.',
+    action: { label: 'Xem gói dịch vụ', to: '/app/billing' },
   },
 ];
 
@@ -111,27 +153,28 @@ const EXACT_PATTERNS = [
  *
  * @param {string|null|undefined} rawReason
  * @param {string} [fallback]
- * @returns {{ label: string, hint: string|null, raw: string, translated: boolean }}
+ * @returns {{ label: string, hint: string|null, action: { label: string, to: string }|null, raw: string, translated: boolean }}
  */
 export function formatDeliveryFailureReason(rawReason, fallback = 'Chưa xác định được lý do') {
   const raw = String(rawReason || '').trim();
   if (!raw) {
-    return { label: fallback, hint: null, raw: '', translated: false };
+    return { label: fallback, hint: null, action: null, raw: '', translated: false };
   }
   // Nếu chuỗi đã chứa thông báo ngày tự mở lại (từ backend) thì giữ nguyên để không mất thông tin ngày cụ thể.
   const lower = raw.toLowerCase();
   if (lower.includes('tự mở lại ngày')) {
-    return { label: raw, hint: null, raw, translated: true };
+    return { label: raw, hint: null, action: null, raw, translated: true };
   }
   for (const rule of EXACT_PATTERNS) {
     if (rule.test(lower)) {
       return {
         label: rule.label,
         hint: rule.hint,
+        action: rule.action || null,
         raw,
         translated: true,
       };
     }
   }
-  return { label: raw, hint: null, raw, translated: false };
+  return { label: raw, hint: null, action: null, raw, translated: false };
 }

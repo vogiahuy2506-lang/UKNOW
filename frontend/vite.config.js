@@ -6,6 +6,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ mode }) => ({
 
   plugins: [react()],
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+  },
   // react-icons@4.x export theo kiểu barrel rất nặng, và việc pre-bundle chỉ 1 entry (`react-icons`)
   // từng làm Vite minify nhầm các icon khác nhau thành cùng một component (tất cả sidebar/admin
   // icons cùng về một biểu tượng chung) trên production build. Ép từng subpath vào optimizeDeps

@@ -86,12 +86,12 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top brand accent bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600" />
+        <div className="h-1 w-full bg-[#E85A1B]" />
 
         {/* Header */}
-        <div className="px-6 pt-6 pb-5 bg-gradient-to-b from-orange-50/70 to-white dark:from-orange-950/20 dark:to-dk-raised border-b border-gray-100 dark:border-dk-border">
+        <div className="px-6 pt-6 pb-5 bg-[#FBF8F3] dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border">
           <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#E85A1B] dark:bg-orange-950/50 dark:text-orange-300 flex items-center justify-center shrink-0">
               <HiOutlineShieldCheck className="w-6 h-6" />
             </div>
             <div className="min-w-0 pt-0.5">
@@ -161,7 +161,7 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
           <div className="space-y-2.5 pt-1">
             <button
               type="submit"
-              className="w-full h-11 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 active:scale-[0.99] shadow-md shadow-orange-500/20 disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-all duration-150 flex items-center justify-center gap-2"
+              className="w-full h-11 px-4 rounded-full font-semibold text-sm text-white bg-[#E85A1B] hover:bg-[#D14C12] active:scale-[0.99] shadow-sm disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-colors duration-150 flex items-center justify-center gap-2"
               disabled={loading || declining || !agreed}
             >
               {loading ? (

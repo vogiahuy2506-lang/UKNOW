@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import toast from 'react-hot-toast';
 import { useI18n } from '../../i18n';
 import PageHeader from '../../components/common/PageHeader';
+import MessagingWorkspaceTabs from '../../features/campaigns/components/MessagingWorkspaceTabs';
 import {
   HiOutlinePlus,
   HiOutlineSearch,
@@ -23,7 +24,7 @@ import {
   HiOutlineRefresh,
   HiOutlineViewList,
   HiOutlineUserGroup,
-  HiOutlineSparkles,
+  HiOutlinePencilAlt,
   HiOutlineX,
   HiCheck,
   HiOutlineChevronLeft,
@@ -38,6 +39,7 @@ import {
   formatCampaignDateShort,
 } from '../../features/campaigns/utils/campaignDateTime.helpers';
 import { getActiveRunPause, getRunPauseI18nKey } from '../../features/campaigns/utils/campaignQuotaPause.helpers';
+import { formatDeliveryFailureReason } from '../../features/campaigns/utils/deliveryFailureReason.helpers';
 import { useAuthStore } from '../../stores/authStore';
 import { useChannelAvailability } from '../../hooks/queries/useChannelAvailability';
 import ChannelUnavailableModal from '../../components/common/ChannelUnavailableModal';
@@ -431,6 +433,7 @@ const Campaigns = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
+      <MessagingWorkspaceTabs />
       <PageHeader
         icon={HiOutlineViewList}
         title={t('campaigns.title')}
@@ -443,7 +446,7 @@ const Campaigns = () => {
           activeTab === 'campaigns' && originTab === 'self_created' && (
             <button
               onClick={openCreateMethodModal}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-150 shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold transition-colors shrink-0"
             >
               <HiOutlinePlus className="w-4 h-4" />
               <span>{t('campaigns.create')}</span>
@@ -453,41 +456,41 @@ const Campaigns = () => {
       />
 
       {/* Main Tabs: Chiến dịch (?tab=campaigns) vs Lịch chạy (?tab=schedules) */}
-      <div className="flex gap-2 border-b border-slate-200/80 dark:border-dk-border/80 pb-2">
+      <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#FBF8F3] dark:bg-dk-inset border border-[#ECE6DC] dark:border-dk-border w-fit">
         <button
           type="button"
           onClick={() => handleTabChange('campaigns')}
-          className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2 ${
+          className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center gap-2 ${
             activeTab === 'campaigns'
-              ? 'bg-orange-500 text-white shadow-xs'
-              : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text hover:bg-slate-100 dark:hover:bg-dk-raised/60'
+              ? 'bg-white dark:bg-dk-raised text-[#141413] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
           }`}
         >
-          <HiOutlineViewList className="w-4 h-4" aria-hidden="true" />
+          <HiOutlineViewList className={`w-4 h-4 ${activeTab === 'campaigns' ? 'text-[#E85A1B]' : ''}`} aria-hidden="true" />
           <span>{t('campaigns.tabCampaigns')}</span>
         </button>
         <button
           type="button"
           onClick={() => handleTabChange('schedules')}
-          className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2 ${
+          className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center gap-2 ${
             activeTab === 'schedules'
-              ? 'bg-orange-500 text-white shadow-xs'
-              : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text hover:bg-slate-100 dark:hover:bg-dk-raised/60'
+              ? 'bg-white dark:bg-dk-raised text-[#141413] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
           }`}
         >
-          <HiOutlineClock className="w-4 h-4" aria-hidden="true" />
+          <HiOutlineClock className={`w-4 h-4 ${activeTab === 'schedules' ? 'text-[#E85A1B]' : ''}`} aria-hidden="true" />
           <span>{t('campaigns.tabSchedules')}</span>
         </button>
         <button
           type="button"
           onClick={() => handleTabChange('calendar')}
-          className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2 ${
+          className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center gap-2 ${
             activeTab === 'calendar'
-              ? 'bg-orange-500 text-white shadow-xs'
-              : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text hover:bg-slate-100 dark:hover:bg-dk-raised/60'
+              ? 'bg-white dark:bg-dk-raised text-[#141413] dark:text-dk-text shadow-2xs border border-[#E7DFD3]/80 dark:border-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
           }`}
         >
-          <HiOutlineCalendar className="w-4 h-4" aria-hidden="true" />
+          <HiOutlineCalendar className={`w-4 h-4 ${activeTab === 'calendar' ? 'text-[#E85A1B]' : ''}`} aria-hidden="true" />
           <span>Lịch gửi</span>
         </button>
       </div>
@@ -521,7 +524,7 @@ const Campaigns = () => {
           {/* Subheader Toolbar: Origin Selector + Operational State Pills */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* Origin Tabs */}
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-dk-inset p-0.5 border border-slate-200/80 dark:border-dk-border shrink-0">
+            <div className="inline-flex rounded-xl bg-[#FBF8F3] dark:bg-dk-inset p-0.5 border border-[#ECE6DC] dark:border-dk-border shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -688,7 +691,7 @@ const Campaigns = () => {
                 {originTab === 'self_created' && (
                   <button
                     onClick={openCreateMethodModal}
-                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-xs hover:shadow transition-all"
+                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs font-semibold transition-colors"
                   >
                     <HiOutlinePlus className="w-4 h-4" />
                     <span>{t('campaigns.createFirst')}</span>
@@ -744,7 +747,7 @@ const Campaigns = () => {
                       else if (typeKey === 'zalo_group') TypeIcon = HiOutlineUserGroup;
                       else if (typeKey.includes('telegram')) TypeIcon = FaTelegramPlane;
                       else if (typeKey === 'whatsapp') TypeIcon = FaWhatsapp;
-                      else if (typeKey === 'mixed') TypeIcon = HiOutlineSparkles;
+                      else if (typeKey === 'mixed') TypeIcon = HiOutlinePencilAlt;
                       const creatorName = campaign.createdBy?.name || campaign.createdBy || 'Unknown';
 
                       return (
@@ -776,22 +779,29 @@ const Campaigns = () => {
                                   <span>{typeMeta.label}</span>
                                 </span>
                                 <span className="inline-flex min-w-0 items-center gap-1.5" title={`${t('campaigns.createdBy')}: ${creatorName}`}>
-                                  <span className="w-5 h-5 bg-gradient-to-tr from-orange-500 to-amber-500 rounded-full flex items-center justify-center shrink-0 shadow-2xs">
+                                  <span className="w-5 h-5 bg-[#E85A1B] rounded-full flex items-center justify-center shrink-0">
                                     <span className="text-white text-[10px] font-bold">{(campaign.createdBy?.name || 'A')[0]?.toUpperCase()}</span>
                                   </span>
                                   <span className="text-xs font-medium text-slate-600 dark:text-dk-text2 truncate max-w-[140px]">{creatorName}</span>
                                 </span>
                               </div>
-                              {Number(campaign.failedCount || 0) > 0 && campaign.lastFailedRun && (
-                                <p className="text-xs text-rose-500 dark:text-rose-400 flex items-start gap-1 leading-snug">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0 mt-1" />
-                                  <span className="min-w-0 line-clamp-2 break-words">
-                                    {t('campaigns.lastRunFailed', {
-                                      label: campaign.lastFailedRun.label || campaign.lastFailedRun.errorMessage || '',
-                                    })}
-                                  </span>
-                                </p>
-                              )}
+                              {Number(campaign.failedCount || 0) > 0 && campaign.lastFailedRun && (() => {
+                                const rawErr = campaign.lastFailedRun.label || campaign.lastFailedRun.errorMessage || '';
+                                const friendly = formatDeliveryFailureReason(rawErr, rawErr);
+                                return (
+                                  <p
+                                    title={rawErr}
+                                    className="text-xs text-rose-500 dark:text-rose-400 flex items-start gap-1 leading-snug"
+                                  >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0 mt-1" />
+                                    <span className="min-w-0 line-clamp-2 break-words">
+                                      {t('campaigns.lastRunFailed', {
+                                        label: friendly.label,
+                                      })}
+                                    </span>
+                                  </p>
+                                );
+                              })()}
                             </div>
                           </td>
                           <td className="px-4 py-3.5">
@@ -1188,7 +1198,7 @@ const Campaigns = () => {
             <div className="px-6 py-5 border-b border-slate-100 dark:border-dk-border/80 flex items-start justify-between bg-gradient-to-b from-slate-50/70 dark:from-dk-bg to-white dark:to-dk-surface">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/80 dark:border-orange-800/60 flex items-center justify-center text-orange-600 dark:text-orange-400 shadow-xs shrink-0">
-                  <HiOutlineSparkles className="w-5 h-5" aria-hidden="true" />
+                  <HiOutlinePencilAlt className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-dk-text leading-snug">{t('campaigns.createModalTitle')}</h3>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast';
-import { HiOutlineSparkles, HiOutlineX, HiOutlineReply } from 'react-icons/hi';
+import { HiOutlinePencilAlt, HiOutlineX, HiOutlineReply } from 'react-icons/hi';
 import aiApi from '../../services/aiApi';
 import { useI18n } from '../../i18n';
 import { useAuthStore } from '../../stores/authStore';
@@ -233,7 +233,7 @@ export default function AiMessageWriter({
     >
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5 dark:border-dk-border">
         <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-dk-text">
-          <HiOutlineSparkles className="h-4 w-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+          <HiOutlinePencilAlt className="h-4 w-4 text-[#E85A1B] dark:text-orange-400" aria-hidden="true" />
           {t('aiMessageWriter.panelTitle')}
           <span className="text-xs font-normal text-slate-500 dark:text-dk-text2">
             · {mode === 'edit' ? t('aiMessageWriter.editHeading') : t('aiMessageWriter.createHeading')}
@@ -441,7 +441,7 @@ export default function AiMessageWriter({
         data-testid={`${testId}-button`}
         className="flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-sm font-medium text-violet-700 transition-all hover:bg-violet-100 dark:border-violet-800/50 dark:bg-violet-950/30 dark:text-violet-300 dark:hover:bg-violet-900/40"
       >
-        <HiOutlineSparkles className="h-4 w-4" aria-hidden="true" />
+        <HiOutlinePencilAlt className="h-4 w-4" aria-hidden="true" />
         {t('aiMessageWriter.button')}
       </button>
       {canUndo && (

@@ -13,12 +13,20 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
   background-color: #f8fafc;
   color: #1e293b;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.font-editorial {
+  font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
 }
 
 html.dark {
@@ -101,7 +109,7 @@ html.dark {
 }
 
 .btn-primary {
-  @apply bg-orange-500 text-white hover:bg-orange-600 active:bg-orange-700;
+  @apply bg-[#E85A1B] text-white hover:bg-[#D14C12] active:bg-[#B8400D];
 }
 
 .btn-secondary {
@@ -150,7 +158,7 @@ input[type='number'] {
 
 /* Card styles */
 .card {
-  @apply bg-white dark:bg-dk-surface rounded-xl shadow-sm border border-gray-100 dark:border-dk-border/90 dark:text-dk-text transition-colors;
+  @apply bg-white dark:bg-dk-surface rounded-xl border border-[#ECE6DC] dark:border-dk-border/90 dark:text-dk-text transition-colors;
 }
 
 .card-body {
@@ -167,7 +175,7 @@ input[type='number'] {
 }
 
 .table th {
-  @apply px-4 py-3 text-left font-medium text-gray-500 dark:text-dk-text bg-gray-50 dark:bg-dk-surface border-b dark:border-dk-border;
+  @apply px-4 py-3 text-left font-medium text-[#66625B] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border;
 }
 
 .table td {

@@ -16,7 +16,7 @@ describe('App.jsx — chi tiết chiến dịch có hai tab Thiết lập | Sơ 
 
   it('/app/campaigns/:id/simple (link cũ) chuyển về /app/campaigns/:id (replace); App không còn nạp CampaignSimpleEdit', () => {
     expect(appSource).toMatch(/path="campaigns\/:id\/simple" element=\{<CampaignSimpleRedirect \/>\}/);
-    expect(appSource).toMatch(/const CampaignSimpleRedirect = \(\) => \{\s+const \{ id \} = useParams\(\);\s+return <Navigate to=\{`\/app\/campaigns\/\$\{id\}`\} replace \/>;/);
+    expect(appSource).toMatch(/const CampaignSimpleRedirect = \(\) => \{\s+const \{ id \} = useParams\(\);\s+return <Navigate to=\{(?:`\/app\/campaigns\/\$\{id\}`|appPath\(`\/campaigns\/\$\{id\}`\))\} replace \/>;/);
     expect(appSource).not.toMatch(/CampaignSimpleEdit/);
   });
 

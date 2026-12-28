@@ -29,8 +29,8 @@ export default function PageHeader({ icon: Icon, title, subtitle, actions, actio
           </button>
         )}
         {Icon && (
-          <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-orange-500/20 shrink-0">
-            <Icon className="w-6 h-6 text-white text-orange-500" aria-hidden="true" />
+          <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#E85A1B] dark:bg-orange-500 text-white shrink-0">
+            <Icon className="w-5 h-5 text-white" aria-hidden="true" />
           </div>
         )}
         <div className="min-w-0">

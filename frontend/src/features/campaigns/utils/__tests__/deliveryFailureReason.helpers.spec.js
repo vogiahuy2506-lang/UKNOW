@@ -36,5 +36,23 @@ describe('formatDeliveryFailureReason', () => {
     expect(out.translated).toBe(true);
     expect(out.label).toContain('Gmail');
     expect(out.hint).toContain('Quản lý kênh gửi');
+    expect(out.action).toEqual({ label: 'Kết nối lại Email', to: '/app/settings/channels#email' });
+  });
+
+  it('chuyển lỗi Telegram / WhatsApp / SMTP connection sang tiếng Việt kèm nút hành động', () => {
+    const tg = formatDeliveryFailureReason('AUTH_KEY_UNREGISTERED');
+    expect(tg.translated).toBe(true);
+    expect(tg.label).toContain('Telegram');
+    expect(tg.action?.to).toBe('/app/settings/channels#telegram');
+
+    const wa = formatDeliveryFailureReason('whatsapp_not_connected');
+    expect(wa.translated).toBe(true);
+    expect(wa.label).toContain('WhatsApp');
+    expect(wa.action?.to).toBe('/app/settings/channels#whatsapp');
+
+    const smtp = formatDeliveryFailureReason('connect ECONNREFUSED 127.0.0.1:587');
+    expect(smtp.translated).toBe(true);
+    expect(smtp.label).toContain('SMTP');
+    expect(smtp.action?.to).toBe('/app/settings/channels#email');
   });
 });

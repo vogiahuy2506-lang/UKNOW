@@ -5,6 +5,7 @@ import {
   HiOutlineClock,
   HiOutlineExclamationCircle,
   HiOutlineInformationCircle,
+  HiOutlinePlay,
   HiOutlineRefresh,
   HiOutlineServer,
 } from 'react-icons/hi';
@@ -20,6 +21,9 @@ import {
   YAxis,
 } from 'recharts';
 import PageHeader from '../../components/common/PageHeader';
+import MessagingWorkspaceTabs from '../../features/campaigns/components/MessagingWorkspaceTabs';
+import useIsMobile from '../../hooks/useIsMobile';
+import api from '../../services/api';
 import userDeliveryMonitorApiService from '../../features/campaign/services/userDeliveryMonitorApi.service';
 import { useI18n } from '../../i18n';
 import { getCampaignTypeMeta } from '../../utils/campaignTypeDisplay';
@@ -116,24 +120,55 @@ const severityClass = {
   warning: 'border-amber-100 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300',
 };
 
+const getSignalAction = (signal) => {
+  const code = String(signal?.code || '').toLowerCase();
+  if (code.includes('zalo')) {
+    return { label: 'Mở Quản lý kênh Zalo', to: '/app/settings/channels#zalo' };
+  }
+  if (code.includes('email') || code.includes('smtp') || code.includes('gmail')) {
+    return { label: 'Mở Quản lý kênh Email', to: '/app/settings/channels#email' };
+  }
+  if (code.includes('whatsapp')) {
+    return { label: 'Mở Quản lý kênh WhatsApp', to: '/app/settings/channels#whatsapp' };
+  }
+  if (code.includes('telegram')) {
+    return { label: 'Mở Quản lý kênh Telegram', to: '/app/settings/channels#telegram' };
+  }
+  return { label: 'Mở Quản lý kênh gửi', to: '/app/settings/channels' };
+};
+
 const SignalsBanner = ({ signals, t }) => {
   if (!signals?.length) return null;
   return (
     <div className="space-y-2">
-      {signals.map((signal, index) => (
-        <div key={`${signal.code}-${signal.accountId ?? index}`} className={`rounded-xl border px-4 py-3 text-sm ${severityClass[signal.level] || severityClass.warning}`}>
-          <p className="font-semibold">{t(`userDeliveryMonitor.signal.${signal.code}`)}</p>
-          {signal.accountName && (
-            <p className="mt-0.5 text-xs opacity-80">{t('userDeliveryMonitor.signalAccount', { name: signal.accountName })}</p>
-          )}
-          {signal.silentDrops != null && signal.attempts != null && (
-            <p className="mt-0.5 text-xs opacity-80">{t('userDeliveryMonitor.signalSilentDropDetail', { drops: fmt(signal.silentDrops), attempts: fmt(signal.attempts) })}</p>
-          )}
-          {signal.value !== null && signal.value !== undefined && (
-            <p className="mt-0.5 text-xs opacity-80">{t('userDeliveryMonitor.signalRate', { value: fmt(signal.value) })}</p>
-          )}
-        </div>
-      ))}
+      {signals.map((signal, index) => {
+        const action = getSignalAction(signal);
+        return (
+          <div
+            key={`${signal.code}-${signal.accountId ?? index}`}
+            className={`flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border px-4 py-3 text-sm ${severityClass[signal.level] || severityClass.warning}`}
+          >
+            <div className="min-w-0">
+              <p className="font-semibold">{t(`userDeliveryMonitor.signal.${signal.code}`)}</p>
+              {signal.accountName && (
+                <p className="mt-0.5 text-xs opacity-80">{t('userDeliveryMonitor.signalAccount', { name: signal.accountName })}</p>
+              )}
+              {signal.silentDrops != null && signal.attempts != null && (
+                <p className="mt-0.5 text-xs opacity-80">{t('userDeliveryMonitor.signalSilentDropDetail', { drops: fmt(signal.silentDrops), attempts: fmt(signal.attempts) })}</p>
+              )}
+              {signal.value !== null && signal.value !== undefined && (
+                <p className="mt-0.5 text-xs opacity-80">{t('userDeliveryMonitor.signalRate', { value: fmt(signal.value) })}</p>
+              )}
+            </div>
+            <a
+              href={action.to}
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-current/25 bg-white/80 dark:bg-dk-surface/80 px-3 py-1.5 text-xs font-semibold hover:bg-white dark:hover:bg-dk-raised transition-colors w-fit"
+            >
+              {action.label} →
+            </a>
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -255,6 +290,17 @@ const FailuresDetail = ({ state, failedCount, t }) => {
                         {friendly.hint && (
                           <p className="mt-1 text-[11px] text-gray-500 dark:text-dk-text2">
                             {friendly.hint}
+                            {friendly.action && (
+                              <>
+                                {' '}
+                                <a
+                                  href={friendly.action.to}
+                                  className="font-medium text-orange-600 underline hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300"
+                                >
+                                  {friendly.action.label} →
+                                </a>
+                              </>
+                            )}
                           </p>
                         )}
                       </td>
@@ -333,9 +379,30 @@ const RunEstimateLine = ({ runId, refreshKey, t }) => {
   );
 };
 
-const RunsTable = ({ runs, now, generatedAt, t }) => {
+const RunsTable = ({ runs, now, generatedAt, onRetrySuccess, t }) => {
+  const isMobile = useIsMobile();
   const [expandedRunId, setExpandedRunId] = useState(null);
   const [failuresMap, setFailuresMap] = useState({});
+  const [retryConfirmRun, setRetryConfirmRun] = useState(null);
+  const [retryingId, setRetryingId] = useState(null);
+
+  const handleConfirmRetry = useCallback(async () => {
+    if (!retryConfirmRun?.campaignId) return;
+    setRetryingId(retryConfirmRun.runId);
+    try {
+      await api.post(`/campaigns/${retryConfirmRun.campaignId}/run`);
+      toast.success('Đã bắt đầu chạy lại chiến dịch cho các khách chưa nhận được tin.');
+      setRetryConfirmRun(null);
+      onRetrySuccess?.();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Không thể chạy lại chiến dịch lúc này. Vui lòng kiểm tra kết nối kênh gửi.');
+    } finally {
+      setRetryingId(null);
+    }
+  }, [retryConfirmRun, onRetrySuccess]);
+
+  const canRetryRun = (run) =>
+    Boolean(run?.campaignId) && run.failed > 0 && String(run.status || '').toLowerCase() !== 'running';
 
   const toggleRunFailures = useCallback(async (runId) => {
     if (expandedRunId === runId) {
@@ -374,6 +441,88 @@ const RunsTable = ({ runs, now, generatedAt, t }) => {
         <h2 className="text-sm font-semibold text-gray-700 dark:text-dk-text">{t('userDeliveryMonitor.runsTitle')}</h2>
         <p className="mt-0.5 text-xs text-gray-400 dark:text-dk-muted">{t('userDeliveryMonitor.runsDesc')}</p>
       </div>
+
+      {/* Giao diện Card dọc tối ưu cho điện thoại (390px) — chỉ mount khi màn hình nhỏ */}
+      {isMobile ? (
+      <div className="divide-y divide-gray-100 dark:divide-dk-border">
+        {runs.length === 0 ? (
+          <p className="px-4 py-8 text-center text-sm text-gray-400 dark:text-dk-muted">{t('userDeliveryMonitor.runsEmpty')}</p>
+        ) : runs.map((run) => {
+          const isExpanded = expandedRunId === run.runId;
+          const typeMeta = getCampaignTypeMeta(run.campaignType);
+          return (
+            <div key={`m-${run.runId}`} className="p-4 space-y-3" data-testid={`run-card-mobile-${run.runId}`}>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-semibold text-sm text-gray-900 dark:text-dk-text leading-snug">
+                    {run.campaignName || `#${run.runId}`}
+                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${typeMeta.className}`}>
+                      {typeMeta.label}
+                    </span>
+                    <span className="text-[11px] text-gray-500 dark:text-dk-text2">
+                      {formatVnDayMonthTime(run.startedAt)}
+                    </span>
+                  </div>
+                </div>
+                <span className={`badge shrink-0 text-[11px] ${runStatusBadgeClass(run)}`}>
+                  {statusLabel(run)}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#FBF8F3] dark:bg-dk-raised/60 border border-[#ECE6DC] dark:border-dk-border p-2.5 text-xs">
+                <div>
+                  <span className="text-gray-500 dark:text-dk-text2">{t('userDeliveryMonitor.col.sent')}</span>
+                  <p className="mt-0.5 font-semibold text-gray-900 dark:text-dk-text">
+                    {run.planned != null ? `${fmt(run.sent)} / ${fmt(run.planned)}` : fmt(run.sent)}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-gray-500 dark:text-dk-text2">{t('userDeliveryMonitor.col.failed')}</span>
+                  <p className={`mt-0.5 font-semibold ${run.failed > 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-400 dark:text-dk-muted'}`}>
+                    {fmt(run.failed)}
+                  </p>
+                </div>
+              </div>
+
+              {(run.failed > 0 || canRetryRun(run)) && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {run.failed > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => toggleRunFailures(run.runId)}
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-red-200 dark:border-red-800/50 bg-red-50 dark:bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300"
+                    >
+                      {isExpanded ? 'Ẩn chi tiết lỗi' : `Xem ${fmt(run.failed)} tin lỗi`}
+                      <HiChevronDown className={`h-3.5 w-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                    </button>
+                  )}
+                  {canRetryRun(run) && (
+                    <button
+                      type="button"
+                      onClick={() => setRetryConfirmRun(run)}
+                      disabled={retryingId === run.runId}
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#E85A1B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#D14C12] disabled:opacity-50"
+                    >
+                      <HiOutlinePlay className="h-3.5 w-3.5" aria-hidden="true" />
+                      Gửi tiếp tin lỗi
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {isExpanded && (
+                <div className="rounded-xl border border-gray-200/80 dark:border-dk-border bg-slate-50/75 dark:bg-dk-raised/40 p-3">
+                  <FailuresDetail state={failuresMap[run.runId]} failedCount={run.failed} t={t} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      ) : (
+      /* Bảng đầy đủ cho Desktop */
       <div className="overflow-x-auto">
         <table className="min-w-full text-sm">
           <thead className="bg-gray-50 dark:bg-dk-raised/60 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-dk-text2">
@@ -415,23 +564,37 @@ const RunsTable = ({ runs, now, generatedAt, t }) => {
                       )}
                     </td>
                     <td className="px-5 py-3">
-                      {run.failed > 0 ? (
-                        <button
-                          type="button"
-                          onClick={() => toggleRunFailures(run.runId)}
-                          className="inline-flex cursor-pointer items-center gap-1 font-medium text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 hover:underline focus:outline-none"
-                          title={isExpanded ? t('userDeliveryMonitor.failures.hideDetails') : t('userDeliveryMonitor.failures.viewDetails')}
-                          aria-label={isExpanded
-                            ? t('userDeliveryMonitor.failures.hideLabel', { count: fmt(run.failed) })
-                            : t('userDeliveryMonitor.failures.openLabel', { count: fmt(run.failed) })}
-                          aria-expanded={isExpanded}
-                        >
-                          {fmt(run.failed)}
-                          <HiChevronDown className={`inline-block h-3.5 w-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
-                        </button>
-                      ) : (
-                        <span className="text-gray-400 dark:text-dk-muted">0</span>
-                      )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {run.failed > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => toggleRunFailures(run.runId)}
+                            className="inline-flex cursor-pointer items-center gap-1 font-medium text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 hover:underline focus:outline-none"
+                            title={isExpanded ? t('userDeliveryMonitor.failures.hideDetails') : t('userDeliveryMonitor.failures.viewDetails')}
+                            aria-label={isExpanded
+                              ? t('userDeliveryMonitor.failures.hideLabel', { count: fmt(run.failed) })
+                              : t('userDeliveryMonitor.failures.openLabel', { count: fmt(run.failed) })}
+                            aria-expanded={isExpanded}
+                          >
+                            {fmt(run.failed)}
+                            <HiChevronDown className={`inline-block h-3.5 w-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+                          </button>
+                        ) : (
+                          <span className="text-gray-400 dark:text-dk-muted">0</span>
+                        )}
+                        {canRetryRun(run) && (
+                          <button
+                            type="button"
+                            onClick={() => setRetryConfirmRun(run)}
+                            disabled={retryingId === run.runId}
+                            data-testid={`run-retry-${run.runId}`}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#E85A1B]/30 bg-[#FEF3C7]/60 dark:bg-orange-950/40 px-2.5 py-1 text-[11px] font-semibold text-[#9A3412] dark:text-orange-300 hover:bg-[#E85A1B] hover:text-white transition-colors disabled:opacity-50"
+                          >
+                            <HiOutlinePlay className="h-3 w-3" aria-hidden="true" />
+                            Gửi tiếp
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                   {isExpanded && (
@@ -447,6 +610,51 @@ const RunsTable = ({ runs, now, generatedAt, t }) => {
           </tbody>
         </table>
       </div>
+      )}
+
+      {/* Modal xác nhận gửi tiếp tin lỗi */}
+      {retryConfirmRun && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          onClick={() => !retryingId && setRetryConfirmRun(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-md rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-base font-bold text-[#181614] dark:text-dk-text">
+              Gửi tiếp các tin chưa thành công?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#57514A] dark:text-dk-text2">
+              Chiến dịch <strong className="text-[#181614] dark:text-dk-text">{retryConfirmRun.campaignName || `#${retryConfirmRun.runId}`}</strong> sẽ chạy lại. Hệ thống tự động bỏ qua khách đã nhận thành công và chỉ gửi tiếp các số chưa gửi được.
+            </p>
+            <p className="mt-2 text-xs text-[#7A7269] dark:text-dk-muted">
+              Mẹo: Hãy đảm bảo tài khoản Zalo / Gmail của bạn đã được kết nối lại trong mục Quản lý kênh gửi trước khi bấm xác nhận.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setRetryConfirmRun(null)}
+                disabled={Boolean(retryingId)}
+                className="rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-4 py-2 text-sm font-medium text-[#57514A] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-strong"
+              >
+                Huỷ
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmRetry}
+                disabled={Boolean(retryingId)}
+                data-testid="confirm-retry-run-btn"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#E85A1B] px-5 py-2 text-sm font-semibold text-white hover:bg-[#D14C12] disabled:opacity-50"
+              >
+                {retryingId ? 'Đang khởi chạy...' : 'Gửi tiếp ngay'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -508,7 +716,8 @@ export default function UserDeliveryMonitorPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <MessagingWorkspaceTabs />
       <PageHeader
         icon={HiOutlineServer}
         title={t('userDeliveryMonitor.title')}
@@ -626,7 +835,7 @@ export default function UserDeliveryMonitorPage() {
             )}
           </div>
 
-          <RunsTable runs={data.runs || []} now={now} generatedAt={data.generatedAt} t={t} />
+          <RunsTable runs={data.runs || []} now={now} generatedAt={data.generatedAt} onRetrySuccess={fetchData} t={t} />
         </>
       )}
     </div>

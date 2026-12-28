@@ -208,7 +208,7 @@ export default function ZaloPersonalChannelModal({ open, onClose, onOpenConnect,
       <div className="relative bg-white dark:bg-dk-surface rounded-t-3xl sm:rounded-3xl shadow-2xl shadow-indigo-500/20 border border-transparent dark:border-dk-border w-full max-w-2xl mx-0 sm:mx-4 h-[92dvh] sm:h-auto sm:max-h-[85vh] overflow-hidden flex flex-col animate-[modalIn_0.28s_cubic-bezier(0.16,1,0.3,1)]">
 
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 px-5 pt-5 pb-4 shrink-0">
+        <div className="relative overflow-hidden bg-[#0F1115] px-5 pt-5 pb-4 shrink-0">
           <div aria-hidden className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
           <div aria-hidden className="absolute -bottom-10 -left-6 w-32 h-32 rounded-full bg-cyan-300/20 blur-3xl" />
 
@@ -412,7 +412,7 @@ function AccountRow({ account, isEnabled, onToggle }) {
 function EmptyState({ onOpenConnect }) {
   return (
     <div className="flex flex-col items-center justify-center text-center px-6 py-12 sm:py-16">
-      <div className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-950/60 dark:to-indigo-950/60 flex items-center justify-center mb-5">
+      <div className="relative w-20 h-20 rounded-3xl bg-[#FEF3C7] dark:bg-orange-950/50 flex items-center justify-center mb-5">
         <HiOutlineQrcode className="w-10 h-10 text-blue-500 dark:text-blue-400" />
         <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-amber-400 ring-4 ring-white dark:ring-dk-bg flex items-center justify-center text-white text-xs font-bold">
           !
@@ -443,7 +443,7 @@ function EmptyState({ onOpenConnect }) {
         <button
           type="button"
           onClick={onOpenConnect}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold rounded-full shadow-sm transition-colors active:scale-[0.98]"
         >
           <HiOutlineQrcode className="w-4 h-4" />
           Đăng nhập Zalo ngay
@@ -458,7 +458,7 @@ function EmptyState({ onOpenConnect }) {
 function GuidePanel({ onOpenConnect }) {
   return (
     <div className="p-4 space-y-4">
-      <div className="flex items-start gap-3 p-4 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-100 dark:border-blue-900/50">
+      <div className="flex items-start gap-3 p-4 rounded-xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border">
         <HiOutlineSparkles className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
         <div>
           <p className="text-sm font-semibold text-slate-900 dark:text-dk-text">Kết nối Zalo cá nhân trong 3 bước</p>
@@ -489,7 +489,7 @@ function GuidePanel({ onOpenConnect }) {
         <button
           type="button"
           onClick={onOpenConnect}
-          className="w-full inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold rounded-xl shadow-lg shadow-blue-500/25 active:scale-[0.98] transition-all"
+          className="w-full inline-flex items-center justify-center gap-2 py-3 bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold rounded-full shadow-sm active:scale-[0.98] transition-colors"
         >
           <HiOutlineQrcode className="w-4 h-4" />
           Mở trang đăng nhập QR
@@ -538,7 +538,7 @@ function StatCard({ label, value, color }) {
     emerald:'from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900/50',
   };
   return (
-    <div className={`p-3.5 rounded-xl bg-gradient-to-br border ${palette[color] || palette.blue}`}>
+    <div className={`p-3.5 rounded-xl border ${palette[color] || palette.blue}`}>
       <p className="text-2xl font-bold tabular-nums">{value}</p>
       <p className="text-xs font-medium opacity-80 mt-0.5">{label}</p>
     </div>

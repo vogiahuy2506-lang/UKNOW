@@ -33,9 +33,9 @@ describe('nút đổi giao diện trên thanh điều hướng công khai', () =
     expect(screen.getAllByRole('button', { name: TOGGLE })).toHaveLength(1);
   });
 
-  it('AuthLayout (Đăng nhập/Đăng ký/Quên mật khẩu...) có nút ở panel trái (desktop) và hàng logo (mobile)', () => {
+  it('AuthLayout (Đăng nhập/Đăng ký/Quên mật khẩu...) có nút đổi giao diện trên thanh trên thống nhất', () => {
     wrap(<AuthLayout><div>form</div></AuthLayout>);
-    expect(screen.getAllByRole('button', { name: TOGGLE })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: TOGGLE })).toHaveLength(1);
   });
 
   it('DocsLayout công khai (/huong-dan khi chưa đăng nhập) có nút; chế độ nhúng trong app thì KHÔNG (đã có ở thanh trên của app)', async () => {

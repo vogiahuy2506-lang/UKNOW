@@ -185,7 +185,7 @@ const PaymentSuccessPage = () => {
                     )}
                     <Link
                         to={`/login?redirect=${encodeURIComponent(`/payment-success?orderCode=${orderCode || ''}`)}`}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-sm hover:shadow-lg hover:shadow-orange-500/30 transition-all"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold text-sm shadow-sm transition-colors"
                     >
                         {t('paymentSuccess.loginToConfirm')}
                     </Link>
@@ -315,7 +315,7 @@ const PaymentSuccessPage = () => {
                     <div className="space-y-2">
                         {[t('paymentSuccess.nextStep1'), t('paymentSuccess.nextStep2'), t('paymentSuccess.nextStep3')].map((step, i) => (
                             <div key={i} className="flex items-center gap-3 text-xs text-slate-700 bg-slate-50/70 p-2.5 rounded-xl border border-slate-100">
-                                <span className="shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 text-white text-[10px] font-black flex items-center justify-center shadow-sm">
+                                <span className="shrink-0 w-5 h-5 rounded-full bg-[#E85A1B] text-white text-[10px] font-bold flex items-center justify-center">
                                     {i + 1}
                                 </span>
                                 <span className="font-medium leading-snug">{step}</span>
@@ -330,7 +330,7 @@ const PaymentSuccessPage = () => {
                         type="button"
                         onClick={() => navigate('/app')}
                         disabled={isAuthenticated && accountSync === 'syncing'}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-sm hover:shadow-lg hover:shadow-orange-500/30 transition-all group disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold text-sm shadow-sm transition-colors group disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isAuthenticated && accountSync === 'syncing'
                             ? t('paymentSuccess.syncingAccount')

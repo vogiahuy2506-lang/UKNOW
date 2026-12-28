@@ -16,7 +16,7 @@ describe('Gửi nhanh đã bỏ — chỉ còn một lối gửi qua chiến d�
   });
 
   it('/app/quick-send (link/đánh dấu cũ) chuyển về /app/campaigns/simple, KHÔNG còn trang QuickSend', () => {
-    expect(appSource).toMatch(/<Route path="quick-send" element=\{<Navigate to="\/app\/campaigns\/simple" replace \/>\} \/>/);
+    expect(appSource).toMatch(/<Route path="quick-send" element=\{<Navigate to=(?:"\/app\/campaigns\/simple"|\{appPath\('\/campaigns\/simple'\)\}) replace \/>\} \/>/);
     expect(appSource).not.toMatch(/pages\/campaigns\/QuickSend/);
     expect(appSource).not.toMatch(/<QuickSend\b/);
   });

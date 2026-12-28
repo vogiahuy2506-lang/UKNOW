@@ -124,7 +124,7 @@ export default function FormTemplatePicker({ onSelect, onAiDraft, onBack, isEmpl
         title={t('forms.editorPage.templates.topbarTitle')}
       />
 
-      <div className="flex-1 min-h-0 overflow-y-auto bg-gradient-to-b from-gray-50/70 via-white to-orange-50/20 dark:from-dk-bg dark:via-dk-surface dark:to-dk-bg flex flex-col items-center p-4 sm:p-6 lg:p-8" data-testid="form-template-scroll">
+      <div className="flex-1 min-h-0 overflow-y-auto bg-[#FBF8F3] dark:bg-dk-bg flex flex-col items-center p-4 sm:p-6 lg:p-8" data-testid="form-template-scroll">
         {/* Căn giữa dọc bằng my-auto, KHÔNG justify-center ở khung cuộn: nội dung cao hơn màn (điện thoại) thì justify-center đẩy
             phần đầu (badge + tiêu đề) lên trên mép, không cuộn tới được. */}
         <div className="w-full max-w-3xl my-auto py-6">
@@ -132,7 +132,7 @@ export default function FormTemplatePicker({ onSelect, onAiDraft, onBack, isEmpl
             {onAiDraft ? (
               <>
                 {/* Badge lấp lánh */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 border border-orange-200/60 dark:border-orange-500/30 text-orange-700 dark:text-orange-400 text-xs font-semibold mb-3 shadow-2xs backdrop-blur-sm animate-pulse">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-500/30 text-[#9A3412] dark:text-orange-400 text-xs font-semibold mb-3">
                   <HiOutlineSparkles className="w-4 h-4 text-orange-500 dark:text-orange-400" />
                   <span>{t('forms.editorPage.ai.picker.badge')}</span>
                 </div>
@@ -169,7 +169,7 @@ export default function FormTemplatePicker({ onSelect, onAiDraft, onBack, isEmpl
                         data-testid="form-ai-draft-submit"
                         onClick={handleDraft}
                         disabled={isDrafting}
-                        className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed transition-all shrink-0 shadow-xs text-xs font-bold"
+                        className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed transition-colors shrink-0 shadow-xs text-xs font-semibold"
                       >
                         {isDrafting ? (
                           <>

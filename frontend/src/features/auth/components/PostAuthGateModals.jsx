@@ -140,7 +140,10 @@ const PostAuthGateModals = () => {
       <ConsentRequiredModal
         isOpen={consentRequired}
         isOutdated={Boolean(user?.consentVersionOutdated)}
-        onConsented={() =>
+        onConsented={() => {
+          // Không bật chồng modal nhắc SĐT ngay lập tức sau khi user vừa đồng ý điều khoản
+          // (tránh cảm giác bị chặn 2 popup liên tiếp khi mới vào app).
+          dismissPhoneReminder();
           updateUser({
             ...user,
             hasConsented: true,
@@ -150,8 +153,8 @@ const PostAuthGateModals = () => {
               privacy: { granted: true, document_version: '2026-09-10' },
               dpa: { granted: true, document_version: '2026-09-10' },
             },
-          })
-        }
+          });
+        }}
         onDecline={handleDeclineConsent}
       />
 

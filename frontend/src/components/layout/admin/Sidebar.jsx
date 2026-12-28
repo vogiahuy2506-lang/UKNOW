@@ -135,6 +135,15 @@ function SubmenuPanel({ item, onClose }) {
 
 // ── Sidebar Component ───────────────────────────────────────────────────────
 
+const SIDEBAR_SIMPLE_MODE_KEY = 'founder_ai_sidebar_simple_mode';
+const CORE_SIMPLE_MENU_KEYS = new Set([
+  'ai_assistant',
+  'inbox',
+  'campaign_management',
+  'customers',
+  'channel_management',
+]);
+
 const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
   const { t, locale } = useI18n();
   const location = useLocation();
@@ -282,12 +291,58 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
   const isDesktopExpanded = !isMobile && isOpen;
 
-  const visibleMenuItems = menuItems
+  const [simpleMode, setSimpleMode] = useState(() => {
+    if (import.meta.env.VITEST) return false;
+    try {
+      const saved = localStorage.getItem(SIDEBAR_SIMPLE_MODE_KEY);
+      if (saved === '0') return false;
+      if (saved === '1') return true;
+      return true;
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleSimpleMode = () => {
+    setSimpleMode((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_SIMPLE_MODE_KEY, next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const fullVisibleMenuItems = menuItems
     .map((item) => {
       if (!item.children) return item;
       return { ...item, children: item.children.filter(filterItem) };
     })
     .filter((item) => filterItem(item) && (!item.children || item.children.length > 0));
+
+  const visibleMenuItems = (() => {
+    if (isSuperAdmin || !simpleMode) return fullVisibleMenuItems;
+    const flatLeaves = [];
+    for (const item of fullVisibleMenuItems) {
+      if (item.children) {
+        for (const child of item.children) {
+          const basePath = child.path ? child.path.split('?')[0] : '';
+          const isCurrent = Boolean(basePath) && (
+            location.pathname === basePath
+            || (!child.end && location.pathname.startsWith(`${basePath}/`))
+          );
+          if (CORE_SIMPLE_MENU_KEYS.has(child.key) || isCurrent) {
+            flatLeaves.push(child);
+          }
+        }
+      } else if (CORE_SIMPLE_MENU_KEYS.has(item.key)) {
+        flatLeaves.push(item);
+      }
+    }
+    return flatLeaves.length > 0 ? flatLeaves : fullVisibleMenuItems;
+  })();
 
   const [expandedGroupKeys, setExpandedGroupKeys] = useState(() => {
     const activeParent = visibleMenuItems.find((item) => item.children && isParentActive(item));
@@ -676,7 +731,17 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         </TooltipProvider>
 
         {/* Footer */}
-        <div className="p-2 shrink-0">
+        <div className="p-2 shrink-0 space-y-1.5">
+          {!isSuperAdmin && (isOpen || isMobile) && fullVisibleMenuItems.length > 0 && (
+            <button
+              type="button"
+              onClick={toggleSimpleMode}
+              data-testid="sidebar-simple-mode-toggle"
+              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-3 py-2 text-xs font-semibold text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors"
+            >
+              {simpleMode ? 'Mở rộng tất cả tính năng' : 'Thu gọn còn 5 mục chính'}
+            </button>
+          )}
           {isMobile ? (
             <NavLink
               to={isSuperAdmin ? '/admin' : '/app/settings/ai-profile'}
@@ -685,8 +750,8 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
               }
               onClick={handleNavClose}
             >
-              <div className={`w-8 h-8 rounded-xl bg-gradient-to-br ${avatarGradient} flex items-center justify-center shrink-0 shadow-sm`}>
-                <span className="text-white font-bold text-[11px] leading-none">{avatarInitial}</span>
+              <div className={`w-8 h-8 rounded-full ${isSuperAdmin ? 'bg-[#141413]' : 'bg-[#E85A1B]'} flex items-center justify-center shrink-0`}>
+                <span className="text-white font-semibold text-[11px] leading-none">{avatarInitial}</span>
               </div>
               <div className="ml-2.5 flex flex-col min-w-0">
                 <span className="text-[13px] font-semibold text-gray-900 dark:text-dk-text truncate">{user?.fullName || user?.username}</span>

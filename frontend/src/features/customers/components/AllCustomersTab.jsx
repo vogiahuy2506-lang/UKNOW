@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 import {
@@ -6,6 +7,7 @@ import {
   HiOutlineChevronRight,
   HiOutlineDownload,
   HiOutlineMail,
+  HiOutlinePaperAirplane,
   HiOutlinePencil,
   HiOutlinePhone,
   HiOutlinePlus,
@@ -17,6 +19,7 @@ import {
   HiOutlineX,
 } from 'react-icons/hi';
 import { useI18n } from '../../../i18n';
+import { appPath } from '../../../utils/hostMode';
 import { PageHeaderActions } from '../../../components/common/PageContainer';
 import ConfirmModal from '../../../components/common/ConfirmModal';
 import customerApiService from '../services/customerApi.service';
@@ -52,6 +55,7 @@ export default function AllCustomersTab() {
   const [consentSource, setConsentSource] = useState('');
   const [emailStatus, setEmailStatus] = useState('');
   const [tagFilter, setTagFilter] = useState([]);
+  const [smartSegment, setSmartSegment] = useState('all'); // 'all' | 'new_7d' | 'has_phone' | 'has_email' | 'stale_30d'
   const [tags, setTags] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
   const [assignMode, setAssignMode] = useState(null); // null | 'assign' | 'unassign'
@@ -68,7 +72,22 @@ export default function AllCustomersTab() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
 
-  const hasFilters = Boolean(search || consentSource || emailStatus || tagFilter.length > 0);
+  const hasFilters = Boolean(search || consentSource || emailStatus || tagFilter.length > 0 || smartSegment !== 'all');
+
+  const visibleItems = useMemo(() => {
+    if (smartSegment === 'all') return items;
+    const now = Date.now();
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    return items.filter((c) => {
+      if (smartSegment === 'has_phone') return Boolean(String(c.phone || '').trim());
+      if (smartSegment === 'has_email') return Boolean(String(c.email || '').trim());
+      const ts = c.createdAt ? new Date(c.createdAt).getTime() : NaN;
+      if (!Number.isFinite(ts)) return false;
+      if (smartSegment === 'new_7d') return now - ts <= 7 * DAY_MS;
+      if (smartSegment === 'stale_30d') return now - ts >= 30 * DAY_MS;
+      return true;
+    });
+  }, [items, smartSegment]);
 
   const loadTags = useCallback(() => {
     return customerApiService
@@ -137,6 +156,7 @@ export default function AllCustomersTab() {
     setConsentSource('');
     setEmailStatus('');
     setTagFilter([]);
+    setSmartSegment('all');
     setPage(1);
   };
 
@@ -251,6 +271,45 @@ export default function AllCustomersTab() {
         )}
       </div>
 
+      {/* Smart Segments 1-click bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { key: 'all', label: 'Tất cả' },
+            { key: 'new_7d', label: 'Mới trong 7 ngày' },
+            { key: 'has_phone', label: 'Có SĐT (gửi Zalo)' },
+            { key: 'has_email', label: 'Có Email' },
+            { key: 'stale_30d', label: 'Khách cũ (>30 ngày)' },
+          ].map((seg) => {
+            const active = smartSegment === seg.key;
+            return (
+              <button
+                key={seg.key}
+                type="button"
+                onClick={() => setSmartSegment(seg.key)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                  active
+                    ? 'bg-[#141413] text-white border-[#141413] dark:bg-orange-500 dark:border-orange-500'
+                    : 'bg-white dark:bg-dk-surface text-[#524E47] dark:text-dk-text2 border-[#E5DDD0] dark:border-dk-border hover:border-[#E85A1B]/50'
+                }`}
+              >
+                {seg.label}
+              </button>
+            );
+          })}
+        </div>
+        {smartSegment !== 'all' && visibleItems.length > 0 && (
+          <Link
+            to={appPath('/campaigns/simple')}
+            state={{ preselectedSegment: smartSegment, customerIds: visibleItems.map((c) => c.id) }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs font-semibold transition-colors"
+          >
+            <HiOutlinePaperAirplane className="w-3.5 h-3.5 rotate-45" aria-hidden="true" />
+            <span>Gửi tin cho nhóm này ({visibleItems.length}) →</span>
+          </Link>
+        )}
+      </div>
+
       <PageHeaderActions>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="btn btn-secondary" onClick={() => setShowManageTags(true)}>
@@ -322,7 +381,7 @@ export default function AllCustomersTab() {
                 <tr>
                   <td colSpan={9} className="py-10 text-center"><div className="spinner w-8 h-8 mx-auto" /></td>
                 </tr>
-              ) : items.length === 0 ? (
+              ) : visibleItems.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="py-12 text-center text-gray-400 dark:text-dk-muted">
                     <HiOutlineUsers className="w-8 h-8 mx-auto mb-2" aria-hidden="true" />
@@ -330,7 +389,7 @@ export default function AllCustomersTab() {
                   </td>
                 </tr>
               ) : (
-                items.map((customer) => (
+                visibleItems.map((customer) => (
                   <tr key={customer.id} data-testid="customer-row" className="hover:bg-gray-50 dark:hover:bg-dk-raised/40 transition-colors">
                     <td>
                       <input

@@ -514,6 +514,66 @@ const chatbotApiService = {
   updateContactAlertSettings({ emailEnabled }) {
     return api.put('/ai/chatbot/inbox/contact-alerts/settings', { emailEnabled });
   },
+
+  // ── Inbox CRM Mini (Tags, Notes, Quick Replies, AI Assist & Quick Save Customer) ──
+  getInboxCrmMetaMap() {
+    return Promise.resolve(api.get('/ai/chatbot/inbox/crm-meta')).then((r) => r?.data);
+  },
+
+  saveConversationCrmMeta(conversationId, { type, crmTag, internalNote, followUpAt, followUpNote }) {
+    return Promise.resolve(
+      api.put(`/ai/chatbot/inbox/conversations/${conversationId}/crm-meta`, {
+        type,
+        crmTag,
+        internalNote,
+        followUpAt: followUpAt ?? null,
+        followUpNote: followUpNote ?? '',
+      })
+    ).then((r) => r?.data);
+  },
+
+  getInboxFollowUps() {
+    return Promise.resolve(api.get('/ai/chatbot/inbox/follow-ups')).then((r) => r?.data);
+  },
+
+  getInboxBankAccount() {
+    return Promise.resolve(api.get('/ai/chatbot/inbox/bank-account')).then((r) => r?.data);
+  },
+
+  saveInboxBankAccount({ bankBin, bankName, accountNo, accountName }) {
+    return Promise.resolve(
+      api.put('/ai/chatbot/inbox/bank-account', { bankBin, bankName, accountNo, accountName })
+    ).then((r) => r?.data);
+  },
+
+  getInboxQuickReplies() {
+    return Promise.resolve(api.get('/ai/chatbot/inbox/quick-replies')).then((r) => r?.data);
+  },
+
+  saveInboxQuickReplies(items) {
+    return Promise.resolve(api.put('/ai/chatbot/inbox/quick-replies', { items })).then((r) => r?.data);
+  },
+
+  requestInboxAiAssist(conversationId, { mode, messages, visitorName }) {
+    return Promise.resolve(
+      api.post(`/ai/chatbot/inbox/conversations/${conversationId}/ai-assist`, {
+        mode,
+        messages,
+        visitorName,
+      })
+    ).then((r) => r?.data);
+  },
+
+  quickSaveInboxCustomer({ name, phone, email }) {
+    return Promise.resolve(
+      api.post('/customers', {
+        fullName: name,
+        phone: phone || undefined,
+        email: email || undefined,
+        source: 'inbox',
+      })
+    ).then((r) => r?.data);
+  },
 };
 
 export default chatbotApiService;

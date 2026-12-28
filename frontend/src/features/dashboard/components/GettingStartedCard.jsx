@@ -75,9 +75,9 @@ const GettingStartedCard = () => {
     <section
       data-testid="getting-started-card"
       aria-label={t('gettingStarted.title')}
-      className="flex-shrink-0 px-3 sm:px-4 pt-2 bg-gray-50 dark:bg-dk-surface"
+      className="flex-shrink-0 px-3 sm:px-4 pt-2 bg-[#FBF9F6] dark:bg-dk-surface"
     >
-      <div className="max-w-5xl mx-auto w-full rounded-xl border border-slate-200/80 dark:border-dk-border bg-white dark:bg-dk-raised px-3 py-1.5 shadow-2xs flex flex-col lg:flex-row lg:items-center gap-2">
+      <div className="max-w-5xl mx-auto w-full rounded-xl border border-stone-200/90 dark:border-dk-border bg-white dark:bg-dk-raised px-3.5 py-2 flex flex-col lg:flex-row lg:items-center gap-2">
         <div className="flex items-center gap-2 shrink-0">
           <h2 className="text-xs font-bold text-slate-800 dark:text-dk-text whitespace-nowrap">{t('gettingStarted.title')}</h2>
           <span

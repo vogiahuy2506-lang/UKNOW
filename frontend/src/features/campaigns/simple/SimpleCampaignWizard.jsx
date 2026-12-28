@@ -82,7 +82,7 @@ export default function SimpleCampaignWizard({ wizard }) {
     <div className="space-y-5">
       <SimpleStepper currentStepId={stepId} onSelectStep={wizard.goToStep} t={t} />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-dk-border dark:bg-dk-surface sm:p-6">
+      <div className="rounded-2xl border border-[#ECE6DC] bg-white p-4 dark:border-dk-border dark:bg-dk-surface sm:p-6">
         <div ref={stepRef} tabIndex={-1} className="outline-none focus:outline-none focus-visible:outline-none" data-testid={`simple-step-body-${stepId}`}>
           {stepId === 'channel' && (
             <ChannelStep wizard={wizard} availability={availability} onLockedClick={setLockedChannel} t={t} locale={locale} />
@@ -98,7 +98,7 @@ export default function SimpleCampaignWizard({ wizard }) {
             type="button"
             onClick={handleBack}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-dk-border dark:bg-dk-surface dark:text-dk-text dark:hover:bg-dk-raised"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-dk-border dark:bg-dk-surface dark:text-dk-text dark:hover:bg-dk-raised"
             data-testid="simple-back"
           >
             <HiOutlineArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -111,7 +111,7 @@ export default function SimpleCampaignWizard({ wizard }) {
                 type="button"
                 onClick={wizard.submit}
                 disabled={!canStart}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3 text-sm font-bold text-white shadow-md shadow-orange-500/20 hover:from-orange-600 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#E85A1B] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#D14C12] disabled:cursor-not-allowed disabled:opacity-50"
                 data-testid="simple-start"
               >
                 {isSubmitting && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />}
@@ -124,7 +124,7 @@ export default function SimpleCampaignWizard({ wizard }) {
                 type="button"
                 onClick={wizard.goNext}
                 disabled={!canContinue}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3 text-sm font-bold text-white shadow-md shadow-orange-500/20 hover:from-orange-600 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#E85A1B] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#D14C12] disabled:cursor-not-allowed disabled:opacity-50"
                 data-testid="simple-next"
               >
                 {t('simpleCampaign.nav.next')}

@@ -62,7 +62,7 @@ const CanvasChatPanelContent = forwardRef(function CanvasChatPanelContent(
         onClick={onToggleCollapsed}
         title={tc('expandTooltip')}
         aria-label={tc('expandTooltip')}
-        className="fixed bottom-6 left-6 z-30 group inline-flex items-center gap-2 pl-3 pr-5 h-12 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-[15px] font-semibold shadow-[0_8px_24px_rgba(249,115,22,0.45)] hover:shadow-[0_10px_28px_rgba(249,115,22,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all"
+        className="fixed bottom-6 left-6 z-30 group inline-flex items-center gap-2 pl-3 pr-5 h-12 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-[15px] font-semibold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
       >
         <span className="w-8 h-8 rounded-full bg-white/20 inline-flex items-center justify-center group-hover:bg-white/25 transition-colors">
           <HiOutlineSparkles className="w-5 h-5" />
@@ -85,7 +85,7 @@ const CanvasChatPanelContent = forwardRef(function CanvasChatPanelContent(
   }
 
   return (
-    <div className="flex flex-col h-full bg-gradient-to-b from-gray-50/50 to-white dark:from-dk-surface dark:to-dk-surface">
+    <div className="flex flex-col h-full bg-[#FBF8F3] dark:bg-dk-surface">
       <ModernHeader onToggleCollapsed={onToggleCollapsed} />
       <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-3">
         {messages.length === 0 ? (
@@ -154,7 +154,7 @@ function CenteredStudioView({
   return (
     <div className="w-full flex flex-col items-center text-center">
       {/* Badge lấp lánh */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 border border-orange-200/60 dark:border-orange-500/30 text-orange-700 dark:text-orange-400 text-xs font-semibold mb-3 shadow-2xs backdrop-blur-sm animate-pulse">
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-500/30 text-[#9A3412] dark:text-orange-400 text-xs font-semibold mb-3">
         <HiOutlineSparkles className="w-4 h-4 text-orange-500 dark:text-orange-400" />
         <span>{tc('initialBadge', 'Trợ lý AI Thiết kế Landing Page')}</span>
       </div>
@@ -263,7 +263,7 @@ function ModernHeader({ onToggleCollapsed }) {
     <div className="h-14 px-4 flex items-center justify-between border-b border-gray-100 dark:border-dk-border shrink-0 bg-white/95 dark:bg-dk-surface/95 backdrop-blur-md">
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="relative shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-orange-500 to-amber-500 flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-[#E85A1B] flex items-center justify-center shadow-xs">
             <HiOutlineSparkles className="w-4.5 h-4.5 text-white" />
           </div>
           <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-dk-border" />

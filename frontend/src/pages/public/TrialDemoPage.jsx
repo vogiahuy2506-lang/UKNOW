@@ -6,7 +6,7 @@ import HeroNavbar from './components/HeroNavbar';
 import PublicFooter from './components/PublicFooter';
 import { useI18n } from '../../i18n';
 import {
-  HiOutlineSparkles,
+  HiOutlineChatAlt2,
   HiOutlineMail,
   HiOutlineDocumentText,
   HiOutlineViewGrid,
@@ -67,7 +67,7 @@ export default function TrialDemoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-dk-bg flex flex-col">
+    <div className="min-h-screen bg-[#FBF8F3] dark:bg-dk-bg flex flex-col">
       {/* Shared header */}
       <HeroNavbar />
 
@@ -76,16 +76,16 @@ export default function TrialDemoPage() {
         {/* Hero section */}
         {!isStarted ? (
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-100 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 rounded-full text-sm font-medium mb-6">
-              <HiOutlineSparkles className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FEF3C7] dark:bg-orange-950/40 text-[#9A3412] dark:text-orange-300 border border-[#FDE68A] dark:border-orange-800/60 rounded-full text-xs sm:text-sm font-semibold mb-6">
+              <HiOutlineChatAlt2 className="w-4 h-4 text-[#E85A1B]" />
               {t('trialDemo.badge')}
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-dk-text mb-4">
+            <h1 className="font-editorial text-3xl md:text-5xl font-semibold text-[#141413] dark:text-dk-text tracking-[-0.02em] mb-4">
               {t('trialDemo.titlePrefix')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">
+              <em className="italic font-normal text-[#E85A1B]">
                 {t('trialDemo.titleHighlight')}
-              </span>
+              </em>
               {t('trialDemo.titleSuffix')}
             </h1>
 
@@ -108,7 +108,7 @@ export default function TrialDemoPage() {
                       : 'border-slate-200 dark:border-dk-border hover:border-slate-300 dark:hover:border-dk-border-strong'
                   }`}
                 >
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${flow.color} flex items-center justify-center mb-4`}>
+                  <div className="w-12 h-12 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center mb-4">
                     <flow.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-semibold text-slate-800 dark:text-dk-text mb-2">{flow.label}</h3>
@@ -184,7 +184,7 @@ export default function TrialDemoPage() {
               <div className="space-y-4">
                 {/* Feature info card */}
                 <div className="bg-white dark:bg-dk-surface rounded-2xl border border-slate-200 dark:border-dk-border p-6">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${currentFlowConfig.color} flex items-center justify-center mb-4`}>
+                  <div className="w-12 h-12 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center mb-4">
                     <currentFlowConfig.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-semibold text-slate-800 dark:text-dk-text mb-2">
@@ -204,7 +204,7 @@ export default function TrialDemoPage() {
                 </div>
 
                 {/* CTA card */}
-                <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-6 text-white">
+                <div className="bg-[#0F1115] rounded-2xl p-6 text-white border border-white/10">
                   <h3 className="font-semibold mb-2">{t('trialDemo.ctaTitle')}</h3>
                   <p className="text-sm text-orange-100 mb-4">
                     {t('trialDemo.ctaSubtitle')}

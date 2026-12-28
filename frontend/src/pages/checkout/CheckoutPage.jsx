@@ -624,7 +624,7 @@ const CheckoutPage = () => {
                             {/* Cột Phải (5/12): Tóm tắt đơn hàng & Voucher & Chi tiết giá */}
                             <div className="md:col-span-5 space-y-3">
                                 {/* Card Gói dịch vụ */}
-                                <div className="bg-gradient-to-br from-orange-500/10 via-orange-500/5 to-transparent border border-orange-200/70 rounded-2xl p-4">
+                                <div className="bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-2xl p-4">
                                     <div className="flex items-start justify-between gap-2 mb-1">
                                         <div>
                                             <span className="text-[10px] font-black uppercase tracking-widest text-orange-600">
@@ -825,7 +825,7 @@ const CheckoutPage = () => {
 
                             {/* Cột Trái (5/12): QR + countdown */}
                             <div className="md:col-span-5 flex flex-col items-center">
-                                <div className="bg-gradient-to-b from-orange-500/5 to-transparent border border-orange-200/50 rounded-2xl p-4 w-full flex flex-col items-center">
+                                <div className="bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-2xl p-4 w-full flex flex-col items-center">
                                     <div className="bg-white p-3 rounded-2xl shadow-md border border-slate-100 mb-3">
                                         {qrExpired ? (
                                             <div className="w-52 h-52 flex flex-col items-center justify-center text-center text-slate-500 gap-2 px-2">
@@ -875,7 +875,7 @@ const CheckoutPage = () => {
                             <div className="md:col-span-7 space-y-4">
 
                                 {/* Box Số tiền cần thanh toán */}
-                                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-2xl p-4 shadow-lg shadow-orange-500/20 flex items-center justify-between">
+                                <div className="bg-[#E85A1B] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
                                     <div>
                                         <p className="text-[10px] font-bold uppercase tracking-widest text-orange-100">
                                             {t('checkout.amountDue')}

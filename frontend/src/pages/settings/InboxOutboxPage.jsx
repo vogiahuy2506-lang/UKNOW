@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { 
   HiArrowLeft, HiOutlineSearch, HiOutlineBell,
   HiOutlineInformationCircle, HiOutlineRefresh, HiOutlineExclamation,
-  HiOutlineMail, HiOutlineInbox, HiOutlineSparkles, HiOutlinePhone, HiX
+  HiOutlineMail, HiOutlineInbox, HiOutlineChartBar, HiOutlinePhone, HiX
 } from 'react-icons/hi';
 import chatbotApi from '../../features/chatbot/services/chatbotApi.service';
 import ConversationList from '../../features/inbox/ConversationList';
@@ -248,7 +248,145 @@ const InboxPage = () => {
     date: 'all',
     kind: '',
     unreadOnly: false,
+    needsReply: false,
+    crmTag: '',
   });
+
+  // CRM Mini state: nhãn chốt đơn + ghi chú nội bộ + mẫu trả lời nhanh của workspace
+  const [crmMetaMap, setCrmMetaMap] = useState({});
+  const [quickReplies, setQuickReplies] = useState([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadCrmAndQuickReplies = async () => {
+      try {
+        if (typeof chatbotApi.getInboxCrmMetaMap === 'function') {
+          const res = await chatbotApi.getInboxCrmMetaMap();
+          if (!cancelled && res?.success && res.data && typeof res.data === 'object') {
+            setCrmMetaMap(res.data);
+          }
+        }
+      } catch {
+        // Bỏ qua lỗi mềm để không chặn luồng Hộp thư chính
+      }
+      try {
+        if (typeof chatbotApi.getInboxQuickReplies === 'function') {
+          const res = await chatbotApi.getInboxQuickReplies();
+          if (!cancelled && res?.success && Array.isArray(res.data)) {
+            setQuickReplies(res.data);
+          }
+        }
+      } catch {
+        // Fallback sang mẫu mặc định trong ReplyInput
+      }
+    };
+    loadCrmAndQuickReplies();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeContext?.ownerId]);
+
+  // Phím tắt Desktop: Ctrl/Cmd + K nhảy nhanh vào ô tìm hội thoại, Esc đóng bảng chi tiết
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (e.key === 'Escape' && showDetails) {
+        setShowDetails(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showDetails]);
+
+  const handleSaveCrmMeta = useCallback(async ({ crmTag, internalNote, followUpAt, followUpNote }) => {
+    const conv = selectedConversationRef.current;
+    if (!conv || typeof chatbotApi.saveConversationCrmMeta !== 'function') return;
+    const res = await chatbotApi.saveConversationCrmMeta(conv.id, {
+      type: conv.type || 'zalo_personal',
+      crmTag,
+      internalNote,
+      followUpAt,
+      followUpNote,
+    });
+    const mapKey = `${conv.type}-${conv.id}`;
+    setCrmMetaMap((prev) => ({
+      ...prev,
+      [mapKey]: {
+        crmTag: res?.data?.crmTag ?? crmTag,
+        internalNote: res?.data?.internalNote ?? internalNote,
+        followUpAt: res?.data?.followUpAt ?? followUpAt ?? null,
+        followUpNote: res?.data?.followUpNote ?? followUpNote ?? '',
+        updatedAt: res?.data?.updatedAt || new Date().toISOString(),
+      },
+    }));
+  }, []);
+
+  const handleSaveQuickReplies = useCallback(async (items) => {
+    if (typeof chatbotApi.saveInboxQuickReplies !== 'function') return;
+    const res = await chatbotApi.saveInboxQuickReplies(items);
+    if (res?.success && Array.isArray(res.data)) {
+      setQuickReplies(res.data);
+    }
+  }, []);
+
+  const handleSuggestReplies = useCallback(async () => {
+    const conv = selectedConversationRef.current;
+    if (!conv || typeof chatbotApi.requestInboxAiAssist !== 'function') return [];
+    const recent = (messagesRef.current || []).slice(-10).map((m) => ({
+      role: m.role,
+      content: typeof m.content === 'string' ? m.content : '',
+    }));
+    const res = await chatbotApi.requestInboxAiAssist(conv.id, {
+      mode: 'suggest_replies',
+      messages: recent,
+      visitorName: conv.visitorName || '',
+    });
+    return res?.data?.suggestions || [];
+  }, []);
+
+  const handleSummarizeConversation = useCallback(async () => {
+    const conv = selectedConversationRef.current;
+    if (!conv || typeof chatbotApi.requestInboxAiAssist !== 'function') return [];
+    const recent = (messagesRef.current || []).slice(-15).map((m) => ({
+      role: m.role,
+      content: typeof m.content === 'string' ? m.content : '',
+    }));
+    const res = await chatbotApi.requestInboxAiAssist(conv.id, {
+      mode: 'summarize',
+      messages: recent,
+      visitorName: conv.visitorName || '',
+    });
+    return res?.data?.bullets || [];
+  }, []);
+
+  const handleQuickSaveCustomer = useCallback(async ({ name, phone, email }) => {
+    if (typeof chatbotApi.quickSaveInboxCustomer !== 'function') return;
+    try {
+      await chatbotApi.quickSaveInboxCustomer({ name, phone, email });
+      toast.success(`Đã lưu "${name}" vào Danh bạ Khách hàng`);
+    } catch (err) {
+      const msg = err?.response?.data?.message;
+      toast.error(msg || 'Không thể lưu khách hàng (kiểm tra SĐT/Email hoặc trùng lặp)');
+    }
+  }, []);
+
+  // Lọc nhanh 1 bấm "Cần tôi trả lời" + lọc theo Nhãn chốt đơn CRM
+  const needsReplyCount = useMemo(
+    () => conversations.filter((c) => (c.unreadCount > 0) || c.aiPaused === true).length,
+    [conversations]
+  );
+  const displayedConversations = useMemo(() => {
+    let list = conversations;
+    if (filters.needsReply) {
+      list = list.filter((c) => (c.unreadCount > 0) || c.aiPaused === true);
+    }
+    if (filters.crmTag) {
+      list = list.filter((c) => crmMetaMap[`${c.type}-${c.id}`]?.crmTag === filters.crmTag);
+    }
+    return list;
+  }, [conversations, filters.needsReply, filters.crmTag, crmMetaMap]);
   // Ô tìm gõ tới đâu hiện tới đó (searchInput); chỉ SAU 300 ms yên lặng mới đưa vào bộ lọc để tải danh sách (H-07).
   const [searchInput, setSearchInput] = useState('');
 
@@ -1087,32 +1225,32 @@ const InboxPage = () => {
   };
 
   return (
-    <div className="h-full min-h-0 flex overflow-hidden overscroll-none bg-gray-100 dark:bg-dk-bg">
+    <div className="h-full min-h-0 flex overflow-hidden overscroll-none bg-[#FBF8F3] dark:bg-dk-bg">
       {/* Left Sidebar */}
       <div
-        className={`h-full min-h-0 bg-white dark:bg-dk-surface flex flex-col flex-shrink-0 overflow-hidden border-r border-gray-200 dark:border-dk-border ${
+        className={`h-full min-h-0 bg-white dark:bg-dk-surface flex flex-col flex-shrink-0 overflow-hidden border-r border-[#ECE6DC] dark:border-dk-border ${
           !isResizing && 'transition-all duration-200'
         } ${(selectedConversation || activeView !== 'chat') ? 'hidden lg:flex' : 'flex w-full lg:w-auto'}`}
         style={{ width: isMobile && !selectedConversation && activeView === 'chat' ? '100%' : `${sidebarWidth}px` }}
       >
         {/* Sidebar toolbar — compact so list gets most of the height */}
-        <div className="shrink-0 border-b border-gray-100 dark:border-dk-border">
+        <div className="shrink-0 border-b border-[#F0EAE0] dark:border-dk-border">
           {/* View Toggle Tabs: Chat vs AI Report vs Contact Alerts */}
-          <div className="flex items-center gap-1 p-1 bg-gray-100/90 dark:bg-dk-raised rounded-xl mx-3 my-2 text-xs font-semibold">
+          <div className="flex items-center gap-1 p-1 bg-[#F4EFE6] dark:bg-dk-raised rounded-xl mx-3 my-2 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setActiveView('chat')}
               title={unreadCount > 0 ? t('inbox.unreadConversationsTooltip', { n: unreadCount }) : undefined}
               className={`flex-1 py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
                 activeView === 'chat'
-                  ? 'bg-white dark:bg-dk-surface text-primary-600 dark:text-primary-400 shadow-sm'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm'
+                  : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
               }`}
             >
-              <HiOutlineInbox className="w-4 h-4 shrink-0" />
+              <HiOutlineInbox className={`w-4 h-4 shrink-0 ${activeView === 'chat' ? 'text-[#E85A1B]' : ''}`} />
               <span className="truncate">{t('inbox.title')}</span>
               {unreadCount > 0 && (
-                <span className="text-[10px] bg-rose-500 text-white px-1.5 py-0.5 rounded-full font-bold shrink-0">
+                <span className="text-[10px] bg-[#E85A1B] text-white px-1.5 py-0.5 rounded-full font-bold shrink-0">
                   {unreadCount > 99 ? '99+' : unreadCount}
                 </span>
               )}
@@ -1122,11 +1260,11 @@ const InboxPage = () => {
               onClick={() => setActiveView('ai_report')}
               className={`flex-1 py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
                 activeView === 'ai_report'
-                  ? 'bg-white dark:bg-dk-surface text-indigo-600 dark:text-indigo-400 shadow-sm'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm'
+                  : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
               }`}
             >
-              <HiOutlineSparkles className="w-4 h-4 text-indigo-500 shrink-0" />
+              <HiOutlineChartBar className="w-4 h-4 text-[#E85A1B] shrink-0" />
               <span className="truncate">{t('inbox.aiReportTab')}</span>
             </button>
             <button
@@ -1134,8 +1272,8 @@ const InboxPage = () => {
               onClick={() => setActiveView('contact_alerts')}
               className={`flex-1 py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
                 activeView === 'contact_alerts'
-                  ? 'bg-white dark:bg-dk-surface text-rose-600 dark:text-rose-400 shadow-sm'
-                  : 'text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text'
+                  ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm'
+                  : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
               }`}
             >
               <HiOutlinePhone className="w-4 h-4 text-rose-500 shrink-0" />
@@ -1151,8 +1289,8 @@ const InboxPage = () => {
               onClick={toggleNotifications}
               className={`shrink-0 p-1.5 rounded-lg transition-colors ${
                 notificationsEnabled
-                  ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-dk-surface shadow-sm'
-                  : 'text-gray-400 dark:text-dk-muted hover:text-gray-600 dark:hover:text-dk-text hover:bg-white/70 dark:hover:bg-dk-raised'
+                  ? 'text-[#E85A1B] dark:text-orange-400 bg-white dark:bg-dk-surface shadow-sm'
+                  : 'text-[#8A847A] dark:text-dk-muted hover:text-[#141413] dark:hover:text-dk-text hover:bg-white/70 dark:hover:bg-dk-raised'
               }`}
               title={notificationsEnabled ? t('inbox.notificationsOff') : t('inbox.notificationsOn')}
               aria-label={notificationsEnabled ? t('inbox.notificationsOff') : t('inbox.notificationsOn')}
@@ -1226,6 +1364,7 @@ const InboxPage = () => {
               onChange={handleFilterChange}
               availableChannels={availableChannels}
               channelsLoaded={channelsLoaded}
+              needsReplyCount={needsReplyCount}
             />
 
             {(!filters.channel || filters.channel === 'zalo_personal') && (
@@ -1264,15 +1403,16 @@ const InboxPage = () => {
         {/* Conversation list */}
         <div className="flex-1 min-h-0 overflow-hidden bg-white dark:bg-dk-surface">
           <ConversationList
-            conversations={conversations}
+            conversations={displayedConversations}
             isLoading={isLoadingConversations}
             selectedId={selectedConversation ? `${selectedConversation.type}-${selectedConversation.id}` : null}
             onSelect={handleSelectConversation}
             onLoadMore={handleLoadMore}
             hasMore={hasMore}
             onDelete={canManage ? handleDeleteConversation : undefined}
-            hasActiveFilters={Boolean(filters.search || filters.channel || filters.kind || filters.unreadOnly || filters.date !== 'all')}
+            hasActiveFilters={Boolean(filters.search || filters.channel || filters.kind || filters.unreadOnly || filters.needsReply || filters.crmTag || filters.date !== 'all')}
             emptyState={notConnectedEmptyState}
+            crmMetaMap={crmMetaMap}
           />
         </div>
       </div>
@@ -1280,8 +1420,8 @@ const InboxPage = () => {
       {/* Resizer Handle */}
       {!isMobile && (
         <div
-          className={`w-1 cursor-col-resize hover:bg-primary-300 transition-colors z-10 flex-shrink-0 ${
-            isResizing ? 'bg-primary-500' : 'bg-transparent'
+          className={`w-1 cursor-col-resize hover:bg-orange-300 transition-colors z-10 flex-shrink-0 ${
+            isResizing ? 'bg-[#E85A1B]' : 'bg-transparent'
           }`}
           onMouseDown={handleResizeStart}
         />
@@ -1289,7 +1429,7 @@ const InboxPage = () => {
 
       {/* Right panel */}
       <div
-        className={`h-full min-h-0 flex-1 min-w-0 overflow-hidden bg-gray-50 dark:bg-dk-bg ${
+        className={`h-full min-h-0 flex-1 min-w-0 overflow-hidden bg-[#FBF8F3] dark:bg-dk-bg ${
           (selectedConversation || activeView === 'ai_report' || activeView === 'contact_alerts')
             ? (activeView === 'ai_report' || activeView === 'contact_alerts' ? 'flex flex-col' : 'grid grid-rows-[auto,minmax(0,1fr),auto]')
             : 'hidden lg:flex lg:flex-col'
@@ -1323,15 +1463,15 @@ const InboxPage = () => {
         ) : selectedConversation ? (
           <>
             {/* Message header */}
-            <div className="shrink-0 px-5 py-4 bg-white dark:bg-dk-surface border-b border-gray-200 dark:border-dk-border flex items-center gap-4 shadow-sm">
+            <div className="shrink-0 px-3 sm:px-5 py-3 sm:py-4 bg-white dark:bg-dk-surface border-b border-gray-200 dark:border-dk-border flex items-center gap-2.5 sm:gap-4 shadow-sm">
               <button
                 onClick={handleBack}
-                className="lg:hidden p-2 -ml-2 text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised rounded-xl transition-all"
+                className="lg:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] -ml-1 text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised rounded-xl transition-all"
               >
                 <HiArrowLeft className="w-5 h-5" />
               </button>
 
-              <div className="w-11 h-11 rounded-full bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-950/60 dark:to-primary-900/40 flex items-center justify-center text-primary-600 dark:text-primary-400 font-bold text-lg shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-800/50 flex items-center justify-center text-[#451A03] dark:text-orange-300 font-semibold text-base">
                 {selectedConversation.visitorName?.[0]?.toUpperCase() || '?'}
               </div>
 
@@ -1352,6 +1492,24 @@ const InboxPage = () => {
 
               <div className="flex flex-col items-end gap-1.5 shrink-0">
                 <div className="flex items-center gap-2">
+                  {selectedConversation.chatbotEnabled !== false && !isGroupConversation(selectedConversation) && (
+                    <span
+                      data-testid="inbox-ai-mode-pill"
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap ${
+                        selectedConversation.aiPaused
+                          ? 'border-[#FDE68A] bg-[#FEF3C7] text-[#9A3412] dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300'
+                          : 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          selectedConversation.aiPaused ? 'bg-[#E85A1B]' : 'bg-emerald-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {selectedConversation.aiPaused ? 'Tôi đang trả lời' : 'AI đang trực'}
+                    </span>
+                  )}
                   <span className={`text-sm text-right leading-tight ${
                     selectedConversation.chatbotEnabled === false || isGroupConversation(selectedConversation)
                       ? 'text-gray-400 dark:text-dk-muted'
@@ -1540,14 +1698,18 @@ const InboxPage = () => {
                 disabled={isSending}
                 placeholder={t('inbox.typeMessage')}
                 allowAttachments={channelSupportsInboxAttachments(selectedConversation?.channel)}
+                quickReplies={quickReplies}
+                onSaveQuickReplies={handleSaveQuickReplies}
+                onSuggestReplies={handleSuggestReplies}
+                visitorName={selectedConversation?.visitorName || ''}
               />
             )}
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-dk-bg dark:to-dk-surface">
+          <div className="flex-1 flex items-center justify-center bg-[#FBF8F3] dark:bg-dk-bg">
             <div className="text-center max-w-sm px-8">
-              <div className="w-24 h-24 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-950/60 dark:to-primary-900/40 flex items-center justify-center shadow-lg shadow-primary-500/10">
-                <HiOutlineMail className="w-12 h-12 text-primary-500 dark:text-primary-400" />
+              <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-white dark:bg-dk-surface border border-[#E7DFD3] dark:border-dk-border flex items-center justify-center">
+                <HiOutlineMail className="w-8 h-8 text-[#E85A1B] dark:text-orange-400" />
               </div>
               <h2 className="text-xl font-bold text-gray-800 dark:text-dk-text mb-2">
                 {t('inbox.selectConversation')}
@@ -1581,12 +1743,24 @@ const InboxPage = () => {
         cancelText={t('common.cancel')}
       />
 
-      {/* Conversation Details Panel */}
+      {/* Conversation Details / CRM Mini Panel (slide-over drawer on mobile, side rail on desktop) */}
       {showDetails && selectedConversation && (
-        <ConversationDetails
-          conversation={selectedConversation}
-          onClose={() => setShowDetails(false)}
-        />
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/30 lg:static lg:inset-auto lg:z-auto lg:bg-transparent">
+          <div
+            className="flex-1 lg:hidden"
+            onClick={() => setShowDetails(false)}
+            aria-hidden="true"
+          />
+          <ConversationDetails
+            conversation={selectedConversation}
+            onClose={() => setShowDetails(false)}
+            crmEnabled={canReply}
+            crmMeta={crmMetaMap[`${selectedConversation.type}-${selectedConversation.id}`] || null}
+            onSaveCrmMeta={handleSaveCrmMeta}
+            onSaveCustomer={handleQuickSaveCustomer}
+            onSummarizeConversation={handleSummarizeConversation}
+          />
+        </div>
       )}
     </div>
   );

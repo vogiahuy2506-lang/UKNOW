@@ -137,12 +137,18 @@ const MessageBubble = ({
 
   const renderTextWithLinks = (text) => (
     <p
-      className="text-[15px] whitespace-pre-wrap break-words leading-relaxed"
+      className="text-[14.5px] whitespace-pre-wrap break-words leading-relaxed"
       style={{ overflowWrap: 'anywhere' }}
     >
       <RenderTextWithLinks
         text={text}
-        linkClassName={`break-all underline font-medium hover:opacity-80 transition-opacity ${isAgentMessage ? 'text-white/90' : 'text-primary-600 dark:text-primary-400'}`}
+        linkClassName={`break-all underline font-medium hover:opacity-80 transition-opacity ${
+          isBot
+            ? 'text-[#B45309] dark:text-amber-300'
+            : isAgentMessage
+              ? 'text-orange-200'
+              : 'text-[#E85A1B] dark:text-orange-400'
+        }`}
       />
     </p>
   );
@@ -160,49 +166,42 @@ const MessageBubble = ({
       <div className={`flex min-w-0 mb-4 ${isAgentMessage ? 'justify-end' : 'justify-start'}`}>
         <div className={`max-w-[75%] min-w-0 ${isAgentMessage ? 'order-2' : 'order-1'}`}>
           {/* Sender label */}
-          <div className={`flex items-center justify-between gap-3 mb-1.5 ${isAgentMessage ? 'flex-row-reverse' : ''}`}>
+          <div className={`flex items-center justify-between gap-3 mb-1 ${isAgentMessage ? 'flex-row-reverse' : ''}`}>
             {isVisitor && showSenderName && senderName && (
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-dk-raised dark:to-dk-strong flex items-center justify-center text-xs font-bold text-gray-600 dark:text-dk-text">
+                <div className="w-6 h-6 rounded-full bg-[#F4EFE6] dark:bg-dk-raised border border-[#E7DFD3] dark:border-dk-border flex items-center justify-center text-[11px] font-semibold text-[#524E47] dark:text-dk-text">
                   {senderName[0]?.toUpperCase() || '?'}
                 </div>
-                <span className="text-sm font-semibold text-gray-700 dark:text-dk-text">{senderName}</span>
+                <span className="text-xs font-semibold text-[#524E47] dark:text-dk-text">{senderName}</span>
               </div>
             )}
             {isBot && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40 px-2.5 py-1 rounded-full">
-                🤖 {t('inbox.bot')}
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#9A3412] dark:text-amber-300 bg-[#FEF3C7] dark:bg-amber-950/50 border border-[#FDE68A] dark:border-amber-800/50 px-2.5 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E85A1B]" aria-hidden="true" />
+                {t('inbox.bot')}
               </span>
             )}
             {isAgent && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40 px-2.5 py-1 rounded-full">
-                ✨ {sentByOther ? t('inbox.agent') : t('inbox.you')}
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#524E47] dark:text-dk-text2 bg-[#F4EFE6] dark:bg-dk-raised border border-[#E7DFD3] dark:border-dk-border px-2.5 py-0.5 rounded-full">
+                {sentByOther ? t('inbox.agent') : t('inbox.you')}
               </span>
             )}
           </div>
 
-          {/* Message bubble */}
+          {/* Message bubble — 3 distinct Warm Editorial roles: Customer (white), AI Bot (sunlit cream), You/Staff (deep ink) */}
           <div
             className={`relative group min-w-0 ${
               sendFailed
-                ? 'bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 rounded-3xl rounded-br-sm border border-red-200 dark:border-red-900/50 shadow-sm'
+                ? 'bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 rounded-2xl rounded-br-sm border border-red-200 dark:border-red-900/50'
                 : sendRetrying
-                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 rounded-3xl rounded-br-sm border border-amber-200 dark:border-amber-900/50 shadow-sm'
+                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 rounded-2xl rounded-br-sm border border-amber-200 dark:border-amber-900/50'
+                : isBot
+                  ? 'bg-[#FEF3C7]/85 dark:bg-amber-950/40 text-[#451A03] dark:text-amber-100 rounded-2xl rounded-br-sm border border-[#FDE68A] dark:border-amber-800/50'
                 : isAgentMessage
-                ? 'bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-3xl rounded-br-sm shadow-lg shadow-primary-500/20'
-                : 'bg-white dark:bg-dk-raised text-gray-800 dark:text-dk-text rounded-3xl rounded-bl-sm border border-gray-100 dark:border-dk-border shadow-sm'
+                  ? 'bg-[#181614] dark:bg-orange-600 text-white rounded-2xl rounded-br-sm'
+                : 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text rounded-2xl rounded-bl-sm border border-[#ECE6DC] dark:border-dk-border'
             }`}
           >
-            {/* Tail */}
-            <div className={`absolute top-3 w-3 h-3 ${
-              sendFailed
-                ? '-right-1.5 bg-red-50 dark:bg-red-950/40 rotate-45 border-r border-t border-red-200 dark:border-red-900/50'
-                : sendRetrying
-                  ? '-right-1.5 bg-amber-50 dark:bg-amber-950/40 rotate-45 border-r border-t border-amber-200 dark:border-amber-900/50'
-                : isAgentMessage 
-                ? '-right-1.5 bg-primary-500 rotate-45' 
-                : '-left-1.5 bg-white dark:bg-dk-raised rotate-45 border-l border-b border-gray-100 dark:border-dk-border'
-            }`} />
             
             <div className="px-4 py-3 min-w-0">
               {isMediaCard && (
@@ -283,8 +282,14 @@ const MessageBubble = ({
 
             {/* Time and status */}
             <div className={`flex items-center gap-1.5 px-4 pb-2 ${isAgentMessage ? 'justify-end' : 'justify-start'}`}>
-              <span className={`text-[11px] ${
-                sendFailed || sendRetrying ? 'text-red-500 dark:text-red-400' : isAgentMessage ? 'text-white/70' : 'text-gray-400 dark:text-dk-muted'
+              <span className={`text-[11px] font-mono ${
+                sendFailed || sendRetrying
+                  ? 'text-red-500 dark:text-red-400'
+                  : isBot
+                    ? 'text-[#92400E]/75 dark:text-amber-300/75'
+                    : isAgentMessage
+                      ? 'text-white/70'
+                      : 'text-[#8A847A] dark:text-dk-muted'
               }`}>
                 {formatMessageTime(message.createdAt, locale)}
               </span>

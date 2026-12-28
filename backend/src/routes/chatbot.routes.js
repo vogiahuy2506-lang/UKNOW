@@ -6,6 +6,7 @@ import unifiedInboxController from '../controllers/unifiedInbox.controller.js';
 import zaloPersonalSyncController from '../controllers/zaloPersonalSync.controller.js';
 import aiActivityController from '../controllers/chatbot/aiActivity.controller.js';
 import chatbotContactAlertController from '../controllers/chatbot/chatbotContactAlert.controller.js';
+import inboxCrmController from '../controllers/chatbot/inboxCrm.controller.js';
 import authMiddleware, {
   attachSseUserIdForRateLimit,
   resolveUserContext,
@@ -283,6 +284,15 @@ router.post('/inbox/read-all', requirePermission('inbox_view'), unifiedInboxCont
 router.delete('/inbox/conversations/:id', requirePermission('inbox_manage'), unifiedInboxController.deleteConversation.bind(unifiedInboxController));
 router.post('/inbox/conversations/:id/ai-pause', requirePermission('inbox_manage'), unifiedInboxController.setAiPaused.bind(unifiedInboxController));
 router.get('/inbox/unread-count', requirePermission('inbox_view'), unifiedInboxController.getUnreadCount.bind(unifiedInboxController));
+// CRM Mini: nhãn chốt đơn, ghi chú nội bộ, mẫu trả lời nhanh & gợi ý/tóm tắt AI
+router.get('/inbox/crm-meta', requirePermission('inbox_view'), inboxCrmController.getCrmMetaMap.bind(inboxCrmController));
+router.put('/inbox/conversations/:id/crm-meta', requirePermission('inbox_reply'), inboxCrmController.upsertConversationCrmMeta.bind(inboxCrmController));
+router.get('/inbox/quick-replies', requirePermission('inbox_view'), inboxCrmController.getQuickReplies.bind(inboxCrmController));
+router.put('/inbox/quick-replies', requirePermission('inbox_reply'), inboxCrmController.saveQuickReplies.bind(inboxCrmController));
+router.post('/inbox/conversations/:id/ai-assist', requirePermission('inbox_reply'), inboxCrmController.aiAssistConversation.bind(inboxCrmController));
+router.get('/inbox/follow-ups', requirePermission('inbox_view'), inboxCrmController.getFollowUps.bind(inboxCrmController));
+router.get('/inbox/bank-account', requirePermission('inbox_view'), inboxCrmController.getBankAccount.bind(inboxCrmController));
+router.put('/inbox/bank-account', requirePermission('inbox_reply'), inboxCrmController.saveBankAccount.bind(inboxCrmController));
 // Vé SSE: đứng SAU authMiddleware (cần Bearer + X-Owner-Context) và đúng quyền xem hộp thư. Dùng chung sseLimiter
 // với luồng nối (khoá theo user vì authMiddleware đã gắn req.user).
 router.post('/inbox/stream-ticket', requirePermission('inbox_view'), sseLimiter, unifiedInboxController.createStreamTicket.bind(unifiedInboxController));

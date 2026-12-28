@@ -25,7 +25,7 @@ describe('PageContainer', () => {
     );
     expect(screen.getByRole('heading', { name: 'Quản lý khoá học' })).toBeInTheDocument();
     expect(screen.getByText('Mô tả khoá học')).toBeInTheDocument();
-    expect(container.querySelector('svg.text-orange-500')).toBeInTheDocument();
+    expect(container.querySelector('svg.text-white')).toBeInTheDocument();
   });
 
   it('hỗ trợ nút hành động và nút quay lại qua PageHeader', () => {

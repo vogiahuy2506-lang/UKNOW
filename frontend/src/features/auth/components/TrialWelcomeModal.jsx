@@ -58,7 +58,7 @@ const TrialWelcomeModal = ({ isOpen, trial, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Decorative Top Accent Banner */}
-        <div className="h-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-primary-600" />
+        <div className="h-1.5 bg-[#E85A1B]" />
 
         {/* Close Button */}
         <button
@@ -72,7 +72,7 @@ const TrialWelcomeModal = ({ isOpen, trial, onClose }) => {
         <div className="p-6 md:p-8">
           {/* Header Icon + Title */}
           <div className="flex flex-col items-center text-center">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-100 dark:from-orange-950/40 to-amber-100 dark:to-amber-950/40 border border-orange-200/60 dark:border-orange-800 flex items-center justify-center text-orange-600 dark:text-orange-400 mb-4 shadow-sm">
+            <div className="w-14 h-14 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-800 flex items-center justify-center text-[#E85A1B] dark:text-orange-400 mb-4">
               <HiOutlineSparkles className="w-7 h-7 animate-pulse" />
             </div>
 
@@ -84,7 +84,7 @@ const TrialWelcomeModal = ({ isOpen, trial, onClose }) => {
             </p>
 
             {/* Trial Plan Badge Card */}
-            <div className="w-full bg-gradient-to-br from-orange-50/80 dark:from-orange-950/40 via-amber-50/50 dark:via-amber-950/40 to-orange-50/30 dark:to-orange-950/30 border border-orange-200/80 dark:border-orange-800 rounded-xl p-4 mb-5 text-left">
+            <div className="w-full bg-[#FBF8F3] dark:bg-orange-950/30 border border-[#ECE6DC] dark:border-orange-800 rounded-xl p-4 mb-5 text-left">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-orange-500 text-white rounded-full shadow-sm">

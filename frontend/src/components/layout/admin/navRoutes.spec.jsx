@@ -22,10 +22,16 @@ const routePathsIn = (source) => new Set([...source.matchAll(/path="([^"]+)"/g)]
 
 // Tách theo khu: `path="affiliate"` có ở cả /app lẫn /admin — gộp chung một tập thì xoá một
 // trong hai sẽ không bị bắt. Khu /app nằm trước khu /admin trong App.jsx.
-const APP_START = APP_SOURCE.indexOf('path="/app"');
-const ADMIN_START = APP_SOURCE.indexOf('path="/admin"');
+const WORKSPACE_VAR_START = APP_SOURCE.indexOf('const userWorkspaceChildRoutes');
+const WORKSPACE_VAR_END = WORKSPACE_VAR_START >= 0 ? APP_SOURCE.indexOf('</>', WORKSPACE_VAR_START) : -1;
+const APP_START = APP_SOURCE.lastIndexOf('path="/app"');
+const ADMIN_START = APP_SOURCE.lastIndexOf('path="/admin"');
 const SECTIONS = {
-  '/app/': routePathsIn(APP_SOURCE.slice(APP_START, ADMIN_START)),
+  '/app/': routePathsIn(
+    WORKSPACE_VAR_START >= 0 && WORKSPACE_VAR_END > WORKSPACE_VAR_START
+      ? APP_SOURCE.slice(WORKSPACE_VAR_START, WORKSPACE_VAR_END)
+      : APP_SOURCE.slice(APP_START, ADMIN_START)
+  ),
   '/admin/': routePathsIn(APP_SOURCE.slice(ADMIN_START)),
 };
 const ALL_ROUTE_PATHS = routePathsIn(APP_SOURCE);

@@ -1,5 +1,6 @@
 import {
   HiOutlineHome,
+  HiOutlineChartBar,
   HiOutlineUsers,
   HiOutlineCog,
   HiOutlineMail,
@@ -16,7 +17,6 @@ import {
   HiOutlineOfficeBuilding,
   HiOutlineInbox,
   HiOutlinePhotograph,
-  HiOutlineSparkles,
   HiOutlineServer,
   HiOutlineClipboard,
   HiOutlineClipboardList,
@@ -70,7 +70,7 @@ export const superAdminMenuItems = (t) => [
   { key: 'voucher_management', name: t('nav.voucherManagement'), defaultCategory: 'billing_revenue', path: '/admin/vouchers', icon: HiOutlineTicket },
   { key: 'form_payment_management', name: t('nav.formPaymentManagement'), defaultCategory: 'billing_revenue', path: '/admin/forms', icon: HiOutlineCreditCard },
   // 3. Vận hành AI
-  { key: 'ai_usage_analytics', name: t('nav.aiUsageAnalytics'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/usage', icon: HiOutlineSparkles },
+  { key: 'ai_usage_analytics', name: t('nav.aiUsageAnalytics'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/usage', icon: HiOutlineChartBar },
   { key: 'ai_models', name: t('nav.aiModels'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/models', icon: HiOutlineCog },
   { key: 'help_unanswered', name: t('nav.helpUnanswered'), defaultCategory: 'ai_ops', path: '/admin/ai-ops/unanswered', icon: HiOutlineQuestionMarkCircle },
   // 4. Nội dung & Marketplace
@@ -96,31 +96,33 @@ export const superAdminMenuItems = (t) => [
 // giữ NGUYÊN giá trị so với cây cũ — đây là chỗ rủi ro nhất của PR (nhân viên thấy mục ngoài
 // quyền nếu rơi mất một cổng).
 export const userMenuItems = (t) => [
-  { key: 'ai_assistant', name: t('nav.aiAssistant'), defaultCategory: 'main', path: '/app', icon: HiOutlineSparkles, end: true },
-  { key: 'dashboard', name: t('nav.reports'), defaultCategory: 'main', path: '/app/reports', icon: HiOutlineHome, permission: ['reports_view'] },
-  { key: 'products', name: t('nav.products'), defaultCategory: 'main', path: '/app/products', icon: HiOutlineCube, permission: ['courses'] },
-  { key: 'chatbot_studio', name: t('nav.chatbotStudio'), defaultCategory: 'ai_chatbot', path: '/app/chatbot-studio', icon: HiOutlineChatAlt2, permission: ['chatbots_manage'] },
-  { key: 'inbox', name: t('nav.inbox'), defaultCategory: 'ai_chatbot', path: '/app/settings/inbox', icon: HiOutlineInbox, permission: ['inbox_view'] },
-  { key: 'channel_management', name: t('nav.channelManagement'), defaultCategory: 'campaigns', path: '/app/settings/channels', icon: HiOutlineMail, permission: ['email_settings', 'zalo_settings'] },
-  { key: 'message_templates', name: t('nav.messageTemplates'), defaultCategory: 'campaigns', path: '/app/settings/templates', icon: HiOutlineTemplate, permission: ['email_templates', 'zalo_templates'] },
-  { key: 'campaign_management', name: t('nav.campaignManagement'), defaultCategory: 'campaigns', path: '/app/campaigns', icon: HiOutlineViewList, permission: ['campaigns_view'], end: true },
-  { key: 'delivery_monitor', name: t('nav.deliveryMonitor'), defaultCategory: 'campaigns', path: '/app/delivery-monitor', icon: HiOutlineServer, permission: ['campaigns_view'] },
-  { key: 'customers', name: t('nav.customers'), defaultCategory: 'campaigns', path: '/app/customers', icon: HiOutlineUsers, permission: ['customers'] },
-  { key: 'lead_list', name: t('nav.leadList'), defaultCategory: 'landing_page', path: '/app/landing-leads', icon: HiOutlineUsers, permission: ['leads', 'forms'] },
-  { key: 'html_pages', name: t('nav.htmlPages'), defaultCategory: 'landing_page', path: '/app/settings/landing-pages', icon: HiOutlineGlobeAlt, permission: ['landing_pages'] },
-  { key: 'forms', name: t('nav.forms'), defaultCategory: 'landing_page', path: '/app/forms', icon: HiOutlineClipboardList, permission: ['forms'] },
-  { key: 'billing_overview', name: t('nav.billingOverview'), defaultCategory: 'billing', path: '/app/billing', icon: HiOutlineClipboardList, ownerOnly: true },
-  { key: 'buy_topup', name: t('nav.buyTopup'), defaultCategory: 'billing', path: '/app/topup', icon: HiOutlinePlusCircle, ownerOnly: true },
-  { key: 'order_history', name: t('nav.orderHistory'), defaultCategory: 'billing', path: '/app/billing?tab=orders', icon: HiOutlineCreditCard, ownerOnly: true },
-  { key: 'affiliate_program', name: t('nav.affiliateProgram'), defaultCategory: 'main', path: '/app/affiliate', icon: HiOutlineCurrencyDollar, ownerOnly: true },
-  { key: 'business_profile', name: t('nav.businessProfile'), defaultCategory: 'settings', path: '/app/settings/ai-profile', icon: HiOutlineOfficeBuilding, ownerOnly: true },
-  { key: 'employees', name: t('nav.employees'), defaultCategory: 'settings', path: '/app/settings/employees', icon: HiOutlineUserGroup, ownerOnly: true },
-  { key: 'media_library', name: t('nav.mediaLibrary'), defaultCategory: 'settings', path: '/app/settings/media-library', icon: HiOutlinePhotograph, permission: ['media_library_view'] },
-  { key: 'notifications', name: t('nav.notifications'), defaultCategory: 'settings', path: '/app/notifications', icon: HiOutlineBell },
-  { key: 'audit_logs', name: t('nav.auditLogs'), defaultCategory: 'settings', path: '/app/settings/audit-logs', icon: HiOutlineClipboard, ownerOnly: true },
+  { key: 'ai_assistant', name: t('nav.aiAssistant'), defaultCategory: 'main', path: appPath('/'), icon: HiOutlineChatAlt2, end: true },
+  { key: 'dashboard', name: t('nav.reports'), defaultCategory: 'main', path: appPath('/reports'), icon: HiOutlineHome, permission: ['reports_view'] },
+  { key: 'products', name: t('nav.products'), defaultCategory: 'main', path: appPath('/products'), icon: HiOutlineCube, permission: ['courses'] },
+  { key: 'chatbot_studio', name: t('nav.chatbotStudio'), defaultCategory: 'ai_chatbot', path: appPath('/chatbot-studio'), icon: HiOutlineChatAlt2, permission: ['chatbots_manage'] },
+  { key: 'inbox', name: t('nav.inbox'), defaultCategory: 'ai_chatbot', path: appPath('/settings/inbox'), icon: HiOutlineInbox, permission: ['inbox_view'] },
+  { key: 'channel_management', name: t('nav.channelManagement'), defaultCategory: 'campaigns', path: appPath('/settings/channels'), icon: HiOutlineMail, permission: ['email_settings', 'zalo_settings'] },
+  { key: 'message_templates', name: t('nav.messageTemplates'), defaultCategory: 'campaigns', path: appPath('/settings/templates'), icon: HiOutlineTemplate, permission: ['email_templates', 'zalo_templates'] },
+  { key: 'campaign_management', name: t('nav.campaignManagement'), defaultCategory: 'campaigns', path: appPath('/campaigns'), icon: HiOutlineViewList, permission: ['campaigns_view'], end: true },
+  { key: 'delivery_monitor', name: t('nav.deliveryMonitor'), defaultCategory: 'campaigns', path: appPath('/delivery-monitor'), icon: HiOutlineServer, permission: ['campaigns_view'] },
+  { key: 'customers', name: t('nav.customers'), defaultCategory: 'campaigns', path: appPath('/customers'), icon: HiOutlineUsers, permission: ['customers'] },
+  { key: 'lead_list', name: t('nav.leadList'), defaultCategory: 'landing_page', path: appPath('/landing-leads'), icon: HiOutlineUsers, permission: ['leads', 'forms'] },
+  { key: 'html_pages', name: t('nav.htmlPages'), defaultCategory: 'landing_page', path: appPath('/settings/landing-pages'), icon: HiOutlineGlobeAlt, permission: ['landing_pages'] },
+  { key: 'forms', name: t('nav.forms'), defaultCategory: 'landing_page', path: appPath('/forms'), icon: HiOutlineClipboardList, permission: ['forms'] },
+  { key: 'billing_overview', name: t('nav.billingOverview'), defaultCategory: 'billing', path: appPath('/billing'), icon: HiOutlineClipboardList, ownerOnly: true },
+  { key: 'buy_topup', name: t('nav.buyTopup'), defaultCategory: 'billing', path: appPath('/topup'), icon: HiOutlinePlusCircle, ownerOnly: true },
+  { key: 'order_history', name: t('nav.orderHistory'), defaultCategory: 'billing', path: appPath('/billing?tab=orders'), icon: HiOutlineCreditCard, ownerOnly: true },
+  { key: 'affiliate_program', name: t('nav.affiliateProgram'), defaultCategory: 'main', path: appPath('/affiliate'), icon: HiOutlineCurrencyDollar, ownerOnly: true },
+  { key: 'business_profile', name: t('nav.businessProfile'), defaultCategory: 'settings', path: appPath('/settings/ai-profile'), icon: HiOutlineOfficeBuilding, ownerOnly: true },
+  { key: 'employees', name: t('nav.employees'), defaultCategory: 'settings', path: appPath('/settings/employees'), icon: HiOutlineUserGroup, ownerOnly: true },
+  { key: 'media_library', name: t('nav.mediaLibrary'), defaultCategory: 'settings', path: appPath('/settings/media-library'), icon: HiOutlinePhotograph, permission: ['media_library_view'] },
+  { key: 'notifications', name: t('nav.notifications'), defaultCategory: 'settings', path: appPath('/notifications'), icon: HiOutlineBell },
+  { key: 'audit_logs', name: t('nav.auditLogs'), defaultCategory: 'settings', path: appPath('/settings/audit-logs'), icon: HiOutlineClipboard, ownerOnly: true },
   // Không permission, không ownerOnly: nhân viên cũng gửi được góp ý (ticket thuộc người đăng nhập).
-  { key: 'support', name: t('nav.support'), defaultCategory: 'settings', path: '/app/support', icon: HiOutlineSupport },
+  { key: 'support', name: t('nav.support'), defaultCategory: 'settings', path: appPath('/support'), icon: HiOutlineSupport },
 ];
+
+import { appPath } from '../../../utils/hostMode';
 
 export const AVATAR_STYLES = {
   admin: 'from-purple-500 to-violet-600',

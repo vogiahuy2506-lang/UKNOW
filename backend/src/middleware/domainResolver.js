@@ -1,6 +1,7 @@
 import landingPageDomainService from '../services/landingPage/landingPageDomain.service.js';
 import landingPagePublicService from '../services/landingPage/landingPagePublic.service.js';
 import { LRUCache } from '../utils/lruCache.util.js';
+import { isReservedPlatformHostname } from '../utils/reservedSubdomains.util.js';
 
 // L1 In-Memory Caches for Domain Resolution
 // hostMappingCache: hostname -> { id, slug } | null (TTL 60s, Negative TTL 30s)
@@ -57,6 +58,8 @@ export const domainResolver = async (req, res, next) => {
   try {
     const host = (req.headers.host || '').split(':')[0].toLowerCase();
     if (!host) return next();
+    // Bỏ qua nhanh mọi host hệ thống (founderai.biz, www, app, api, admin...) — không bao giờ là landing của khách.
+    if (isReservedPlatformHostname(host)) return next();
 
     let resolved = null;
     try {

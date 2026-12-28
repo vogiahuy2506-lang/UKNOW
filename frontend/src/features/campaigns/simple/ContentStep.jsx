@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { HiOutlineEye, HiOutlinePencilAlt, HiOutlinePlus, HiOutlineTemplate, HiOutlineTrash } from 'react-icons/hi';
 import SimpleChoiceCard from './SimpleChoiceCard';
 import AiMessageWriter from '../../ai/AiMessageWriter';
+import IndustryPresetPicker from './IndustryPresetPicker';
+import SimpleMessagePhonePreview from './SimpleMessagePhonePreview';
+import ZaloSafetyMeter from './ZaloSafetyMeter';
 import TemplateSearchSelect from '../components/TemplateSearchSelect';
 import NodeConfigTemplatePreviewModal from '../components/NodeConfigTemplatePreviewModal';
 import { loadTemplates, serviceFor } from './loadTemplates';
@@ -186,66 +189,124 @@ const aiWriterChannel = (channel) => {
 
 /** Tự soạn: Email = Tiêu đề + Nội dung; Zalo/Telegram/WhatsApp = Nội dung (Telegram/WhatsApp có trần ký tự + bộ đếm). */
 export function CustomPanel({ isEmail, channel, content, patchContent, t, idPrefix, bodyMax: bodyMaxOverride, subjectMax = 200 }) {
+  const [activePresetId, setActivePresetId] = useState(null);
   const bodyMax = bodyMaxOverride || ADAPTER_MESSAGE_MAX[channel] || 10000;
   const showCounter = isAdapterChannel(channel);
+
+  const handleSelectPreset = ({ id, subject: presetSubject, body: presetBody }) => {
+    setActivePresetId(id);
+    patchContent({
+      body: presetBody,
+      ...(isEmail && presetSubject ? { subject: presetSubject } : {}),
+    });
+  };
+
+  const handleInsertNameToken = () => {
+    const el = document.getElementById(`${idPrefix}-body`);
+    const current = content.body || '';
+    if (el && typeof el.selectionStart === 'number') {
+      const start = el.selectionStart;
+      const end = el.selectionEnd ?? start;
+      const next = `${current.slice(0, start)}{{name}}${current.slice(end)}`;
+      patchContent({ body: next.slice(0, bodyMax) });
+      return;
+    }
+    const suffix = current && !current.endsWith(' ') && !current.endsWith('\n') ? ' {{name}}' : '{{name}}';
+    patchContent({ body: `${current}${suffix}`.slice(0, bodyMax) });
+  };
+
   return (
-    <div className="space-y-4">
-      {isEmail && (
-        <div>
-          <label htmlFor={`${idPrefix}-subject`} className="block text-sm font-semibold text-slate-800 dark:text-dk-text">
-            {t('simpleCampaign.content.subjectLabel')}
-          </label>
-          <input
-            id={`${idPrefix}-subject`}
-            type="text"
-            maxLength={subjectMax}
-            value={content.subject}
-            onChange={(event) => patchContent({ subject: event.target.value })}
-            placeholder={t('simpleCampaign.content.subjectPlaceholder')}
-            className={`mt-2 ${INPUT_CLASS}`}
-          />
-        </div>
-      )}
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor={`${idPrefix}-body`} className="block text-sm font-semibold text-slate-800 dark:text-dk-text">
-            {t('simpleCampaign.content.bodyLabel')}
-          </label>
-          {/* "Viết bằng AI" cho tin tự soạn: tin email ở đây là chữ thuần (server lưu thành mẫu), nên format 'text' (PLAN_AI_VIET_MAU_TIN_2026-10-19). */}
-          <div className="flex flex-wrap items-center gap-2">
-            <AiMessageWriter
-              channel={aiWriterChannel(channel)}
-              context="campaign"
-              format="text"
-              subject={content.subject || ''}
-              body={content.body || ''}
-              testId={`${idPrefix}-ai-writer`}
-              getSelection={() => {
-                const el = document.getElementById(`${idPrefix}-body`);
-                return el ? { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 } : null;
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-start">
+      <div className="space-y-4">
+        <IndustryPresetPicker
+          isEmail={isEmail}
+          activePresetId={activePresetId}
+          onSelectPreset={handleSelectPreset}
+          onInsertNameToken={handleInsertNameToken}
+        />
+
+        {isEmail && (
+          <div>
+            <label htmlFor={`${idPrefix}-subject`} className="block text-sm font-semibold text-slate-800 dark:text-dk-text">
+              {t('simpleCampaign.content.subjectLabel')}
+            </label>
+            <input
+              id={`${idPrefix}-subject`}
+              type="text"
+              maxLength={subjectMax}
+              value={content.subject}
+              onChange={(event) => {
+                setActivePresetId(null);
+                patchContent({ subject: event.target.value });
               }}
-              onApply={({ subject: nextSubject, body: nextBody }) => patchContent({
-                body: nextBody,
-                ...(nextSubject !== undefined ? { subject: nextSubject } : {}),
-              })}
+              placeholder={t('simpleCampaign.content.subjectPlaceholder')}
+              className={`mt-2 ${INPUT_CLASS}`}
             />
           </div>
-        </div>
-        <textarea
-          id={`${idPrefix}-body`}
-          rows={8}
-          maxLength={bodyMax}
-          value={content.body}
-          onChange={(event) => patchContent({ body: event.target.value })}
-          placeholder={isEmail ? t('simpleCampaign.content.bodyPlaceholderEmail') : t('simpleCampaign.content.bodyPlaceholderZalo')}
-          className={`mt-2 resize-y ${INPUT_CLASS}`}
-        />
-        {showCounter && (
-          <p className="mt-1 text-right text-xs text-slate-500 dark:text-dk-text2" data-testid={`${idPrefix}-body-counter`}>
-            {content.body.length.toLocaleString('vi-VN')}/{bodyMax.toLocaleString('vi-VN')}
-          </p>
         )}
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor={`${idPrefix}-body`} className="block text-sm font-semibold text-slate-800 dark:text-dk-text">
+              {t('simpleCampaign.content.bodyLabel')}
+            </label>
+            {/* "Viết bằng AI" cho tin tự soạn: tin email ở đây là chữ thuần (server lưu thành mẫu), nên format 'text' (PLAN_AI_VIET_MAU_TIN_2026-10-19). */}
+            <div className="flex flex-wrap items-center gap-2">
+              <AiMessageWriter
+                channel={aiWriterChannel(channel)}
+                context="campaign"
+                format="text"
+                subject={content.subject || ''}
+                body={content.body || ''}
+                testId={`${idPrefix}-ai-writer`}
+                getSelection={() => {
+                  const el = document.getElementById(`${idPrefix}-body`);
+                  return el ? { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 } : null;
+                }}
+                onApply={({ subject: nextSubject, body: nextBody }) => {
+                  setActivePresetId(null);
+                  patchContent({
+                    body: nextBody,
+                    ...(nextSubject !== undefined ? { subject: nextSubject } : {}),
+                  });
+                }}
+              />
+            </div>
+          </div>
+          <textarea
+            id={`${idPrefix}-body`}
+            rows={8}
+            maxLength={bodyMax}
+            value={content.body}
+            onChange={(event) => {
+              setActivePresetId(null);
+              patchContent({ body: event.target.value });
+            }}
+            placeholder={isEmail ? t('simpleCampaign.content.bodyPlaceholderEmail') : t('simpleCampaign.content.bodyPlaceholderZalo')}
+            className={`mt-2 resize-y ${INPUT_CLASS}`}
+          />
+          {showCounter && (
+            <p className="mt-1 text-right text-xs text-slate-500 dark:text-dk-text2" data-testid={`${idPrefix}-body-counter`}>
+              {content.body.length.toLocaleString('vi-VN')}/{bodyMax.toLocaleString('vi-VN')}
+            </p>
+          )}
+          {!isEmail && (
+            <ZaloSafetyMeter
+              message={content.body}
+              onInsertNameToken={() => {
+                const current = String(content.body || '').trimStart();
+                patchContent({ body: `Chào {{name}}, ${current}`.slice(0, bodyMax) });
+              }}
+            />
+          )}
+        </div>
       </div>
+
+      <SimpleMessagePhonePreview
+        isEmail={isEmail}
+        channel={channel}
+        subject={content.subject}
+        body={content.body}
+      />
     </div>
   );
 }

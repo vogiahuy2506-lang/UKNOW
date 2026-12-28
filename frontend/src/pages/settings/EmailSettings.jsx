@@ -173,6 +173,22 @@ const SmtpGuideAccordion = ({ t }) => {
             ))}
           </ol>
 
+          {activeProvider === 'gmail' && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface px-3.5 py-2.5 text-xs">
+              <span className="text-[#57514A] dark:text-dk-text2">
+                Gmail báo đăng xuất? Tạo mật khẩu ứng dụng 16 ký tự rồi dán vào ô Mật khẩu bên dưới:
+              </span>
+              <a
+                href="https://myaccount.google.com/apppasswords"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-3 py-1.5 text-[11px] font-semibold text-white transition-colors shrink-0"
+              >
+                Mở trang Mật khẩu ứng dụng Google →
+              </a>
+            </div>
+          )}
+
           {/* Note */}
           {providerNotes[activeProvider] && (
             <div className="flex items-start gap-2 p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-100 dark:border-amber-900/40 text-xs text-amber-700 dark:text-amber-300">

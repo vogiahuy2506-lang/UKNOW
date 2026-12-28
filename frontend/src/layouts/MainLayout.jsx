@@ -5,13 +5,15 @@ import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../lib/motion';
 import Sidebar from '../components/layout/admin/Sidebar';
 import Header from '../components/layout/admin/Header';
 import { useLocalStorageState } from '../hooks/useLocalStorageState';
-import { HiOutlineSparkles } from 'react-icons/hi';
+import { HiOutlineChatAlt2 } from 'react-icons/hi';
+import MobileBottomNav from '../components/layout/MobileBottomNav';
 import useIsMobile from '../hooks/useIsMobile';
 import AiChatbot from '../features/ai/AiChatbot';
 import { useI18n } from '../i18n';
 import { useAuthStore } from '../stores/authStore';
 import CreditWarningBanner from '../components/layout/CreditWarningBanner';
 import TopupExpiringBanner from '../components/layout/TopupExpiringBanner';
+import ChannelDisconnectBanner from '../components/layout/ChannelDisconnectBanner';
 import WorkspaceInviteBanner from '../components/layout/WorkspaceInviteBanner';
 import WorkspaceInviteAcceptBanner from '../components/layout/WorkspaceInviteAcceptBanner';
 import { useRefreshUserOnFocus } from '../hooks/useRefreshUserOnFocus';
@@ -148,21 +150,21 @@ const MainLayout = ({ children = null }) => {
   // PLAN_GOP_TRANG_CHIEN_DICH_MOT_MUC_2026-09-12).
   // 17/10/2026: MỌI đường dưới `/app/campaigns/` (wizard /simple, /new, trang chi tiết /:id, /:id/builder, /:id/simple) là toàn màn hình:
   // ẩn header + thu menu trái (xem effect bên dưới). Danh sách `/app/campaigns` (kể cả `?tab=`) vẫn là trang thường.
-  const isFullLayout = /^\/app\/campaigns\/.+/.test(location.pathname);
+  const isFullLayout = /^(\/app)?\/campaigns\/.+/.test(location.pathname);
 
   const isInboxPage = location.pathname.includes('/settings/inbox');
   const isChatbotStudio = location.pathname.includes('/chatbot-studio');
-  const isAiHomePage = location.pathname === '/app' || location.pathname === '/app/';
+  const isAiHomePage = location.pathname === '/' || location.pathname === '/app' || location.pathname === '/app/';
   // Gemini Canvas landing-page editor: dashboard chrome vẫn hiện, nhưng AI panel phải ẩn
   // để nhường chỗ cho chat panel riêng của canvas.
-  const isLandingCanvas = /^\/app\/settings\/landing-pages\/(new|\d+\/edit)$/.test(
+  const isLandingCanvas = /^(\/app)?\/settings\/landing-pages\/(new|\d+\/edit)$/.test(
     location.pathname
   );
   // 11/10/2026: trang SOẠN của quản trị dùng khung editor tràn màn (components/editor/AdminEditorShell) giống canvas landing.
   const isAdminEditor = /^\/admin\/(landing-customizer|welcome-email|notification-center)\/?$/.test(location.pathname);
   // 11/10/2026: trình soạn Biểu mẫu (tạo mới / sửa) cũng là trang soạn tràn màn: danh sách trường bên trái, xem trước cố định
   // bên phải, Cài đặt là modal (features/forms/pages/FormEditorPage.jsx) — không đệm, không bo góc, không banner credit.
-  const isFormEditor = /^\/app\/forms\/(new|[^/]+\/edit)\/?$/.test(location.pathname);
+  const isFormEditor = /^(\/app)?\/forms\/(new|[^/]+\/edit)\/?$/.test(location.pathname);
   // 14/10/2026: Trung tâm chiến dịch (/admin/notification-center) chỉ ẩn header khi ở tab "Soạn mẫu" (tab=templates).
   const [ncMode, setNcMode] = useState('history');
   useEffect(() => {
@@ -372,14 +374,24 @@ const MainLayout = ({ children = null }) => {
         <div className="flex-1 min-h-0 min-w-0 flex flex-col">
           {!isSpecialPage && <CreditWarningBanner />}
           {!isSpecialPage && <TopupExpiringBanner />}
+          {!isSpecialPage && <ChannelDisconnectBanner />}
           {!isSpecialPage && <WorkspaceInviteAcceptBanner />}
           {!isSpecialPage && <WorkspaceInviteBanner />}
-          <main ref={mainContentRef} className={`flex-1 min-h-0 min-w-0 relative ${mobileContentClass} ${isSpecialPage ? '' : 'p-4'}`}>
+          <main
+            ref={mainContentRef}
+            className={`flex-1 min-h-0 min-w-0 relative ${mobileContentClass} ${isSpecialPage ? '' : 'p-4'} ${
+              !isSpecialPage && !shouldHideHeader && !location.pathname.startsWith('/admin') ? 'pb-20' : ''
+            }`}
+          >
             <div className="relative h-full flex flex-col min-h-0">
               <Suspense fallback={<MainContentFallback />}>{children ?? <Outlet />}</Suspense>
             </div>
           </main>
         </div>
+
+        {!isSpecialPage && !shouldHideHeader && !location.pathname.startsWith('/admin') && (
+          <MobileBottomNav />
+        )}
 
         <TrialWelcomeModal
           isOpen={Boolean(trial)}
@@ -402,16 +414,19 @@ const MainLayout = ({ children = null }) => {
         <AnimatePresence>
           {!aiPanelOpen && !isAiHomePage && !isChatbotStudio && !shouldHideHeader && (
             <motion.button
-              initial={{ scale: 0.8, opacity: 0 }}
+              type="button"
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
               onClick={() => setAiPanelOpen(true)}
-              className="fixed bottom-6 right-6 w-14 h-14 bg-orange-500 text-white rounded-full shadow-2xl z-30 flex items-center justify-center"
+              className={`fixed ${
+                !isSpecialPage && !location.pathname.startsWith('/admin') ? 'bottom-20' : 'bottom-5'
+              } right-4 inline-flex items-center gap-1.5 rounded-full bg-[#181614] dark:bg-orange-500 text-white px-3.5 py-2.5 text-xs font-semibold shadow-md z-30 border border-white/10`}
             >
-              <HiOutlineSparkles className="w-7 h-7" />
+              <HiOutlineChatAlt2 className="w-4 h-4 text-[#E85A1B] dark:text-orange-50" aria-hidden="true" />
+              <span>Trợ lý</span>
             </motion.button>
           )}
         </AnimatePresence>
@@ -463,6 +478,7 @@ const MainLayout = ({ children = null }) => {
       >
         {!isBuilderPage && <CreditWarningBanner />}
         {!isBuilderPage && <TopupExpiringBanner />}
+        {!isBuilderPage && <ChannelDisconnectBanner />}
         {!isBuilderPage && <WorkspaceInviteAcceptBanner />}
         {!isBuilderPage && <WorkspaceInviteBanner />}
 
@@ -496,9 +512,9 @@ const MainLayout = ({ children = null }) => {
           onClick={() => setAiPanelOpen(true)}
           title={t('mainLayout.openAIAssistant')}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-8 h-24 bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border border-r-0 rounded-l-2xl shadow-xl flex flex-col items-center justify-center gap-2 text-slate-400 dark:text-dk-muted group-hover:text-orange-500 group-hover:w-10 group-hover:border-orange-200 dark:group-hover:border-orange-500/40 transition-all overflow-hidden">
-            <HiOutlineSparkles className="w-5 h-5" />
-            <div className="w-1 h-1 bg-orange-500 rounded-full"></div>
+          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-8 h-24 bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border border-r-0 rounded-l-2xl shadow-sm flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-dk-muted group-hover:text-[#E85A1B] group-hover:w-10 group-hover:border-[#E85A1B]/40 transition-all overflow-hidden">
+            <HiOutlineChatAlt2 className="w-5 h-5" />
+            <div className="w-1 h-1 bg-[#E85A1B] rounded-full"></div>
           </div>
         </div>
       )}

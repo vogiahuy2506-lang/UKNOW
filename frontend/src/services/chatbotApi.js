@@ -308,7 +308,7 @@ const chatbotApi = {
     const response = await api.get('/ai/chatbot/inbox/unread-count', {
       params: { channel, zaloAccountId },
     });
-    return response.data;
+    return response?.data;
   },
 
   /**
@@ -369,6 +369,41 @@ const chatbotApi = {
 
   getOutboxMessage: async (id) => {
     const response = await api.get(`/ai/chatbot/inbox/outbox/${id}`);
+    return response.data;
+  },
+
+  // ── Inbox CRM Mini (Tags, Notes, Quick Replies & AI Assist) ──────
+
+  getInboxCrmMetaMap: async () => {
+    const response = await api.get('/ai/chatbot/inbox/crm-meta');
+    return response.data;
+  },
+
+  saveConversationCrmMeta: async (conversationId, { type, crmTag, internalNote }) => {
+    const response = await api.put(`/ai/chatbot/inbox/conversations/${conversationId}/crm-meta`, {
+      type,
+      crmTag,
+      internalNote,
+    });
+    return response.data;
+  },
+
+  getInboxQuickReplies: async () => {
+    const response = await api.get('/ai/chatbot/inbox/quick-replies');
+    return response.data;
+  },
+
+  saveInboxQuickReplies: async (items) => {
+    const response = await api.put('/ai/chatbot/inbox/quick-replies', { items });
+    return response.data;
+  },
+
+  requestInboxAiAssist: async (conversationId, { mode, messages, visitorName }) => {
+    const response = await api.post(`/ai/chatbot/inbox/conversations/${conversationId}/ai-assist`, {
+      mode,
+      messages,
+      visitorName,
+    });
     return response.data;
   },
 };

@@ -32,6 +32,12 @@ const RECENT_CONVERSATIONS_LIMIT = 5;
 const ACCEPTED_EXTENSIONS = '.pdf,.docx,.pptx,.xlsx,.txt,.csv,.png,.jpg,.jpeg,.webp';
 const MAX_ATTACHMENTS = 3;
 
+const DEFAULT_QUICK_TEST_PROMPTS = [
+  'Bên mình có sản phẩm hoặc dịch vụ nào nổi bật?',
+  'Báo giá và ưu đãi hiện tại giúp mình nhé',
+  'Giờ mở cửa và cách đặt lịch như thế nào?',
+];
+
 // Tab thứ ba của điện thoại/máy tính bảng thực chất mở cột Triển khai, không phải hộp Cấu hình — nhãn cũ "Cấu hình" làm
 // khách tìm mãi không thấy chỗ đổi tên/hướng dẫn AI (S-02). Hộp Cấu hình nay mở bằng nút ở đầu khung chat.
 const MOBILE_PANELS = [
@@ -447,15 +453,20 @@ function ChatMessageArea({ chatbot, onOpenConfig, canUseAi = true }) {
           </div>
         )}
 
-        {messages.length === 0 && suggestedQuestions.length > 0 && (
-          <div className="mb-2">
-            <p className="text-xs font-semibold text-slate-500 dark:text-dk-text2 mb-2.5 px-1">{t('chatbot.studio.suggestedQuestionsTitle')}</p>
+        {messages.length === 0 && (
+          <div className="mb-2" data-testid="studio-quick-test-prompts">
+            <p className="text-xs font-semibold text-slate-500 dark:text-dk-text2 mb-2.5 px-1">
+              {suggestedQuestions.length > 0
+                ? t('chatbot.studio.suggestedQuestionsTitle')
+                : 'Thử hỏi nhanh AI (bấm 1 lần để điền sẵn câu hỏi)'}
+            </p>
             <div className="flex flex-wrap gap-2">
-              {suggestedQuestions.map((q, i) => (
+              {(suggestedQuestions.length > 0 ? suggestedQuestions : DEFAULT_QUICK_TEST_PROMPTS).map((q, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => handleSuggestionClick(q)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-dk-text bg-slate-100 dark:bg-dk-raised hover:bg-slate-200 dark:hover:bg-dk-strong transition-colors"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#181614] dark:text-dk-text bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:border-[#E85A1B]/50 hover:bg-[#FEF3C7]/40 dark:hover:bg-dk-strong transition-colors"
                 >
                   {q}
                 </button>

@@ -10,6 +10,7 @@ import {
 } from 'react-icons/hi';
 import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 import { useI18n } from '../../i18n';
+import { CRM_TAGS } from './utils/crmTags';
 
 const DATE_OPTIONS = (t) => [
   { value: 'all', label: t('inbox.dateAnytime') },
@@ -42,7 +43,7 @@ const FIXED_INBOX_CHANNELS = ['web', 'zalo_personal', 'whatsapp_baileys', 'teleg
 const MAX_TABS = 4;
 
 const ChannelTabs = ({ channels, value, onChange, notConnectedLabel }) => (
-  <div className="flex gap-1 rounded-xl bg-gray-100 dark:bg-dk-raised p-1">
+  <div className="flex gap-1 rounded-xl bg-[#F4EFE6] dark:bg-dk-raised p-1">
     {channels.map((channel) => {
       const active = value === channel.value;
       const Icon = channel.Icon;
@@ -54,18 +55,18 @@ const ChannelTabs = ({ channels, value, onChange, notConnectedLabel }) => (
           title={channel.notConnected ? `${channel.label} — ${notConnectedLabel}` : channel.label}
           className={`relative flex min-w-0 flex-auto items-center justify-center gap-1 px-1.5 py-1.5 text-[11px] font-semibold rounded-lg whitespace-nowrap transition-all ${
             active
-              ? 'bg-white dark:bg-dk-surface text-primary-600 dark:text-primary-400 shadow-sm ring-1 ring-black/5 dark:ring-dk-border/10'
-              : 'text-gray-500 dark:text-dk-text2 hover:bg-white/70 dark:hover:bg-dk-surface/60 hover:text-gray-700 dark:hover:text-dk-text'
+              ? 'bg-white dark:bg-dk-surface text-[#141413] dark:text-dk-text shadow-sm ring-1 ring-[#E5DDD0] dark:ring-dk-border'
+              : 'text-[#66625B] dark:text-dk-text2 hover:bg-white/70 dark:hover:bg-dk-surface/60 hover:text-[#141413] dark:hover:text-dk-text'
           }`}
         >
-          {Icon && <Icon className="w-3.5 h-3.5 shrink-0" />}
+          {Icon && <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#E85A1B] dark:text-orange-400' : ''}`} />}
           <span className="truncate">{channel.short || channel.label}</span>
           {/* Chấm xám nhỏ đặt chồng lên góc nút: không đổi kích thước nút, hàng tab không tràn thêm. */}
           {channel.notConnected && (
             <span
               role="img"
               aria-label={notConnectedLabel}
-              className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-dk-border-strong"
+              className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-dk-border-strong"
             />
           )}
         </button>
@@ -138,10 +139,10 @@ const Chip = ({ active, onClick, children }) => (
     type="button"
     onClick={onClick}
     aria-pressed={active}
-    className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border transition-colors ${
+    className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-full border transition-colors ${
       active
-        ? 'bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 border-primary-200 dark:border-primary-800'
-        : 'bg-white dark:bg-dk-raised text-gray-600 dark:text-dk-text border-gray-200 dark:border-dk-border hover:bg-gray-50 dark:hover:bg-dk-strong'
+        ? 'bg-[#141413] text-white border-[#141413] dark:bg-orange-500 dark:border-orange-500'
+        : 'bg-white dark:bg-dk-raised text-[#524E47] dark:text-dk-text border-[#E5DDD0] dark:border-dk-border hover:bg-[#FBF8F3] dark:hover:bg-dk-strong'
     }`}
   >
     {children}
@@ -158,7 +159,7 @@ const Chip = ({ active, onClick, children }) => (
  *
  * @param {{ filters: object, onChange: Function, availableChannels?: string[], channelsLoaded?: boolean }} props
  */
-const ConversationFilters = ({ filters, onChange, availableChannels = [], channelsLoaded = true }) => {
+const ConversationFilters = ({ filters, onChange, availableChannels = [], channelsLoaded = true, needsReplyCount = 0 }) => {
   const { t } = useI18n();
   const dateOptions = DATE_OPTIONS(t);
 
@@ -167,7 +168,10 @@ const ConversationFilters = ({ filters, onChange, availableChannels = [], channe
   };
 
   const handleClearAdvanced = () => {
-    onChange({ ...filters, date: 'all', kind: '', unreadOnly: false });
+    const next = { ...filters, date: 'all', kind: '', unreadOnly: false };
+    if ('needsReply' in filters) next.needsReply = false;
+    if ('crmTag' in filters) next.crmTag = '';
+    onChange(next);
   };
 
   const allOptions = CHANNEL_OPTIONS(t);
@@ -183,7 +187,13 @@ const ConversationFilters = ({ filters, onChange, availableChannels = [], channe
   ];
   const useDropdown = channelOptions.length - 1 > MAX_TABS;
 
-  const hasAdvancedFilters = filters.date !== 'all' || !!filters.kind || filters.unreadOnly === true;
+  const hasAdvancedFilters =
+    filters.date !== 'all' || !!filters.kind || filters.unreadOnly === true || filters.needsReply === true || !!filters.crmTag;
+
+  const crmTagOptions = [
+    { value: '', label: 'Tất cả nhãn' },
+    ...CRM_TAGS.map((tag) => ({ value: tag.key, label: tag.label })),
+  ];
 
   return (
     <div className="space-y-2">
@@ -204,6 +214,38 @@ const ConversationFilters = ({ filters, onChange, availableChannels = [], channe
       )}
 
       <div className="flex flex-wrap items-center gap-1.5">
+        {'needsReply' in filters && (
+          <button
+            type="button"
+            data-testid="inbox-filter-needs-reply"
+            aria-pressed={filters.needsReply === true}
+            onClick={() => handleChange('needsReply', !filters.needsReply)}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+              filters.needsReply === true
+                ? 'border-[#E85A1B] bg-[#E85A1B] text-white'
+                : 'border-[#ECE6DC] bg-[#FBF8F3] text-[#181614] hover:border-[#E85A1B]/50 dark:border-dk-border dark:bg-dk-raised dark:text-dk-text'
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                filters.needsReply === true ? 'bg-white' : 'bg-[#E85A1B]'
+              }`}
+              aria-hidden="true"
+            />
+            <span>Cần tôi trả lời</span>
+            {needsReplyCount > 0 && (
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                  filters.needsReply === true
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#FEF3C7] text-[#9A3412] dark:bg-orange-950/50 dark:text-orange-300'
+                }`}
+              >
+                {needsReplyCount}
+              </span>
+            )}
+          </button>
+        )}
         <Chip active={filters.unreadOnly === true} onClick={() => handleChange('unreadOnly', !filters.unreadOnly)}>
           {t('inbox.chipUnread')}
         </Chip>
@@ -219,6 +261,14 @@ const ConversationFilters = ({ filters, onChange, availableChannels = [], channe
           onChange={(val) => handleChange('date', val)}
           label={t('inbox.date')}
         />
+        {'crmTag' in filters && (
+          <FilterDropdown
+            options={crmTagOptions}
+            value={filters.crmTag || ''}
+            onChange={(val) => handleChange('crmTag', val)}
+            label="Nhãn"
+          />
+        )}
         {hasAdvancedFilters && (
           <button
             type="button"

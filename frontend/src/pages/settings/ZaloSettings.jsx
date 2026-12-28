@@ -593,22 +593,20 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
       )}
 
       {!readOnly && (
-        <div className="rounded-2xl border border-slate-200/90 dark:border-dk-border bg-white dark:bg-dk-surface p-6 shadow-2xs space-y-4">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-dk-text">
-            <HiOutlineQrcode className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-            <h2 className="text-base sm:text-lg font-bold">{t('zaloSettings.loginByQr')}</h2>
+        <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 text-[#141413] dark:text-dk-text">
+            <HiOutlineQrcode className="w-5 h-5 text-[#E85A1B]" />
+            <h2 className="text-sm sm:text-base font-semibold">{t('zaloSettings.loginByQr')}</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleConnectByQr}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-150 disabled:opacity-50"
-              disabled={isCreatingQr}
-            >
-              <HiOutlineQrcode className="w-4 h-4" />
-              {isCreatingQr ? t('zaloSettings.creatingQr') : t('zaloSettings.createQrLogin')}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleConnectByQr}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
+            disabled={isCreatingQr}
+          >
+            <HiOutlineQrcode className="w-4 h-4" />
+            {isCreatingQr ? t('zaloSettings.creatingQr') : t('zaloSettings.createQrLogin')}
+          </button>
         </div>
       )}
 
@@ -654,7 +652,7 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
                 <button
                   type="button"
                   onClick={handleConnectByQr}
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-150 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold transition-colors disabled:opacity-50"
                   disabled={isCreatingQr}
                 >
                   <HiOutlineQrcode className="w-5 h-5" />
@@ -1035,7 +1033,7 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
             <div className="sticky top-0 bg-white dark:bg-dk-bg border-b border-slate-100 dark:border-dk-border/80 p-6 pb-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white">
+                  <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                     </svg>
@@ -1056,7 +1054,7 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
 
             <div className="p-6 space-y-6">
               {/* What is custom domain */}
-              <div className="bg-gradient-to-r from-violet-50 to-indigo-50 dark:from-violet-950/30 dark:to-indigo-950/30 border border-violet-100 dark:border-violet-900/40 rounded-xl p-4">
+              <div className="bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-xl p-4">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-violet-100 dark:bg-violet-900/50 flex items-center justify-center text-violet-600 dark:text-violet-300 flex-shrink-0 mt-0.5">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -1189,7 +1187,7 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
             <div className="sticky bottom-0 bg-white dark:bg-dk-bg border-t border-slate-100 dark:border-dk-border/80 p-4">
               <button
                 onClick={() => setShowHelp(false)}
-                className="w-full py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-violet-700 hover:to-indigo-700 transition-all shadow-lg shadow-violet-500/25"
+                className="w-full py-2.5 bg-[#E85A1B] text-white font-semibold rounded-full hover:bg-[#D14C12] transition-colors shadow-sm"
               >
                 Đã hiểu, bắt đầu thiết lập
               </button>

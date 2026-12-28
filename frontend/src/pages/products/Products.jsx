@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useI18n } from '../../i18n';
 import { parseVndPrice } from '../../utils/parseVndPrice';
 import { useAuthStore } from '../../stores/authStore';
 import productApiService from '../../features/products/services/productApi.service';
+import { createLandingPageAdmin } from '../../features/landing-pages/services/landingPagesAdminApi.service';
+import { buildProductSalesPageHtml } from '../../features/products/utils/buildProductSalesPageHtml';
+import { appPath } from '../../utils/hostMode';
 import useStorageQuota from '../../features/storage/useStorageQuota';
 import { validateFilesBeforeUpload, getUploadValidationErrorMessage } from '../../features/storage/validateUpload';
 import { notifyStorageQuotaRefresh } from '../../features/storage/storageEvents';
@@ -25,6 +28,7 @@ import {
   HiOutlinePhotograph,
   HiOutlineEye,
   HiOutlineExternalLink,
+  HiOutlineGlobeAlt,
   HiOutlineClipboardCopy,
   HiOutlineCheck,
   HiOutlineTrendingUp,
@@ -233,7 +237,7 @@ function ProductDetailModal({ product, funnel, canViewFunnel, onClose, onEdit })
       />
       <div className="relative bg-white dark:bg-dk-surface rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200/80 dark:border-dk-border z-10 animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-4.5 border-b border-slate-100 dark:border-dk-border flex items-center justify-between bg-gradient-to-r from-slate-50/80 via-white to-orange-50/20 dark:bg-none dark:bg-dk-surface shrink-0">
+        <div className="px-6 py-4.5 border-b border-[#ECE6DC] dark:border-dk-border flex items-center justify-between bg-[#FBF8F3] dark:bg-dk-surface shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
             {product.thumbnailUrl ? (
               <img
@@ -242,7 +246,7 @@ function ProductDetailModal({ product, funnel, canViewFunnel, onClose, onEdit })
                 className="w-11 h-11 rounded-2xl object-cover border border-slate-200 dark:border-dk-border shadow-xs shrink-0"
               />
             ) : (
-              <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/20 shrink-0">
+              <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 shrink-0">
                 <HiOutlineCube className="w-6 h-6" />
               </div>
             )}
@@ -574,7 +578,7 @@ function ProductDetailModal({ product, funnel, canViewFunnel, onClose, onEdit })
           <button
             type="button"
             onClick={() => { onClose(); onEdit(product); }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 rounded-xl shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#E85A1B] hover:bg-[#D14C12] rounded-full shadow-sm transition-colors"
           >
             <HiOutlinePencil className="w-4 h-4" />
             <span>{t('products.editProduct')}</span>
@@ -595,10 +599,47 @@ function ProductDetailModal({ product, funnel, canViewFunnel, onClose, onEdit })
 
 export default function Products({ defaultViewMode = 'compact' } = {}) {
   const { t } = useI18n();
+  const navigate = useNavigate();
   const activeContext = useAuthStore((s) => s.activeContext);
   const isEmployee = activeContext?.type === 'employee';
   const permissions = activeContext?.permissions || {};
   const canViewFunnel = !isEmployee || Boolean(permissions.reports_view);
+
+  const [creatingPageId, setCreatingPageId] = useState(null);
+
+  const handleCreateSalesPage = async (product) => {
+    if (!product || creatingPageId) return;
+    setCreatingPageId(product.id);
+    try {
+      const rawName = String(product.productName || product.product_name || 'san-pham').trim();
+      const slugBase = rawName
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/gi, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 36);
+      const slug = `${slugBase || 'san-pham'}-${Date.now().toString(36).slice(-4)}`;
+      const htmlContent = buildProductSalesPageHtml(product);
+      const created = await createLandingPageAdmin({
+        title: `Trang bán hàng: ${rawName}`.slice(0, 120),
+        slug,
+        htmlContent,
+        status: 'draft',
+      });
+      toast.success(`Đã dựng xong trang bán hàng cho "${rawName}"!`);
+      if (created?.id) {
+        navigate(appPath(`/landing-pages/${created.id}/canvas`));
+      } else {
+        navigate(appPath('/landing-pages'));
+      }
+    } catch (err) {
+      toast.error(err?.response?.data?.message || err?.message || 'Không thể tạo trang bán hàng lúc này');
+    } finally {
+      setCreatingPageId(null);
+    }
+  };
 
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -818,7 +859,7 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
       {/* ── Page Header ── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-orange-500/20 shrink-0">
+          <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 shrink-0">
             <HiOutlineCube className="w-6 h-6" />
           </div>
           <div>
@@ -834,7 +875,7 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-150 shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold shadow-sm transition-colors duration-150 shrink-0"
         >
           <HiOutlinePlus className="w-4 h-4" />
           <span>{t('products.addProduct')}</span>
@@ -1052,7 +1093,7 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
                                 className="w-10 h-10 rounded-xl object-cover border border-slate-200 dark:border-dk-border shrink-0 shadow-2xs"
                               />
                             ) : (
-                              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/10 via-amber-500/10 to-orange-500/5 border border-orange-200/60 dark:border-orange-800/60 text-orange-600 dark:text-orange-400 shrink-0 shadow-2xs">
+                              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#FEF3C7]/70 dark:bg-orange-950/40 border border-[#FDE68A] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-400 shrink-0">
                                 <HiOutlineCube className="w-5 h-5" />
                               </div>
                             )}
@@ -1157,6 +1198,19 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
                         )}
                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm">
                           <div className="flex items-center justify-end gap-1">
+                            {/* Nút Tạo trang bán hàng 1 chạm */}
+                            <button
+                              type="button"
+                              disabled={creatingPageId === product.id}
+                              onClick={() => handleCreateSalesPage(product)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#9A3412] dark:text-orange-300 bg-[#FEF3C7]/80 dark:bg-orange-950/40 hover:bg-[#FEF3C7] border border-[#FDE68A] dark:border-orange-800/50 rounded-full transition-colors disabled:opacity-50"
+                              title="Tạo nhanh 1 trang bán hàng Warm Editorial từ sản phẩm này"
+                            >
+                              <HiOutlineGlobeAlt className="w-3.5 h-3.5 shrink-0" />
+                              <span className="hidden xl:inline">
+                                {creatingPageId === product.id ? 'Đang tạo...' : 'Tạo trang bán'}
+                              </span>
+                            </button>
                             {/* Nút Xem chi tiết */}
                             <button
                               type="button"
@@ -1248,9 +1302,9 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
             />
             <div className="relative bg-white dark:bg-dk-raised rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200/80 dark:border-dk-border/80 z-10 animate-in fade-in zoom-in-95 duration-150">
               {/* Header */}
-              <div className="px-6 py-5 border-b border-slate-100 dark:border-dk-border flex items-center justify-between bg-gradient-to-r from-slate-50/80 via-white to-orange-50/20 dark:from-dk-raised dark:via-dk-raised dark:to-orange-950/20 shrink-0">
+              <div className="px-6 py-5 border-b border-[#ECE6DC] dark:border-dk-border flex items-center justify-between bg-[#FBF8F3] dark:bg-dk-raised shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/20">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-2xl bg-[#FEF3C7] dark:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300">
                     <HiOutlineCube className="w-5 h-5" />
                   </div>
                   <div>
@@ -1626,7 +1680,7 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
                   type="submit"
                   form="product-form"
                   disabled={isSaving}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 rounded-xl shadow-sm hover:shadow transition-all disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-[#E85A1B] hover:bg-[#D14C12] rounded-full shadow-sm transition-colors disabled:opacity-50"
                 >
                   {isSaving && (
                     <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -1,8 +1,17 @@
 import { useState } from 'react';
+import {
+  HiChatAlt2,
+  HiDeviceMobile,
+  HiOutlineChatAlt2,
+  HiUser,
+  HiUserGroup,
+} from 'react-icons/hi';
+import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 import { useI18n } from '../../i18n';
 import ConfirmModal from './ConfirmModal';
 import { getConversationPreview } from './utils/conversationPreview';
 import { formatTime } from './utils/formatTime';
+import { getCrmTagMeta } from './utils/crmTags';
 
 const isPlaceholderGroupName = (name) => {
   const value = String(name || '').trim();
@@ -12,16 +21,14 @@ const isPlaceholderGroupName = (name) => {
 };
 
 const CHANNEL_LABELS = (t) => ({
-  web: { label: t('inbox.webChat'), icon: '💬', bg: 'bg-blue-500', text: 'text-blue-500' },
-  zalo_oa: { label: t('inbox.zaloOA'), icon: '📱', bg: 'bg-red-500', text: 'text-red-500' },
-  facebook: { label: t('inbox.facebook'), icon: '📘', bg: 'bg-blue-600', text: 'text-blue-600' },
-  zalo_personal: { label: t('inbox.zaloPersonal'), icon: '👤', bg: 'bg-orange-500', text: 'text-orange-500' },
-  zalo_group: { label: t('inbox.zaloGroup') || 'Zalo Nhóm', icon: '👥', bg: 'bg-violet-500', text: 'text-violet-500' },
-  whatsapp_baileys: { label: 'WhatsApp', icon: '🟢', bg: 'bg-green-500', text: 'text-green-500' },
-  telegram: { label: 'Telegram', icon: '✈️', bg: 'bg-sky-500', text: 'text-sky-500' },
-  // PR-3 của plan tiktok-business-messaging-integration.md: thêm nhãn cho
-  // channel tiktok_business (PR-5 dùng để hiển thị pill trong Hộp thư).
-  tiktok_business: { label: 'TikTok', icon: '🎵', bg: 'bg-pink-500', text: 'text-pink-500' },
+  web: { label: t('inbox.webChat'), Icon: HiChatAlt2, bg: 'bg-sky-600', text: 'text-sky-600' },
+  zalo_oa: { label: t('inbox.zaloOA'), Icon: HiDeviceMobile, bg: 'bg-blue-600', text: 'text-blue-600' },
+  facebook: { label: t('inbox.facebook'), Icon: HiChatAlt2, bg: 'bg-blue-600', text: 'text-blue-600' },
+  zalo_personal: { label: t('inbox.zaloPersonal'), Icon: HiUser, bg: 'bg-[#E85A1B]', text: 'text-[#E85A1B]' },
+  zalo_group: { label: t('inbox.zaloGroup') || 'Zalo Nhóm', Icon: HiUserGroup, bg: 'bg-amber-600', text: 'text-amber-600' },
+  whatsapp_baileys: { label: 'WhatsApp', Icon: FaWhatsapp, bg: 'bg-emerald-600', text: 'text-emerald-600' },
+  telegram: { label: 'Telegram', Icon: FaTelegramPlane, bg: 'bg-sky-500', text: 'text-sky-500' },
+  tiktok_business: { label: 'TikTok', Icon: HiChatAlt2, bg: 'bg-rose-600', text: 'text-rose-600' },
 });
 
 const parseVisitorInfo = (visitorInfo) => {
@@ -99,12 +106,16 @@ const ConversationItem = ({
   isSelected, 
   onSelect, 
   onDelete,
+  crmMeta,
   t,
   locale
 }) => {
-  const channel = CHANNEL_LABELS(t)[conv.channel] || CHANNEL_LABELS(t).web;
-  const displayName = getDisplayName(conv, t);
   const isGroup = isGroupConversation(conv);
+  const channelMap = CHANNEL_LABELS(t);
+  const channel = (isGroup && conv.channel === 'zalo_personal' ? channelMap.zalo_group : channelMap[conv.channel]) || channelMap.web;
+  const ChannelIcon = channel.Icon || HiChatAlt2;
+  const displayName = getDisplayName(conv, t);
+  const crmTag = getCrmTagMeta(crmMeta?.crmTag);
   const messageLabels = {
     sticker: t('inbox.previewSticker'),
     groupEvent: t('inbox.messageGroupEvent'),
@@ -156,29 +167,31 @@ const ConversationItem = ({
       tabIndex={0}
       onClick={handleSelect}
       onKeyDown={handleKeyDown}
-      className={`w-full cursor-pointer px-3 py-2.5 text-left transition-colors group relative border-b border-gray-50 dark:border-dk-border/60 ${
+      className={`w-full cursor-pointer px-3.5 py-3 text-left transition-colors group relative border-b border-[#F2ECE2] dark:border-dk-border/60 ${
         isSelected
-          ? 'bg-primary-50 dark:bg-primary-950/30 border-l-2 border-l-primary-500'
-          : 'hover:bg-gray-50 dark:hover:bg-dk-raised/60 border-l-2 border-l-transparent'
+          ? 'bg-[#FEF3C7]/45 dark:bg-orange-950/25 border-l-[3px] border-l-[#E85A1B]'
+          : 'hover:bg-[#FBF8F3] dark:hover:bg-dk-raised/60 border-l-[3px] border-l-transparent'
       }`}
     >
-      <div className="flex items-start gap-2.5">
+      <div className="flex items-start gap-3">
         <div className="relative flex-shrink-0">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold ${
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border ${
             isGroup
-              ? 'bg-violet-100 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400'
-              : 'bg-gray-100 dark:bg-dk-raised text-gray-600 dark:text-dk-text'
+              ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/50'
+              : isSelected
+                ? 'bg-[#FEF3C7] dark:bg-orange-950/50 text-[#451A03] dark:text-orange-200 border-[#FDE68A] dark:border-orange-800/60'
+                : 'bg-[#F4EFE6] dark:bg-dk-raised text-[#524E47] dark:text-dk-text border-[#E7DFD3] dark:border-dk-border'
           }`}>
             {displayName ? displayName[0]?.toUpperCase() : '?'}
           </div>
           <span
-            className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[9px] border border-white dark:border-dk-border ${channel.bg}`}
+            className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center text-white border border-white dark:border-dk-surface ${channel.bg}`}
             title={channel.label}
           >
-            {channel.icon}
+            <ChannelIcon className="w-2.5 h-2.5" />
           </span>
           {hasUnread && (
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-0.5 bg-red-500 rounded-full border border-white dark:border-dk-border flex items-center justify-center">
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-0.5 bg-[#E85A1B] rounded-full border-2 border-white dark:border-dk-surface flex items-center justify-center">
               <span className="text-[9px] text-white font-bold leading-none">
                 {conv.unreadCount > 9 ? '9+' : conv.unreadCount}
               </span>
@@ -188,20 +201,19 @@ const ConversationItem = ({
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2 mb-0.5">
-            <div className="flex items-center gap-1 min-w-0">
-              {isGroup && <span className="text-violet-500 text-xs">👥</span>}
-              <span className={`font-semibold text-sm truncate ${
-                isSelected ? 'text-primary-700 dark:text-primary-300' : 'text-gray-900 dark:text-dk-text'
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className={`font-semibold text-[13.5px] truncate ${
+                isSelected ? 'text-[#141413] dark:text-dk-text' : hasUnread ? 'text-[#141413] dark:text-dk-text' : 'text-[#2B2926] dark:text-dk-text'
               }`}>
                 {displayName || t('inbox.customer')}
               </span>
               {aiBadge === 'off' && (
-                <span className="shrink-0 text-[9px] px-1 py-px rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                <span className="shrink-0 text-[9px] px-1.5 py-px rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-medium">
                   {t('inbox.badgeAiOff')}
                 </span>
               )}
               {aiBadge === 'replying' && (
-                <span className="shrink-0 text-[9px] px-1 py-px rounded bg-slate-50 dark:bg-dk-raised text-slate-600 dark:text-dk-text border border-slate-200 dark:border-dk-border">
+                <span className="shrink-0 text-[9px] px-1.5 py-px rounded-full bg-[#FEF3C7] dark:bg-orange-950/40 text-[#9A3412] dark:text-orange-300 border border-[#FDE68A] dark:border-orange-800/50 font-medium">
                   {t('inbox.badgeYouReplying')}
                 </span>
               )}
@@ -232,10 +244,18 @@ const ConversationItem = ({
 
           {preview && (
             <p className={`text-xs truncate ${
-              hasUnread ? 'text-gray-800 dark:text-dk-text font-medium' : 'text-gray-500 dark:text-dk-text2'
+              hasUnread ? 'text-[#141413] dark:text-dk-text font-semibold' : 'text-[#78726A] dark:text-dk-text2'
             }`}>
               {truncateMessage(preview, 52)}
             </p>
+          )}
+          {crmTag && (
+            <div className="mt-1.5 flex items-center gap-1.5">
+              <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-px text-[10px] font-semibold ${crmTag.pillClass}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${crmTag.dotClass}`} aria-hidden="true" />
+                {crmTag.label}
+              </span>
+            </div>
           )}
         </div>
       </div>
@@ -244,15 +264,19 @@ const ConversationItem = ({
 };
 
 const EmptyState = ({ title, hint, actionLabel, onAction }) => (
-  <div className="flex-1 flex items-center justify-center text-gray-500 dark:text-dk-text2">
+  <div className="flex-1 flex items-center justify-center text-[#66625B] dark:text-dk-text2">
     <div className="text-center p-8">
-      <div className="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gray-100 dark:bg-dk-raised flex items-center justify-center">
-        <span className="text-4xl">💬</span>
+      <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border flex items-center justify-center">
+        <HiOutlineChatAlt2 className="w-8 h-8 text-[#E85A1B] dark:text-orange-400" />
       </div>
-      <p className="text-base font-semibold text-gray-600 dark:text-dk-text">{title}</p>
-      <p className="text-sm text-gray-400 dark:text-dk-muted mt-2">{hint}</p>
+      <p className="text-base font-semibold text-[#141413] dark:text-dk-text">{title}</p>
+      <p className="text-sm text-[#78726A] dark:text-dk-muted mt-1.5">{hint}</p>
       {actionLabel && onAction && (
-        <button type="button" onClick={onAction} className="btn btn-primary text-xs mt-4">
+        <button
+          type="button"
+          onClick={onAction}
+          className="mt-4 inline-flex items-center rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-4 py-2 text-xs font-semibold text-white transition-colors"
+        >
           {actionLabel}
         </button>
       )}
@@ -292,6 +316,7 @@ const ConversationList = ({
    * đang xem một kênh CHƯA kết nối ("Chưa kết nối Telegram" + nút kết nối). Không truyền → hành vi cũ nguyên vẹn.
    */
   emptyState = null,
+  crmMetaMap = null,
 }) => {
   const { t, locale } = useI18n();
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -324,10 +349,28 @@ const ConversationList = ({
             onAction={emptyState.onAction}
           />
         ) : (
-          <EmptyState
-            title={hasActiveFilters ? t('inbox.emptyFilteredTitle') : t('inbox.emptyListTitle')}
-            hint={hasActiveFilters ? t('inbox.emptyFilteredHint') : t('inbox.emptyListHint')}
-          />
+          <div className="flex-1 flex flex-col items-center justify-center p-6">
+            <EmptyState
+              title={hasActiveFilters ? t('inbox.emptyFilteredTitle') : t('inbox.emptyListTitle')}
+              hint={hasActiveFilters ? t('inbox.emptyFilteredHint') : t('inbox.emptyListHint')}
+            />
+            {!hasActiveFilters && (
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <a
+                  href="/app/settings/channels#zalo"
+                  className="inline-flex items-center rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-4 py-2 text-xs font-semibold text-white transition-colors"
+                >
+                  Kết nối Zalo ngay →
+                </a>
+                <a
+                  href="/app/chatbot-studio"
+                  className="inline-flex items-center rounded-full border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-4 py-2 text-xs font-semibold text-[#181614] dark:text-dk-text hover:border-[#E85A1B]/50 transition-colors"
+                >
+                  Tạo trợ lý Website →
+                </a>
+              </div>
+            )}
+          </div>
         )
       )}
 
@@ -340,6 +383,7 @@ const ConversationList = ({
               isSelected={selectedId === `${conv.type}-${conv.id}`}
               onSelect={onSelect}
               onDelete={onDelete ? handleDeleteClick : undefined}
+              crmMeta={crmMetaMap?.[`${conv.type}-${conv.id}`] || null}
               t={t}
               locale={locale}
             />

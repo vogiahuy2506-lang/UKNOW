@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { HiOutlineChartBar } from 'react-icons/hi';
 import { useReactToPrint } from 'react-to-print';
 import { useI18n } from '../i18n';
 import DashboardHeader from '../features/dashboard/components/DashboardHeader';
@@ -302,14 +304,7 @@ const Dashboard = () => {
               disabled={isLoading || isGeneratingInsights}
               title={t('dashboard.insightTooltip')}
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
+              <HiOutlineChartBar className="w-4 h-4" aria-hidden="true" />
               {isGeneratingInsights ? t('dashboard.analyzing') : t('dashboard.analyzeInsight')}
             </button>
             <button
@@ -359,6 +354,33 @@ const Dashboard = () => {
       )}
 
       <EmployeeMyContributionCard />
+
+      {/* Thanh hành động nhanh cho chủ shop / nhân viên có quyền */}
+      {(canOpen('campaigns_view') || canOpen('campaigns_create')) && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface px-4 py-3 text-xs sm:text-sm">
+          <span className="text-[#57514A] dark:text-dk-text2">
+            Cần xem hôm nay đã gửi tới đâu hoặc gửi ngay chiến dịch mới cho khách?
+          </span>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {canOpen('campaigns_view') && (
+              <Link
+                to="/app/delivery-monitor"
+                className="inline-flex items-center rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-3.5 py-1.5 text-xs font-semibold text-[#181614] dark:text-dk-text hover:border-[#E85A1B]/50 transition-colors"
+              >
+                Xem tiến độ gửi hôm nay →
+              </Link>
+            )}
+            {canOpen('campaigns_create') && (
+              <Link
+                to="/app/campaigns/simple"
+                className="inline-flex items-center rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+              >
+                + Tạo chiến dịch mới
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* KPI Cards — 4 thẻ theo bộ lọc */}
       <DashboardKpiCards overview={overview} />

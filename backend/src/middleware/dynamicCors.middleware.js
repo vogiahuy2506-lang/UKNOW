@@ -1,4 +1,5 @@
 import db from '../config/database.js';
+import { isReservedPlatformHostname } from '../utils/reservedSubdomains.util.js';
 
 /**
  * Dynamic CORS middleware - chỉ cho phép origins từ domains đã verified
@@ -43,7 +44,11 @@ const DEV_APP_ORIGINS = [
  * (SPA gọi API bằng đường dẫn tương đối `/api`). Các `*.founderai.biz` khác là landing, không phải app.
  * Host app khác (nếu có) khai trong FRONTEND_URLS / FRONTEND_URL.
  */
-const PRODUCTION_APP_ORIGINS = ['https://founderai.biz', 'https://www.founderai.biz'];
+const PRODUCTION_APP_ORIGINS = [
+  'https://founderai.biz',
+  'https://www.founderai.biz',
+  'https://app.founderai.biz',
+];
 
 /**
  * Chuẩn hoá một origin khai trong env về dạng `scheme://host[:port]` (bỏ path, dấu `/` cuối).
@@ -72,10 +77,11 @@ let trustedAppOriginsCache = { key: null, origins: new Set() };
 function getTrustedAppOrigins() {
   const fromUrls = process.env.FRONTEND_URLS || '';
   const fromUrl = process.env.FRONTEND_URL || '';
-  const key = `${fromUrls}\n${fromUrl}`;
+  const fromAppUrl = process.env.APP_URL || '';
+  const key = `${fromUrls}\n${fromUrl}\n${fromAppUrl}`;
   if (trustedAppOriginsCache.key !== key) {
     const origins = new Set([...DEV_APP_ORIGINS, ...PRODUCTION_APP_ORIGINS]);
-    `${fromUrls},${fromUrl}`
+    `${fromUrls},${fromUrl},${fromAppUrl}`
       .split(',')
       .map(parseAppOrigin)
       .filter(Boolean)
@@ -198,6 +204,7 @@ async function isDomainVerified(hostname) {
  * Subdomain landing của nền tảng (*.founderai.biz, *.uknow.vn, *.hanhchinh.ai.vn) — chạy JS do khách soạn.
  */
 function isPlatformLandingHostname(hostname) {
+  if (isReservedPlatformHostname(hostname)) return false;
   return hostname.endsWith('.founderai.biz') ||
     hostname.endsWith('.uknow.vn') ||
     hostname === 'uknow.vn' ||

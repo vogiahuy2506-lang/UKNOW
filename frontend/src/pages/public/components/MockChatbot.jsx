@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import {
-  HiOutlineSparkles,
+  HiOutlineChatAlt2,
   HiOutlineMail,
   HiOutlineUser,
   HiOutlineUsers,
@@ -137,7 +137,7 @@ const ProductPickerCard = ({ options, onSelect }) => (
 const CampaignResultCard = ({ stats }) => (
   <div className="mt-3 overflow-hidden rounded-2xl border border-green-200 dark:border-green-800 bg-white dark:bg-dk-surface shadow-sm">
     {/* Header */}
-    <div className="bg-gradient-to-r from-green-500 to-emerald-500 px-4 py-3 flex items-center justify-between">
+    <div className="bg-emerald-600 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-2">
         <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
           <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
@@ -230,7 +230,7 @@ const LandingPreviewCard = ({ title, features, locale = 'vi' }) => {
   return (
     <div className="mt-3 rounded-2xl overflow-hidden border border-slate-200 dark:border-dk-border bg-white dark:bg-dk-surface shadow-sm">
       {/* Browser chrome */}
-      <div className="bg-gradient-to-r from-slate-100 dark:from-dk-raised to-slate-50 dark:to-dk-bg px-4 py-2.5 flex items-center gap-2 border-b border-slate-200 dark:border-dk-border">
+      <div className="bg-[#FBF8F3] dark:bg-dk-raised px-4 py-2.5 flex items-center gap-2 border-b border-[#ECE6DC] dark:border-dk-border">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-red-400" />
           <span className="w-3 h-3 rounded-full bg-yellow-400" />
@@ -245,7 +245,7 @@ const LandingPreviewCard = ({ title, features, locale = 'vi' }) => {
       </div>
 
       {/* Mini landing page mockup */}
-      <div className="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 overflow-hidden">
+      <div className="relative bg-[#0F1115] overflow-hidden">
         {/* Hero overlay gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/40" />
 
@@ -320,7 +320,7 @@ const LandingPreviewCard = ({ title, features, locale = 'vi' }) => {
             ))}
           </div>
           {/* Pricing teaser */}
-          <div className="bg-gradient-to-r from-orange-50 to-red-50 rounded-lg p-2.5 flex items-center justify-between">
+          <div className="bg-[#FBF8F3] rounded-lg p-2.5 flex items-center justify-between border border-[#ECE6DC]">
             <div>
               <div className="h-1.5 bg-slate-300 rounded w-16 mb-0.5" />
               <div className="h-1 bg-slate-200 rounded w-12" />
@@ -439,7 +439,7 @@ const CodePreviewCard = ({ onViewHtml, locale = 'vi' }) => {
 
   return (
     <div className="mt-3">
-      <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 rounded-xl text-white">
+      <div className="bg-[#E85A1B] p-3 rounded-xl text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <HiOutlineCode className="w-5 h-5" />
@@ -746,8 +746,8 @@ export default function MockChatbot({ initialMessage, onComplete, locale = 'vi' 
     <div className="flex flex-col h-full bg-slate-50 dark:bg-dk-inset">
       {/* Chat header */}
       <div className="bg-white dark:bg-dk-surface border-b border-slate-200 dark:border-dk-border px-4 py-3 flex items-center gap-3">
-        <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center">
-          <HiOutlineSparkles className="w-5 h-5 text-white" />
+        <div className="w-10 h-10 bg-[#E85A1B] rounded-xl flex items-center justify-center">
+          <HiOutlineChatAlt2 className="w-5 h-5 text-white" />
         </div>
         <div>
           <div className="font-semibold text-slate-800 dark:text-dk-text">Founder AI Assistant</div>
@@ -765,8 +765,8 @@ export default function MockChatbot({ initialMessage, onComplete, locale = 'vi' 
             <div className={`flex gap-2 max-w-[85%] ${message.role === 'user' ? 'flex-row-reverse' : ''}`}>
               {/* Avatar */}
               {message.role === 'bot' ? (
-                <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center shrink-0">
-                  <HiOutlineSparkles className="w-4 h-4 text-white" />
+                <div className="w-8 h-8 bg-[#E85A1B] rounded-xl flex items-center justify-center shrink-0">
+                  <HiOutlineChatAlt2 className="w-4 h-4 text-white" />
                 </div>
               ) : (
                 <div className="w-8 h-8 bg-slate-200 dark:bg-dk-strong rounded-xl flex items-center justify-center shrink-0">
@@ -825,8 +825,8 @@ export default function MockChatbot({ initialMessage, onComplete, locale = 'vi' 
         {isTyping && (
           <div className="flex justify-start">
             <div className="flex gap-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center shrink-0">
-                <HiOutlineSparkles className="w-4 h-4 text-white" />
+              <div className="w-8 h-8 bg-[#E85A1B] rounded-xl flex items-center justify-center shrink-0">
+                <HiOutlineChatAlt2 className="w-4 h-4 text-white" />
               </div>
               <div className="bg-white dark:bg-dk-surface border border-slate-200 dark:border-dk-border px-4 py-3 rounded-2xl rounded-tl-sm">
                 <TypingIndicator />

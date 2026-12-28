@@ -8,6 +8,7 @@ import cloudflareService from '../cloudflare.service.js';
 import { checkUserResourceLimit } from '../../utils/userResourceLimit.util.js';
 import { resolveFrontendOriginFromEnv } from '../../utils/landingHtmlInjection.util.js';
 import { getWorkspaceContext, getWorkspaceScope } from '../../utils/workspaceContext.util.js';
+import { assertSubdomainNotReserved } from '../../utils/reservedSubdomains.util.js';
 
 // Lazy import to avoid circular dependency
 let clearVerifiedDomainsCache = null;
@@ -62,13 +63,21 @@ function parseHostnameFromUrl(urlStr) {
 }
 
 function getBlockedHostnames() {
-  const set = new Set(['localhost', '127.0.0.1', 'founderai.biz', 'www.founderai.biz']);
+  const set = new Set([
+    'localhost',
+    '127.0.0.1',
+    'founderai.biz',
+    'www.founderai.biz',
+    'app.founderai.biz',
+  ]);
   const fe = parseHostnameFromUrl(resolveFrontendOriginFromEnv());
   if (fe) {
     set.add(fe);
     if (fe.startsWith('www.')) set.add(fe.slice(4));
     else set.add(`www.${fe}`);
   }
+  const appHost = parseHostnameFromUrl(String(process.env.APP_URL || '').trim());
+  if (appHost) set.add(appHost);
   const be = parseHostnameFromUrl(String(process.env.BACKEND_PUBLIC_URL || '').trim());
   if (be) set.add(be);
   const extra = String(process.env.CUSTOM_DOMAIN_EXTRA_BLOCKED_HOSTNAMES || '')
@@ -102,6 +111,7 @@ function assertValidHostname(hostname) {
     err.statusCode = 400;
     throw err;
   }
+  assertSubdomainNotReserved(h, subdomainBase());
   return h;
 }
 
@@ -647,6 +657,7 @@ class LandingPageDomainService {
    *   thay luôn hàng tên miền riêng bằng hàng pending, và khách mất tên miền đang chạy.
    */
   async provisionCloudflareSubdomain(landingPageId, hostname, options = {}) {
+    assertSubdomainNotReserved(hostname, subdomainBase());
     const persistPendingOnFailure = options.persistPendingOnFailure !== false;
     const onFailure = (message) => (persistPendingOnFailure
       ? this.persistPendingAutoProvision(landingPageId, hostname, message)

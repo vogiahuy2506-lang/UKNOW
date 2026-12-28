@@ -328,7 +328,7 @@ export const TemplateDraftCard = ({ draft, onSave, onEdit, onUseExisting, t, aut
 
   return (
     <div className="mt-4 bg-white dark:bg-dk-surface rounded-2xl border border-slate-200 dark:border-dk-border shadow-sm overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40 border-b border-slate-100 dark:border-dk-border">
+      <div className="flex items-center gap-2 px-4 py-2.5 bg-[#FBF8F3] dark:bg-orange-950/40 border-b border-[#ECE6DC] dark:border-dk-border">
         {draft.channel === 'email'
           ? <HiOutlineMail className="w-4 h-4 text-orange-500 dark:text-orange-400" />
           : <HiOutlineChat className="w-4 h-4 text-blue-500 dark:text-blue-400" />}
@@ -457,7 +457,7 @@ export const ContentPlanCard = ({ data, workflow, approvalMode = false, t }) => 
 
   return (
     <div className="mt-4 bg-white dark:bg-dk-surface rounded-2xl border border-slate-200 dark:border-dk-border shadow-sm overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-indigo-50 dark:to-indigo-950/40 border-b border-slate-100 dark:border-dk-border">
+      <div className="flex items-center gap-2 px-4 py-3 bg-[#FBF8F3] dark:bg-blue-950/40 border-b border-[#ECE6DC] dark:border-dk-border">
         <HiOutlineSparkles className="w-5 h-5 text-blue-500 dark:text-blue-400" />
         <div className="min-w-0">
           <span className="text-[11px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400">
@@ -1050,7 +1050,7 @@ export const AskCampaignDetailsCard = ({
   };
 
   return (
-    <div className={`mt-4 bg-gradient-to-br from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40 border border-orange-200 dark:border-orange-800 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
+    <div className={`mt-4 bg-[#FBF8F3] dark:bg-orange-950/30 border border-[#ECE6DC] dark:border-orange-800 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
       <div className="flex items-center gap-2">
         <HiOutlineSparkles className="w-5 h-5 text-orange-500 dark:text-orange-400" />
         <span className="font-black text-[10px] uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400">
@@ -1593,7 +1593,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
   };
 
   return (
-    <div className={`mt-4 bg-gradient-to-br from-indigo-50 dark:from-indigo-950/40 to-purple-50 dark:to-purple-950/40 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
+    <div className={`mt-4 bg-[#FBF8F3] dark:bg-indigo-950/30 border border-[#ECE6DC] dark:border-indigo-800 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
       <div className="flex items-center gap-2">
         <HiOutlineGlobeAlt className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
         <span className="font-black text-[10px] uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
@@ -1799,7 +1799,7 @@ export const CampaignDraftEditor = ({ script, onSave, onCancel, t }) => {
   };
 
   return (
-    <div className="mt-4 bg-gradient-to-r from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40 border border-orange-200 dark:border-orange-800 rounded-2xl overflow-hidden">
+    <div className="mt-4 bg-[#FBF8F3] dark:bg-orange-950/30 border border-[#ECE6DC] dark:border-orange-800 rounded-2xl overflow-hidden">
       {/* Header */}
       <div className="p-4 bg-orange-500 text-white">
         <div className="flex items-center justify-between">
@@ -2010,7 +2010,7 @@ export const ConfirmCreateCard = ({ confirmationView, onConfirm, onConfirmAndRun
   );
 
   return (
-    <div className="mt-4 bg-gradient-to-r from-emerald-50 dark:from-emerald-950/40 to-teal-50 dark:to-teal-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl overflow-hidden">
+    <div className="mt-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl overflow-hidden">
       {/* Header */}
       <div className="p-4 bg-emerald-500 text-white">
         <div className="flex items-center gap-2 mb-2">
@@ -2112,7 +2112,7 @@ export const ConfirmCreateCard = ({ confirmationView, onConfirm, onConfirmAndRun
 
 // Success card after auto-creating campaign
 export const AutoCreatedSuccessCard = ({ result, onView, t }) => (
-  <div className="mt-3 bg-gradient-to-r from-green-50 dark:from-green-950/40 to-emerald-50 dark:to-emerald-950/40 border border-green-200 dark:border-green-800 rounded-2xl p-4">
+  <div className="mt-3 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4">
     <div className="flex items-center gap-3 mb-3">
       <div className="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center">
         <HiOutlineCheck className="w-5 h-5 text-white" />

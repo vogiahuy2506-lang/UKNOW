@@ -10,7 +10,7 @@ import {
   HiOutlineUserGroup,
   HiOutlineChevronDown,
   HiOutlineShoppingCart,
-  HiOutlineSparkles,
+  HiOutlineArrowCircleUp,
   HiOutlineAcademicCap,
   HiOutlineDocumentText,
   HiOutlineExternalLink,
@@ -71,9 +71,7 @@ const Header = ({ onToggleSidebar }) => {
   }, []);
 
   const quickItems = [
-    { key: 'home', label: t('header.home'), onClick: () => navigate('/') },
     { key: 'docs', label: t('header.docs') },
-    { key: 'contact', label: t('header.contact'), onClick: () => navigate('/contact') },
     { key: 'upgrade', label: t('header.upgrade'), accent: 'primary', onClick: () => navigate('/pricing') },
     { key: 'marketplace', label: 'Marketplace', accent: true, onClick: () => showMarketplace() },
   ];
@@ -192,7 +190,7 @@ const Header = ({ onToggleSidebar }) => {
                   className="hidden xl:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-950/60 transition-colors shrink-0"
                   title="Số lượt AI còn lại trong kỳ"
                 >
-                  <HiOutlineSparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <HiOutlineArrowCircleUp className="w-3.5 h-3.5 text-amber-600" />
                   <span className="tabular-nums">{remainingAiCredits.toLocaleString('vi-VN')} lượt AI</span>
                 </Link>
               )}
@@ -255,19 +253,17 @@ const Header = ({ onToggleSidebar }) => {
 
                 const accentClass =
                   item.accent === 'primary'
-                    ? 'border border-primary-300 dark:border-primary-700/70 bg-primary-50/80 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-950/70'
-                    : item.accent
-                    ? 'bg-orange-600 text-white hover:bg-orange-700 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised';
+                    ? 'border border-[#FDE68A] dark:border-orange-800/60 bg-[#FEF3C7]/80 dark:bg-orange-950/40 text-[#451A03] dark:text-orange-300 hover:bg-[#FEF3C7] dark:hover:bg-orange-950/70'
+                    : 'text-[#66625B] hover:text-[#141413] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised';
                 return (
                   <button
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`inline-flex items-center h-7 px-2.5 rounded-lg text-[12px] font-medium whitespace-nowrap transition-all ${accentClass}`}
+                    className={`inline-flex items-center h-7 px-3 rounded-full text-[12px] font-medium whitespace-nowrap transition-colors ${accentClass}`}
                   >
-                    {item.key === 'marketplace' && <HiOutlineShoppingCart className="w-3.5 h-3.5 mr-1.5" />}
-                    {item.key === 'upgrade' && <HiOutlineSparkles className="w-3.5 h-3.5 mr-1.5" />}
+                    {item.key === 'marketplace' && <HiOutlineShoppingCart className="w-3.5 h-3.5 mr-1.5 text-[#66625B] dark:text-dk-muted" />}
+                    {item.key === 'upgrade' && <HiOutlineArrowCircleUp className="w-3.5 h-3.5 mr-1.5 text-[#E85A1B]" />}
                     {item.label}
                   </button>
                 );
@@ -278,7 +274,7 @@ const Header = ({ onToggleSidebar }) => {
             <button
               type="button"
               onClick={() => showMarketplace()}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg bg-orange-600 text-white hover:bg-orange-700 shadow-sm transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F3ECE1] text-[#141413] hover:bg-[#E7DFD3] dark:bg-dk-raised dark:text-dk-text transition-colors"
               aria-label="Marketplace"
             >
               <HiOutlineShoppingCart className="w-4 h-4" />
@@ -307,9 +303,9 @@ const Header = ({ onToggleSidebar }) => {
             className="flex items-center gap-1.5 h-8 px-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-dk-raised transition-colors"
           >
             <div
-              className={`w-7 h-7 rounded-lg bg-gradient-to-br ${avatarGradient} flex items-center justify-center shrink-0 shadow-sm`}
+              className={`w-7 h-7 rounded-full ${isSuperAdmin ? 'bg-[#141413]' : 'bg-[#E85A1B]'} flex items-center justify-center shrink-0`}
             >
-              <span className="text-white font-bold text-[11px] leading-none">{avatarInitial}</span>
+              <span className="text-white font-semibold text-[11px] leading-none">{avatarInitial}</span>
             </div>
             <div className="hidden lg:flex flex-col items-start flex-1 min-w-0">
               <span className="text-[13px] font-semibold text-gray-900 dark:text-dk-text leading-tight truncate">{displayName}</span>
@@ -322,7 +318,7 @@ const Header = ({ onToggleSidebar }) => {
 
           {profileOpen && (
             <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-dk-surface rounded-2xl shadow-2xl border border-gray-100 dark:border-dk-border/80 overflow-hidden z-50">
-              <div className="px-4 py-3.5 bg-gradient-to-r from-gray-50 to-white dark:from-dk-inset dark:to-dk-surface border-b border-gray-100 dark:border-dk-border">
+              <div className="px-4 py-3.5 bg-[#FBF8F3] dark:bg-dk-inset border-b border-[#ECE6DC] dark:border-dk-border">
                 <p className="text-[13px] font-bold text-gray-900 dark:text-dk-text truncate">{user?.fullName || user?.username}</p>
                 <p className="text-[12px] text-gray-500 dark:text-dk-text2 truncate mt-0.5">{user?.email}</p>
               </div>
