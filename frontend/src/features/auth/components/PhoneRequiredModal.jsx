@@ -8,35 +8,11 @@ import { isValidAccountPhone } from '../../../utils/phoneValidation';
 
 const RESEND_COOLDOWN = 60;
 
-/**
- * Modal nhắc bổ sung SĐT — mở khi user.phone rỗng, hoặc (PR-2, PHONE_OTP_PROVIDER bật) khi
- * có SĐT nhưng chưa xác thực bằng OTP.
- *
- * ĐÓNG ĐƯỢC (đổi 04/09/2026). Trước đây là cổng chặn cứng không có lối thoát, và điều đó
- * đã gây sự cố thật: backend `requirePhone` trả 403 ở 13+ nhóm route, trong khi đường duy
- * nhất để user tự gỡ chặn là modal này — user nào có bundle JS cũ trong cache thì không
- * thấy modal và bị khoá khỏi toàn bộ tính năng mà không hiểu vì sao.
- *
- * Nay là lời nhắc: bấm "Để sau" hoặc bấm ra ngoài là đóng, user dùng app bình thường.
- * Nhắc lại ở lần vào `/app` kế tiếp — MainLayout cố ý giữ trạng thái đã tắt trong bộ nhớ
- * chứ KHÔNG lưu localStorage, để nạp lại trang là hiện lại.
- *
- * Đi kèm điều kiện bắt buộc: `PHONE_GATE_ENABLED=false` ở backend. Bật lại cổng chặn mà
- * vẫn cho đóng modal thì user bấm "Để sau" xong sẽ ăn 403 ở mọi nơi — tệ hơn cả bản cũ.
- *
- * PR-2 (11/09/2026): khi `phoneOtpEnabled` (đọc từ authStore, xem authStore.fetchPhoneOtpEnabled),
- * modal có HAI bước — nhập số → gửi mã → nhập mã 6 số → xác thực. Khi tắt, một bước như
- * trước (updateMyPhone thẳng, không OTP) — đường lùi nếu sếp đổi ý.
- *
- * @param {{ isOpen: boolean, onClose: () => void, onChanged: (phone: string, phoneVerifiedAt?: string) => void }} props
- */
 const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
   const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const phoneOtpEnabled = useAuthStore((s) => s.phoneOtpEnabled);
 
-  // step 'phone' | 'code' — chỉ có ý nghĩa khi phoneOtpEnabled; tắt thì luôn coi như 'phone'
-  // và submit gọi thẳng updateMyPhone (hành vi cũ, không đổi).
   const [step, setStep] = useState('phone');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -45,8 +21,6 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
   const [countdown, setCountdown] = useState(0);
   const timerRef = useRef(null);
 
-  // Điền sẵn số đang có (tài khoản cũ / vừa đổi số) mỗi lần modal MỞ — không điền lại khi
-  // đang mở dở (user gõ tay không bị ghi đè bởi một lần re-render khác).
   useEffect(() => {
     if (isOpen) {
       setPhone(user?.phone || '');
@@ -84,7 +58,6 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
     setError('');
   };
 
-  /** Bước 1 (cờ tắt): lưu số thẳng, không OTP — hành vi y hệt trước PR-2. */
   const submitPhoneDirect = async () => {
     const res = await updateMyPhone({ phone: phone.trim() });
     if (res.success) {
@@ -94,7 +67,6 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
     }
   };
 
-  /** Bước 1 (cờ bật): gửi mã OTP, chuyển sang bước 2. */
   const submitSendCode = async () => {
     const res = await sendPhoneOtpCode({ phone: phone.trim() });
     if (res.success) {
@@ -125,8 +97,6 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
       if (err?.response?.status === 404) {
         setError(t('phoneRequired.versionMismatchError'));
       } else {
-        // 409 PHONE_TAKEN, 429 cooldown/trần: message từ backend đã nói rõ, hiển thị
-        // nguyên văn thay vì viết lại.
         setError(err?.response?.data?.message || t('phoneRequired.errorOccurred'));
       }
     } finally {
@@ -152,8 +122,6 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
         setError(res.message || t('phoneRequired.failed'));
       }
     } catch (err) {
-      // 409 PHONE_TAKEN (số đã được tài khoản khác xác thực trong lúc chờ), mã sai/hết hạn
-      // (400 PHONE_OTP_INVALID) — cả hai backend đều trả message rõ nghĩa, hiển thị nguyên văn.
       setError(err?.response?.data?.message || t('phoneRequired.errorOccurred'));
     } finally {
       setLoading(false);
@@ -172,8 +140,6 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
         setError(res.message || t('phoneRequired.failed'));
       }
     } catch (err) {
-      // 429: backend trả retryAfterSec thật (có thể < 60s nếu user gửi lại gần đúng mốc) —
-      // dùng giá trị đó thay vì cứng 60s để đếm ngược khớp với thứ backend thực sự chặn.
       const retryAfterSec = Number(err?.response?.data?.retryAfterSec);
       if (Number.isFinite(retryAfterSec) && retryAfterSec > 0) {
         startCountdown(retryAfterSec);
@@ -193,24 +159,30 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
   };
 
   return createPortal(
-    <div className="modal-overlay" onClick={loading ? undefined : onClose}>
+    <div className="modal-overlay p-4" onClick={loading ? undefined : onClose}>
       <div
-        className="modal-content modal-content-animate w-full max-w-md mx-4"
+        className="modal-content modal-content-animate w-full max-w-md rounded-3xl overflow-hidden bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border shadow-[0_24px_64px_-20px_rgba(44,40,37,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 px-6 py-4 border-b border-gray-100 dark:border-dk-border">
-          {step === 'code'
-            ? <HiOutlineShieldCheck className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-            : <HiOutlinePhone className="w-5 h-5 text-primary-600 dark:text-primary-400" />}
-          <h2 className="text-base font-semibold text-gray-900 dark:text-dk-text">{t('phoneRequired.title')}</h2>
+        <div className="flex items-center gap-3 px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-b border-[#ECE6DC] dark:border-dk-border">
+          <div className="w-9 h-9 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5D6C3] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-400 flex items-center justify-center shrink-0">
+            {step === 'code'
+              ? <HiOutlineShieldCheck className="w-5 h-5" />
+              : <HiOutlinePhone className="w-5 h-5" />}
+          </div>
+          <h2 className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text">
+            {t('phoneRequired.title')}
+          </h2>
         </div>
 
         {step === 'phone' && (
           <form onSubmit={handlePhoneSubmit} className="px-6 py-5 space-y-4">
-            <p className="text-sm text-gray-600 dark:text-dk-text2">{t('phoneRequired.description')}</p>
+            <p className="text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">
+              {t('phoneRequired.description')}
+            </p>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-dk-text mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5">
                 {t('phoneRequired.phoneLabel')}
               </label>
               <input
@@ -218,27 +190,31 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
                 value={phone}
                 onChange={handlePhoneChange}
                 autoFocus
-                className="w-full px-3 py-2 border border-gray-300 dark:border-dk-border-strong dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                className="w-full px-4 py-2.5 border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3]/50 dark:bg-dk-inset text-[#2C2825] dark:text-dk-text placeholder:text-[#A39D94] dark:placeholder:text-dk-muted rounded-2xl text-sm focus:outline-none focus:bg-white dark:focus:bg-dk-inset focus:ring-4 focus:ring-[#E85A1B]/10 focus:border-[#E85A1B] transition-all"
                 placeholder={t('phoneRequired.phonePlaceholder')}
               />
             </div>
 
             {error && (
-              <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-800 rounded-lg px-3 py-2">
+              <p className="text-xs sm:text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-2xl px-3.5 py-2.5">
                 {error}
               </p>
             )}
 
-            <div className="flex justify-end items-center gap-2 pt-2">
+            <div className="flex justify-end items-center gap-2.5 pt-3 border-t border-[#F0EAE0] dark:border-dk-border">
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="px-4 py-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-xs sm:text-sm font-semibold text-[#524E47] dark:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
                 onClick={onClose}
                 disabled={loading}
               >
                 {t('phoneRequired.later')}
               </button>
-              <button type="submit" className="btn btn-primary" disabled={loading}>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
+                disabled={loading}
+              >
                 {loading
                   ? (phoneOtpEnabled ? t('phoneRequired.sendingCode') : t('phoneRequired.saving'))
                   : (phoneOtpEnabled ? t('phoneRequired.sendCode') : t('phoneRequired.submit'))}
@@ -249,12 +225,15 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
 
         {step === 'code' && (
           <form onSubmit={handleCodeSubmit} className="px-6 py-5 space-y-4">
-            <p className="text-sm text-gray-600 dark:text-dk-text2">
+            <p className="text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">
               {t('phoneRequired.otpDescription', { phone: phone.trim() })}
             </p>
 
             <div>
-              <label htmlFor="phoneRequiredCode" className="block text-sm font-medium text-gray-700 dark:text-dk-text mb-1">
+              <label
+                htmlFor="phoneRequiredCode"
+                className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5"
+              >
                 {t('phoneRequired.codeLabel')}
               </label>
               <input
@@ -266,15 +245,15 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
                 onChange={handleCodeChange}
                 autoFocus
                 maxLength={6}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-dk-border-strong dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted rounded-lg text-center text-lg tracking-[0.4em] font-mono focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                className="w-full px-4 py-2.5 border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3]/50 dark:bg-dk-inset text-[#2C2825] dark:text-dk-text placeholder:text-[#A39D94] rounded-2xl text-center text-lg tracking-[0.4em] font-mono focus:outline-none focus:bg-white dark:focus:bg-dk-inset focus:ring-4 focus:ring-[#E85A1B]/10 focus:border-[#E85A1B] transition-all"
                 placeholder="······"
               />
             </div>
 
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex items-center justify-between text-xs sm:text-sm">
               <button
                 type="button"
-                className="text-gray-500 dark:text-dk-text2 hover:text-gray-700 dark:hover:text-dk-text underline"
+                className="text-[#66625B] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text underline underline-offset-4"
                 onClick={handleBackToPhone}
                 disabled={loading}
               >
@@ -282,7 +261,7 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
               </button>
               <button
                 type="button"
-                className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium disabled:text-gray-400 dark:disabled:text-dk-muted disabled:cursor-not-allowed"
+                className="text-[#E85A1B] dark:text-orange-400 hover:text-[#D14C12] font-semibold disabled:text-[#A39D94] dark:disabled:text-dk-muted disabled:cursor-not-allowed"
                 onClick={handleResend}
                 disabled={loading || countdown > 0}
               >
@@ -293,21 +272,25 @@ const PhoneRequiredModal = ({ isOpen, onClose, onChanged }) => {
             </div>
 
             {error && (
-              <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-800 rounded-lg px-3 py-2">
+              <p className="text-xs sm:text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-2xl px-3.5 py-2.5">
                 {error}
               </p>
             )}
 
-            <div className="flex justify-end items-center gap-2 pt-2">
+            <div className="flex justify-end items-center gap-2.5 pt-3 border-t border-[#F0EAE0] dark:border-dk-border">
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="px-4 py-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-xs sm:text-sm font-semibold text-[#524E47] dark:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
                 onClick={onClose}
                 disabled={loading}
               >
                 {t('phoneRequired.later')}
               </button>
-              <button type="submit" className="btn btn-primary" disabled={loading || code.length !== 6}>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
+                disabled={loading || code.length !== 6}
+              >
                 {loading ? t('phoneRequired.verifying') : t('phoneRequired.verifyButton')}
               </button>
             </div>

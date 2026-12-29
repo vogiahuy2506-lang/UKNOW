@@ -77,8 +77,8 @@ export const superAdminMenuItems = (t) => [
   { key: 'news_articles', name: t('news.adminNavLabel'), defaultCategory: 'cms_marketplace', path: '/admin/news', icon: HiOutlineNewspaper },
   { key: 'help_articles', name: t('nav.helpArticles'), defaultCategory: 'cms_marketplace', path: '/admin/help-articles', icon: HiOutlineDocumentText },
   { key: 'landing_customizer', name: t('nav.landingCustomizer'), defaultCategory: 'cms_marketplace', path: '/admin/landing-customizer', icon: HiOutlinePencil },
-  { key: 'marketplace_management', name: t('nav.marketplaceManagement'), defaultCategory: 'cms_marketplace', path: '/app/admin/marketplace', icon: HiOutlineShoppingCart },
-  { key: 'marketplace_analytics', name: t('nav.marketplaceAnalytics'), defaultCategory: 'cms_marketplace', path: '/app/admin/marketplace/analytics', icon: HiOutlineChartPie },
+  { key: 'marketplace_management', name: t('nav.marketplaceManagement'), defaultCategory: 'cms_marketplace', path: '/admin/marketplace', icon: HiOutlineShoppingCart },
+  { key: 'marketplace_analytics', name: t('nav.marketplaceAnalytics'), defaultCategory: 'cms_marketplace', path: '/admin/marketplace/analytics', icon: HiOutlineChartPie },
   // 5. Hỗ trợ & Thông báo
   { key: 'support_tickets', name: t('nav.supportTickets'), defaultCategory: 'support_comms', path: '/admin/tickets', icon: HiOutlineChatAlt2 },
   { key: 'notification_center', name: t('nav.emailCampaignCenter'), defaultCategory: 'support_comms', path: '/admin/notification-center', icon: HiOutlineMailOpen },

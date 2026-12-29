@@ -1,18 +1,6 @@
 name: Test Backend
 
 on:
-  push:
-    branches: [main]
-    # Bỏ đúng những đường mà deploy-backend.yml đã trigger — nó gọi CHÍNH workflow này
-    # qua `uses:` nên push chạm backend/** vốn đã chạy đủ test, chạy thêm lần nữa ở đây
-    # là tốn runner và làm các job khác phải xếp hàng.
-    # Giữ nguyên ý đồ của hoangphuc ở 1082ddce: push KHÔNG chạm backend (vd. chỉ sửa
-    # e2e/) vẫn được CI chặn, vì deploy-backend không chạy cho những push đó.
-    paths-ignore:
-      - 'backend/**'
-      - 'server/scripts/**'
-      - '.github/workflows/test-backend.yml'
-      - '.github/workflows/deploy-backend.yml'
   workflow_call:
     inputs:
       skip_integration:
@@ -29,6 +17,10 @@ on:
         default: false
   pull_request:
     branches: [main]
+    paths:
+      - 'backend/**'
+      - 'server/scripts/**'
+      - '.github/workflows/test-backend.yml'
 
 concurrency:
   group: test-backend-${{ github.workflow }}-${{ github.ref }}

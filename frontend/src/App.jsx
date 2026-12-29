@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
 import { MotionConfig } from 'motion/react';
 
 import { isPrimaryAppHostname } from './utils/isPrimaryAppHost.js';
-import { getHostMode, appPath, appUrl } from './utils/hostMode.js';
+import { getHostMode, appPath, appUrl, marketingUrl } from './utils/hostMode.js';
 import { lazyWithRetry } from './utils/lazyWithRetry.js';
 import { useI18n, I18nProvider } from './i18n';
 import RouteAnalytics from './components/RouteAnalytics';
@@ -196,11 +196,23 @@ const StripAppPrefixRedirect = () => {
   return <Navigate to={`${stripped || '/'}${search}${hash}`} replace />;
 };
 
-// Khi chạy trên domain marketing (`founderai.biz`), chuyển thẳng mọi route Auth / App / Admin sang `https://app.founderai.biz`.
+// Khi chạy trên domain marketing (`founderai.biz` / `localhost`), chuyển thẳng mọi route Auth / App / Admin sang App domain (`app.founderai.biz` / `app.localhost`).
 const ExternalAppRedirect = () => {
   const { pathname, search, hash } = useLocation();
   useEffect(() => {
     const target = `${appUrl(pathname)}${search}${hash}`;
+    if (typeof window !== 'undefined' && /^https?:\/\//i.test(target)) {
+      window.location.replace(target);
+    }
+  }, [pathname, search, hash]);
+  return <LoadingScreen />;
+};
+
+// Khi chạy trên App domain (`app.founderai.biz` / `app.localhost`), chuyển thẳng mọi route Marketing (/pricing, /tin-tuc, /contact...) sang Marketing domain.
+const ExternalMarketingRedirect = () => {
+  const { pathname, search, hash } = useLocation();
+  useEffect(() => {
+    const target = `${marketingUrl(pathname)}${search}${hash}`;
     if (typeof window !== 'undefined' && /^https?:\/\//i.test(target)) {
       window.location.replace(target);
     }
@@ -255,9 +267,9 @@ function AppContent() {
   const { t } = useI18n();
   const toaster = <SystemToaster />;
 
-  const hostMode = typeof window !== 'undefined' ? getHostMode(window.location.hostname) : 'combined';
+  const hostMode = typeof window !== 'undefined' ? getHostMode(window.location.hostname) : 'marketing';
   const isKnownPlatformHost =
-    hostMode === 'app' || hostMode === 'marketing' || hostMode === 'combined'
+    hostMode === 'app' || hostMode === 'marketing'
     || (typeof window !== 'undefined' && isPrimaryAppHostname(window.location.hostname));
 
   if (typeof window !== 'undefined' && !isKnownPlatformHost) {
@@ -273,7 +285,7 @@ function AppContent() {
   }
 
   const isAppHost = hostMode === 'app';
-  const isMarketingOnly = hostMode === 'marketing';
+  const isMarketingOnly = !isAppHost;
 
   const userWorkspaceChildRoutes = (
     <>
@@ -398,30 +410,39 @@ function AppContent() {
             />
           )}
 
-          {/* Trial Demo Page — standalone page, no layout */}
-          <Route path="/trial-demo" element={<TrialDemoPage />} />
+          {/* Trial Demo Page — chỉ mở ở Marketing domain */}
+          <Route path="/trial-demo" element={isAppHost ? <ExternalMarketingRedirect /> : <TrialDemoPage />} />
 
-          {/* Public pages — pricing dùng video bg, contact dùng lite */}
-          <Route element={<PublicLayoutLite />}>
-            <Route
-              path="/pricing"
-              element={(
-                <LandingHtmlModeGate page="pricing" title={t('app.pageTitle.pricing')}>
-                  <PricingPage />
-                </LandingHtmlModeGate>
-              )}
-            />
-            <Route
-              path="/contact"
-              element={(
-                <LandingHtmlModeGate page="contact" title={t('app.pageTitle.contact')}>
-                  <ContactPage />
-                </LandingHtmlModeGate>
-              )}
-            />
-            <Route path="/tin-tuc" element={<NewsIndexPage />} />
-            <Route path="/tin-tuc/:slug" element={<NewsArticlePage />} />
-          </Route>
+          {/* Public pages — khoá cứng ở Marketing domain, truy cập từ App domain tự chuyển về Marketing */}
+          {isAppHost ? (
+            <>
+              <Route path="/pricing" element={<ExternalMarketingRedirect />} />
+              <Route path="/contact" element={<ExternalMarketingRedirect />} />
+              <Route path="/tin-tuc" element={<ExternalMarketingRedirect />} />
+              <Route path="/tin-tuc/*" element={<ExternalMarketingRedirect />} />
+            </>
+          ) : (
+            <Route element={<PublicLayoutLite />}>
+              <Route
+                path="/pricing"
+                element={(
+                  <LandingHtmlModeGate page="pricing" title={t('app.pageTitle.pricing')}>
+                    <PricingPage />
+                  </LandingHtmlModeGate>
+                )}
+              />
+              <Route
+                path="/contact"
+                element={(
+                  <LandingHtmlModeGate page="contact" title={t('app.pageTitle.contact')}>
+                    <ContactPage />
+                  </LandingHtmlModeGate>
+                )}
+              />
+              <Route path="/tin-tuc" element={<NewsIndexPage />} />
+              <Route path="/tin-tuc/:slug" element={<NewsArticlePage />} />
+            </Route>
+          )}
 
           {/* Trung tâm hướng dẫn — đã đăng nhập thì chạy trong khung app (giữ menu chính),
               chưa đăng nhập thì layout công khai như cũ. Xem HelpDocsRoute.jsx. */}
@@ -442,32 +463,58 @@ function AppContent() {
             )}
           />
 
-          {/* Policy Routes — không có Navbar, có header tự thiết kế */}
-          <Route element={<PolicyLayout />}>
-            <Route path="/privacy-policy" element={<PublicDataPolicyPage />} />
-            <Route path="/privacy-policy/" element={<PublicDataPolicyPage />} />
-            <Route path="/public-dpa" element={<PublicDPA />} />
-            <Route path="/public-dpa/" element={<PublicDPA />} />
-            <Route path="/terms" element={<TermsOfService />} />
-            <Route path="/terms/" element={<TermsOfService />} />
-            <Route path="/pricing-policy" element={<PricingPolicy />} />
-            <Route path="/pricing-policy/" element={<PricingPolicy />} />
-            <Route path="/payment-policy" element={<PaymentPolicy />} />
-            <Route path="/payment-policy/" element={<PaymentPolicy />} />
-            <Route path="/complaint-policy" element={<ComplaintPolicy />} />
-            <Route path="/complaint-policy/" element={<ComplaintPolicy />} />
-            <Route path="/refund-policy" element={<RefundPolicy />} />
-            <Route path="/refund-policy/" element={<RefundPolicy />} />
-            <Route path="/service-terms" element={<ServiceTerms />} />
-            <Route path="/service-terms/" element={<ServiceTerms />} />
-            <Route path="/service-delivery-policy" element={<ServiceDeliveryPolicy />} />
-            <Route path="/service-delivery-policy/" element={<ServiceDeliveryPolicy />} />
-            <Route path="/rights-and-duties" element={<RightsAndDuties />} />
-            <Route path="/rights-and-duties/" element={<RightsAndDuties />} />
-            <Route path="/support" element={<Support />} />
-            <Route path="/support/" element={<Support />} />
-            <Route path="/policy-versions/:slug/:date" element={<PolicyArchivedVersionPage />} />
-          </Route>
+          {/* Policy Routes — khoá cứng ở Marketing domain */}
+          {isAppHost ? (
+            <>
+              <Route path="/privacy-policy" element={<ExternalMarketingRedirect />} />
+              <Route path="/privacy-policy/" element={<ExternalMarketingRedirect />} />
+              <Route path="/public-dpa" element={<ExternalMarketingRedirect />} />
+              <Route path="/public-dpa/" element={<ExternalMarketingRedirect />} />
+              <Route path="/terms" element={<ExternalMarketingRedirect />} />
+              <Route path="/terms/" element={<ExternalMarketingRedirect />} />
+              <Route path="/pricing-policy" element={<ExternalMarketingRedirect />} />
+              <Route path="/pricing-policy/" element={<ExternalMarketingRedirect />} />
+              <Route path="/payment-policy" element={<ExternalMarketingRedirect />} />
+              <Route path="/payment-policy/" element={<ExternalMarketingRedirect />} />
+              <Route path="/complaint-policy" element={<ExternalMarketingRedirect />} />
+              <Route path="/complaint-policy/" element={<ExternalMarketingRedirect />} />
+              <Route path="/refund-policy" element={<ExternalMarketingRedirect />} />
+              <Route path="/refund-policy/" element={<ExternalMarketingRedirect />} />
+              <Route path="/service-terms" element={<ExternalMarketingRedirect />} />
+              <Route path="/service-terms/" element={<ExternalMarketingRedirect />} />
+              <Route path="/service-delivery-policy" element={<ExternalMarketingRedirect />} />
+              <Route path="/service-delivery-policy/" element={<ExternalMarketingRedirect />} />
+              <Route path="/rights-and-duties" element={<ExternalMarketingRedirect />} />
+              <Route path="/rights-and-duties/" element={<ExternalMarketingRedirect />} />
+              <Route path="/policy-versions/:slug/:date" element={<ExternalMarketingRedirect />} />
+            </>
+          ) : (
+            <Route element={<PolicyLayout />}>
+              <Route path="/privacy-policy" element={<PublicDataPolicyPage />} />
+              <Route path="/privacy-policy/" element={<PublicDataPolicyPage />} />
+              <Route path="/public-dpa" element={<PublicDPA />} />
+              <Route path="/public-dpa/" element={<PublicDPA />} />
+              <Route path="/terms" element={<TermsOfService />} />
+              <Route path="/terms/" element={<TermsOfService />} />
+              <Route path="/pricing-policy" element={<PricingPolicy />} />
+              <Route path="/pricing-policy/" element={<PricingPolicy />} />
+              <Route path="/payment-policy" element={<PaymentPolicy />} />
+              <Route path="/payment-policy/" element={<PaymentPolicy />} />
+              <Route path="/complaint-policy" element={<ComplaintPolicy />} />
+              <Route path="/complaint-policy/" element={<ComplaintPolicy />} />
+              <Route path="/refund-policy" element={<RefundPolicy />} />
+              <Route path="/refund-policy/" element={<RefundPolicy />} />
+              <Route path="/service-terms" element={<ServiceTerms />} />
+              <Route path="/service-terms/" element={<ServiceTerms />} />
+              <Route path="/service-delivery-policy" element={<ServiceDeliveryPolicy />} />
+              <Route path="/service-delivery-policy/" element={<ServiceDeliveryPolicy />} />
+              <Route path="/rights-and-duties" element={<RightsAndDuties />} />
+              <Route path="/rights-and-duties/" element={<RightsAndDuties />} />
+              <Route path="/support" element={<Support />} />
+              <Route path="/support/" element={<Support />} />
+              <Route path="/policy-versions/:slug/:date" element={<PolicyArchivedVersionPage />} />
+            </Route>
+          )}
 
           {/* Kích hoạt tài khoản & Quên mật khẩu */}
           <Route path="/activate" element={isMarketingOnly ? <ExternalAppRedirect /> : <AuthLayout><ActivatePage /></AuthLayout>} />
@@ -493,15 +540,40 @@ function AppContent() {
           <Route path="/f/:publicKey/s/:accessToken" element={<FormSubmissionStatusPage />} />
           <Route path="/learning" element={<LearningPage />} />
 
-          {/* Protected Routes — trên app.founderai.biz mount thẳng ở `/` (bỏ `/app`), trên localhost giữ `/app`, trên marketing tự chuyển sang app.founderai.biz */}
+          {/* Protected Routes — KHOÁ CỨNG tách domain, BỎ HOÀN TOÀN /app:
+              - Trên App domain (`app.founderai.biz` / `app.localhost`): mount thẳng ở `/` (link cũ `/app/*` tự cắt `/app`)
+              - Trên Marketing domain (`founderai.biz` / `localhost`): mọi route App / Admin tự chuyển sang App domain */}
           {isMarketingOnly ? (
             <>
               <Route path="/app" element={<ExternalAppRedirect />} />
               <Route path="/app/*" element={<ExternalAppRedirect />} />
               <Route path="/admin" element={<ExternalAppRedirect />} />
               <Route path="/admin/*" element={<ExternalAppRedirect />} />
+              <Route path="/assistant" element={<ExternalAppRedirect />} />
+              <Route path="/reports" element={<ExternalAppRedirect />} />
+              <Route path="/campaigns" element={<ExternalAppRedirect />} />
+              <Route path="/campaigns/*" element={<ExternalAppRedirect />} />
+              <Route path="/campaign-run" element={<ExternalAppRedirect />} />
+              <Route path="/quick-send" element={<ExternalAppRedirect />} />
+              <Route path="/delivery-monitor" element={<ExternalAppRedirect />} />
+              <Route path="/customers" element={<ExternalAppRedirect />} />
+              <Route path="/customers/*" element={<ExternalAppRedirect />} />
+              <Route path="/notifications" element={<ExternalAppRedirect />} />
+              <Route path="/settings/*" element={<ExternalAppRedirect />} />
+              <Route path="/chatbot-studio" element={<ExternalAppRedirect />} />
+              <Route path="/orders" element={<ExternalAppRedirect />} />
+              <Route path="/billing" element={<ExternalAppRedirect />} />
+              <Route path="/topup" element={<ExternalAppRedirect />} />
+              <Route path="/affiliate" element={<ExternalAppRedirect />} />
+              <Route path="/courses" element={<ExternalAppRedirect />} />
+              <Route path="/products" element={<ExternalAppRedirect />} />
+              <Route path="/landing-leads" element={<ExternalAppRedirect />} />
+              <Route path="/forms" element={<ExternalAppRedirect />} />
+              <Route path="/forms/*" element={<ExternalAppRedirect />} />
+              <Route path="/marketplace" element={<ExternalAppRedirect />} />
+              <Route path="/marketplace/*" element={<ExternalAppRedirect />} />
             </>
-          ) : isAppHost ? (
+          ) : (
             <>
               <Route path="/app" element={<StripAppPrefixRedirect />} />
               <Route path="/app/*" element={<StripAppPrefixRedirect />} />
@@ -509,10 +581,6 @@ function AppContent() {
                 {userWorkspaceChildRoutes}
               </Route>
             </>
-          ) : (
-            <Route path="/app" element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
-              {userWorkspaceChildRoutes}
-            </Route>
           )}
 
           {/* Admin Routes - chỉ super_admin */}
@@ -565,6 +633,8 @@ function AppContent() {
             <Route path="tickets" element={<AdminSupportTicketsPage />} />
             <Route path="tickets/:id" element={<AdminSupportTicketDetailPage />} />
             <Route path="landing-customizer" element={<LandingPageCustomizer />} />
+            <Route path="marketplace" element={<AdminMarketplace />} />
+            <Route path="marketplace/analytics" element={<MarketplaceAnalytics />} />
           </Route>
           )}
 

@@ -9,11 +9,10 @@ on:
       - '.github/workflows/deploy-frontend.yml'
   workflow_dispatch:
 
-# Keep same-service workflows ordered. The job-level lock below still prevents
-# backend and frontend deploys from mutating the VPS concurrently.
+# Tự huỷ lượt test/build cũ khi có push mới hơn; lock production-vps-deploy ở job deploy vẫn giữ cancel-in-progress: false để không ngắt ngang SSH.
 concurrency:
   group: deploy-frontend-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -74,7 +73,9 @@ jobs:
           build-args: |
             VITE_API_URL=/api
             VITE_GOOGLE_CLIENT_ID=${{ secrets.VITE_GOOGLE_CLIENT_ID }}
-            VITE_PRIMARY_APP_HOSTS=localhost,127.0.0.1,founderai.biz,www.founderai.biz
+            VITE_PRIMARY_APP_HOSTS=localhost,127.0.0.1,app.localhost,founderai.biz,www.founderai.biz,app.founderai.biz
+            VITE_APP_ORIGIN=https://app.founderai.biz
+            VITE_MARKETING_ORIGIN=https://founderai.biz
             VITE_DEFAULT_FROM_DOMAIN=digiso.vn
             VITE_GA_MEASUREMENT_ID=${{ secrets.VITE_GA_MEASUREMENT_ID }}
             # Cờ tính năng — chỉ 'true' mới mở route, thiếu biến = đóng.

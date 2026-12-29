@@ -32,7 +32,7 @@ describe('/app/landing-leads: cổng route và mục menu cùng cho vào bằng 
 
   it('mục menu lead_list', () => {
     const item = userMenuItems(t).find((i) => i.key === 'lead_list');
-    expect(item.path).toBe('/app/landing-leads');
+    expect(item.path).toBe('/landing-leads');
     expect(item.permission.slice().sort()).toEqual(['forms', 'leads']);
   });
 });

@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'backend/**'
-      - 'e2e/**'
       - 'server/scripts/**'
       - '.github/workflows/test-backend.yml'
       - '.github/workflows/deploy-backend.yml'
@@ -17,12 +16,10 @@ on:
         required: false
         default: false
 
-# Serialize same-service workflows so an older commit cannot finish its tests
-# after a newer commit and deploy over it. The deploy job below also uses a
-# shared VPS lock for backend/frontend mutations.
+# Tự huỷ lượt test/build cũ khi có push mới; job deploy vẫn khoá riêng production-vps-deploy với cancel-in-progress: false.
 concurrency:
   group: deploy-backend-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 # Quyền tối thiểu cho GITHUB_TOKEN: chỉ đọc mã nguồn. Job nào cần thêm thì tự khai ở cấp job
 # (notify-failure cần issues: write). Workflow gọi qua `uses:` (test-backend.yml) nhận đúng

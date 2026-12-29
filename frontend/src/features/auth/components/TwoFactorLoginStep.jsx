@@ -6,13 +6,6 @@ import { useI18n } from '../../../i18n';
 /**
  * Bước 2 của đăng nhập khi tài khoản đã bật xác thực hai lớp.
  * Gửi challengeToken + mã (6 số TOTP hoặc mã khôi phục) lên /auth/2fa/verify.
- *
- * @param {{
- *   challengeToken: string,
- *   rememberMe?: boolean,
- *   onSuccess: (result: object) => void,
- *   onBack: () => void,
- * }} props
  */
 const TwoFactorLoginStep = ({ challengeToken, rememberMe = true, onSuccess, onBack }) => {
   const { t } = useI18n();
@@ -68,19 +61,21 @@ const TwoFactorLoginStep = ({ challengeToken, rememberMe = true, onSuccess, onBa
 
   return (
     <div>
-      <div className="mb-8 text-center lg:text-left">
-        <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-950/60 flex items-center justify-center mb-4 mx-auto lg:mx-0">
-          <HiOutlineShieldCheck className="w-6 h-6 text-orange-600 dark:text-orange-400" />
+      <div className="mb-7 text-center sm:text-left">
+        <div className="w-12 h-12 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5D6C3] dark:border-orange-800/60 flex items-center justify-center mb-4 mx-auto sm:mx-0">
+          <HiOutlineShieldCheck className="w-6 h-6 text-[#E85A1B] dark:text-orange-400" />
         </div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-dk-text tracking-tight">{t('twoFactor.loginTitle')}</h1>
-        <p className="text-slate-500 dark:text-dk-text2 mt-2 text-sm leading-relaxed">
+        <h1 className="font-editorial text-3xl font-semibold text-[#2C2825] dark:text-dk-text tracking-[-0.02em]">
+          {t('twoFactor.loginTitle')}
+        </h1>
+        <p className="text-[#66625B] dark:text-dk-text2 mt-1.5 text-sm leading-relaxed">
           {useRecovery ? t('twoFactor.loginSubtitleRecovery') : t('twoFactor.loginSubtitle')}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="two-factor-code" className="block text-sm font-semibold text-slate-700 dark:text-dk-text mb-2">
+          <label htmlFor="two-factor-code" className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text mb-2">
             {useRecovery ? t('twoFactor.recoveryCodeLabel') : t('twoFactor.codeLabel')}
           </label>
           <input
@@ -93,18 +88,17 @@ const TwoFactorLoginStep = ({ challengeToken, rememberMe = true, onSuccess, onBa
             autoFocus
             maxLength={useRecovery ? 11 : 6}
             placeholder={useRecovery ? 'XXXXX-XXXXX' : '123456'}
-            className="w-full px-4 py-3.5 border border-slate-200 dark:border-dk-border/80 rounded-xl outline-none text-center text-xl tracking-widest font-mono text-slate-900 dark:text-dk-text bg-white dark:bg-dk-inset placeholder:text-slate-400 dark:placeholder:text-dk-muted hover:border-slate-300 dark:hover:border-dk-border-strong focus:border-orange-500 focus:shadow-lg focus:shadow-orange-500/10"
+            className="w-full px-4 py-3.5 border border-[#E5DDD0] dark:border-dk-border rounded-2xl outline-none text-center text-xl tracking-[0.35em] font-mono text-[#2C2825] dark:text-dk-text bg-[#FBF8F3]/50 dark:bg-dk-inset placeholder:text-[#A39D94] dark:placeholder:text-dk-muted hover:border-[#D9CFC0] dark:hover:border-dk-border-strong focus:bg-white dark:focus:bg-dk-inset focus:border-[#E85A1B] focus:ring-4 focus:ring-[#E85A1B]/10 transition-all"
           />
           {error && (
-            <p role="alert" className="text-xs text-red-500 mt-2">{error}</p>
+            <p role="alert" className="text-xs text-red-600 dark:text-red-400 mt-2">{error}</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 text-white font-semibold rounded-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed text-sm"
-          style={{ background: 'linear-gradient(135deg, #f97316 0%, #ea580c 50%, #dc2626 100%)' }}
+          className="w-full py-3.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold text-sm shadow-[0_8px_20px_-8px_rgba(232,90,27,0.5)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {loading ? t('common.loading') : t('twoFactor.confirm')}
         </button>
@@ -114,14 +108,14 @@ const TwoFactorLoginStep = ({ challengeToken, rememberMe = true, onSuccess, onBa
         <button
           type="button"
           onClick={toggleMode}
-          className="text-orange-500 hover:text-orange-600 dark:text-orange-400 dark:hover:text-orange-300 font-semibold hover:underline underline-offset-4"
+          className="text-[#E85A1B] hover:text-[#D14C12] dark:text-orange-400 dark:hover:text-orange-300 font-semibold hover:underline underline-offset-4"
         >
           {useRecovery ? t('twoFactor.useAuthenticator') : t('twoFactor.useRecovery')}
         </button>
         <button
           type="button"
           onClick={onBack}
-          className="text-slate-500 hover:text-slate-700 dark:text-dk-text2 dark:hover:text-dk-text hover:underline underline-offset-4"
+          className="text-[#66625B] hover:text-[#2C2825] dark:text-dk-text2 dark:hover:text-dk-text hover:underline underline-offset-4"
         >
           {t('twoFactor.back')}
         </button>

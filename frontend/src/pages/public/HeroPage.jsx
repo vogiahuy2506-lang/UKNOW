@@ -13,6 +13,7 @@ import {
 import HeroNavbar from './components/HeroNavbar';
 import PublicFooter from './components/PublicFooter';
 import EditorialDarkStage from './components/EditorialDarkStage';
+import AppLink from '../../components/common/AppLink';
 import AnimatedSection from '../../components/AnimatedSection';
 import { EASE_OUT_EXPO } from '../../lib/motion';
 import HeroChatWidget from '../../features/hero/components/HeroChatWidget';
@@ -127,14 +128,14 @@ export default function HeroPage() {
                 transition={{ ...EASE_OUT_EXPO, delay: 0.12 }}
                 className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-6"
               >
-                <Link
-                  to="/app"
+                <AppLink
+                  to="/"
                   data-edit="cta.button"
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm sm:text-[15px] font-semibold shadow-[0_10px_28px_-10px_rgba(232,90,27,0.55)] transition-all group"
                 >
                   <span>{t('heroPage.heroCtaPrimary')}</span>
                   <FaArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                </Link>
+                </AppLink>
                 <Link
                   to="/pricing"
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/85 dark:bg-dk-surface border border-[#E7DFD3] dark:border-dk-border text-[#141413] dark:text-dk-text hover:border-[#E85A1B]/50 text-sm sm:text-[15px] font-medium transition-colors"
@@ -226,13 +227,13 @@ export default function HeroPage() {
                   Mọi công cụ Marketing cần thiết, <em className="italic font-normal text-[#E85A1B]">gọn trong một nơi</em>
                 </h2>
               </div>
-              <Link
-                to="/app"
+              <AppLink
+                to="/"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#141413] dark:text-dk-text hover:text-[#E85A1B] transition-colors shrink-0"
               >
                 <span>Khám phá ngay</span>
                 <FaArrowRight className="w-3.5 h-3.5 text-[#E85A1B]" />
-              </Link>
+              </AppLink>
             </div>
 
             {/* Asymmetric Bento Grid: 1 Hero Feature Card (2 cols) + 4 Crisp Cards */}
@@ -286,9 +287,9 @@ export default function HeroPage() {
                       {t('heroPage.f1Desc')}
                     </p>
                   </div>
-                  <Link to="/app" className="font-mono text-xs text-[#E85A1B] hover:underline">
+                  <AppLink to="/" className="font-mono text-xs text-[#E85A1B] hover:underline">
                     Dựng nhanh bằng AI →
-                  </Link>
+                  </AppLink>
                 </div>
               </AnimatedSection>
 
@@ -379,35 +380,8 @@ export default function HeroPage() {
           </div>
         </section>
 
-        {/* ── 5. EDITORIAL TESTIMONIAL PULL-QUOTE ── */}
+        {/* ── 5. FINAL CTA WITH BESPOKE DARK ARCHITECTURAL ARTWORK ── */}
         <section className="px-6 py-20 md:py-24 bg-[#FBF8F3] dark:bg-dk-bg">
-          <div className="max-w-4xl mx-auto text-center">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.12em] text-[#E85A1B] mb-6">
-              Câu chuyện từ người dùng
-            </span>
-            <blockquote className="font-editorial italic text-2xl sm:text-3xl md:text-[34px] leading-[1.35] text-[#141413] dark:text-dk-text mb-8 text-balance">
-              “Trước đây gửi tin cho khách cũ rất sợ treo nick hay lỗi khó hiểu. Từ lúc chuyển sang FounderAI,{' '}
-              <span className="not-italic font-semibold text-[#E85A1B]">
-                mọi thứ gọn trên một màn hình và ai trong đội cũng tự chạy được
-              </span>
-              .”
-            </blockquote>
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white dark:bg-dk-surface border border-[#E7DFD3] dark:border-dk-border">
-              <div className="w-8 h-8 rounded-full bg-[#E85A1B] text-white text-xs font-semibold flex items-center justify-center shrink-0">
-                MH
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-semibold text-[#141413] dark:text-dk-text leading-tight">Minh Hằng</p>
-                <p className="text-[11px] text-[#66625B] dark:text-dk-muted leading-tight mt-0.5">
-                  Chủ hệ thống đào tạo & bán lẻ · TP.HCM
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 6. FINAL CTA WITH BESPOKE DARK ARCHITECTURAL ARTWORK ── */}
-        <section className="px-6 pb-20 md:pb-24 bg-[#FBF8F3] dark:bg-dk-bg">
           <div className="max-w-[1160px] mx-auto">
             <div className="relative rounded-[28px] overflow-hidden bg-[#0F1115] border border-white/10 p-8 sm:p-12 md:p-16 text-white shadow-[0_28px_70px_-24px_rgba(15,17,21,0.45)]">
               <img
@@ -435,13 +409,13 @@ export default function HeroPage() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                  <Link
-                    to="/app"
+                  <AppLink
+                    to="/"
                     className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm sm:text-[15px] font-semibold shadow-[0_10px_28px_-10px_rgba(232,90,27,0.6)] transition-all whitespace-nowrap"
                   >
                     <span>{t('heroPage.heroCtaPrimary')}</span>
                     <FaArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </AppLink>
                   <a
                     href="https://digiso.vn"
                     target="_blank"

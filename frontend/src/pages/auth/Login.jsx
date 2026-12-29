@@ -6,21 +6,21 @@ import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
 import { EASE_OUT_EXPO } from '../../lib/motion';
-import { RippleButton } from '../../components/animate-ui';
 import { useAuthStore } from '../../stores/authStore';
 import { useI18n } from '../../i18n';
-import { HiOutlineUser, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineShieldCheck, HiOutlineInformationCircle } from 'react-icons/hi';
+import {
+  HiOutlineUser,
+  HiOutlineLockClosed,
+  HiOutlineEye,
+  HiOutlineEyeOff,
+  HiOutlineShieldCheck,
+  HiOutlineInformationCircle,
+} from 'react-icons/hi';
 import GoogleAuthButton from '../../components/GoogleAuthButton';
 import { getPostAuthPath } from '../../utils/authRedirect';
+import { appPath } from '../../utils/hostMode';
 import TwoFactorLoginStep from '../../features/auth/components/TwoFactorLoginStep';
 
-/**
- * Login Page - Refactored với Impeccable design principles:
- * - Clear visual hierarchy với spacing đúng
- * - Strategic color sử dụng
- * - Micro-interactions thay vì animations lớn
- * - Better error states
- */
 const Login = () => {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -28,8 +28,6 @@ const Login = () => {
   const { login, googleLogin, sessionCheckFailed } = useAuthStore();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [focusedField, setFocusedField] = useState(null);
-  // null | { challengeToken, rememberMe, method } — bước 2 khi tài khoản đã bật 2FA.
   const [twoFactor, setTwoFactor] = useState(null);
 
   const loginSchema = z.object({
@@ -41,7 +39,7 @@ const Login = () => {
   const goAfterAuth = (result) => {
     const redirect = searchParams.get('redirect');
     if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
-      navigate(redirect);
+      navigate(appPath(redirect));
     } else {
       navigate(getPostAuthPath(result?.data?.user));
     }
@@ -116,10 +114,10 @@ const Login = () => {
   if (twoFactor) {
     return (
       <motion.div
-        initial={{ opacity: 0, x: 16 }}
+        initial={{ opacity: 0, x: 12 }}
         animate={{ opacity: 1, x: 0 }}
         transition={EASE_OUT_EXPO}
-        className="w-full max-w-md mx-auto"
+        className="w-full"
       >
         <TwoFactorLoginStep
           challengeToken={twoFactor.challengeToken}
@@ -136,82 +134,67 @@ const Login = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={EASE_OUT_EXPO}
-      className="w-full max-w-md mx-auto"
+      className="w-full"
     >
-      {/* PLAN_SUA_SAU_NGHIEM_THU_2026-09-29 mục 1.F — initialize() gặp lỗi tạm thời (429/5xx/mất
-          mạng) khi kiểm tra phiên cũ; token vẫn còn, không phải bị đăng xuất thật. */}
       {sessionCheckFailed && (
-        <div
-          className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 opacity-0 animate-slideDown"
-          style={{ animation: 'slideDown 0.4s ease forwards' }}
-        >
-          <p className="text-amber-700 dark:text-amber-300 text-sm leading-relaxed">{t('auth.sessionCheckFailed')}</p>
+        <div className="mb-5 p-3.5 rounded-2xl bg-[#FFF7ED] dark:bg-amber-950/40 border border-[#F5D6C3] dark:border-amber-800">
+          <p className="text-[#9A3412] dark:text-amber-300 text-xs sm:text-sm leading-relaxed">
+            {t('auth.sessionCheckFailed')}
+          </p>
         </div>
       )}
 
-      {/* Banner đặt lại mật khẩu */}
       {isPasswordReset && (
-        <div 
-          className="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 opacity-0 animate-slideDown"
-          style={{ animation: 'slideDown 0.4s ease forwards' }}
-        >
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/40 flex items-center justify-center shrink-0">
+        <div className="mb-5 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+          <div className="flex items-start gap-2.5">
+            <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center shrink-0">
               <HiOutlineShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <p className="text-emerald-700 dark:text-emerald-300 font-medium text-sm leading-relaxed">{t('auth.passwordChanged')}</p>
+            <p className="text-emerald-800 dark:text-emerald-300 font-medium text-sm leading-relaxed">
+              {t('auth.passwordChanged')}
+            </p>
           </div>
         </div>
       )}
 
-      {/* Banner kích hoạt */}
       {isActivated && (
-        <div 
-          className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 opacity-0 animate-slideDown"
-          style={{ animation: 'slideDown 0.4s ease forwards' }}
-        >
-          <p className="text-amber-700 dark:text-amber-300 font-medium text-sm">{t('auth.accountActivated')}</p>
-          <p className="text-amber-600 dark:text-amber-400 text-xs mt-1">
+        <div className="mb-5 p-3.5 rounded-2xl bg-[#FFF7ED] dark:bg-amber-950/40 border border-[#F5D6C3] dark:border-amber-800">
+          <p className="text-[#9A3412] dark:text-amber-300 font-semibold text-sm">{t('auth.accountActivated')}</p>
+          <p className="text-[#78726A] dark:text-amber-400 text-xs mt-1">
             {t('auth.email')}: <strong>{activatedUsername}</strong> · {t('auth.checkEmailForPassword')}
           </p>
         </div>
       )}
 
       {/* Header */}
-      <div className="mb-8 text-center lg:text-left">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-dk-text tracking-tight">{t('auth.login')}</h1>
-        <p className="text-slate-500 dark:text-dk-text2 mt-2 text-sm leading-relaxed">{t('auth.loginSubtitle')}</p>
+      <div className="mb-7">
+        <h1 className="font-editorial text-3xl font-semibold text-[#2C2825] dark:text-dk-text tracking-[-0.02em]">
+          {t('auth.login')}
+        </h1>
+        <p className="text-[#66625B] dark:text-dk-text2 mt-1.5 text-sm leading-relaxed">
+          {t('auth.loginSubtitle')}
+        </p>
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Username */}
         <div>
-          <label className="block text-sm font-semibold text-slate-700 dark:text-dk-text mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5">
             {t('auth.usernameLabel')}
           </label>
-          <div className="relative">
-            <div 
-              className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
-                focusedField === 'username' ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400 dark:text-dk-muted'
-              }`}
-            >
-              <HiOutlineUser className="w-5 h-5" />
-            </div>
+          <div className="relative group">
+            <HiOutlineUser className="w-4 h-4 text-[#8A847A] dark:text-dk-muted group-focus-within:text-[#E85A1B] absolute left-4 top-1/2 -translate-y-1/2 transition-colors pointer-events-none" />
             <input
               type="text"
               {...register('username')}
-              onFocus={() => setFocusedField('username')}
-              onBlur={() => setFocusedField(null)}
-              className={`w-full pl-12 pr-4 py-3.5 border rounded-xl outline-none transition-all duration-200 text-sm text-slate-900 dark:text-dk-text bg-white dark:bg-dk-inset placeholder:text-slate-400 dark:placeholder:text-dk-muted ${
-                errors.username 
-                  ? 'border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' 
-                  : focusedField === 'username'
-                    ? 'border-orange-500 shadow-lg shadow-orange-500/10'
-                    : 'border-slate-200 dark:border-dk-border hover:border-slate-300 dark:hover:border-dk-border-strong focus:border-orange-500 focus:shadow-lg focus:shadow-orange-500/10'
+              className={`w-full pl-11 pr-4 py-3 border rounded-2xl outline-none transition-all text-sm text-[#2C2825] dark:text-dk-text bg-[#FBF8F3]/50 dark:bg-dk-inset placeholder:text-[#A39D94] dark:placeholder:text-dk-muted focus:bg-white dark:focus:bg-dk-inset ${
+                errors.username
+                  ? 'border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                  : 'border-[#E5DDD0] dark:border-dk-border hover:border-[#D9CFC0] dark:hover:border-dk-border-strong focus:border-[#E85A1B] focus:ring-4 focus:ring-[#E85A1B]/10'
               }`}
               placeholder={t('auth.usernameLabel')}
               autoComplete="username"
@@ -220,15 +203,11 @@ const Login = () => {
             />
           </div>
           {errors.username && (
-            <p className="text-xs text-red-500 dark:text-red-400 mt-2 flex items-center gap-1">
-              <span className="inline-block w-1 h-1 rounded-full bg-red-500" />
-              {errors.username.message}
-            </p>
+            <p className="text-xs text-red-600 dark:text-red-400 mt-1.5">{errors.username.message}</p>
           )}
-          {/* Gợi ý mềm khi gõ ký tự @ */}
           {isTypingEmail && (
-            <div className="mt-2.5 p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 animate-fadeIn">
-              <HiOutlineInformationCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="mt-2 p-2.5 rounded-xl bg-[#FFF7ED] dark:bg-amber-950/40 border border-[#F5D6C3] dark:border-amber-800 flex items-start gap-2 text-xs text-[#9A3412] dark:text-amber-300">
+              <HiOutlineInformationCircle className="w-4 h-4 text-[#E85A1B] dark:text-amber-400 shrink-0 mt-0.5" />
               <span>{t('auth.typingEmailHint')}</span>
             </div>
           )}
@@ -236,28 +215,18 @@ const Login = () => {
 
         {/* Password */}
         <div>
-          <label className="block text-sm font-semibold text-slate-700 dark:text-dk-text mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5">
             {t('auth.password')}
           </label>
-          <div className="relative">
-            <div 
-              className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
-                focusedField === 'password' ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400 dark:text-dk-muted'
-              }`}
-            >
-              <HiOutlineLockClosed className="w-5 h-5" />
-            </div>
+          <div className="relative group">
+            <HiOutlineLockClosed className="w-4 h-4 text-[#8A847A] dark:text-dk-muted group-focus-within:text-[#E85A1B] absolute left-4 top-1/2 -translate-y-1/2 transition-colors pointer-events-none" />
             <input
               type={showPassword ? 'text' : 'password'}
               {...register('password')}
-              onFocus={() => setFocusedField('password')}
-              onBlur={() => setFocusedField(null)}
-              className={`w-full pl-12 pr-12 py-3.5 border rounded-xl outline-none transition-all duration-200 text-sm text-slate-900 dark:text-dk-text bg-white dark:bg-dk-inset placeholder:text-slate-400 dark:placeholder:text-dk-muted ${
-                errors.password 
-                  ? 'border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' 
-                  : focusedField === 'password'
-                    ? 'border-orange-500 shadow-lg shadow-orange-500/10'
-                    : 'border-slate-200 dark:border-dk-border hover:border-slate-300 dark:hover:border-dk-border-strong focus:border-orange-500 focus:shadow-lg focus:shadow-orange-500/10'
+              className={`w-full pl-11 pr-11 py-3 border rounded-2xl outline-none transition-all text-sm text-[#2C2825] dark:text-dk-text bg-[#FBF8F3]/50 dark:bg-dk-inset placeholder:text-[#A39D94] dark:placeholder:text-dk-muted focus:bg-white dark:focus:bg-dk-inset ${
+                errors.password
+                  ? 'border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                  : 'border-[#E5DDD0] dark:border-dk-border hover:border-[#D9CFC0] dark:hover:border-dk-border-strong focus:border-[#E85A1B] focus:ring-4 focus:ring-[#E85A1B]/10'
               }`}
               placeholder={t('auth.password')}
               autoComplete="current-password"
@@ -265,87 +234,82 @@ const Login = () => {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-dk-muted hover:text-orange-500 dark:hover:text-orange-400 p-1 transition-colors duration-200"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8A847A] dark:text-dk-muted hover:text-[#E85A1B] dark:hover:text-orange-400 p-1 transition-colors"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? <HiOutlineEyeOff className="w-5 h-5" /> : <HiOutlineEye className="w-5 h-5" />}
+              {showPassword ? <HiOutlineEyeOff className="w-4 h-4" /> : <HiOutlineEye className="w-4 h-4" />}
             </button>
           </div>
           {errors.password && (
-            <p className="text-xs text-red-500 dark:text-red-400 mt-2 flex items-center gap-1">
-              <span className="inline-block w-1 h-1 rounded-full bg-red-500" />
-              {errors.password.message}
-            </p>
+            <p className="text-xs text-red-600 dark:text-red-400 mt-1.5">{errors.password.message}</p>
           )}
         </div>
 
         {/* Remember & Forgot */}
-        <div className="flex items-center justify-between text-sm">
+        <div className="flex items-center justify-between text-xs sm:text-sm pt-0.5">
           <label className="flex items-center cursor-pointer group">
             <div className="relative">
-              <input
-                type="checkbox"
-                {...register('rememberMe')}
-                className="sr-only peer"
-              />
-              <div className="w-9 h-5 bg-slate-200 dark:bg-dk-strong rounded-full peer peer-checked:bg-orange-500 transition-colors duration-200 cursor-pointer" />
-              <div className="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200 peer-checked:translate-x-4 cursor-pointer" />
+              <input type="checkbox" {...register('rememberMe')} className="sr-only peer" />
+              <div className="w-9 h-5 bg-[#E5DDD0] dark:bg-dk-strong rounded-full peer peer-checked:bg-[#E85A1B] transition-colors cursor-pointer" />
+              <div className="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4 cursor-pointer" />
             </div>
-            <span className="ml-3 text-slate-600 dark:text-dk-text2 group-hover:text-slate-700 dark:group-hover:text-dk-text transition-colors">{t('auth.rememberMe')}</span>
+            <span className="ml-2.5 text-[#66625B] dark:text-dk-text2 group-hover:text-[#2C2825] dark:group-hover:text-dk-text transition-colors">
+              {t('auth.rememberMe')}
+            </span>
           </label>
-          <Link 
-            to="/forgot-password" 
-            className="text-orange-500 dark:text-orange-400 hover:text-orange-600 dark:hover:text-orange-300 font-semibold hover:underline underline-offset-4 transition-colors"
+          <Link
+            to="/forgot-password"
+            className="text-[#E85A1B] dark:text-orange-400 hover:text-[#D14C12] dark:hover:text-orange-300 font-semibold hover:underline underline-offset-4 transition-colors"
           >
             {t('auth.forgotPassword')}?
           </Link>
         </div>
 
         {/* Submit */}
-        <RippleButton
+        <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3.5 text-white font-semibold rounded-xl shadow-md shadow-orange-500/20 disabled:opacity-60 disabled:cursor-not-allowed text-sm"
+          className="w-full py-3.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold text-sm shadow-[0_8px_20px_-8px_rgba(232,90,27,0.5)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed mt-1"
         >
           {isLoading ? (
             <span className="flex items-center justify-center gap-2">
-              <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               {t('common.loading')}
             </span>
           ) : (
             t('auth.loginButton')
           )}
-        </RippleButton>
+        </button>
       </form>
 
       {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
         <>
-          {/* Divider */}
           <div className="flex items-center my-6">
-            <div className="flex-1 h-px bg-slate-200 dark:bg-dk-strong" />
-            <span className="px-4 text-xs text-slate-400 dark:text-dk-muted font-medium uppercase tracking-wider">{t('auth.orContinueWith')}</span>
-            <div className="flex-1 h-px bg-slate-200 dark:bg-dk-strong" />
+            <div className="flex-1 h-px bg-[#ECE6DC] dark:bg-dk-strong" />
+            <span className="px-3.5 text-[11px] font-mono text-[#8A847A] dark:text-dk-muted uppercase tracking-wider">
+              {t('auth.orContinueWith')}
+            </span>
+            <div className="flex-1 h-px bg-[#ECE6DC] dark:bg-dk-strong" />
           </div>
 
-          {/* Google Login */}
           <GoogleAuthButton
             onSuccess={handleGoogleSuccess}
             onError={handleGoogleError}
             text={t('auth.continueWithGoogle')}
             disabled={isLoading}
           />
-          <p className="mt-2.5 text-center text-xs text-slate-400 dark:text-dk-muted">
+          <p className="mt-2.5 text-center text-xs text-[#8A847A] dark:text-dk-muted">
             {t('auth.googleAuthHint')}
           </p>
         </>
       )}
 
       {/* Register link */}
-      <p className="mt-8 text-center text-sm text-slate-600 dark:text-dk-text2">
+      <p className="mt-7 text-center text-sm text-[#66625B] dark:text-dk-text2">
         {t('auth.dontHaveAccount')}{' '}
-        <Link 
-          to="/register" 
-          className="text-orange-500 dark:text-orange-400 hover:text-orange-600 dark:hover:text-orange-300 font-bold hover:underline underline-offset-4 transition-colors"
+        <Link
+          to="/register"
+          className="text-[#E85A1B] dark:text-orange-400 hover:text-[#D14C12] dark:hover:text-orange-300 font-semibold hover:underline underline-offset-4 transition-colors"
         >
           {t('auth.registerHere')}
         </Link>

@@ -26,28 +26,29 @@ const WORKSPACE_VAR_START = APP_SOURCE.indexOf('const userWorkspaceChildRoutes')
 const WORKSPACE_VAR_END = WORKSPACE_VAR_START >= 0 ? APP_SOURCE.indexOf('</>', WORKSPACE_VAR_START) : -1;
 const APP_START = APP_SOURCE.lastIndexOf('path="/app"');
 const ADMIN_START = APP_SOURCE.lastIndexOf('path="/admin"');
-const SECTIONS = {
-  '/app/': routePathsIn(
-    WORKSPACE_VAR_START >= 0 && WORKSPACE_VAR_END > WORKSPACE_VAR_START
-      ? APP_SOURCE.slice(WORKSPACE_VAR_START, WORKSPACE_VAR_END)
-      : APP_SOURCE.slice(APP_START, ADMIN_START)
-  ),
-  '/admin/': routePathsIn(APP_SOURCE.slice(ADMIN_START)),
-};
+const WORKSPACE_PATHS = routePathsIn(
+  WORKSPACE_VAR_START >= 0 && WORKSPACE_VAR_END > WORKSPACE_VAR_START
+    ? APP_SOURCE.slice(WORKSPACE_VAR_START, WORKSPACE_VAR_END)
+    : APP_SOURCE.slice(APP_START, ADMIN_START)
+);
+const ADMIN_PATHS = routePathsIn(APP_SOURCE.slice(ADMIN_START));
 const ALL_ROUTE_PATHS = routePathsIn(APP_SOURCE);
 
 const t = (key) => key;
 
 function hasRoute(menuPath) {
   const clean = menuPath.split('?')[0];
-  if (ALL_ROUTE_PATHS.has(clean)) return true;
-  const prefix = Object.keys(SECTIONS).find((p) => clean.startsWith(p));
-  if (!prefix) return clean === '/app' || clean === '/admin';
-  const sectionPaths = SECTIONS[prefix];
-  const rel = clean.slice(prefix.length);
-  if (sectionPaths.has(rel)) return true;
+  if (clean === '/' || clean === '/admin') return true;
+  if (clean.startsWith('/admin/')) {
+    const rel = clean.slice('/admin/'.length);
+    if (ADMIN_PATHS.has(rel)) return true;
+    const segments = rel.split('/');
+    return segments.length > 1 && segments.every((segment) => ADMIN_PATHS.has(segment));
+  }
+  const rel = clean.startsWith('/') ? clean.slice(1) : clean;
+  if (WORKSPACE_PATHS.has(rel) || ALL_ROUTE_PATHS.has(clean)) return true;
   const segments = rel.split('/');
-  return segments.length > 1 && segments.every((segment) => sectionPaths.has(segment));
+  return segments.length > 1 && segments.every((segment) => WORKSPACE_PATHS.has(segment));
 }
 
 it('App.jsx có đủ hai khu /app rồi /admin (điều kiện để tách route theo khu)', () => {

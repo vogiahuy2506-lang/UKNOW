@@ -7,12 +7,7 @@ import { isValidPassword } from '../../../utils/passwordValidation';
 
 /**
  * Modal đổi mật khẩu cho người dùng đang đăng nhập.
- *
- * `forced` = bắt buộc đổi (nhân viên vừa được chủ shop reset mật khẩu tạm).
- * Ở chế độ này không có đường thoát: bỏ nút X, bỏ nút Huỷ, bấm ra ngoài không đóng.
- * Đóng sớm sẽ khiến mọi request tiếp theo bị requirePasswordChange trả 403.
- *
- * @param {{ isOpen: boolean, onClose: () => void, forced?: boolean, onChanged?: () => void }} props
+ * `forced` = bắt buộc đổi (không có đường thoát: ẩn nút X và Huỷ).
  */
 const ChangePasswordModal = ({ isOpen, onClose, forced = false, onChanged }) => {
   const { t } = useI18n();
@@ -86,23 +81,28 @@ const ChangePasswordModal = ({ isOpen, onClose, forced = false, onChanged }) => 
   ];
 
   return createPortal(
-    <div className="modal-overlay" onClick={handleClose}>
+    <div className="modal-overlay p-4" onClick={handleClose}>
       <div
-        className="modal-content modal-content-animate w-full max-w-md mx-4"
+        className="modal-content modal-content-animate w-full max-w-md rounded-3xl overflow-hidden bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border shadow-[0_24px_64px_-20px_rgba(44,40,37,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-dk-border">
-          <div className="flex items-center gap-2">
-            <HiOutlineLockClosed className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-            <h2 className="text-base font-semibold text-gray-900 dark:text-dk-text">{t('changePassword.title')}</h2>
+        <div className="flex items-center justify-between px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-b border-[#ECE6DC] dark:border-dk-border">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5D6C3] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-400 flex items-center justify-center shrink-0">
+              <HiOutlineLockClosed className="w-5 h-5" />
+            </div>
+            <h2 className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text">
+              {t('changePassword.title')}
+            </h2>
           </div>
           <button
+            type="button"
             onClick={handleClose}
             hidden={forced}
-            className="p-1 rounded-lg text-gray-400 dark:text-dk-muted hover:text-gray-600 dark:hover:text-dk-text2 hover:bg-gray-100 dark:hover:bg-dk-strong transition-colors"
+            className="p-1.5 rounded-full text-[#78726A] dark:text-dk-muted hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-strong transition-colors"
           >
-            <HiOutlineX className="w-5 h-5" />
+            <HiOutlineX className="w-4 h-4" />
           </button>
         </div>
 
@@ -110,50 +110,59 @@ const ChangePasswordModal = ({ isOpen, onClose, forced = false, onChanged }) => 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           {fields.map(({ key, label, showKey }) => (
             <div key={key}>
-              <label className="block text-sm font-medium text-gray-700 dark:text-dk-text mb-1">{label}</label>
+              <label className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5">
+                {label}
+              </label>
               <div className="relative">
                 <input
                   type={showPasswords[showKey] ? 'text' : 'password'}
                   value={form[key]}
                   onChange={handleChange(key)}
-                  className="w-full pr-10 px-3 py-2 border border-gray-300 dark:border-dk-border-strong dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                  className="w-full pr-10 px-4 py-2.5 border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3]/50 dark:bg-dk-inset text-[#2C2825] dark:text-dk-text placeholder:text-[#A39D94] dark:placeholder:text-dk-muted rounded-2xl text-sm focus:outline-none focus:bg-white dark:focus:bg-dk-inset focus:ring-4 focus:ring-[#E85A1B]/10 focus:border-[#E85A1B] transition-all"
                   placeholder={label}
                   autoComplete={key === 'currentPassword' ? 'current-password' : 'new-password'}
                 />
                 <button
                   type="button"
                   onClick={() => toggleShow(showKey)}
-                  className="absolute inset-y-0 right-3 flex items-center text-gray-400 dark:text-dk-muted hover:text-gray-600 dark:hover:text-dk-text2"
+                  className="absolute inset-y-0 right-3 flex items-center text-[#8A847A] dark:text-dk-muted hover:text-[#E85A1B]"
                   tabIndex={-1}
                 >
                   {showPasswords[showKey]
                     ? <HiOutlineEyeOff className="w-4 h-4" />
-                    : <HiOutlineEye className="w-4 h-4" />
-                  }
+                    : <HiOutlineEye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
           ))}
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-800 rounded-lg px-3 py-2">
+            <p className="text-xs sm:text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-2xl px-3.5 py-2.5">
               {error}
             </p>
           )}
           {success && (
-            <p className="text-sm text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-950/40 border border-green-100 dark:border-green-800 rounded-lg px-3 py-2">
+            <p className="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl px-3.5 py-2.5">
               {success}
             </p>
           )}
 
           {/* Actions */}
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#F0EAE0] dark:border-dk-border">
             {!forced && (
-              <button type="button" onClick={handleClose} className="btn btn-secondary">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="px-4 py-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-xs sm:text-sm font-semibold text-[#524E47] dark:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-raised transition-colors"
+              >
                 {t('changePassword.cancel')}
               </button>
             )}
-            <button type="submit" className="btn btn-primary" disabled={loading}>
+            <button
+              type="submit"
+              className="px-5 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
+              disabled={loading}
+            >
               {loading ? t('changePassword.saving') : t('changePassword.submit')}
             </button>
           </div>

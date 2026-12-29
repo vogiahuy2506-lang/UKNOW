@@ -112,7 +112,7 @@ describe('PlanExpiryModal — 3 giọng cảnh báo và tương tác', () => {
     fireEvent.click(upgradeBtn);
 
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).toHaveBeenCalledWith('/app/billing');
+    expect(mockNavigate).toHaveBeenCalledWith('/billing');
   });
 
   it('Bấm "Để sau" → gọi onClose', () => {
@@ -200,7 +200,7 @@ describe('PlanExpiryModal — chế độ locked', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Gói của bạn đã hết hạn' })).toBeInTheDocument();
     expect(screen.getByText(/Các tính năng đang tạm khoá cho đến khi gia hạn\. Dữ liệu khách hàng, chiến dịch/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Gia hạn ngay/i }));
-    expect(mockNavigate).toHaveBeenCalledWith('/app/billing');
+    expect(mockNavigate).toHaveBeenCalledWith('/billing');
     expect(onClose).not.toHaveBeenCalled();
   });
 
@@ -215,7 +215,7 @@ describe('PlanExpiryModal — chế độ locked', () => {
   it('"Cần hỗ trợ" → /app/support', () => {
     renderLocked();
     fireEvent.click(screen.getByRole('button', { name: /Cần hỗ trợ/i }));
-    expect(mockNavigate).toHaveBeenCalledWith('/app/support');
+    expect(mockNavigate).toHaveBeenCalledWith('/support');
     expect(onClose).not.toHaveBeenCalled();
   });
 

@@ -72,14 +72,14 @@ function UserMenu({ user, logout, activeContext }) {
               <p className="text-[11px] text-[#66625B] dark:text-dk-muted leading-none mb-0.5">{t('navbar.account')}</p>
               <p className="text-[13px] font-semibold text-[#141413] dark:text-dk-text truncate">{user?.email || displayName}</p>
             </div>
-            <Link
+            <AppLink
               to={dashboardPath}
               onClick={() => setOpen(false)}
               className="flex items-center gap-2.5 px-4 py-2.5 text-[13px] text-[#141413] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised transition-colors"
             >
               <LuLayoutDashboard className="w-4 h-4 text-[#66625B] dark:text-dk-muted" />
               {dashboardLabel}
-            </Link>
+            </AppLink>
             <button
               onClick={handleLogout}
               className="w-full flex items-center gap-2.5 px-4 py-2.5 text-[13px] text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60 transition-colors"
@@ -199,7 +199,7 @@ export default function HeroNavbar() {
                   {t('navbar.login')}
                 </AppLink>
                 <AppLink
-                  to="/app"
+                  to="/"
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white bg-[#E85A1B] hover:bg-[#D14C12] dark:bg-orange-500 dark:hover:bg-orange-600 rounded-full px-4 py-2 shadow-[0_6px_16px_-6px_rgba(232,90,27,0.55)] transition-all group"
                 >
                   <span>{t('heroPage.heroCtaPrimary')}</span>
@@ -270,7 +270,7 @@ export default function HeroNavbar() {
                       {t('navbar.login')}
                     </AppLink>
                     <AppLink
-                      to="/app"
+                      to="/"
                       onClick={() => setOpen(false)}
                       className="block w-full text-center px-4 py-2.5 rounded-full bg-[#E85A1B] text-white text-sm font-semibold"
                     >

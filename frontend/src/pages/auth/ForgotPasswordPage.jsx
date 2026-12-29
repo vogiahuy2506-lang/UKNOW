@@ -1,22 +1,17 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { HiOutlineMail, HiOutlineArrowLeft } from 'react-icons/hi';
+import { HiOutlineMail, HiOutlineArrowLeft, HiOutlineCheckCircle } from 'react-icons/hi';
 import { useI18n } from '../../i18n';
 import { requestPasswordReset } from '../../features/auth/services/authApi.service';
-import { RippleButton } from '../../components/animate-ui';
 import { EASE_OUT_EXPO, SPRING_SMOOTH } from '../../lib/motion';
 
-/**
- * ForgotPasswordPage - Refactored với Impeccable design principles
- */
 const ForgotPasswordPage = () => {
   const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-  const [focusedField, setFocusedField] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,137 +33,116 @@ const ForgotPasswordPage = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={EASE_OUT_EXPO}
-      className="w-full max-w-md mx-auto"
+      className="w-full"
     >
-      {/* Back link */}
-      <Link 
-        to="/login" 
-        className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text mb-8 transition-colors group"
+      <Link
+        to="/login"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#66625B] dark:text-dk-text2 hover:text-[#E85A1B] dark:hover:text-orange-400 mb-6 transition-colors group"
       >
-        <HiOutlineArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-        {t('forgotPassword.backToLogin')}
+        <HiOutlineArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+        <span>{t('forgotPassword.backToLogin')}</span>
       </Link>
 
-      {/* Success state */}
       <AnimatePresence mode="wait">
-      {submitted ? (
-        <motion.div
-          key="submitted"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.96 }}
-          transition={SPRING_SMOOTH}
-          className="space-y-6"
-        >
-          <div 
-            className="p-8 rounded-2xl bg-gradient-to-br from-emerald-50 dark:from-emerald-950/40 to-green-50 dark:to-green-950/40 border border-emerald-200 dark:border-emerald-800 text-center space-y-4"
+        {submitted ? (
+          <motion.div
+            key="submitted"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={SPRING_SMOOTH}
+            className="space-y-6"
           >
-            <div 
-              className="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
-            >
-              <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
+            <div className="p-6 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800 text-center space-y-3.5">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <HiOutlineCheckCircle className="w-7 h-7" />
+              </div>
+              <div>
+                <p className="font-editorial text-xl font-semibold text-[#2C2825] dark:text-dk-text">
+                  {t('forgotPassword.successTitle')}
+                </p>
+                <p className="text-[#66625B] dark:text-dk-text2 text-sm mt-2 leading-relaxed">
+                  {t('forgotPassword.successMessage')} <strong className="text-[#2C2825] dark:text-dk-text">{email}</strong>{' '}
+                  {t('forgotPassword.successNote')} <strong className="text-[#2C2825] dark:text-dk-text">{t('forgotPassword.successHour')}</strong>.
+                </p>
+              </div>
+              <p className="text-[#78726A] dark:text-dk-muted text-xs">{t('forgotPassword.successSpamNote')}</p>
             </div>
-            <div>
-              <p className="text-xl font-bold text-slate-900 dark:text-dk-text">{t('forgotPassword.successTitle')}</p>
-              <p className="text-slate-600 dark:text-dk-text2 text-sm mt-2 leading-relaxed">
-                {t('forgotPassword.successMessage')} <strong className="text-slate-800 dark:text-dk-text">{email}</strong> 
-                <br className="sm:hidden" />
-                {t('forgotPassword.successNote')} <strong className="text-slate-800 dark:text-dk-text">{t('forgotPassword.successHour')}</strong>.
+
+            <Link
+              to="/login"
+              className="block w-full py-3.5 text-center font-semibold text-sm rounded-full text-white bg-[#E85A1B] hover:bg-[#D14C12] transition-colors shadow-[0_8px_20px_-8px_rgba(232,90,27,0.5)]"
+            >
+              {t('forgotPassword.backToLogin')}
+            </Link>
+          </motion.div>
+        ) : (
+          <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <div className="mb-7">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFF3EC] dark:bg-orange-950/50 border border-[#F5D6C3] dark:border-orange-800/60 flex items-center justify-center mb-4">
+                <HiOutlineMail className="w-6 h-6 text-[#E85A1B] dark:text-orange-400" />
+              </div>
+              <h1 className="font-editorial text-3xl font-semibold text-[#2C2825] dark:text-dk-text tracking-[-0.02em] mb-1.5">
+                {t('forgotPassword.title')}
+              </h1>
+              <p className="text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">
+                {t('forgotPassword.subtitle')}
               </p>
             </div>
-            <p className="text-slate-500 dark:text-dk-text2 text-xs">{t('forgotPassword.successSpamNote')}</p>
-          </div>
-          
-          <Link 
-            to="/login" 
-            className="block w-full py-3.5 text-center font-semibold rounded-xl text-white bg-primary-500 hover:bg-primary-600 transition-colors shadow-md shadow-orange-500/20"
-          >
-            {t('forgotPassword.backToLogin')}
-          </Link>
-        </motion.div>
-      ) : (
-        <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          {/* Header */}
-          <div className="mb-8">
-            <div 
-              className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
-              style={{ background: 'linear-gradient(135deg, rgba(249,115,22,0.1) 0%, rgba(239,68,68,0.1) 100%)' }}
-            >
-              <HiOutlineMail className="w-8 h-8 text-orange-500 dark:text-orange-400" />
-            </div>
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-dk-text tracking-tight mb-2">{t('forgotPassword.title')}</h1>
-            <p className="text-slate-500 dark:text-dk-text2 leading-relaxed">
-              {t('forgotPassword.subtitle')}
-            </p>
-          </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-dk-text mb-2">{t('forgotPassword.emailLabel')}</label>
-              <div className="relative">
-                <div 
-                  className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
-                    focusedField === 'email' ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400 dark:text-dk-muted'
-                  }`}
-                >
-                  <HiOutlineMail className="w-5 h-5" />
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5">
+                  {t('forgotPassword.emailLabel')}
+                </label>
+                <div className="relative group">
+                  <HiOutlineMail className="w-4 h-4 text-[#8A847A] dark:text-dk-muted group-focus-within:text-[#E85A1B] absolute left-4 top-1/2 -translate-y-1/2 transition-colors pointer-events-none" />
+                  <input
+                    type="email"
+                    className={`w-full pl-11 pr-4 py-3 border rounded-2xl outline-none transition-all text-sm text-[#2C2825] dark:text-dk-text bg-[#FBF8F3]/50 dark:bg-dk-inset placeholder:text-[#A39D94] dark:placeholder:text-dk-muted focus:bg-white dark:focus:bg-dk-inset ${
+                      error
+                        ? 'border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                        : 'border-[#E5DDD0] dark:border-dk-border hover:border-[#D9CFC0] dark:hover:border-dk-border-strong focus:border-[#E85A1B] focus:ring-4 focus:ring-[#E85A1B]/10'
+                    }`}
+                    placeholder={t('forgotPassword.emailPlaceholder')}
+                    value={email}
+                    onChange={(e) => { setEmail(e.target.value); setError(''); }}
+                    autoComplete="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                  />
                 </div>
-                <input
-                  type="email"
-                  className={`w-full pl-12 pr-4 py-4 border rounded-xl outline-none transition-all duration-200 text-sm text-slate-900 dark:text-dk-text bg-white dark:bg-dk-inset placeholder:text-slate-400 dark:placeholder:text-dk-muted ${
-                    error 
-                      ? 'border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' 
-                      : focusedField === 'email'
-                        ? 'border-orange-500 shadow-lg shadow-orange-500/10'
-                        : 'border-slate-200 dark:border-dk-border hover:border-slate-300 dark:hover:border-dk-border-strong focus:border-orange-500 focus:shadow-lg focus:shadow-orange-500/10'
-                  }`}
-                  placeholder={t('forgotPassword.emailPlaceholder')}
-                  value={email}
-                  onChange={(e) => { setEmail(e.target.value); setError(''); }}
-                  onFocus={() => setFocusedField('email')}
-                  onBlur={() => setFocusedField(null)}
-                  autoComplete="email"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                />
+                {error && <p className="text-xs text-red-600 dark:text-red-400 mt-1.5">{error}</p>}
               </div>
-              {error && (
-                <p className="text-xs text-red-500 dark:text-red-400 mt-2 flex items-center gap-1">
-                  <span className="inline-block w-1 h-1 rounded-full bg-red-500" />
-                  {error}
-                </p>
-              )}
-            </div>
 
-            <RippleButton
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-3.5 text-white font-semibold rounded-xl shadow-md shadow-orange-500/20 disabled:opacity-60"
-            >
-              {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  {t('forgotPassword.sending')}
-                </span>
-              ) : t('forgotPassword.submitButton')}
-            </RippleButton>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full py-3.5 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white font-semibold text-sm shadow-[0_8px_20px_-8px_rgba(232,90,27,0.5)] transition-colors disabled:opacity-60"
+              >
+                {isLoading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    {t('forgotPassword.sending')}
+                  </span>
+                ) : t('forgotPassword.submitButton')}
+              </button>
 
-            <p className="text-center text-sm text-slate-500 dark:text-dk-text2">
-              Nhớ mật khẩu?{' '}
-              <Link to="/login" className="font-semibold text-orange-500 dark:text-orange-400 hover:text-orange-600 dark:hover:text-orange-300 hover:underline underline-offset-4 transition-colors">
-                {t('forgotPassword.backToLogin')}
-              </Link>
-            </p>
-          </form>
-        </motion.div>
-      )}
+              <p className="text-center text-sm text-[#66625B] dark:text-dk-text2">
+                Nhớ mật khẩu?{' '}
+                <Link
+                  to="/login"
+                  className="font-semibold text-[#E85A1B] dark:text-orange-400 hover:text-[#D14C12] hover:underline underline-offset-4 transition-colors"
+                >
+                  {t('forgotPassword.backToLogin')}
+                </Link>
+              </p>
+            </form>
+          </motion.div>
+        )}
       </AnimatePresence>
     </motion.div>
   );

@@ -292,7 +292,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     authState.user = { role: 'user', username: 'owner1', fullName: 'Chủ TK' };
     authState.activeContext = { type: 'self' };
 
-    renderAppSidebar('/app/campaigns');
+    renderAppSidebar('/campaigns');
 
     const campaignManageLink = screen.getByRole('link', { name: 'Quản lý chiến dịch' });
     expect(campaignManageLink).toBeInTheDocument();
@@ -304,7 +304,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     authState.user = { role: 'user', username: 'owner1', fullName: 'Chủ TK' };
     authState.activeContext = { type: 'self' };
 
-    renderAppSidebar('/app/campaigns');
+    renderAppSidebar('/campaigns');
 
     const campaignsGroupButton = screen.getByRole('button', { name: 'Chiến dịch' });
     expect(screen.getByRole('link', { name: 'Quản lý chiến dịch' })).toBeInTheDocument();
@@ -322,7 +322,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     authState.user = { role: 'user', username: 'owner1', fullName: 'Chủ TK' };
     authState.activeContext = { type: 'self' };
 
-    renderAppSidebar('/app/settings/employees');
+    renderAppSidebar('/settings/employees');
 
     expect(screen.getByRole('link', { name: 'Nhân viên' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Quản lý chiến dịch' })).not.toBeInTheDocument();
@@ -332,7 +332,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
     authState.user = { role: 'user', username: 'owner1', fullName: 'Chủ TK' };
     authState.activeContext = { type: 'self' };
 
-    renderAppSidebar('/app/campaigns');
+    renderAppSidebar('/campaigns');
 
     const campaignsButton = screen.getByRole('button', { name: 'Chiến dịch' });
     const settingsButton = screen.getByRole('button', { name: 'Cài đặt' });
@@ -399,7 +399,7 @@ describe('Sidebar — menu khách /app (PR-1 làm phẳng + groupAppMenuItems)',
       },
     });
 
-    renderAppSidebar('/app/campaigns');
+    renderAppSidebar('/campaigns');
 
     // Sau khi layout load từ API, nhóm "Vận hành" phải tự mở và chứa link active
     await waitFor(() => {

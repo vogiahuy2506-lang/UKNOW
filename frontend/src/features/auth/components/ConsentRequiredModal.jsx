@@ -10,22 +10,15 @@ import {
 } from 'react-icons/hi';
 import { submitUserConsents } from '../services/authApi.service';
 import { useI18n } from '../../../i18n';
+import { marketingUrl } from '../../../utils/hostMode';
 import ConsentAgreementText from './ConsentAgreementText';
 
 /**
  * Modal đồng ý điều khoản & xử lý dữ liệu cá nhân (Nghị định 330/2026/NĐ-CP).
- *
- * 🔴 QUYẾT ĐỊNH 12/09/2026: BẮT BUỘC, KHÔNG CÓ "ĐỂ SAU".
- * - Bắt buộc đồng ý mới được tiếp tục sử dụng app.
- * - Không đóng được: không có nút "Để sau", bấm overlay không tắt, không bắt phím Escape.
- * - Không đồng ý → đăng xuất; muốn xoá tài khoản → liên hệ hỗ trợ (app chưa có tự xoá).
- * - Tự động hiển thị lại khi văn bản pháp lý đổi phiên bản (isOutdated = true).
- *
- * @param {{ isOpen: boolean, onConsented?: () => void, onDecline?: () => Promise<void> | void, isOutdated?: boolean }} props
+ * Bắt buộc đồng ý mới được tiếp tục sử dụng app; không có nút "Để sau".
  */
 const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = false }) => {
   const { t } = useI18n();
-  // Một ô đồng ý cho cả 3 văn bản (payload vẫn gửi đủ terms/privacy/dpa để backend ghi từng bằng chứng)
   const [agreed, setAgreed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [declining, setDeclining] = useState(false);
@@ -82,7 +75,7 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-lg rounded-2xl overflow-hidden bg-white dark:bg-dk-raised border border-gray-200/80 dark:border-dk-border shadow-2xl dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-3xl overflow-hidden bg-white dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border shadow-[0_24px_64px_-20px_rgba(44,40,37,0.28)] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top brand accent bar */}
@@ -91,13 +84,13 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
         {/* Header */}
         <div className="px-6 pt-6 pb-5 bg-[#FBF8F3] dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border">
           <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#E85A1B] dark:bg-orange-950/50 dark:text-orange-300 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#FFF3EC] border border-[#F5D6C3] text-[#E85A1B] dark:bg-orange-950/50 dark:border-orange-800/60 dark:text-orange-300 flex items-center justify-center shrink-0">
               <HiOutlineShieldCheck className="w-6 h-6" />
             </div>
             <div className="min-w-0 pt-0.5">
               <h2
                 id="consent-required-title"
-                className="text-lg font-bold text-gray-900 dark:text-dk-text tracking-tight leading-snug"
+                className="font-editorial text-xl font-semibold text-[#2C2825] dark:text-dk-text tracking-[-0.02em] leading-snug"
               >
                 {title}
               </h2>
@@ -106,17 +99,15 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-5">
-          {/* Legal context */}
-          <p className="text-sm text-gray-600 dark:text-dk-text2 leading-relaxed">
+          <p className="text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">
             {t('consentRequired.description')}
           </p>
 
-          {/* Interactive consent card */}
           <label
-            className={`group flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer select-none transition-all duration-200 ${
+            className={`group flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer select-none transition-all duration-200 ${
               agreed
-                ? 'border-orange-400 bg-orange-50/70 dark:border-orange-500/60 dark:bg-orange-950/25 shadow-sm'
-                : 'border-gray-200 bg-gray-50/70 hover:border-orange-300 hover:bg-orange-50/30 dark:border-dk-border dark:bg-dk-surface/60 dark:hover:border-orange-500/40'
+                ? 'border-[#E85A1B]/50 bg-[#FFF7ED] dark:border-orange-500/60 dark:bg-orange-950/25'
+                : 'border-[#E5DDD0] bg-[#FBF8F3]/60 hover:border-[#E85A1B]/40 hover:bg-[#FFF7ED]/50 dark:border-dk-border dark:bg-dk-surface/60'
             }`}
           >
             <span className="relative flex items-center justify-center shrink-0 mt-0.5">
@@ -131,37 +122,35 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
               />
               <span
                 aria-hidden="true"
-                className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-500/40 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-dk-raised ${
+                className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-150 ${
                   agreed
-                    ? 'bg-orange-500 border-orange-500 text-white shadow-sm shadow-orange-500/30'
-                    : 'bg-white dark:bg-dk-surface border-gray-300 dark:border-dk-border-strong group-hover:border-orange-400'
+                    ? 'bg-[#E85A1B] border-[#E85A1B] text-white'
+                    : 'bg-white dark:bg-dk-surface border-[#D9CFC0] dark:border-dk-border-strong group-hover:border-[#E85A1B]'
                 }`}
               >
                 {agreed && <HiCheck className="w-3.5 h-3.5 stroke-[2.5]" />}
               </span>
             </span>
-            <span className="text-sm text-gray-700 dark:text-dk-text leading-relaxed">
+            <span className="text-sm text-[#2C2825] dark:text-dk-text leading-relaxed">
               <ConsentAgreementText />
             </span>
           </label>
 
-          {/* Error alert */}
           {error && (
             <motion.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-start gap-2.5 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200/80 dark:border-red-900/50 rounded-xl px-3.5 py-2.5"
+              className="flex items-start gap-2.5 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200/80 dark:border-red-900/50 rounded-2xl px-3.5 py-2.5"
             >
               <HiOutlineExclamationCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </motion.div>
           )}
 
-          {/* Actions */}
           <div className="space-y-2.5 pt-1">
             <button
               type="submit"
-              className="w-full h-11 px-4 rounded-full font-semibold text-sm text-white bg-[#E85A1B] hover:bg-[#D14C12] active:scale-[0.99] shadow-sm disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-colors duration-150 flex items-center justify-center gap-2"
+              className="w-full h-11 px-4 rounded-full font-semibold text-sm text-white bg-[#E85A1B] hover:bg-[#D14C12] active:scale-[0.99] shadow-[0_8px_20px_-8px_rgba(232,90,27,0.5)] disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               disabled={loading || declining || !agreed}
             >
               {loading ? (
@@ -179,7 +168,7 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
 
             <button
               type="button"
-              className="w-full h-10 px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-dk-text2 bg-white dark:bg-dk-surface border border-gray-200 dark:border-dk-border hover:bg-gray-50 hover:text-gray-900 dark:hover:bg-dk-raised dark:hover:text-dk-text disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 flex items-center justify-center gap-2"
+              className="w-full h-10 px-4 rounded-full font-semibold text-sm text-[#66625B] dark:text-dk-text2 bg-white dark:bg-dk-surface border border-[#E5DDD0] dark:border-dk-border hover:bg-[#F4EFE6] hover:text-[#2C2825] dark:hover:bg-dk-raised dark:hover:text-dk-text disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               onClick={handleDecline}
               disabled={loading || declining}
             >
@@ -188,13 +177,12 @@ const ConsentRequiredModal = ({ isOpen, onConsented, onDecline, isOutdated = fal
             </button>
           </div>
 
-          {/* Footer support link */}
-          <div className="pt-3 border-t border-gray-100 dark:border-dk-border">
-            <p className="text-xs text-center text-gray-500 dark:text-dk-text2">
+          <div className="pt-3 border-t border-[#F0EAE0] dark:border-dk-border">
+            <p className="text-xs text-center text-[#78726A] dark:text-dk-text2">
               {t('consentRequired.disagreePrompt')}{' '}
               <a
-                href="/contact"
-                className="text-orange-600 dark:text-orange-400 hover:underline font-medium"
+                href={marketingUrl('/contact')}
+                className="text-[#E85A1B] dark:text-orange-400 hover:underline font-semibold"
               >
                 {t('consentRequired.accountSettingsLink')}
               </a>

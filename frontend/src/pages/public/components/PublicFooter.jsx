@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import AppLink from '../../../components/common/AppLink';
 import { useI18n } from '../../../i18n';
 import founderaiLogo from '../../../assets/icons/founderai-logo.png';
 
@@ -70,7 +71,7 @@ export default function PublicFooter() {
               <li><Link to="/pricing" className="hover:text-white transition-colors">{t('footer.pricing')}</Link></li>
               <li><Link to="/tin-tuc" className="hover:text-white transition-colors">{t('news.navLabel')}</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">{t('footer.contact')}</Link></li>
-              <li><Link to="/app" className="text-orange-300 hover:text-orange-200 font-medium transition-colors">Vào Workspace →</Link></li>
+              <li><AppLink to="/" className="text-orange-300 hover:text-orange-200 font-medium transition-colors">Vào Workspace →</AppLink></li>
             </ul>
           </div>
 
@@ -114,8 +115,8 @@ export default function PublicFooter() {
             <Link to="/pricing" className="hover:text-white transition-colors">{t('footer.pricing')}</Link>
             <Link to="/tin-tuc" className="hover:text-white transition-colors">{t('news.navLabel')}</Link>
             <Link to="/contact" className="hover:text-white transition-colors">{t('footer.contact')}</Link>
-            <Link to="/register" className="hover:text-white transition-colors">{t('footer.register')}</Link>
-            <Link to="/login" className="hover:text-white transition-colors">{t('footer.login')}</Link>
+            <AppLink to="/register" className="hover:text-white transition-colors">{t('footer.register')}</AppLink>
+            <AppLink to="/login" className="hover:text-white transition-colors">{t('footer.login')}</AppLink>
             <a
               href="https://online.gov.vn/nen-tang/145bbf19-7882-4268-8ec1-3af7e73ae5b5"
               target="_blank"

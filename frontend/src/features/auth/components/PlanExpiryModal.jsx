@@ -8,6 +8,7 @@ import {
   HiOutlineArrowRight,
 } from 'react-icons/hi';
 import { useI18n } from '../../../i18n';
+import { appPath, marketingUrl } from '../../../utils/hostMode';
 
 /**
  * Modal cảnh báo sắp hết hạn / đã hết hạn gói dịch vụ (PR-1).
@@ -81,16 +82,24 @@ const PlanExpiryModal = ({ isOpen, billingStatus, onClose, locked = false, isEmp
 
   const handleUpgrade = () => {
     if (locked) {
-      // Chủ TK → gia hạn; nhân viên không vào được /app/billing (OwnerRoute) nên xem bảng giá công khai.
-      navigate(isEmployee ? '/pricing' : '/app/billing');
+      if (isEmployee) {
+        const target = marketingUrl('/pricing');
+        if (/^https?:\/\//i.test(target)) {
+          window.location.href = target;
+        } else {
+          navigate(target);
+        }
+        return;
+      }
+      navigate(appPath('/billing'));
       return;
     }
     onClose();
-    navigate('/app/billing');
+    navigate(appPath('/billing'));
   };
 
   const handleSupport = () => {
-    navigate('/app/support');
+    navigate(appPath('/support'));
   };
 
   const primaryLabel = locked

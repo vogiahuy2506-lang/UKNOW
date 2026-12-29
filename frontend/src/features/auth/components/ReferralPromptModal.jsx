@@ -71,34 +71,34 @@ const ReferralPromptModal = ({ isOpen, onClose, onSuccess }) => {
   };
 
   return createPortal(
-    <div className="modal-overlay" onClick={loading ? undefined : onClose}>
+    <div className="modal-overlay p-4" onClick={loading ? undefined : onClose}>
       <div
-        className="modal-content modal-content-animate w-full max-w-md mx-4"
+        className="modal-content modal-content-animate w-full max-w-md rounded-3xl overflow-hidden bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border shadow-[0_24px_64px_-20px_rgba(44,40,37,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-6 py-4 border-b border-[#F0EAE0] dark:border-dk-border">
-          <div className="w-9 h-9 rounded-2xl bg-[#FEF3C7] dark:bg-amber-950/40 border border-[#FDE68A] dark:border-amber-800/50 text-[#E85A1B] dark:text-amber-300 flex items-center justify-center flex-shrink-0">
+        <div className="flex items-center gap-3 px-6 py-4 bg-[#FBF8F3] dark:bg-dk-raised/60 border-b border-[#ECE6DC] dark:border-dk-border">
+          <div className="w-9 h-9 rounded-2xl bg-[#FFF3EC] dark:bg-amber-950/40 border border-[#F5D6C3] dark:border-amber-800/50 text-[#E85A1B] dark:text-amber-300 flex items-center justify-center shrink-0">
             <HiOutlineGift className="w-5 h-5" />
           </div>
-          <h2 className="font-editorial text-lg font-semibold text-[#141413] dark:text-dk-text">
+          <h2 className="font-editorial text-lg font-semibold text-[#2C2825] dark:text-dk-text">
             {t('referralPromptModal.title')}
           </h2>
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
-          <p className="text-sm text-gray-600 dark:text-dk-text2">
+          <p className="text-sm text-[#66625B] dark:text-dk-text2 leading-relaxed">
             {t('referralPromptModal.description')}
           </p>
 
-          <div className="p-3 bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800 rounded-lg flex items-start gap-2.5 text-xs text-amber-800 dark:text-amber-300">
-            <HiOutlineInformationCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+          <div className="p-3.5 bg-[#FFF7ED] dark:bg-amber-950/40 border border-[#F5D6C3] dark:border-amber-800 rounded-2xl flex items-start gap-2.5 text-xs text-[#9A3412] dark:text-amber-300">
+            <HiOutlineInformationCircle className="w-4 h-4 text-[#E85A1B] dark:text-amber-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               {t('referralPromptModal.warningNote')}
             </p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-dk-text mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#524E47] dark:text-dk-text2 mb-1.5">
               {t('referralPromptModal.label')}
             </label>
             <input
@@ -107,14 +107,14 @@ const ReferralPromptModal = ({ isOpen, onClose, onSuccess }) => {
               onChange={handleCodeChange}
               autoFocus
               maxLength={20}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-dk-border-strong dark:bg-dk-inset dark:text-dk-text dark:placeholder-dk-muted rounded-lg text-sm uppercase tracking-wider font-mono focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              className="w-full px-4 py-2.5 border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3]/50 dark:bg-dk-inset text-[#2C2825] dark:text-dk-text placeholder:text-[#A39D94] rounded-2xl text-sm uppercase tracking-wider font-mono focus:outline-none focus:bg-white dark:focus:bg-dk-inset focus:ring-4 focus:ring-[#E85A1B]/10 focus:border-[#E85A1B] transition-all"
               placeholder={t('referralPromptModal.placeholder')}
               disabled={loading}
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-800 rounded-lg px-3 py-2">
+            <p className="text-xs sm:text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-2xl px-3.5 py-2.5">
               {error}
             </p>
           )}

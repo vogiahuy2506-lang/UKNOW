@@ -19,7 +19,8 @@ describe('themeStore', () => {
   describe('isDarkScopePath', () => {
     // 11/10/2026: site Founder AI được tối; trang khách của khách hàng + thanh toán luôn sáng.
     it.each([
-      '/app', '/app/campaigns', '/admin', '/admin/health', '/', '/pricing', '/contact', '/trial-demo', '/learning',
+      '/app', '/app/campaigns', '/admin', '/admin/health', '/', '/assistant', '/campaigns', '/settings/inbox',
+      '/billing', '/products', '/forms', '/marketplace', '/pricing', '/contact', '/trial-demo', '/learning',
       '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/support', '/huong-dan', '/huong-dan/voucher',
       '/tin-tuc', '/tin-tuc/ra-mat-ai-chatbot',
       '/terms', '/privacy-policy', '/public-dpa', '/refund-policy', '/policy-versions/terms/2026-09-01',
@@ -50,6 +51,21 @@ describe('themeStore', () => {
         document.documentElement.classList.add('dark');
         applyThemeToDocument('dark', p);
         expect(document.documentElement.classList.contains('dark')).toBe(false);
+      }
+    });
+
+    it('app.localhost và app.founderai.biz được phép bật dark mode ở /login và /', () => {
+      for (const host of ['app.localhost', 'app.founderai.biz']) {
+        const spy = vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, hostname: host, pathname: '/login' });
+        try {
+          document.documentElement.classList.remove('dark');
+          applyThemeToDocument('dark', '/login');
+          expect(document.documentElement.classList.contains('dark')).toBe(true);
+          applyThemeToDocument('dark', '/');
+          expect(document.documentElement.classList.contains('dark')).toBe(true);
+        } finally {
+          spy.mockRestore();
+        }
       }
     });
 
