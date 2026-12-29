@@ -624,7 +624,7 @@ const CheckoutPage = () => {
                             {/* Cột Phải (5/12): Tóm tắt đơn hàng & Voucher & Chi tiết giá */}
                             <div className="md:col-span-5 space-y-3">
                                 {/* Card Gói dịch vụ */}
-                                <div className="bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-2xl p-4">
+                                <div className="bg-[#FBF8F3] border border-[#ECE6DC] rounded-2xl p-4">
                                     <div className="flex items-start justify-between gap-2 mb-1">
                                         <div>
                                             <span className="text-[10px] font-black uppercase tracking-widest text-orange-600">
@@ -825,7 +825,7 @@ const CheckoutPage = () => {
 
                             {/* Cột Trái (5/12): QR + countdown */}
                             <div className="md:col-span-5 flex flex-col items-center">
-                                <div className="bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-2xl p-4 w-full flex flex-col items-center">
+                                <div className="bg-[#FBF8F3] border border-[#ECE6DC] rounded-2xl p-4 w-full flex flex-col items-center">
                                     <div className="bg-white p-3 rounded-2xl shadow-md border border-slate-100 mb-3">
                                         {qrExpired ? (
                                             <div className="w-52 h-52 flex flex-col items-center justify-center text-center text-slate-500 gap-2 px-2">
