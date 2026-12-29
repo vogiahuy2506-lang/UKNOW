@@ -19,7 +19,10 @@ describe('isPrimaryAppHostname', () => {
 
   it('trả về false cho custom domain khi không có trong env', () => {
     vi.stubEnv('VITE_PRIMARY_APP_HOSTS', '');
-    expect(isPrimaryAppHostname('founderai.biz')).toBe(false);
+    expect(isPrimaryAppHostname('custom-shop.vn')).toBe(false);
+    expect(isPrimaryAppHostname('spa-minh-anh.founderai.biz')).toBe(false);
+    expect(isPrimaryAppHostname('app.localhost')).toBe(true);
+    expect(isPrimaryAppHostname('app.founderai.biz')).toBe(true);
   });
 
   it('nhận host được khai báo trong VITE_PRIMARY_APP_HOSTS', () => {

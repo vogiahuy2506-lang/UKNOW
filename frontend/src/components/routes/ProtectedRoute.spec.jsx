@@ -74,7 +74,7 @@ describe('ProtectedRoute — không gian cá nhân khi chưa có gói', () => {
 
     expect(screen.queryByTestId('noi-dung-app')).not.toBeInTheDocument();
     expect(screen.getByText('Bạn chưa có gói dịch vụ')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Xem các gói dịch vụ/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Xem các gói dịch vụ/i })).toBeInTheDocument();
   });
 
   it('nhân viên thấy lối quay vào công ty mình đang làm', () => {

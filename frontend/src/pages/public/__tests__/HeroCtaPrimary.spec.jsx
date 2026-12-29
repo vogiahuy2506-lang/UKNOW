@@ -35,28 +35,30 @@ beforeAll(() => {
   vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} });
 });
 
-describe('nút "Trải nghiệm miễn phí" trang chủ → /app', () => {
-  it('thanh điều hướng (desktop): href /app', () => {
+const APP_ORIGIN_RE = /^https?:\/\/app\.localhost(?::\d+)?\/$/;
+
+describe('nút "Trải nghiệm miễn phí" trang chủ → App domain (bỏ /app)', () => {
+  it('thanh điều hướng (desktop): trỏ thẳng sang App domain không còn /app', () => {
     wrap(<HeroNavbar />);
     const links = screen.getAllByRole('link', { name: new RegExp(CTA) });
     expect(links).toHaveLength(1);
-    expect(links[0]).toHaveAttribute('href', '/app');
+    expect(links[0].getAttribute('href')).toMatch(APP_ORIGIN_RE);
   });
 
-  it('menu di động (sau khi mở hamburger): cả hai nút nhãn Trải nghiệm miễn phí đều href /app', () => {
+  it('menu di động (sau khi mở hamburger): cả hai nút nhãn Trải nghiệm miễn phí đều trỏ sang App domain', () => {
     wrap(<HeroNavbar />);
     fireEvent.click(screen.getAllByRole('button').find((b) => b.className.includes('lg:hidden') || b.className.includes('md:hidden')));
     const links = screen.getAllByRole('link', { name: new RegExp(CTA) });
     expect(links).toHaveLength(2);
-    links.forEach((a) => expect(a).toHaveAttribute('href', '/app'));
+    links.forEach((a) => expect(a.getAttribute('href')).toMatch(APP_ORIGIN_RE));
   });
 
-  it('hero: nút chính mang data-edit="cta.button" href /app, không còn trỏ /trial-demo', () => {
+  it('hero: nút chính mang data-edit="cta.button" trỏ sang App domain, không còn trỏ /trial-demo', () => {
     const { container } = wrap(<HeroPage />);
     const cta = container.querySelector('[data-edit="cta.button"]');
     expect(cta).not.toBeNull();
     expect(cta).toHaveTextContent(CTA);
-    expect(cta).toHaveAttribute('href', '/app');
+    expect(cta.getAttribute('href')).toMatch(APP_ORIGIN_RE);
     expect(container.querySelector('a[href="/trial-demo"]')).toBeNull();
   });
 });
