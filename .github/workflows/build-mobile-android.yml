@@ -1,0 +1,87 @@
+name: Build Mobile Android APK
+
+# Bấm chạy tay (Actions -> Build Mobile Android APK -> Run workflow) để xuất file .apk
+# cài trực tiếp lên điện thoại Android test thật (bao gồm kiểm tra tự cập nhật OTA)
+# mà không cần cài Android Studio trên máy tính.
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Loại bản build Android'
+        type: choice
+        required: true
+        default: debug
+        options:
+          - debug
+          - release
+
+concurrency:
+  group: build-mobile-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup Java 17 (Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build web assets for Mobile Native
+        working-directory: frontend
+        env:
+          VITE_API_URL: https://app.founderai.biz/api
+          VITE_APP_ORIGIN: https://app.founderai.biz
+          VITE_MARKETING_ORIGIN: https://founderai.biz
+          VITE_PRIMARY_APP_HOSTS: localhost,127.0.0.1,app.localhost,founderai.biz,www.founderai.biz,app.founderai.biz
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+          VITE_DEFAULT_FROM_DOMAIN: digiso.vn
+          VITE_FEATURE_ORDERS: 'true'
+          VITE_FEATURE_COURSES: 'true'
+          VITE_FEATURE_LANDING_CMS: 'true'
+          VITE_FEATURE_PRODUCTS: 'true'
+          VITE_INVOICE_VAT_ENABLED: 'true'
+        run: npm run build
+
+      - name: Sync Capacitor Android
+        working-directory: frontend
+        run: npx cap sync android
+
+      - name: Build APK with Gradle
+        working-directory: frontend/android
+        run: |
+          chmod +x ./gradlew
+          if [ "${{ inputs.build_type }}" = "release" ]; then
+            ./gradlew assembleRelease
+          else
+            ./gradlew assembleDebug
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FounderAI-android-${{ inputs.build_type }}-${{ github.run_number }}
+          path: |
+            frontend/android/app/build/outputs/apk/debug/*.apk
+            frontend/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14

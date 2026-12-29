@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "808278406973",
+    "project_id": "founderai-6dbda",
+    "storage_bucket": "founderai-6dbda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:808278406973:android:3bd5937b9417844b127754",
+        "android_client_info": {
+          "package_name": "biz.founderai.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAG6EWnXgTCqFjMZFGJ0_ZBzQNPNxCHcJM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

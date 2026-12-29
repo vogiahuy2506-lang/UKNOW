@@ -46,10 +46,16 @@ const DEV_APP_ORIGINS = [
  * (SPA gọi API bằng đường dẫn tương đối `/api`). Các `*.founderai.biz` khác là landing, không phải app.
  * Host app khác (nếu có) khai trong FRONTEND_URLS / FRONTEND_URL.
  */
+const NATIVE_MOBILE_ORIGINS = [
+  'capacitor://localhost',
+  'https://localhost',
+];
+
 const PRODUCTION_APP_ORIGINS = [
   'https://founderai.biz',
   'https://www.founderai.biz',
   'https://app.founderai.biz',
+  ...NATIVE_MOBILE_ORIGINS,
 ];
 
 /**
@@ -113,8 +119,9 @@ export function isTrustedAppOrigin(origin) {
 export function requireTrustedAppOrigin(req, res, next) {
   const origin = req.headers?.origin;
   const fetchSite = String(req.headers?.['sec-fetch-site'] || '').trim().toLowerCase();
+  const isNativeMobileOrigin = typeof origin === 'string' && NATIVE_MOBILE_ORIGINS.includes(origin);
   const untrustedOrigin = origin !== undefined && !isTrustedAppOrigin(origin);
-  const crossContext = fetchSite === 'cross-site' || fetchSite === 'same-site';
+  const crossContext = !isNativeMobileOrigin && (fetchSite === 'cross-site' || fetchSite === 'same-site');
   if (untrustedOrigin || crossContext) {
     console.warn('[DynamicCors] Từ chối request dùng cookie phiên từ nguồn không tin cậy:', {
       path: req.originalUrl || req.path,

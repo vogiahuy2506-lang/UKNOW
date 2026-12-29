@@ -9,6 +9,8 @@
  * - 'customer_landing': <slug>.founderai.biz hoặc custom domain của khách hàng.
  */
 
+import { isNativeApp } from './nativePlatform.js';
+
 const DEFAULT_APP_HOSTS = ['app.founderai.biz', 'app.localhost'];
 const DEFAULT_MARKETING_HOSTS = ['founderai.biz', 'www.founderai.biz', 'localhost', '127.0.0.1'];
 
@@ -36,6 +38,9 @@ function isLocalHostname(h) {
 }
 
 export function getHostMode(hostname) {
+  // Trong app di động Capacitor (iOS/Android), luôn khoá chế độ 'app' (vào thẳng Auth / Workspace).
+  if (hostname === undefined && isNativeApp()) return 'app';
+
   const override = String(import.meta.env.VITE_HOST_MODE || '').trim().toLowerCase();
   if (override === 'app' || override === 'marketing') {
     return override;
@@ -62,6 +67,7 @@ export function isMarketingHost(hostname) {
 export function getAppOrigin(hostname) {
   const configured = String(import.meta.env.VITE_APP_ORIGIN || '').trim();
   if (configured) return configured.replace(/\/+$/, '');
+  if (hostname === undefined && isNativeApp()) return 'https://app.founderai.biz';
 
   const h = getCurrentHostname(hostname);
   if (isLocalHostname(h)) {
@@ -75,6 +81,7 @@ export function getAppOrigin(hostname) {
 export function getMarketingOrigin(hostname) {
   const configured = String(import.meta.env.VITE_MARKETING_ORIGIN || '').trim();
   if (configured) return configured.replace(/\/+$/, '');
+  if (hostname === undefined && isNativeApp()) return 'https://founderai.biz';
 
   const h = getCurrentHostname(hostname);
   if (isLocalHostname(h)) {

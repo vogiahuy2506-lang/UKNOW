@@ -6,8 +6,14 @@ import { getStoredLocale } from '../utils/i18n';
 // Tra từ điển ĐÃ NẠP; locale `en` mà `en` chưa nạp kịp thì rơi về tiếng Việt.
 import { getLoadedDictionary } from '../i18n/englishDictionary';
 import { notifyStorageQuotaRefresh } from '../features/storage/storageEvents';
+import { isNativeApp } from '../utils/nativePlatform';
+import { getAppOrigin } from '../utils/hostMode';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const rawApiUrl = import.meta.env.VITE_API_URL || '/api';
+const API_URL =
+  isNativeApp() && rawApiUrl.startsWith('/')
+    ? `${getAppOrigin()}${rawApiUrl}`
+    : rawApiUrl;
 
 // Injected by authStore after it is created. Keeping this dependency one-way
 // prevents the authStore <-> api ES module cycle, which can surface as a TDZ

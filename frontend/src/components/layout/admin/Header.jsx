@@ -23,6 +23,8 @@ import {
 } from 'react-icons/hi';
 import { useAuthStore } from '../../../stores/authStore';
 import { useI18n } from '../../../i18n';
+import { appPath } from '../../../utils/hostMode';
+import { shouldHideExternalBilling } from '../../../utils/nativePlatform';
 import { useMarketplaceModal } from '../../../contexts/useMarketplaceModal';
 import NotificationBell from '../NotificationBell';
 import ThemeToggleButton from '../../common/ThemeToggleButton';
@@ -177,9 +179,9 @@ const Header = ({ onToggleSidebar }) => {
                 </kbd>
               </button>
 
-              {remainingAiCredits != null && activeContext?.type !== 'employee' && (
+              {remainingAiCredits != null && activeContext?.type !== 'employee' && !shouldHideExternalBilling() && (
                 <Link
-                  to="/app/topup"
+                  to={appPath('/topup')}
                   className="hidden xl:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-950/60 transition-colors shrink-0"
                   title="Số lượt AI còn lại trong kỳ"
                 >

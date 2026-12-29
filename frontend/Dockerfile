@@ -1,5 +1,7 @@
 FROM node:20-alpine AS builder
 
+RUN apk add --no-cache zip
+
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -17,8 +19,14 @@ ENV VITE_API_URL=${VITE_API_URL}
 ARG VITE_GOOGLE_CLIENT_ID
 ENV VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
 
-ARG VITE_PRIMARY_APP_HOSTS=localhost,127.0.0.1,founderai.biz,www.founderai.biz
+ARG VITE_PRIMARY_APP_HOSTS=localhost,127.0.0.1,app.localhost,founderai.biz,www.founderai.biz,app.founderai.biz
 ENV VITE_PRIMARY_APP_HOSTS=${VITE_PRIMARY_APP_HOSTS}
+
+ARG VITE_APP_ORIGIN=https://app.founderai.biz
+ENV VITE_APP_ORIGIN=${VITE_APP_ORIGIN}
+
+ARG VITE_MARKETING_ORIGIN=https://founderai.biz
+ENV VITE_MARKETING_ORIGIN=${VITE_MARKETING_ORIGIN}
 
 ARG VITE_DEFAULT_FROM_DOMAIN=digiso.vn
 ENV VITE_DEFAULT_FROM_DOMAIN=${VITE_DEFAULT_FROM_DOMAIN}
@@ -48,6 +56,7 @@ ENV VITE_INVOICE_VAT_ENABLED=${VITE_INVOICE_VAT_ENABLED}
 
 RUN npm run build
 RUN printf '{"sha":"%s"}\n' "$BUILD_SHA" > /app/dist/version.json
+RUN node scripts/pack-mobile-ota.mjs "$BUILD_SHA"
 
 FROM nginx:1.31-alpine AS runner
 

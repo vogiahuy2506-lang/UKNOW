@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { HiOutlineCurrencyDollar, HiOutlineTag, HiOutlineClipboardList } from 'react-icons/hi';
 import PageHeader from '../../components/common/PageHeader';
+import MarketingLink from '../../components/common/MarketingLink';
+import { appPath } from '../../utils/hostMode';
+import { shouldHideExternalBilling } from '../../utils/nativePlatform';
 import { useI18n } from '../../i18n';
 import { useAuthStore } from '../../stores/authStore';
 import { getMyProfile } from '../../features/auth/services/authApi.service';
@@ -120,36 +123,47 @@ const BillingHubPage = () => {
           <PlanSection data={profileData} t={t} />
           <SavedInvoiceProfileSection />
 
-          {/* Warm Sunlit Upgrade / Topup Strip */}
-          <div className="rounded-3xl bg-[#FFF7ED] dark:bg-dk-surface border border-[#F5CBB6] dark:border-dk-border p-6 sm:p-7 text-[#2C2825] dark:text-dk-text flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="max-w-lg">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E85A1B] dark:text-orange-400 mb-1.5">
-                MỞ RỘNG HẠN MỨC LINH HOẠT
+          {/* Warm Sunlit Upgrade / Topup Strip — ẩn nút mua ngoài khi chạy trong iOS App Store shell (Guideline 3.1.1) */}
+          {shouldHideExternalBilling() ? (
+            <div className="rounded-3xl bg-[#FFF7ED] dark:bg-dk-surface border border-[#F5CBB6] dark:border-dk-border p-6 text-[#2C2825] dark:text-dk-text">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E85A1B] dark:text-orange-400 mb-1">
+                QUẢN LÝ GÓI DỊCH VỤ
               </p>
-              <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2C2825] dark:text-dk-text">
-                Cần thêm lượt gửi Zalo, AI credit hoặc kênh mới?
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2 mt-1">
-                Mua thêm đúng phần bạn cần mà không phải đổi gói, hoặc nâng gói bất kỳ lúc nào.
+              <p className="text-sm text-[#6B645C] dark:text-dk-text2 leading-relaxed">
+                Bạn có thể xem toàn bộ hạn mức đang dùng tại đây. Để thay đổi gói hoặc gia hạn, vui lòng truy cập tài khoản của bạn trên trình duyệt web FounderAI.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <Link
-                to="/app/topup"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors"
-              >
-                <HiOutlineCurrencyDollar className="h-4 w-4" />
-                {t('billingHub.ctaTopup')}
-              </Link>
-              <Link
-                to="/pricing"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised hover:bg-[#FBF8F3] dark:hover:bg-dk-strong px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text transition-colors"
-              >
-                <HiOutlineTag className="h-4 w-4 text-[#E85A1B]" />
-                {t('billingHub.ctaUpgrade')}
-              </Link>
+          ) : (
+            <div className="rounded-3xl bg-[#FFF7ED] dark:bg-dk-surface border border-[#F5CBB6] dark:border-dk-border p-6 sm:p-7 text-[#2C2825] dark:text-dk-text flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div className="max-w-lg">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E85A1B] dark:text-orange-400 mb-1.5">
+                  MỞ RỘNG HẠN MỨC LINH HOẠT
+                </p>
+                <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2C2825] dark:text-dk-text">
+                  Cần thêm lượt gửi Zalo, AI credit hoặc kênh mới?
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6B645C] dark:text-dk-text2 mt-1">
+                  Mua thêm đúng phần bạn cần mà không phải đổi gói, hoặc nâng gói bất kỳ lúc nào.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <Link
+                  to={appPath('/topup')}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors"
+                >
+                  <HiOutlineCurrencyDollar className="h-4 w-4" />
+                  {t('billingHub.ctaTopup')}
+                </Link>
+                <MarketingLink
+                  to="/pricing"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised hover:bg-[#FBF8F3] dark:hover:bg-dk-strong px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text transition-colors"
+                >
+                  <HiOutlineTag className="h-4 w-4 text-[#E85A1B]" />
+                  {t('billingHub.ctaUpgrade')}
+                </MarketingLink>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
     </div>

@@ -1,44 +1,66 @@
 {
-  "name": "Founder AI",
-  "short_name": "Founder AI",
-  "description": "Đồng sáng lập cho doanh nghiệp một người — nền tảng AI tạo trang đích, quản lý khách hàng tiềm năng và chăm sóc khách hàng tự động qua Email/Zalo.",
+  "id": "/",
+  "name": "FounderAI — Trợ lý kinh doanh & Marketing",
+  "short_name": "FounderAI",
+  "description": "Gửi tin Zalo/Email tự động, hộp thư AI đa kênh và quản lý khách hàng gọn trong một ứng dụng.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#f97316",
+  "background_color": "#FBF8F3",
+  "theme_color": "#E85A1B",
   "lang": "vi",
   "dir": "ltr",
   "categories": ["business", "productivity", "marketing"],
   "icons": [
     {
-      "src": "/favicon.png?v=2",
-      "sizes": "32x32",
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/og-cover.png",
-      "sizes": "1200x630",
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Tạo chiến dịch",
-      "short_name": "Chiến dịch",
-      "description": "Tạo chiến dịch email hoặc Zalo mới",
-      "url": "/campaigns",
-      "icons": [{ "src": "/favicon.png?v=2", "sizes": "32x32", "type": "image/png" }]
+      "name": "Trợ lý AI",
+      "short_name": "Trợ lý AI",
+      "description": "Mở nhanh Trợ lý AI viết tin nhắn và lập chiến dịch",
+      "url": "/assistant",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Marketplace",
-      "short_name": "Marketplace",
-      "description": "Khám phá chatbot & landing page mẫu",
-      "url": "/marketplace",
-      "icons": [{ "src": "/favicon.png?v=2", "sizes": "32x32", "type": "image/png" }]
+      "name": "Hộp thư khách hàng",
+      "short_name": "Hộp thư",
+      "description": "Xem và trả lời tin nhắn Zalo, Email, Chatbot",
+      "url": "/settings/inbox",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Chiến dịch gửi tin",
+      "short_name": "Chiến dịch",
+      "description": "Quản lý và theo dõi chiến dịch Zalo & Email",
+      "url": "/campaigns",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Giám sát gửi tin",
+      "short_name": "Giám sát",
+      "description": "Theo dõi trạng thái gửi tin theo thời gian thực",
+      "url": "/delivery-monitor",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FounderAI</string>
+    <string name="title_activity_main">FounderAI</string>
+    <string name="package_name">biz.founderai.app</string>
+    <string name="custom_url_scheme">biz.founderai.app</string>
+</resources>

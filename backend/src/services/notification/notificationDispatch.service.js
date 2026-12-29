@@ -6,6 +6,7 @@ import userNotificationRepository from '../../repositories/notification/userNoti
 import notificationPreferenceRepository from '../../repositories/notification/notificationPreference.repository.js';
 import notificationEventSettingRepository from '../../repositories/notification/notificationEventSetting.repository.js';
 import { sendSystemEmail, buildNotificationEmail } from '../../utils/systemEmail.util.js';
+import { sendMobilePushToUsers } from './mobilePush.service.js';
 
 /**
  * Bộ phát thông báo (PLAN_TICKET_GOP_Y_VA_CHUONG_THONG_BAO_2026-10-10 mục 2.3) — MỘT cửa chung cho chuông (in-app) + email của mọi
@@ -242,6 +243,16 @@ async function deliver(input, resolveEmailRecipients) {
       });
       result.inApp = insertedIds.length;
       inserted = new Set(insertedIds);
+      if (insertedIds.length > 0 && process.env.NODE_ENV !== 'test') {
+        sendMobilePushToUsers({
+          userIds: insertedIds,
+          title: safeTitle,
+          body: String(message ?? ''),
+          data: { eventType, link: safeLink || '/' },
+        }).catch((pushErr) => {
+          console.warn(`[NotificationDispatch] gửi mobile push lỗi event=${eventType}:`, pushErr?.message || pushErr);
+        });
+      }
     } catch (error) {
       console.error(`[NotificationDispatch] ghi in-app lỗi event=${eventType}:`, error?.message || error);
     }

@@ -19,6 +19,10 @@ router.get('/preferences', ctrl.getPreferences);
 router.put('/preferences', ctrl.updatePreference);
 /** POST /api/notifications/read-all */
 router.post('/read-all', ctrl.markAllRead);
+/** POST /api/notifications/device-tokens — đăng ký FCM/APNs token cho Mobile App */
+router.post('/device-tokens', ctrl.registerDeviceToken);
+/** DELETE /api/notifications/device-tokens — gỡ FCM/APNs token khi đăng xuất */
+router.delete('/device-tokens', ctrl.unregisterDeviceToken);
 /** POST /api/notifications/:id/read */
 router.post('/:id/read', ctrl.markRead);
 

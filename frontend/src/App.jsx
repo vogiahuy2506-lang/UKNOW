@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import SystemToaster from './components/common/SystemToaster';
 import { useAuthStore } from './stores/authStore';
 import { useThemeStore, applyThemeToDocument } from './stores/themeStore';
@@ -8,6 +8,9 @@ import { MotionConfig } from 'motion/react';
 
 import { isPrimaryAppHostname } from './utils/isPrimaryAppHost.js';
 import { getHostMode, appPath, appUrl, marketingUrl } from './utils/hostMode.js';
+import { initNativeBridge, syncNativeStatusBar } from './utils/nativePlatform.js';
+import { initMobileOtaUpdater } from './utils/mobileOtaUpdater.js';
+import { initMobilePushNotifications } from './utils/mobilePush.js';
 import { lazyWithRetry } from './utils/lazyWithRetry.js';
 import { useI18n, I18nProvider } from './i18n';
 import RouteAnalytics from './components/RouteAnalytics';
@@ -256,10 +259,39 @@ const MarketplaceModalRoot = () => {
 
 function ThemeScopeHandler() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const theme = useThemeStore((s) => s.theme);
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   useEffect(() => {
     applyThemeToDocument(theme, pathname);
+    syncNativeStatusBar(theme === 'dark');
   }, [theme, pathname]);
+  useEffect(() => {
+    let cleanupBridge = () => {};
+    let cleanupOta = () => {};
+    initNativeBridge({ isDark: theme === 'dark' }).then((fn) => {
+      cleanupBridge = fn;
+    });
+    initMobileOtaUpdater().then((fn) => {
+      cleanupOta = fn;
+    });
+    return () => {
+      cleanupBridge();
+      cleanupOta();
+    };
+    // Khởi tạo native bridge & self-hosted OTA updater 1 lần duy nhất lúc mở app
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    let cleanupPush = () => {};
+    initMobilePushNotifications({
+      onNavigate: (targetPath) => navigate(targetPath),
+    }).then((fn) => {
+      cleanupPush = fn;
+    });
+    return () => cleanupPush();
+  }, [isAuthenticated, navigate]);
   return null;
 }
 

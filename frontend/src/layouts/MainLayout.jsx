@@ -16,6 +16,7 @@ import TopupExpiringBanner from '../components/layout/TopupExpiringBanner';
 import ChannelDisconnectBanner from '../components/layout/ChannelDisconnectBanner';
 import WorkspaceInviteBanner from '../components/layout/WorkspaceInviteBanner';
 import WorkspaceInviteAcceptBanner from '../components/layout/WorkspaceInviteAcceptBanner';
+import PwaInstallBanner from '../components/common/PwaInstallBanner';
 import { useRefreshUserOnFocus } from '../hooks/useRefreshUserOnFocus';
 import { usePostAuthGates } from '../features/auth/hooks/usePostAuthGates';
 import TrialWelcomeModal from '../features/auth/components/TrialWelcomeModal';
@@ -350,7 +351,10 @@ const MainLayout = ({ children = null }) => {
       : 'overflow-auto';
 
     return (
-      <div className={`h-screen overflow-hidden ${user?.role === 'admin' ? 'bg-gray-50' : 'bg-[#FBF8F3]'} dark:bg-dk-inset flex flex-col transition-colors`} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <div
+        className={`h-[100dvh] overflow-hidden ${user?.role === 'admin' ? 'bg-gray-50' : 'bg-[#FBF8F3]'} dark:bg-dk-inset flex flex-col transition-colors`}
+        style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
         <Header onToggleSidebar={() => setMobileDrawerOpen(true)} />
 
         <AnimatePresence>
@@ -377,6 +381,7 @@ const MainLayout = ({ children = null }) => {
         {/* Header ở nhánh mobile nằm TRONG luồng (không fixed như desktop) → không cộng thêm paddingTop, nếu không dư một dải
             trống 44px phía trên mọi trang (đo 11/10/2026: nội dung bắt đầu ở top=88 thay vì 44). */}
         <div className="flex-1 min-h-0 min-w-0 flex flex-col">
+          {!isSpecialPage && <PwaInstallBanner />}
           {!isSpecialPage && <CreditWarningBanner />}
           {!isSpecialPage && <TopupExpiringBanner />}
           {!isSpecialPage && <ChannelDisconnectBanner />}
@@ -430,7 +435,7 @@ const MainLayout = ({ children = null }) => {
                 !isSpecialPage && !location.pathname.startsWith('/admin') ? 'bottom-20' : 'bottom-5'
               } right-4 inline-flex items-center gap-1.5 rounded-full bg-[#E85A1B] dark:bg-orange-500 text-white px-3.5 py-2.5 text-xs font-semibold shadow-md z-30 border border-white/10`}
             >
-              <HiOutlineChatAlt2 className="w-4 h-4 text-[#E85A1B] dark:text-orange-50" aria-hidden="true" />
+              <HiOutlineChatAlt2 className="w-4 h-4 text-white" aria-hidden="true" />
               <span>Trợ lý</span>
             </motion.button>
           )}

@@ -473,6 +473,25 @@ const AccountProfileModal = ({ isOpen, onClose }) => {
             <div className="pt-2 border-t border-gray-100 dark:border-dk-border">
               <ConsentHistorySection consentHistory={consentHistory} t={t} />
             </div>
+            {/* Mục Yêu cầu xoá tài khoản & dữ liệu cá nhân (Apple Guideline 5.1.1(v) & Google Play Data Safety) */}
+            <div className="pt-4 border-t border-gray-100 dark:border-dk-border">
+              <div className="rounded-2xl border border-red-200/80 dark:border-red-900/50 bg-red-50/50 dark:bg-red-950/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-red-700 dark:text-red-300">
+                    Yêu cầu xoá tài khoản & dữ liệu
+                  </p>
+                  <p className="text-xs text-red-600/80 dark:text-red-300/80 mt-0.5 leading-relaxed">
+                    Gửi yêu cầu xoá vĩnh viễn tài khoản FounderAI và toàn bộ dữ liệu cá nhân liên quan. Yêu cầu được xử lý trong vòng 72 giờ làm việc.
+                  </p>
+                </div>
+                <a
+                  href={`mailto:info@digiso.vn?subject=${encodeURIComponent('Yêu cầu xoá tài khoản FounderAI')}&body=${encodeURIComponent(`Tài khoản: ${user?.username || ''}\nEmail: ${user?.email || ''}\nLý do (tuỳ chọn): `)}`}
+                  className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-full border border-red-300 dark:border-red-800 bg-white dark:bg-dk-surface text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                >
+                  Gửi yêu cầu xoá
+                </a>
+              </div>
+            </div>
           </div>
         ) : activeTab === 'orders' ? (
           <div className="overflow-y-auto px-6 py-5">

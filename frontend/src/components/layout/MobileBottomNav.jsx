@@ -82,6 +82,7 @@ export default function MobileBottomNav() {
     <nav
       aria-label="Điều hướng nhanh trên điện thoại"
       data-testid="mobile-bottom-nav"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       className="fixed bottom-0 inset-x-0 z-30 border-t border-[#ECE6DC] dark:border-dk-border bg-white/95 dark:bg-dk-surface/95 backdrop-blur-md lg:hidden"
     >
       <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
