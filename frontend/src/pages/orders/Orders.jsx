@@ -88,13 +88,6 @@ const Orders = () => {
     year: 'numeric',
   });
 
-  // Hiển thị skeleton chỉ khi lần đầu tải trang (chưa có data và đang loading)
-  const isInitialLoading = isLoadingOrders && ordersData.items.length === 0 && !errorMessage;
-
-  if (isInitialLoading) {
-    return <OrdersSkeleton />;
-  }
-
   const orderQuickSummary = useMemo(() => {
     const list = Array.isArray(ordersData?.items) ? ordersData.items : [];
     const total = Number(ordersData?.pagination?.total ?? list.length);
@@ -103,6 +96,13 @@ const Orders = () => {
     const pageRevenue = list.reduce((sum, o) => sum + Number(o.amount || o.totalAmount || o.total_amount || 0), 0);
     return { total, completed, pending, pageRevenue };
   }, [ordersData]);
+
+  // Hiển thị skeleton chỉ khi lần đầu tải trang (chưa có data và đang loading)
+  const isInitialLoading = isLoadingOrders && ordersData.items.length === 0 && !errorMessage;
+
+  if (isInitialLoading) {
+    return <OrdersSkeleton />;
+  }
 
   const extraActions = (
     <div className="flex flex-wrap items-center gap-2">

@@ -19,7 +19,6 @@ import {
 import {
   superAdminMenuItems,
   userMenuItems,
-  AVATAR_STYLES,
 } from './navConfig';
 import { CAMPAIGN_DETAIL_PATH } from './campaignDetailPath';
 import { groupSuperAdminMenuItems, groupAppMenuItems, buildAppLinkMenuItems } from './adminMenuLayout';
@@ -391,7 +390,6 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
     }
   };
 
-  const avatarGradient = AVATAR_STYLES[user?.role] || AVATAR_STYLES['user'];
   const avatarInitial = (user?.fullName?.[0] || user?.username?.[0] || 'U').toUpperCase();
 
   const renderChildItems = (children) => {

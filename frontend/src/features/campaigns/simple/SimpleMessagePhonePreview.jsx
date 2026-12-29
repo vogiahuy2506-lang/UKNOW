@@ -1,4 +1,3 @@
-import React from 'react';
 import { HiOutlineDeviceMobile } from 'react-icons/hi';
 
 const SAMPLE_CUSTOMER_NAME = 'Nguyễn Minh Anh';

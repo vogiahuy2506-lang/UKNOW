@@ -34,12 +34,6 @@ import AdminCommandPalette from '../../../features/admin/components/kit/AdminCom
 import UserCommandPalette from './UserCommandPalette';
 import logoIcon from '../../../assets/icons/founderai-logo.png';
 
-const AVATAR_STYLES = {
-  admin: 'from-purple-500 to-violet-600',
-  super_admin: 'from-purple-500 to-violet-600',
-  user: 'from-orange-500 to-red-500',
-};
-
 const Header = ({ onToggleSidebar }) => {
   const { t, locale, changeLocale } = useI18n();
   const { user, logout, activeContext, switchContext, refreshCurrentUser, aiCredits } = useAuthStore();
@@ -76,7 +70,6 @@ const Header = ({ onToggleSidebar }) => {
     { key: 'marketplace', label: 'Marketplace', accent: true, onClick: () => showMarketplace() },
   ];
 
-  const avatarGradient = AVATAR_STYLES[user?.role] || AVATAR_STYLES['user'];
   const avatarInitial = (user?.fullName?.[0] || user?.username?.[0] || 'U').toUpperCase();
   const displayName = user?.fullName || user?.username || 'User';
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { FaCheck, FaRocket, FaBriefcase, FaUserGraduate, FaChalkboardTeacher, FaHandshake, FaArrowRight, FaExclamationTriangle, FaChartLine, FaCogs, FaCheckCircle, FaFire } from 'react-icons/fa';
+import { FaCheck, FaBriefcase, FaUserGraduate, FaChalkboardTeacher, FaHandshake, FaArrowRight, FaExclamationTriangle, FaChartLine, FaCogs, FaCheckCircle, FaFire } from 'react-icons/fa';
 
 const instructor = {
   name: 'Ngô Hữu Thống',
