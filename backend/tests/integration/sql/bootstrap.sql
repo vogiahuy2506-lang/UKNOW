@@ -4499,3 +4499,17 @@ CREATE TABLE IF NOT EXISTS user_device_tokens (
 
 CREATE INDEX IF NOT EXISTS idx_user_device_tokens_user_id
   ON user_device_tokens (user_id);
+
+-- --- Migration 318: Tri nho dai han cua Tro ly Founder AI Copilot theo tung shop ---
+CREATE TABLE IF NOT EXISTS ai_workspace_memories (
+  id BIGSERIAL PRIMARY KEY,
+  id_user BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category VARCHAR(32) NOT NULL DEFAULT 'general'
+    CHECK (category IN ('tone', 'schedule', 'channel', 'general')),
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_workspace_memories_user
+  ON ai_workspace_memories (id_user, updated_at DESC);

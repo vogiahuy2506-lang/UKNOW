@@ -47,32 +47,32 @@ function getVietnameseDateLabel() {
 
 const AI_QUICK_PROMPTS = [
   {
-    id: 'zalo',
+    id: 'today-overview',
     icon: HiOutlineChat,
-    title: 'Viết tin Zalo chăm khách',
-    subtitle: 'Nhắc lịch, ưu đãi khách cũ',
-    prompt: 'Viết giúp tôi tin nhắn Zalo ngắn gọn, thân thiện để chăm sóc khách cũ cuối tuần cho [tên shop/sản phẩm]',
+    title: 'Báo cáo tình hình hôm nay',
+    subtitle: 'Kênh gửi, khách mới & hộp thư',
+    prompt: 'Cho mình xem báo cáo nhanh tình hình hôm nay: kênh nào đang kết nối, có bao nhiêu khách và hộp thư ra sao?',
   },
   {
     id: 'campaign',
     icon: HiOutlineClipboardList,
-    title: 'Lập kịch bản chiến dịch',
-    subtitle: 'Dựng chuỗi tin theo từng bước',
-    prompt: 'Lập kịch bản chiến dịch marketing cho [tên sản phẩm/dịch vụ], gửi qua Email và Zalo',
+    title: 'Chăm khách sau mua (3 ngày)',
+    subtitle: 'Dựng sẵn chuỗi 3 tin Zalo hoàn chỉnh',
+    prompt: 'Dựng giúp mình chuỗi 3 tin Zalo chăm sóc khách sau khi mua hàng: ngày 1 cảm ơn, ngày 3 hỏi thăm trải nghiệm, ngày 7 tặng ưu đãi mua lại.',
   },
   {
-    id: 'email',
+    id: 'template',
     icon: HiOutlineMail,
-    title: 'Viết mẫu Email chào mừng',
-    subtitle: 'Tiêu đề thu hút & lời chào gọn',
-    prompt: 'Viết template email chào mừng khách hàng mới',
+    title: 'Viết & lưu mẫu tin ưu đãi',
+    subtitle: 'AI viết xong tự lưu vào Thư viện',
+    prompt: 'Viết giúp mình 1 mẫu tin Zalo thông báo ưu đãi cuối tuần thật tự nhiên rồi lưu luôn vào Thư viện nội dung giúp mình nhé.',
   },
   {
     id: 'landing',
     icon: HiOutlineGlobeAlt,
-    title: 'Tạo trang Landing Page',
+    title: 'Tạo trang bán hàng kèm form',
     subtitle: 'Trang giới thiệu + form nhận khách',
-    prompt: 'Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]',
+    prompt: 'Tạo giúp mình 1 trang giới thiệu sản phẩm/dịch vụ đẹp kèm biểu mẫu đăng ký nhận tư vấn nhé.',
     isLanding: true,
   },
 ];
@@ -150,6 +150,7 @@ const AiHomePage = () => {
       navigate(appPath('/assistant'), {
         state: {
           initialPrompt: trimmed,
+          autoSend: Boolean(trimmed),
           pendingLandingPrompt: isLanding && trimmed ? trimmed : null,
         },
       });

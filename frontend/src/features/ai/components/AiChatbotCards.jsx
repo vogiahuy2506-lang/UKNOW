@@ -63,21 +63,31 @@ function InlineLink({ href, children }) {
   );
 }
 
-// Tách một đoạn thành **đậm**, [nhãn](url), email@domain và text thường.
-const INLINE_RE = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+// Tách một đoạn thành **đậm**, *nghiêng*, `code`, [nhãn](url), email@domain và text thường.
+const INLINE_RE = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[^\]]+\]\([^)]+\))/g;
 
 // Email regex - detect plain email addresses not already in markdown link format
 const EMAIL_RE = /(?<![a-zA-Z0-9@.])([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})(?![a-zA-Z0-9@])/g;
 
-// Render AI message content — convert basic markdown to JSX
+// Render AI message content — convert markdown cleanly (bold, italic, inline code, blockquote, hr, headings, lists, links)
 export function AiContent({ text }) {
   if (!text) return null;
   const lines = deLatexArrows(text).split('\n');
   const renderInline = (str, baseKey) =>
     str.split(INLINE_RE).map((part, j) => {
       const key = `${baseKey}-${j}`;
-      if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={key}>{part.slice(2, -2)}</strong>;
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return <strong key={key} className="font-semibold text-[#1F1C19] dark:text-dk-text">{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith('*') && part.endsWith('*') && !part.startsWith('**') && part.length > 2) {
+        return <em key={key} className="italic">{part.slice(1, -1)}</em>;
+      }
+      if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+        return (
+          <code key={key} className="px-1.5 py-0.5 rounded-md bg-[#F0EAE0] dark:bg-dk-raised text-[0.88em] font-mono text-[#2C2825] dark:text-dk-text">
+            {part.slice(1, -1)}
+          </code>
+        );
       }
       const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (link) {
@@ -103,14 +113,47 @@ export function AiContent({ text }) {
       }
       return part;
     });
+
   return (
-    <div className="text-sm leading-relaxed text-slate-800 dark:text-dk-text space-y-1 break-words">
+    <div className="text-[15px] leading-[1.72] text-[#2C2825] dark:text-dk-text space-y-1.5 break-words">
       {lines.map((line, i) => {
-        if (!line.trim()) return <div key={i} className="h-1" />;
+        const trimmed = line.trim();
+        if (!trimmed) return <div key={i} className="h-1.5" />;
+        // Horizontal rule: --- or ***
+        if (/^([-*_])\1{2,}$/.test(trimmed)) {
+          return <hr key={i} className="my-3 border-[#E7DFD3] dark:border-dk-border" />;
+        }
+        // Blockquote: > ...
+        if (/^>\s?/.test(trimmed)) {
+          const quoteBody = trimmed.replace(/^>\s?/, '');
+          if (!quoteBody) return <div key={i} className="h-1 border-l-2 border-[#E85A1B]/45 pl-3.5" />;
+          return (
+            <div
+              key={i}
+              className="border-l-2 border-[#E85A1B]/55 pl-3.5 py-0.5 text-[#3F3A35] dark:text-dk-text2 bg-[#F5EFE6]/55 dark:bg-dk-raised/40 rounded-r-lg"
+            >
+              {renderInline(quoteBody, i)}
+            </div>
+          );
+        }
+        // Headings: ### / ## / #
+        const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        if (headingMatch) {
+          return (
+            <p key={i} className="font-semibold text-[#1F1C19] dark:text-dk-text pt-1">
+              {renderInline(headingMatch[2], i)}
+            </p>
+          );
+        }
         // Bullet: lines starting with - or *
-        if (/^[-*]\s/.test(line)) {
-          const content = line.replace(/^[-*]\s/, '');
-          return <div key={i} className="flex gap-1.5"><span className="text-slate-400 dark:text-dk-muted shrink-0 mt-0.5">•</span><span>{renderInline(content, i)}</span></div>;
+        if (/^[-*]\s+/.test(trimmed)) {
+          const content = trimmed.replace(/^[-*]\s+/, '');
+          return (
+            <div key={i} className="flex gap-2">
+              <span className="text-[#E85A1B] shrink-0 mt-0.5">•</span>
+              <span>{renderInline(content, i)}</span>
+            </div>
+          );
         }
         return <p key={i}>{renderInline(line, i)}</p>;
       })}

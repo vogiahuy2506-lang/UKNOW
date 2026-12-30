@@ -1,5 +1,5 @@
 import api from './api';
-import { postAiTurn } from './aiTurnStream';
+import { postAiTurn, readCompleteLines, NDJSON_CONTENT_TYPE, AI_TURN_CLIENT_TIMEOUT_MS } from './aiTurnStream';
 import { slimChatHistory } from './chatHistoryPayload';
 
 function formatLandingFiles(files) {
@@ -79,6 +79,58 @@ const aiApi = {
   },
 
   /**
+   * Founder AI Copilot — Streaming NDJSON + Gemini Native Tool Calling.
+   * Bắn sự kiện realtime (`tool_start`, `tool_done`, `delta`, `action_card`, `result`, `error`) qua `onEvent`.
+   */
+  copilotStream: async (
+    { history = [], files = [], sessionId = null, latestScenario = null, locale = 'vi' } = {},
+    { onEvent, signal } = {}
+  ) => {
+    let consumed = 0;
+    const response = await api.post(
+      '/ai/copilot/stream',
+      {
+        history: slimChatHistory(history),
+        files,
+        sessionId,
+        latestScenario,
+        locale,
+      },
+      {
+        timeout: AI_TURN_CLIENT_TIMEOUT_MS,
+        headers: { Accept: `${NDJSON_CONTENT_TYPE}, application/json;q=0.5` },
+        responseType: 'text',
+        transformResponse: [(data) => data],
+        onDownloadProgress: (progressEvent) => {
+          const text = progressEvent?.event?.target?.responseText;
+          if (typeof text !== 'string') return;
+          const { lines, next } = readCompleteLines(text, consumed);
+          consumed = next;
+          for (const line of lines) {
+            if (line?.type && line.type !== 'ping' && typeof onEvent === 'function') {
+              onEvent(line);
+            }
+          }
+        },
+        ...(signal ? { signal } : {}),
+      }
+    );
+
+    const raw = typeof response?.data === 'string' ? response.data : '';
+    const { lines } = readCompleteLines(raw.endsWith('\n') ? raw : `${raw}\n`, 0);
+    const terminal = [...lines].reverse().find((l) => l.type === 'result' || l.type === 'error');
+    if (!terminal) {
+      throw new Error('Mất kết nối giữa chừng khi Trợ lý đang trả lời. Bạn thử gửi lại giúp mình nhé.');
+    }
+    if (terminal.type === 'error') {
+      const err = new Error(terminal.message || 'Trợ lý AI đang bận, bạn thử lại nhé.');
+      err.response = { status: terminal.status || 500, data: terminal };
+      throw err;
+    }
+    return terminal;
+  },
+
+  /**
    * Dán nguyên một trang HTML có sẵn vào phiên chat — không qua AI, không tốn credit
    * (PLAN_TRO_LY_CHINH_LANDING_TRON_GOI_2026-09-13.md, Việc 1.1/2.1).
    * @param {{ sessionId?: number|null, html: string, title?: string|null }} params
@@ -132,6 +184,38 @@ const aiApi = {
 
   deleteSession: async (sessionId) => {
     const response = await api.delete(`/ai/sessions/${sessionId}`);
+    return response.data;
+  },
+
+  getWorkspaceMemories: async () => {
+    const response = await api.get('/ai/memories');
+    return response.data;
+  },
+
+  createWorkspaceMemory: async ({ category = 'general', content } = {}) => {
+    const response = await api.post('/ai/memories', { category, content });
+    return response.data;
+  },
+
+  deleteWorkspaceMemory: async (memoryId) => {
+    const response = await api.delete(`/ai/memories/${memoryId}`);
+    return response.data;
+  },
+
+  getCopilotOptions: async () => {
+    const response = await api.get('/ai/copilot/options');
+    return response.data;
+  },
+
+  scheduleCampaignOnce: async ({ campaignId, scheduleName, cronExpression }) => {
+    const response = await api.post('/campaign-schedules', {
+      campaignId: Number(campaignId),
+      scheduleName,
+      scheduleType: 'once',
+      cronExpression,
+      enabled: true,
+      activateCampaign: true,
+    });
     return response.data;
   },
 

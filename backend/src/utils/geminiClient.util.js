@@ -591,3 +591,236 @@ export async function countGeminiTokens({
     return null;
   }
 }
+
+/**
+ * Gọi Gemini dạng luồng SSE (`streamGenerateContent?alt=sse`) hỗ trợ Function Calling (`tools`).
+ * Phù hợp cho Trợ lý AI Copilot: bắn từng mảnh chữ (`onTextDelta`) ngay khi Google sinh ra, đồng thời
+ * gom `functionCalls` + `parts` nguyên vẹn (giữ `thoughtSignature` nếu có) để vòng lặp agent gọi tiếp.
+ *
+ * @param {object} input
+ * @param {Array<{role: string, parts: Array}>} input.contents
+ * @param {object} [input.systemInstruction]
+ * @param {Array<object>} [input.tools] — danh sách `{ functionDeclarations: [...] }`
+ * @param {object} [input.toolConfig]
+ * @param {(delta: string) => void} [input.onTextDelta]
+ * @param {number} [input.timeoutMs=90000]
+ * @param {AbortSignal|null} [input.signal=null]
+ * @param {number} [input.maxOutputTokens=8192]
+ * @param {number} [input.temperature=0.55]
+ * @param {number|null} [input.thinkingBudget=null]
+ * @param {string} [input.model]
+ * @param {string|null} [input.fallbackModel]
+ * @returns {Promise<{ text: string, functionCalls: Array<{name: string, args: object}>, parts: Array<object>, finishReason: string, blockReason: string, usage: object, modelUsed: string, fallbackUsed: boolean }>}
+ */
+export async function streamGeminiContent(input = {}) {
+  const startedAt = Date.now();
+  let result;
+  try {
+    result = await runGeminiStream(input);
+  } catch (error) {
+    notifyAiCallFinished(() => describeCallError(input, error, startedAt));
+    throw error;
+  }
+  notifyAiCallFinished(() => describeCallResult(input, result, startedAt));
+  return result;
+}
+
+async function runGeminiStream({
+  contents = [],
+  systemInstruction = null,
+  tools = null,
+  toolConfig = null,
+  onTextDelta = null,
+  timeoutMs = 90000,
+  signal: externalSignal = null,
+  maxOutputTokens = 8192,
+  temperature = 0.55,
+  topP = null,
+  thinkingBudget = null,
+  model,
+  fallbackModel,
+  apiKey: apiKeyOverride = null,
+} = {}) {
+  const apiKey = String(apiKeyOverride ?? '').trim() || String(process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    const err = new Error('Thiếu GEMINI_API_KEY trong môi trường backend');
+    err.status = 500;
+    throw err;
+  }
+
+  const modelName = resolveModelName(model);
+
+  const runStreamOnce = async (targetModel, allowThinkingBudget = true) => {
+    if (externalSignal?.aborted) throw createClientAbortError();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const onExternalAbort = () => controller.abort();
+    externalSignal?.addEventListener?.('abort', onExternalAbort, { once: true });
+
+    try {
+      const generationConfig = {
+        temperature,
+        maxOutputTokens,
+      };
+      if (topP != null) generationConfig.topP = topP;
+      if (allowThinkingBudget && shouldAttachThinkingBudget(thinkingBudget)) {
+        generationConfig.thinkingConfig = { thinkingBudget };
+      }
+
+      const body = {
+        contents,
+        generationConfig,
+      };
+      if (systemInstruction) body.systemInstruction = systemInstruction;
+      if (Array.isArray(tools) && tools.length > 0) body.tools = tools;
+      if (toolConfig) body.toolConfig = toolConfig;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:streamGenerateContent?alt=sse`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        signal: controller.signal,
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        const bodyText = redactSecret(await response.text().catch(() => ''), apiKey);
+        const err = new Error(`Gemini API lỗi (${response.status}): ${bodyText || response.statusText}`);
+        err.status = 503;
+        err.geminiStatus = response.status;
+        throw err;
+      }
+
+      let fullText = '';
+      const rawParts = [];
+      const functionCalls = [];
+      let finishReason = '';
+      let blockReason = '';
+      let usage = { promptTokens: 0, outputTokens: 0, totalTokens: 0 };
+
+      const processChunkObj = (chunk) => {
+        if (!chunk || typeof chunk !== 'object') return;
+        if (chunk.usageMetadata) usage = extractGeminiUsage(chunk);
+        if (chunk.promptFeedback?.blockReason) blockReason = chunk.promptFeedback.blockReason;
+        const candidate = chunk.candidates?.[0];
+        if (!candidate) return;
+        if (candidate.finishReason) finishReason = candidate.finishReason;
+        const parts = candidate.content?.parts;
+        if (!Array.isArray(parts)) return;
+
+        for (const part of parts) {
+          if (part?.text && !part.thought) {
+            fullText += part.text;
+            if (typeof onTextDelta === 'function') onTextDelta(part.text);
+            // Gộp các text part liên tiếp để contents lịch sử gọn gàng
+            const last = rawParts[rawParts.length - 1];
+            if (last && typeof last.text === 'string' && !last.thought && !last.functionCall && !part.thoughtSignature) {
+              last.text += part.text;
+            } else {
+              rawParts.push({ ...part });
+            }
+          } else if (part?.functionCall) {
+            functionCalls.push({
+              name: String(part.functionCall.name || '').trim(),
+              args: part.functionCall.args && typeof part.functionCall.args === 'object' ? part.functionCall.args : {},
+            });
+            rawParts.push({ ...part });
+          } else if (part && !part.thought) {
+            rawParts.push({ ...part });
+          }
+        }
+      };
+
+      if (response.body && typeof response.body.getReader === 'function') {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+        // eslint-disable-next-line no-constant-condition
+        while (true) {
+          // eslint-disable-next-line no-await-in-loop
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split(/\r?\n/);
+          buffer = lines.pop() ?? '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            const jsonStr = trimmed.slice(5).trim();
+            if (!jsonStr || jsonStr === '[DONE]') continue;
+            try {
+              processChunkObj(JSON.parse(jsonStr));
+            } catch {
+              // Bỏ qua chunk không parse được
+            }
+          }
+        }
+        const tail = buffer.trim();
+        if (tail.startsWith('data:')) {
+          const jsonStr = tail.slice(5).trim();
+          if (jsonStr && jsonStr !== '[DONE]') {
+            try {
+              processChunkObj(JSON.parse(jsonStr));
+            } catch {
+              // ignore
+            }
+          }
+        }
+      } else {
+        // Fallback cho môi trường test mock response.json() / response.text()
+        const textBody = await response.text();
+        for (const line of textBody.split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith('data:')) continue;
+          const jsonStr = trimmed.slice(5).trim();
+          if (!jsonStr || jsonStr === '[DONE]') continue;
+          try {
+            processChunkObj(JSON.parse(jsonStr));
+          } catch {
+            // ignore
+          }
+        }
+      }
+
+      return {
+        text: fullText,
+        functionCalls,
+        parts: rawParts,
+        finishReason,
+        blockReason,
+        usage,
+        modelUsed: targetModel,
+        fallbackUsed: false,
+      };
+    } catch (error) {
+      if (externalSignal?.aborted) throw createClientAbortError();
+      if (error?.name === 'AbortError' || controller.signal.aborted) throw toTimeoutError(error);
+      throw error;
+    } finally {
+      clearTimeout(timer);
+      externalSignal?.removeEventListener?.('abort', onExternalAbort);
+    }
+  };
+
+  try {
+    return await runStreamOnce(modelName, true);
+  } catch (error) {
+    if (shouldAttachThinkingBudget(thinkingBudget) && isThinkingBudgetRejection(error)) {
+      return runStreamOnce(modelName, false);
+    }
+    if (isRetryableGeminiError(error) || isModelUnavailableError(error)) {
+      const cleanFallback = fallbackModel !== undefined
+        ? String(fallbackModel || '').trim()
+        : await resolveSystemFallbackModel();
+      if (cleanFallback && cleanFallback !== modelName) {
+        console.warn(`[Gemini][Stream] ${modelName} lỗi (${error.geminiStatus ?? error.code}), chuyển sang ${cleanFallback}`);
+        const fbResult = await runStreamOnce(cleanFallback, true);
+        return { ...fbResult, fallbackUsed: true };
+      }
+      if (isRetryableGeminiError(error)) {
+        throw toProviderBusyError(error, 1);
+      }
+    }
+    throw error;
+  }
+}

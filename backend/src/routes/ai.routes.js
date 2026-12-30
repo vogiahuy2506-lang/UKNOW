@@ -24,6 +24,17 @@ router.use(requireActivePlan);
 // Smart interactive chat
 router.post('/chat', aiLimiter, requirePermission('ai_assistant_use'), channelEntitlementContext, assertAiCreditAvailable('ai_assistant_chat'), aiController.chat.bind(aiController));
 
+// Founder AI Copilot — Streaming NDJSON + Gemini Native Tool Calling (Chat-First Execution)
+router.post('/copilot/stream', aiLimiter, requirePermission('ai_assistant_use'), channelEntitlementContext, assertAiCreditAvailable('ai_assistant_chat'), aiController.copilotStream.bind(aiController));
+
+// Workspace Memory cho Trợ lý Copilot (xem / thêm / xoá ghi nhớ thói quen shop)
+router.get('/memories', requirePermission('ai_assistant_use'), aiController.getWorkspaceMemories.bind(aiController));
+router.post('/memories', requirePermission('ai_assistant_use'), aiController.createWorkspaceMemory.bind(aiController));
+router.delete('/memories/:id', requirePermission('ai_assistant_use'), aiController.deleteWorkspaceMemory.bind(aiController));
+
+// Danh sách kênh gửi online + biểu mẫu cho Scenario Canvas dropdown (không gọi AI, không tốn credit)
+router.get('/copilot/options', requirePermission('ai_assistant_use'), channelEntitlementContext, aiController.getCopilotOptions.bind(aiController));
+
 // Generate full landing page HTML (Tailwind CDN + business context)
 // PR-9 (B-4): trả phản hồi LUỒNG (NDJSON, có nhịp ping) khi client xin `Accept: application/x-ndjson`, kèm `requestId` chống trừ 2 lần.
 // `attachToExistingLandingTurn` đứng TRƯỚC bước kiểm credit: bấm lại cùng requestId thì bám vào lượt cũ / nhận kết quả đã trả tiền,

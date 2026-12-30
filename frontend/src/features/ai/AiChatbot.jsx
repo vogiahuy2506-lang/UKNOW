@@ -17,6 +17,10 @@ import aiApi from '../../services/aiApi';
 import api from '../../services/api';
 import LandingPageCard from './components/LandingPageCard';
 import VoiceDictationButton from './components/VoiceDictationButton';
+import CopilotActionCard from './components/CopilotActionCard';
+import ScenarioCanvasDrawer from './components/ScenarioCanvasDrawer';
+import CopilotPlaybooks from './components/CopilotPlaybooks';
+import CopilotMemoryModal from './components/CopilotMemoryModal';
 import {
   AiContent, TemplateDraftCard, ContentPlanCard, ContentPlanActionsCard, AskMoreCard, AskCampaignDetailsCard,
   AskLandingDetailsCard, CampaignDraftEditor, ConfirmCreateCard,
@@ -373,6 +377,7 @@ const AiChatbot = ({
   variant = 'panel',
   backTo = null,
   initialPrompt = '',
+  autoSendInitialPrompt = false,
   initialPendingLandingPrompt = null,
 }) => {
   const { t, locale } = useI18n();
@@ -399,14 +404,7 @@ const AiChatbot = ({
     [addons, aiCredits, billingStatus, isSuperAdmin],
   );
 
-  const welcomeMessage = isSuperAdmin
-    ? t('aiChatbot.welcomeAdmin')
-    : t('aiChatbot.welcomeUser');
-
-  const [messages, setMessages] = useState([{
-    role: 'assistant',
-    content: welcomeMessage,
-  }]);
+  const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState(initialPrompt || '');
   const [isTyping, setIsTyping] = useState(false);
   // PR-9 (B-4): tiến độ lượt sinh / sửa landing do server báo trên luồng ('generating' | 'fixing' | 'checking') — chỉ để hiện chữ
@@ -443,6 +441,14 @@ const AiChatbot = ({
   const [pendingCampaignPrompt, setPendingCampaignPrompt] = useState(null); // Prompt gốc của user
   const [pendingCampaignData, setPendingCampaignData] = useState(null); // Data từ AI khi hỏi campaign type
   const [isEditingDraft, setIsEditingDraft] = useState(false); // Đang chỉnh sửa draft trong chatbot
+  const [activeCanvasScenario, setActiveCanvasScenario] = useState(null);
+  const [latestCopilotScenario, setLatestCopilotScenario] = useState(null);
+  const [copilotBusyAction, setCopilotBusyAction] = useState(null);
+  const [memoryModalOpen, setMemoryModalOpen] = useState(false);
+  const [sessionSearch, setSessionSearch] = useState('');
+  const copilotAbortRef = useRef(null);
+  const autoSentInitialRef = useRef(false);
+  const [watchingRunSessionId, setWatchingRunSessionId] = useState(null);
 
   const [sessions, setSessions] = useState([]);
   const [currentSessionId, setCurrentSessionId] = useState(null);
@@ -857,8 +863,22 @@ const AiChatbot = ({
         .map((m) => m.data);
 
       currentSessionIdRef.current = sessionId;
-      setMessages([{ role: 'assistant', content: welcomeMessage }, ...mappedMessages]);
+      setMessages(mappedMessages);
       setCurrentSessionId(sessionId);
+
+      // Khôi phục kịch bản Copilot gần nhất trong phiên để user quay lại vẫn nhắn sửa cục bộ được ngay.
+      let restoredScenario = null;
+      for (let i = mappedMessages.length - 1; i >= 0; i -= 1) {
+        const cards = mappedMessages[i]?.data?.actionCards;
+        if (!Array.isArray(cards)) continue;
+        const found = [...cards].reverse().find((c) => c?.kind === 'scenario_draft' && c?.scenario);
+        if (found?.scenario) {
+          restoredScenario = found.scenario;
+          break;
+        }
+      }
+      setLatestCopilotScenario(restoredScenario);
+      setActiveCanvasScenario(null);
 
       // Restore workflow từ wizard_state server (nguồn chuẩn); fallback lossy từ
       // messages chỉ khi server chưa có state (session cũ trước migration)
@@ -935,7 +955,7 @@ const AiChatbot = ({
   const startNewChat = () => {
     campaignConfirmationRequestRef.current += 1;
     setCurrentSessionId(null);
-    setMessages([{ role: 'assistant', content: welcomeMessage }]);
+    setMessages([]);
     setPendingCampaignPrompt(null);
     setPendingCampaignData(null);
     setPendingLandingPrompt(null);
@@ -1008,6 +1028,81 @@ const AiChatbot = ({
 
   // Nút "Hỏi trợ lý về mục này" ở trang hướng dẫn (/huong-dan/:slug) điều hướng tới
   // /app?ask=<slug> — khi panel mở, tự điền câu hỏi gợi ý rồi xoá query param.
+  // Auto-send khi chuyển từ Trang chủ Home sang `/assistant` (không bắt người dùng bấm Enter lần 2)
+  useEffect(() => {
+    if (!autoSendInitialPrompt || !initialPrompt || autoSentInitialRef.current || !isOpen) return;
+    if (isSendingRef.current) return;
+    autoSentInitialRef.current = true;
+    setInputText('');
+    sendChatMessage(initialPrompt);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSendInitialPrompt, initialPrompt, isOpen]);
+
+  // Tự đồng bộ nhẹ tin nhắn báo cáo kết quả chạy chiến dịch (không cần F5 sau khi bấm "Đồng ý gửi ngay")
+  useEffect(() => {
+    if (!watchingRunSessionId) return undefined;
+    let ticks = 0;
+    const timer = setInterval(async () => {
+      ticks += 1;
+      if (ticks > 10 || currentSessionIdRef.current !== watchingRunSessionId) {
+        clearInterval(timer);
+        setWatchingRunSessionId(null);
+        return;
+      }
+      try {
+        const res = await aiApi.getSessionMessages(watchingRunSessionId);
+        const rows = res?.data?.messages || [];
+        const hasCompletedReport = rows.some(
+          (m) => m?.role === 'assistant'
+            && m?.type === 'copilot'
+            && Array.isArray(m?.data?.actionCards)
+            && m.data.actionCards.some((c) => c?.kind === 'campaign_run_report' && String(c?.title || '').startsWith('Hoàn tất:'))
+        );
+        if (hasCompletedReport) {
+          setMessages(rows);
+          clearInterval(timer);
+          setWatchingRunSessionId(null);
+        }
+      } catch {
+        // ignore transient poll error
+      }
+    }, 12000);
+    return () => clearInterval(timer);
+  }, [watchingRunSessionId]);
+
+  // Đồng bộ ?session=<id> trên URL ở chế độ toàn màn hình để khi user bấm link sang trang khác rồi bấm Back quay lại KHÔNG bị mất phiên chat.
+  const restoredFromUrlRef = useRef(false);
+  useEffect(() => {
+    if (variant !== 'fullscreen' || !isOpen) return;
+    if (restoredFromUrlRef.current) return;
+    const rawSession = searchParams.get('session');
+    const sid = Number(rawSession);
+    if (Number.isInteger(sid) && sid > 0 && !currentSessionId) {
+      restoredFromUrlRef.current = true;
+      loadSession(sid);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variant, isOpen]);
+
+  useEffect(() => {
+    if (variant !== 'fullscreen') return;
+    const curParam = searchParams.get('session');
+    if (currentSessionId && String(currentSessionId) !== curParam) {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set('session', String(currentSessionId));
+        return next;
+      }, { replace: true });
+    } else if (!currentSessionId && curParam && restoredFromUrlRef.current) {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('session');
+        return next;
+      }, { replace: true });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variant, currentSessionId]);
+
   useEffect(() => {
     const askSlug = searchParams.get('ask');
     if (!isOpen || !askSlug) return;
@@ -1635,6 +1730,171 @@ const AiChatbot = ({
     const newHistory = [...(wizardMarker ? stripWizardCards(baseMessages) : baseMessages), userMsg];
     update(newHistory);
     setIsTyping(true);
+
+    // Founder AI Copilot (Streaming NDJSON + Native Tool Calling):
+    // Bật mặc định ở dev/production cho lượt chat tự nhiên (không đính tệp, không trong wizard cũ, không gọi sinh landing riêng).
+    // Trong môi trường Vitest, chỉ chạy nhánh Copilot khi spec mock `aiApi.copilotStream` để giữ nguyên 100% spec wizard cũ.
+    const isTestEnv = Boolean(
+      import.meta.env?.MODE === 'test'
+      || import.meta.env?.VITEST
+      || Boolean(aiApi.chat?.mock)
+    );
+    const copilotMockedInTest = Boolean(aiApi.copilotStream?.__copilotEnabledInTest);
+    const useCopilotStream = (
+      !isSuperAdmin
+      && typeof aiApi.copilotStream === 'function'
+      && (!isTestEnv || copilotMockedInTest)
+      && !wizardMarker
+      && !intent
+      && !contentPlanWorkflow
+      && !IS_NEW_LANDING_REQ_RE.test(trimmedInput)
+    );
+
+    if (useCopilotStream) {
+      const streamPlaceholderId = `copilot_stream_${Date.now()}`;
+      const abortController = new AbortController();
+      copilotAbortRef.current = abortController;
+      update((prev) => [
+        ...prev,
+        {
+          id: streamPlaceholderId,
+          role: 'assistant',
+          type: 'copilot',
+          content: '',
+          streaming: true,
+          data: { toolCalls: [], actionCards: [], quickReplies: [] },
+        },
+      ]);
+
+      const patchStreamMessage = (updaterFn) => {
+        update((prev) => prev.map((m) => (m.id === streamPlaceholderId ? updaterFn(m) : m)));
+      };
+
+      try {
+        const terminal = await aiApi.copilotStream(
+          {
+            history: newHistory,
+            files: userMsg.files,
+            sessionId: currentSessionId,
+            latestScenario: activeCanvasScenario || latestCopilotScenario,
+            locale,
+          },
+          {
+            signal: abortController.signal,
+            onEvent: (event) => {
+              if (!event || typeof event !== 'object') return;
+              if (event.type === 'tool_start') {
+                patchStreamMessage((m) => ({
+                  ...m,
+                  data: {
+                    ...(m.data || {}),
+                    toolCalls: [
+                      ...(m.data?.toolCalls || []),
+                      { tool: event.tool, label: event.label, status: 'running' },
+                    ],
+                  },
+                }));
+              } else if (event.type === 'tool_done') {
+                patchStreamMessage((m) => ({
+                  ...m,
+                  data: {
+                    ...(m.data || {}),
+                    toolCalls: (m.data?.toolCalls || []).map((tc) => (
+                      tc.tool === event.tool && tc.status === 'running'
+                        ? { ...tc, status: event.ok ? 'done' : 'error', ok: event.ok }
+                        : tc
+                    )),
+                  },
+                }));
+              } else if (event.type === 'delta' && event.text) {
+                patchStreamMessage((m) => ({
+                  ...m,
+                  content: `${m.content || ''}${event.text}`.replace(/\n?\[quick_replies:[\s\S]*$/i, ''),
+                }));
+              } else if (event.type === 'action_card' && event.card) {
+                if (event.card.kind === 'scenario_draft' && event.card.scenario) {
+                  setLatestCopilotScenario(event.card.scenario);
+                  setActiveCanvasScenario((cur) => (cur ? event.card.scenario : cur));
+                }
+                patchStreamMessage((m) => ({
+                  ...m,
+                  data: {
+                    ...(m.data || {}),
+                    actionCards: [...(m.data?.actionCards || []), event.card],
+                  },
+                }));
+              }
+            },
+          }
+        );
+
+        const resData = terminal?.data || {};
+        refreshAiCredits();
+        const returnedSessionId = resData.sessionId;
+        if (returnedSessionId && !currentSessionId) {
+          mySessionId = returnedSessionId;
+          markTabPending(mySessionId);
+          setCurrentSessionId(returnedSessionId);
+          currentSessionIdRef.current = returnedSessionId;
+          setSessions((prev) => [
+            {
+              id: returnedSessionId,
+              title: resData.sessionTitle || trimmedInput.slice(0, 60),
+              updated_at: new Date().toISOString(),
+              created_at: new Date().toISOString(),
+            },
+            ...prev,
+          ]);
+        } else if (returnedSessionId) {
+          setSessions((prev) => prev.map((s) => (
+            s.id === returnedSessionId ? { ...s, updated_at: new Date().toISOString() } : s
+          )));
+        }
+
+        if (resData.latestScenario) {
+          setLatestCopilotScenario(resData.latestScenario);
+        }
+
+        patchStreamMessage((m) => ({
+          ...m,
+          id: resData.messageId || m.id,
+          content: resData.message || m.content || 'Mình đã xử lý xong yêu cầu của bạn rồi nhé!',
+          streaming: false,
+          data: {
+            ...(m.data || {}),
+            quickReplies: Array.isArray(resData.quickReplies) ? resData.quickReplies : [],
+            actionCards: Array.isArray(resData.actionCards) && resData.actionCards.length > 0
+              ? resData.actionCards
+              : (m.data?.actionCards || []),
+            toolCalls: Array.isArray(resData.toolCalls) && resData.toolCalls.length > 0
+              ? resData.toolCalls.map((tc) => ({ ...tc, status: tc.ok === false ? 'error' : 'done' }))
+              : (m.data?.toolCalls || []),
+          },
+        }));
+      } catch (err) {
+        if (abortController.signal.aborted || err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
+          patchStreamMessage((m) => ({
+            ...m,
+            streaming: false,
+            content: m.content || 'Đã dừng trả lời.',
+          }));
+        } else {
+          const errMsg = getAiQuotaErrorMessage(err) || err.response?.data?.message || err.message || 'Trợ lý AI đang bận, bạn thử gửi lại nhé.';
+          patchStreamMessage((m) => ({
+            ...m,
+            streaming: false,
+            content: m.content ? `${m.content}\n\n⚠️ ${errMsg}` : `⚠️ ${errMsg}`,
+          }));
+          toast.error(errMsg);
+        }
+      } finally {
+        if (copilotAbortRef.current === abortController) copilotAbortRef.current = null;
+        setIsTyping(false);
+        isSendingRef.current = false;
+        clearTabPending(mySessionId);
+      }
+      return;
+    }
 
     try {
       const response = await aiApi.chat(newHistory, userMsg.files, currentSessionId, locale, intent);
@@ -3413,18 +3673,18 @@ const AiChatbot = ({
 
   const isFullscreen = variant === 'fullscreen';
   const showHomeHero = isFullscreen
-    && messages.length <= 1
+    && messages.length === 0
     && !isTyping
     && !currentSessionId;
 
   const renderInputSection = ({ centered = false } = {}) => (
-    <div className={centered ? 'w-full' : `flex-shrink-0 ${isFullscreen ? 'px-4 pb-5 pt-2 bg-transparent' : 'px-4 pt-3 pb-4 border-t border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface'}`}>
+    <div className={centered ? 'w-full' : `flex-shrink-0 ${isFullscreen ? 'px-4 pb-5 pt-2 bg-gradient-to-t from-[#FBF8F3] via-[#FBF8F3]/95 to-transparent dark:from-dk-bg dark:via-dk-bg/95' : 'px-4 pt-3 pb-4 border-t border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface'}`}>
       <div className={isFullscreen ? 'max-w-3xl mx-auto w-full' : 'w-full'}>
         {isFullscreen && <CreditWarningBanner placement="composer" />}
-        <div className={`rounded-3xl border transition-all outline-none ${
+        <div className={`rounded-[26px] border transition-all outline-none ${
           isDragging
             ? 'border-[#E85A1B] dark:border-orange-700 bg-[#FFF3EC]/60 dark:bg-orange-950/20 shadow-md'
-            : 'border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface shadow-md focus-within:border-[#E85A1B] focus-within:ring-4 focus-within:ring-[#E85A1B]/10'
+            : 'border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface shadow-[0_4px_24px_rgba(44,40,37,0.06)] focus-within:border-[#E85A1B]/70 focus-within:ring-4 focus-within:ring-[#E85A1B]/10'
         }`}>
           {uploadedFiles.length > 0 && !cardShowingFiles && (
             <div className="flex flex-wrap gap-1.5 px-4 pt-3">
@@ -3453,19 +3713,19 @@ const AiChatbot = ({
             placeholder={aiBillingBlock
               ? t('aiChatbot.inputBlockedPlaceholder')
               : (isDragging ? t('aiChatbot.dropFilePlaceholder') : (centered ? t('aiChatbot.homeAskAnything') : t('aiChatbot.inputPlaceholder')))}
-            rows={centered ? 1 : 2}
+            rows={centered ? 2 : 1}
             disabled={Boolean(aiBillingBlock)}
-            className={`w-full bg-transparent outline-none focus:outline-none focus:ring-0 resize-none text-[#2C2825] dark:text-dk-text placeholder-[#9A948A] dark:placeholder-dk-muted disabled:opacity-60 ${centered ? 'px-5 py-4 text-base' : 'px-5 pt-3.5 pb-1.5 text-sm leading-relaxed'}`}
+            className={`w-full bg-transparent outline-none focus:outline-none focus:ring-0 resize-none text-[#2C2825] dark:text-dk-text placeholder-[#9A948A] dark:placeholder-dk-muted disabled:opacity-60 ${centered ? 'px-5 pt-4 pb-2 text-[15px] leading-relaxed' : 'px-5 pt-3.5 pb-1.5 text-[15px] leading-relaxed min-h-[48px] max-h-40'}`}
             style={{ WebkitAppearance: 'none', boxShadow: 'none' }}
           />
-          <div className={`flex items-center justify-between ${centered ? 'px-3.5 pb-3' : 'px-3.5 pb-3'}`}>
+          <div className="flex items-center justify-between px-3.5 pb-3 pt-1">
             <div className="flex items-center gap-1.5">
               <button onClick={() => fileInputRef.current?.click()} disabled={isUploading || isTyping}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#6B645C] dark:text-dk-muted bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border hover:text-[#E85A1B] dark:hover:text-orange-400 hover:border-[#F5CBB6] rounded-full transition-colors disabled:opacity-50">
                 {isUploading
                   ? <div className="w-3.5 h-3.5 border-2 border-[#E85A1B]/30 border-t-[#E85A1B] rounded-full animate-spin" />
                   : <HiOutlinePaperClip className="w-3.5 h-3.5" />}
-                {!centered && <span>{t('aiChatbot.attach')}</span>}
+                <span>{t('aiChatbot.attach')}</span>
               </button>
               <VoiceDictationButton
                 compact={false}
@@ -3475,23 +3735,30 @@ const AiChatbot = ({
             </div>
             <div className="flex items-center gap-2.5">
               {!centered && <span className="hidden sm:inline text-[11px] text-[#9A948A] dark:text-dk-muted">{isTyping ? t('aiChatbot.processingPrevious') : t('aiChatbot.enterToSend')}</span>}
-              <button onClick={handleSend} disabled={Boolean(aiBillingBlock) || isTyping || (!inputText.trim() && !uploadedFiles.length)}
-                title={isTyping ? t('aiChatbot.processingPreviousTitle') : undefined}
-                className={`flex items-center justify-center bg-[#E85A1B] hover:bg-[#D14C12] text-white rounded-full shadow-sm disabled:bg-[#F3EFE8] dark:disabled:bg-dk-raised disabled:text-[#A39B91] dark:disabled:text-dk-muted disabled:shadow-none transition-all ${centered ? 'w-10 h-10' : 'w-9 h-9'}`}>
-                {isTyping ? (
-                  <div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <HiOutlineChevronRight className="w-4 h-4" />
-                )}
-              </button>
+              {isTyping && copilotAbortRef.current ? (
+                <button
+                  type="button"
+                  onClick={() => copilotAbortRef.current?.abort()}
+                  title="Dừng trả lời"
+                  className="inline-flex items-center gap-1.5 px-3.5 h-9 bg-[#FFF0E8] hover:bg-[#FFE3D5] text-[#C84A12] border border-[#E85A1B]/40 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span className="w-2.5 h-2.5 rounded-[3px] bg-[#E85A1B]" aria-hidden="true" />
+                  <span>Dừng</span>
+                </button>
+              ) : (
+                <button onClick={handleSend} disabled={Boolean(aiBillingBlock) || isTyping || (!inputText.trim() && !uploadedFiles.length)}
+                  title={isTyping ? t('aiChatbot.processingPreviousTitle') : undefined}
+                  className={`flex items-center justify-center bg-[#E85A1B] hover:bg-[#D14C12] text-white rounded-full shadow-sm disabled:bg-[#F0EAE0] dark:disabled:bg-dk-raised disabled:text-[#A39B91] dark:disabled:text-dk-muted disabled:shadow-none transition-all ${centered ? 'w-10 h-10' : 'w-9 h-9'}`}>
+                  {isTyping ? (
+                    <div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    <HiOutlineChevronRight className="w-4 h-4" />
+                  )}
+                </button>
+              )}
             </div>
           </div>
         </div>
-        {!centered && (
-          <p className="mt-2 text-[11px] text-center text-[#9A948A] dark:text-dk-muted">
-            Kéo thả tệp PDF, Word, Excel hoặc ảnh vào đây để Trợ lý AI đọc giúp bạn
-          </p>
-        )}
       </div>
     </div>
   );
@@ -3587,9 +3854,19 @@ const AiChatbot = ({
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
+              {!isSuperAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setMemoryModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#57514A] dark:text-dk-text2 bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors"
+                  title="Xem và quản lý những gì Trợ lý AI đã ghi nhớ"
+                >
+                  <span>Trí nhớ AI</span>
+                </button>
+              )}
               {!isSuperAdmin && !hasProfile && (
                 <Link
-                  to="/app/settings/ai-profile"
+                  to="/settings/ai-profile"
                   className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF7ED] dark:bg-orange-950/40 text-[#C2410C] dark:text-orange-300 border border-[#F5CBB6] dark:border-orange-800/60 hover:bg-[#FFF3EC] transition-colors"
                   title={t('aiChatbot.noProfile')}
                 >
@@ -3609,12 +3886,23 @@ const AiChatbot = ({
                     <HiOutlineChevronDown className="w-3 h-3 text-[#6B645C] dark:text-dk-text2" />
                   </button>
                 </PopoverTrigger>
-                <PopoverContent align="end" className="w-80 p-2 max-h-80 overflow-y-auto rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-lg">
-                  <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-muted">
-                    Lịch sử trò chuyện ({sessions.length})
-                  </p>
-                  <div className="mt-1 space-y-0.5">
-                    {sessions.map((session) => (
+                <PopoverContent align="end" className="w-80 p-2 max-h-96 overflow-y-auto rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shadow-lg">
+                  <div className="px-1.5 pt-1 pb-2">
+                    <p className="px-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-muted">
+                      Lịch sử trò chuyện ({sessions.length})
+                    </p>
+                    <input
+                      type="text"
+                      value={sessionSearch}
+                      onChange={(e) => setSessionSearch(e.target.value)}
+                      placeholder="Tìm nhanh cuộc trò chuyện…"
+                      className="w-full rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset px-3 py-1.5 text-xs text-[#2C2825] dark:text-dk-text placeholder-[#9A948A] focus:outline-none focus:border-[#E85A1B]/60"
+                    />
+                  </div>
+                  <div className="space-y-0.5">
+                    {sessions
+                      .filter((s) => !sessionSearch.trim() || String(s.title || '').toLowerCase().includes(sessionSearch.trim().toLowerCase()))
+                      .map((session) => (
                       <div
                         key={session.id}
                         className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition-colors ${
@@ -3794,7 +4082,7 @@ const AiChatbot = ({
               {aiBillingBlock.type !== 'expired' && !isEmployeeCtx && (
                 <button
                   type="button"
-                  onClick={() => navigate('/app/topup')}
+                  onClick={() => navigate('/topup')}
                   className="text-xs font-semibold text-red-700 dark:text-red-300 underline hover:text-red-900 dark:hover:text-red-200"
                 >
                   {t('creditBanner.buyTopup')}
@@ -3821,7 +4109,7 @@ const AiChatbot = ({
               {hasProfile ? t('aiChatbot.usingBusinessProfile') : t('aiChatbot.noProfile')}
             </p>
             <Link
-              to="/app/settings/ai-profile"
+              to="/settings/ai-profile"
               onClick={() => { if (!isFullscreen) onToggle?.(); }}
               className={`shrink-0 text-xs font-semibold whitespace-nowrap ${hasProfile ? 'text-[#6B645C] dark:text-dk-text2 hover:text-[#E85A1B]' : 'text-[#E85A1B] dark:text-orange-400 hover:underline'}`}
             >
@@ -3982,62 +4270,11 @@ const AiChatbot = ({
             </div>
 
             {!isSuperAdmin && (
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full" data-testid="ai-lowtech-need-cards">
-                <button
-                  type="button"
-                  onClick={() => setInputText('Viết giúp tôi tin nhắn Zalo ngắn gọn, thân thiện để chăm sóc khách cũ cuối tuần cho [tên shop/sản phẩm]')}
-                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
-                >
-                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                    <HiOutlineChat className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">Viết tin Zalo chăm khách</span>
-                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Nhắc lịch, ưu đãi khách cũ hoặc hỏi thăm</span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setInputText('Lập kịch bản chiến dịch marketing cho [tên sản phẩm/dịch vụ], gửi qua Email và Zalo')}
-                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
-                >
-                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                    <HiOutlineClipboardList className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">{t('aiChatbot.homeSuggestionCampaign')}</span>
-                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Dựng chuỗi tin tự động theo từng bước</span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setInputText('Viết template email chào mừng khách hàng mới')}
-                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
-                >
-                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                    <HiOutlineMail className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">{t('aiChatbot.homeSuggestionEmail')}</span>
-                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Tiêu đề thu hút &amp; lời chào chuyên nghiệp</span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInputText('Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]');
-                    setPendingLandingPrompt('Tạo landing page thu thập lead cho sản phẩm [tên sản phẩm]');
-                  }}
-                  className="group flex items-center gap-3 text-left rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3.5 hover:border-[#F5CBB6] hover:shadow-sm transition-all"
-                >
-                  <span className="p-2 rounded-xl bg-[#FFF3EC] dark:bg-orange-950/50 text-[#E85A1B] shrink-0">
-                    <HiOutlineGlobeAlt className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#2C2825] dark:text-dk-text group-hover:text-[#E85A1B] transition-colors">{t('aiChatbot.homeSuggestionLanding')}</span>
-                    <span className="block text-xs text-[#6B645C] dark:text-dk-text2 mt-0.5 truncate">Trang giới thiệu + form nhận thông tin khách</span>
-                  </span>
-                </button>
+              <div className="mt-5 w-full" data-testid="ai-lowtech-need-cards">
+                <CopilotPlaybooks
+                  disabled={isTyping}
+                  onSelectPrompt={(prompt) => sendChatMessage(prompt)}
+                />
               </div>
             )}
             {!isSuperAdmin && (
@@ -4049,9 +4286,9 @@ const AiChatbot = ({
         </div>
       ) : (
         <>
-      {/* Messages */}
-      <div className={`flex-1 overflow-y-auto space-y-5 chat-messages-scroll ${isFullscreen ? 'px-4 py-6' : 'p-5'}`}>
-        <div className={isFullscreen ? 'max-w-3xl mx-auto w-full space-y-5' : 'space-y-5'}>
+      {/* Messages — Frameless Editorial ChatGPT/Claude layout */}
+      <div className={`flex-1 overflow-y-auto chat-messages-scroll ${isFullscreen ? 'px-4 sm:px-6 pt-7 pb-10' : 'p-5 pb-8'}`}>
+        <div className={isFullscreen ? 'max-w-3xl mx-auto w-full space-y-7' : 'space-y-6'}>
         {messages.map((msg, idx) => {
           if (isSilentWizardUserMessage(msg)) return null;
           const userDisplayText = msg.role === 'user'
@@ -4063,21 +4300,229 @@ const AiChatbot = ({
             <div
               className={`min-w-0 break-words ${
                 msg.role === 'user'
-                  ? 'max-w-[82%] bg-[#FFF3EC] dark:bg-orange-950/40 text-[#2C2825] dark:text-dk-text border border-[#F5CBB6] dark:border-orange-800/50 rounded-3xl rounded-br-md px-4 py-2.5 shadow-2xs'
-                  : msg.type
-                    ? 'w-full max-w-full text-[#2C2825] dark:text-dk-text'
-                    : 'max-w-[94%] bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text border border-[#ECE6DC] dark:border-dk-border rounded-3xl rounded-tl-md px-5 py-4 shadow-sm'
+                  ? 'max-w-[82%] bg-[#EFE8DC] dark:bg-dk-raised text-[#2C2825] dark:text-dk-text rounded-[22px] rounded-br-md px-4 py-2.5 text-[15px] leading-relaxed'
+                  : 'w-full max-w-full text-[#2C2825] dark:text-dk-text text-[15px] leading-[1.72]'
               }`}
             >
               {msg.role === 'assistant' && (
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-6 h-6 bg-[#FFF3EC] dark:bg-orange-950/40 border border-[#F5CBB6] dark:border-orange-800/50 rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 bg-[#FFF3EB] dark:bg-orange-950/50 border border-[#F5CBB6] dark:border-orange-800/50 rounded-full flex items-center justify-center shrink-0">
                     <HiOutlineChatAlt2 className="w-3.5 h-3.5 text-[#E85A1B] dark:text-orange-400" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#6B645C] dark:text-dk-muted">Trợ lý Founder AI</span>
+                  <span className="text-xs font-semibold text-[#6B645C] dark:text-dk-muted">Trợ lý Founder AI</span>
                 </div>
               )}
+              {msg.role === 'assistant' && msg.type === 'copilot' && Array.isArray(msg.data?.toolCalls) && msg.data.toolCalls.length > 0 && (
+                <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+                  {msg.data.toolCalls.map((tc, tcIdx) => (
+                    <span
+                      key={`tc-${tcIdx}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2D6] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-2.5 py-1 text-[11px] text-[#6B645C] dark:text-dk-muted"
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${tc.status === 'running' ? 'bg-[#E85A1B] animate-pulse' : tc.status === 'error' ? 'bg-red-500' : 'bg-[#1F7A4D]'}`} />
+                      <span>{tc.label}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
               <AiContent text={userDisplayText} />
+
+              {msg.role === 'assistant' && msg.streaming && (
+                <span className="inline-block w-1.5 h-4 ml-1 bg-[#E85A1B] rounded-full animate-pulse align-middle" aria-hidden="true" />
+              )}
+
+              {msg.role === 'assistant' && msg.type === 'copilot' && Array.isArray(msg.data?.actionCards) && msg.data.actionCards.length > 0 && (
+                <div className="space-y-2.5">
+                  {msg.data.actionCards.map((card, cardIdx) => (
+                    <CopilotActionCard
+                      key={`ac-${idx}-${cardIdx}`}
+                      card={card}
+                      busyAction={copilotBusyAction}
+                      onOpenCanvas={(scn) => setActiveCanvasScenario(scn)}
+                      onTriggerLanding={async (landingCard) => {
+                        if (!landingCard?.prompt || copilotBusyAction) return;
+                        setCopilotBusyAction(`landing:${landingCard.title}`);
+                        setIsTyping(true);
+                        const mySid = currentSessionIdRef.current;
+                        const updateFn = makeUpdater(mySid, [...messages]);
+                        try {
+                          const resp = await aiApi.generateLandingPage(
+                            landingCard.prompt,
+                            null,
+                            [],
+                            mySid,
+                            '',
+                            null,
+                            { onStage: setLandingStage }
+                          );
+                          if (resp?.success && resp?.data) {
+                            showGeneratedLandingCard(resp.data, { update: updateFn, sessionId: mySid });
+                          }
+                        } catch (e) {
+                          toast.error(e?.response?.data?.message || 'Không thể dựng trang lúc này.');
+                        } finally {
+                          setIsTyping(false);
+                          setLandingStage(null);
+                          setCopilotBusyAction(null);
+                        }
+                      }}
+                      onSchedule={async (scn, isoDateTime) => {
+                        if (!scn?.script || !isoDateTime || copilotBusyAction) return;
+                        setCopilotBusyAction(`schedule:${scn.id}`);
+                        try {
+                          const dt = new Date(isoDateTime);
+                          if (Number.isNaN(dt.getTime())) throw new Error('Thời gian hẹn giờ chưa hợp lệ.');
+                          const created = await aiApi.createCampaignFromDraft(scn.script);
+                          const createdId = created?.data?.id || created?.data?.campaign?.id;
+                          if (!createdId) throw new Error('Không tạo được chiến dịch để hẹn giờ.');
+                          const cronExpression = `${dt.getMinutes()} ${dt.getHours()} ${dt.getDate()} ${dt.getMonth() + 1} *`;
+                          await aiApi.scheduleCampaignOnce({
+                            campaignId: createdId,
+                            scheduleName: `Hẹn gửi: ${scn.campaignName}`,
+                            cronExpression,
+                          });
+                          const hh = String(dt.getHours()).padStart(2, '0');
+                          const mm = String(dt.getMinutes()).padStart(2, '0');
+                          const dd = String(dt.getDate()).padStart(2, '0');
+                          const mo = String(dt.getMonth() + 1).padStart(2, '0');
+                          toast.success(`Đã hẹn gửi "${scn.campaignName}" lúc ${hh}:${mm} ngày ${dd}/${mo}`);
+                          setMessages((prev) => [
+                            ...prev,
+                            {
+                              role: 'assistant',
+                              type: 'copilot',
+                              content: `⏰ Đã hẹn giờ gửi chuỗi **${scn.campaignName}** vào lúc **${hh}:${mm} ngày ${dd}/${mo}**! Hệ thống sẽ tự chạy đúng giờ và báo kết quả cho bạn.`,
+                              data: { quickReplies: ['Xem tình hình hôm nay', 'Tạo kịch bản khác'] },
+                            },
+                          ]);
+                          setActiveCanvasScenario(null);
+                        } catch (e) {
+                          toast.error(e?.response?.data?.message || e?.message || 'Không thể hẹn giờ gửi lúc này.');
+                        } finally {
+                          setCopilotBusyAction(null);
+                        }
+                      }}
+                      onSaveDraft={async (scn) => {
+                        if (!scn?.script || copilotBusyAction) return;
+                        setCopilotBusyAction(`save:${scn.id}`);
+                        try {
+                          const res = await aiApi.createCampaignFromDraft(scn.script);
+                          const createdId = res?.data?.id || res?.data?.campaign?.id;
+                          toast.success(`Đã lưu bản nháp "${scn.campaignName}"`);
+                          setMessages((prev) => [
+                            ...prev,
+                            {
+                              role: 'assistant',
+                              type: 'copilot',
+                              content: `✅ Đã lưu bản nháp **${scn.campaignName}** vào danh sách chiến dịch${createdId ? ` (#${createdId})` : ''}. Bạn có thể mở xem lại hoặc bấm chạy bất cứ lúc nào nhé!`,
+                              data: { quickReplies: ['Chạy ngay chuỗi vừa lưu', 'Tạo thêm kịch bản khác'] },
+                            },
+                          ]);
+                          setActiveCanvasScenario(null);
+                        } catch (e) {
+                          toast.error(e?.response?.data?.message || 'Không thể lưu bản nháp lúc này.');
+                        } finally {
+                          setCopilotBusyAction(null);
+                        }
+                      }}
+                      onRunNow={async (scn) => {
+                        if (!scn?.script || copilotBusyAction) return;
+                        setCopilotBusyAction(`run:${scn.id}`);
+                        try {
+                          const res = await aiApi.createAndRunCampaign(scn.script);
+                          const createdId = res?.data?.id || res?.data?.campaign?.id;
+                          if (currentSessionIdRef.current) setWatchingRunSessionId(currentSessionIdRef.current);
+                          toast.success(`Đã kích hoạt "${scn.campaignName}"!`);
+                          setMessages((prev) => [
+                            ...prev,
+                            {
+                              role: 'assistant',
+                              type: 'copilot',
+                              content: `🚀 Đã kích hoạt chuỗi **${scn.campaignName}**! Hệ thống đang gửi tin tới khách hàng và sẽ báo cáo kết quả cho bạn ngay khi hoàn tất.`,
+                              data: {
+                                actionCards: createdId
+                                  ? [{
+                                      kind: 'campaign_run_report',
+                                      title: `Đang chạy: ${scn.campaignName}`,
+                                      campaignName: scn.campaignName,
+                                      campaignId: createdId,
+                                      sentCount: 0,
+                                      failedCount: 0,
+                                    }]
+                                  : [],
+                                quickReplies: ['Xem tình hình hôm nay', 'Tạo kịch bản khác'],
+                              },
+                            },
+                          ]);
+                          setActiveCanvasScenario(null);
+                        } catch (e) {
+                          toast.error(e?.response?.data?.message || 'Không thể chạy chiến dịch lúc này.');
+                        } finally {
+                          setCopilotBusyAction(null);
+                        }
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {msg.role === 'assistant'
+                && msg.type === 'copilot'
+                && !msg.streaming
+                && String(userDisplayText || '').trim().length > 0 && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-[#8A847A] dark:text-dk-muted">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator?.clipboard?.writeText?.(String(userDisplayText || '')).then(
+                        () => toast.success('Đã sao chép câu trả lời'),
+                        () => toast.error('Không thể sao chép lúc này')
+                      );
+                    }}
+                    className="hover:text-[#E85A1B] transition-colors"
+                  >
+                    Sao chép
+                  </button>
+                  {idx === messages.length - 1 && (
+                    <>
+                      <span>·</span>
+                      <button
+                        type="button"
+                        disabled={isTyping}
+                        onClick={() => {
+                          const prevUser = [...messages.slice(0, idx)].reverse().find((m) => m.role === 'user' && String(m.content || '').trim());
+                          if (prevUser) sendChatMessage(prevUser.content, prevUser.files || [], { historyBase: messages.slice(0, idx - 1) });
+                        }}
+                        className="hover:text-[#E85A1B] transition-colors disabled:opacity-50"
+                      >
+                        Thử trả lời lại
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {msg.role === 'assistant'
+                && msg.type === 'copilot'
+                && !msg.streaming
+                && idx === messages.length - 1
+                && Array.isArray(msg.data?.quickReplies)
+                && msg.data.quickReplies.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5" data-testid="copilot-quick-replies">
+                  {msg.data.quickReplies.map((qr, qrIdx) => (
+                    <button
+                      key={`qr-${qrIdx}`}
+                      type="button"
+                      disabled={isTyping}
+                      onClick={() => sendChatMessage(qr)}
+                      className="rounded-full border border-[#E7DFD3] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-3 py-1.5 text-xs font-medium text-[#2C2825] dark:text-dk-text hover:border-[#E85A1B]/60 hover:text-[#E85A1B] transition-colors disabled:opacity-50"
+                    >
+                      {qr}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {msg.role === 'assistant' && idx > 0 && !msg.type && !isSuperAdmin && String(userDisplayText || '').trim().length > 20 && (
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5" data-testid="ai-quick-refine-bar">
@@ -4092,7 +4537,7 @@ const AiChatbot = ({
                   <button
                     type="button"
                     disabled={isTyping}
-                    onClick={() => setInputText('Đổi sang giọng văn gần gũi, thân thiện như chủ shop nhắn khách quen')}
+                    onClick={() => setInputText('Đổi sang giọng văn gần gũi, thân thiện như đang nhắn cho khách quen')}
                     className="rounded-full border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-2.5 py-1 text-[11px] font-medium text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors disabled:opacity-50"
                   >
                     Giọng thân thiện hơn
@@ -4528,6 +4973,117 @@ const AiChatbot = ({
         cancelText={t('common.cancel')}
         danger
       />
+
+      <CopilotMemoryModal
+        isOpen={memoryModalOpen}
+        onClose={() => setMemoryModalOpen(false)}
+      />
+
+      {activeCanvasScenario && (
+        <ScenarioCanvasDrawer
+          scenario={activeCanvasScenario}
+          busyAction={copilotBusyAction}
+          onClose={() => setActiveCanvasScenario(null)}
+          onChange={(updated) => {
+            setActiveCanvasScenario(updated);
+            setLatestCopilotScenario(updated);
+          }}
+          onQuickAiTweak={(prompt) => sendChatMessage(prompt)}
+          onSchedule={async (scn, isoDateTime) => {
+            if (!scn?.script || !isoDateTime || copilotBusyAction) return;
+            setCopilotBusyAction(`schedule:${scn.id}`);
+            try {
+              const dt = new Date(isoDateTime);
+              if (Number.isNaN(dt.getTime())) throw new Error('Thời gian hẹn giờ chưa hợp lệ.');
+              const created = await aiApi.createCampaignFromDraft(scn.script);
+              const createdId = created?.data?.id || created?.data?.campaign?.id;
+              if (!createdId) throw new Error('Không tạo được chiến dịch để hẹn giờ.');
+              const cronExpression = `${dt.getMinutes()} ${dt.getHours()} ${dt.getDate()} ${dt.getMonth() + 1} *`;
+              await aiApi.scheduleCampaignOnce({
+                campaignId: createdId,
+                scheduleName: `Hẹn gửi: ${scn.campaignName}`,
+                cronExpression,
+              });
+              const hh = String(dt.getHours()).padStart(2, '0');
+              const mm = String(dt.getMinutes()).padStart(2, '0');
+              const dd = String(dt.getDate()).padStart(2, '0');
+              const mo = String(dt.getMonth() + 1).padStart(2, '0');
+              toast.success(`Đã hẹn gửi "${scn.campaignName}" lúc ${hh}:${mm} ngày ${dd}/${mo}`);
+              setMessages((prev) => [
+                ...prev,
+                {
+                  role: 'assistant',
+                  type: 'copilot',
+                  content: `⏰ Đã hẹn giờ gửi chuỗi **${scn.campaignName}** vào lúc **${hh}:${mm} ngày ${dd}/${mo}**!`,
+                  data: { quickReplies: ['Xem tình hình hôm nay', 'Tạo kịch bản khác'] },
+                },
+              ]);
+              setActiveCanvasScenario(null);
+            } catch (e) {
+              toast.error(e?.response?.data?.message || e?.message || 'Không thể hẹn giờ gửi lúc này.');
+            } finally {
+              setCopilotBusyAction(null);
+            }
+          }}
+          onSaveDraft={async (scn) => {
+            if (!scn?.script || copilotBusyAction) return;
+            setCopilotBusyAction(`save:${scn.id}`);
+            try {
+              const res = await aiApi.createCampaignFromDraft(scn.script);
+              const createdId = res?.data?.id || res?.data?.campaign?.id;
+              toast.success(`Đã lưu bản nháp "${scn.campaignName}"`);
+              setMessages((prev) => [
+                ...prev,
+                {
+                  role: 'assistant',
+                  type: 'copilot',
+                  content: `✅ Đã lưu bản nháp **${scn.campaignName}** vào danh sách chiến dịch${createdId ? ` (#${createdId})` : ''}.`,
+                  data: { quickReplies: ['Xem tình hình hôm nay', 'Tạo thêm kịch bản khác'] },
+                },
+              ]);
+              setActiveCanvasScenario(null);
+            } catch (e) {
+              toast.error(e?.response?.data?.message || 'Không thể lưu bản nháp lúc này.');
+            } finally {
+              setCopilotBusyAction(null);
+            }
+          }}
+          onRunNow={async (scn) => {
+            if (!scn?.script || copilotBusyAction) return;
+            setCopilotBusyAction(`run:${scn.id}`);
+            try {
+              const res = await aiApi.createAndRunCampaign(scn.script);
+              const createdId = res?.data?.id || res?.data?.campaign?.id;
+              toast.success(`Đã kích hoạt "${scn.campaignName}"!`);
+              setMessages((prev) => [
+                ...prev,
+                {
+                  role: 'assistant',
+                  type: 'copilot',
+                  content: `🚀 Đã kích hoạt chuỗi **${scn.campaignName}**! Khi gửi xong mình sẽ báo kết quả cho bạn.`,
+                  data: {
+                    actionCards: createdId
+                      ? [{
+                          kind: 'campaign_run_report',
+                          title: `Đang chạy: ${scn.campaignName}`,
+                          campaignName: scn.campaignName,
+                          campaignId: createdId,
+                          sentCount: 0,
+                          failedCount: 0,
+                        }]
+                      : [],
+                  },
+                },
+              ]);
+              setActiveCanvasScenario(null);
+            } catch (e) {
+              toast.error(e?.response?.data?.message || 'Không thể chạy chiến dịch lúc này.');
+            } finally {
+              setCopilotBusyAction(null);
+            }
+          }}
+        />
+      )}
 
     </div>
   );

@@ -1,4 +1,5 @@
 import aiCampaignService from '../services/ai/aiCampaign.service.js';
+import { runCopilotTurn, buildSmartSessionTitle } from '../services/ai/aiCopilotAgent.service.js';
 import aiLandingPageService from '../services/ai/aiLandingPage.service.js';
 import aiCampaignDraftService from '../services/ai/aiCampaignDraft.service.js';
 import campaignConfirmationService from '../services/ai/campaignConfirmation.service.js';
@@ -2481,6 +2482,229 @@ class AiController {
         : 'Tạo toàn bộ nội dung hiển thị bằng tiếng Việt. Trả về HTML đầy đủ (Tailwind CDN) để hiển thị full page.',
     );
     return parts.join('\n\n');
+  }
+
+  /**
+   * Founder AI Copilot — NDJSON streaming + Gemini Native Tool Calling.
+   * Bắn từng token (`delta`), tiến trình công cụ (`tool_start`/`tool_done`), và thẻ hành động (`action_card`)
+   * trực tiếp về khung chat; xong lưu vào phiên và trả dòng cuối `result`.
+   */
+  async copilotStream(req, res) {
+    const actorUserId = req.user.id;
+    const scope = getWorkspaceScope(req.user);
+    const ownerUserId = scope?.ownerUserId || actorUserId;
+    const isEmployee = req.user?.activeContext?.type === 'employee';
+    const permissions = req.user?.activeContext?.permissions || {};
+
+    const {
+      history = [],
+      files = [],
+      sessionId = null,
+      latestScenario = null,
+      locale: rawLocale = 'vi',
+    } = req.body || {};
+
+    const locale = normalizeAssistantLocale(rawLocale);
+    const normalizedHistory = Array.isArray(history) ? history : [];
+    const normalizedFiles = Array.isArray(files) ? files : [];
+    const lastUserMsg = [...normalizedHistory].reverse().find((m) => m?.role === 'user' && String(m?.content || '').trim());
+    if (!lastUserMsg && normalizedFiles.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Vui lòng nhập nội dung câu hỏi hoặc đính kèm tệp.',
+      });
+    }
+
+    // Mở luồng NDJSON ngay để tránh timeout Cloudflare và stream token realtime
+    res.status(200);
+    res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('X-Accel-Buffering', 'no');
+    res.flushHeaders?.();
+
+    const writeEvent = (payload) => {
+      if (res.writableEnded || res.destroyed) return;
+      try {
+        res.write(`${JSON.stringify(payload)}\n`);
+        res.flush?.();
+      } catch {
+        // client closed
+      }
+    };
+
+    const abortController = new AbortController();
+    req.on('close', () => {
+      if (!res.writableEnded) abortController.abort();
+    });
+
+    const pingTimer = setInterval(() => {
+      writeEvent({ type: 'ping' });
+    }, 15000);
+
+    try {
+      const copilotResult = await runCopilotTurn({
+        history: normalizedHistory,
+        files: normalizedFiles,
+        ownerUserId,
+        actorUserId,
+        isEmployee,
+        permissions,
+        sessionId,
+        latestScenario,
+        locale,
+        onEvent: writeEvent,
+        signal: abortController.signal,
+      });
+
+      // Lưu tin nhắn vào phiên chat (tạo phiên mới với tiêu đề gọn đẹp nếu chưa có)
+      let activeSessionId = sessionId ? Number(sessionId) : null;
+      let assistantMessageId = null;
+      const smartTitle = buildSmartSessionTitle(lastUserMsg?.content || '', copilotResult.actionCards);
+      try {
+        if (!activeSessionId) {
+          const created = await aiSessionRepo.createSession(actorUserId, smartTitle);
+          activeSessionId = Number(created?.id) || null;
+        }
+        if (activeSessionId) {
+          const saved = await aiSessionRepo.saveMessagesReturningIds(
+            activeSessionId,
+            actorUserId,
+            String(lastUserMsg?.content || 'Đã gửi tệp đính kèm'),
+            {
+              content: copilotResult.text,
+              type: 'copilot',
+              data: {
+                quickReplies: copilotResult.quickReplies,
+                actionCards: copilotResult.actionCards,
+                toolCalls: copilotResult.toolCalls,
+              },
+            }
+          );
+          assistantMessageId = Number(saved?.assistantMessageId) || null;
+        }
+      } catch (persistErr) {
+        console.warn('[AiController] copilotStream saveMessages error:', persistErr?.message || persistErr);
+      }
+
+      await chargeAiCredit(req, 'ai_assistant_chat').catch(() => {});
+
+      writeEvent({
+        type: 'result',
+        success: true,
+        data: {
+          sessionId: activeSessionId,
+          sessionTitle: smartTitle,
+          messageId: assistantMessageId,
+          type: 'copilot',
+          message: copilotResult.text,
+          quickReplies: copilotResult.quickReplies,
+          actionCards: copilotResult.actionCards,
+          toolCalls: copilotResult.toolCalls,
+          latestScenario: copilotResult.latestScenario,
+          modelUsed: copilotResult.modelUsed,
+        },
+      });
+    } catch (error) {
+      if (!abortController.signal.aborted) {
+        console.error('[AiController] copilotStream error:', error);
+        const errPayload = buildAiErrorPayload(error, 'Trợ lý AI đang bận, bạn thử gửi lại giúp mình nhé.');
+        writeEvent({
+          type: 'error',
+          status: error?.status || 500,
+          ...errPayload,
+        });
+      }
+    } finally {
+      clearInterval(pingTimer);
+      if (!res.writableEnded) res.end();
+    }
+  }
+
+  async getWorkspaceMemories(req, res) {
+    try {
+      const scope = getWorkspaceScope(req.user);
+      const ownerUserId = scope?.ownerUserId || req.user.id;
+      const { rows } = await (await import('../config/database.js')).default.query(
+        `SELECT id, category, content, created_at, updated_at
+         FROM ai_workspace_memories
+         WHERE id_user = $1
+         ORDER BY updated_at DESC
+         LIMIT 30`,
+        [ownerUserId]
+      );
+      return res.json({ success: true, data: rows });
+    } catch (error) {
+      console.error('[AiController] getWorkspaceMemories error:', error);
+      return res.status(500).json({ success: false, message: 'Không thể tải danh sách ghi nhớ của Trợ lý.' });
+    }
+  }
+
+  async createWorkspaceMemory(req, res) {
+    try {
+      const scope = getWorkspaceScope(req.user);
+      const ownerUserId = scope?.ownerUserId || req.user.id;
+      const content = String(req.body?.content || '').trim().slice(0, 240);
+      const rawCat = String(req.body?.category || 'general').trim().toLowerCase();
+      const category = ['tone', 'schedule', 'channel', 'general'].includes(rawCat) ? rawCat : 'general';
+      if (!content) {
+        return res.status(400).json({ success: false, message: 'Vui lòng nhập nội dung cần ghi nhớ.' });
+      }
+      const { rows } = await (await import('../config/database.js')).default.query(
+        `INSERT INTO ai_workspace_memories (id_user, category, content, created_at, updated_at)
+         VALUES ($1, $2, $3, NOW(), NOW())
+         RETURNING id, category, content, created_at, updated_at`,
+        [ownerUserId, category, content]
+      );
+      return res.json({ success: true, data: rows[0] });
+    } catch (error) {
+      console.error('[AiController] createWorkspaceMemory error:', error);
+      return res.status(500).json({ success: false, message: 'Không thể lưu ghi nhớ mới.' });
+    }
+  }
+
+  async getCopilotOptions(req, res) {
+    try {
+      const scope = getWorkspaceScope(req.user);
+      const ownerUserId = scope?.ownerUserId || req.user.id;
+      const isEmployee = req.user?.activeContext?.type === 'employee';
+      const { executeCopilotTool } = await import('../services/ai/aiCopilotTools.service.js');
+      const snapshot = await executeCopilotTool('get_workspace_snapshot', {}, {
+        ownerUserId,
+        actorUserId: req.user.id,
+        isEmployee,
+        permissions: req.user?.activeContext?.permissions || {},
+      });
+      return res.json({
+        success: true,
+        data: {
+          channels: snapshot?.result?.channels || {},
+          forms: snapshot?.result?.forms || [],
+          customers: snapshot?.result?.customers || { total: 0 },
+        },
+      });
+    } catch (error) {
+      console.error('[AiController] getCopilotOptions error:', error);
+      return res.status(500).json({ success: false, message: 'Không thể tải danh sách kênh và biểu mẫu.' });
+    }
+  }
+
+  async deleteWorkspaceMemory(req, res) {
+    try {
+      const scope = getWorkspaceScope(req.user);
+      const ownerUserId = scope?.ownerUserId || req.user.id;
+      const memoryId = Number(req.params.id);
+      if (!Number.isInteger(memoryId) || memoryId <= 0) {
+        return res.status(400).json({ success: false, message: 'ID ghi nhớ không hợp lệ.' });
+      }
+      await (await import('../config/database.js')).default.query(
+        `DELETE FROM ai_workspace_memories WHERE id = $1 AND id_user = $2`,
+        [memoryId, ownerUserId]
+      );
+      return res.json({ success: true, message: 'Đã xoá ghi nhớ.' });
+    } catch (error) {
+      console.error('[AiController] deleteWorkspaceMemory error:', error);
+      return res.status(500).json({ success: false, message: 'Không thể xoá ghi nhớ.' });
+    }
   }
 
   /**

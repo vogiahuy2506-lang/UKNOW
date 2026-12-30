@@ -23,10 +23,11 @@ const AiAssistantPage = () => {
   const navigate = useNavigate();
 
   const initialPrompt = location.state?.initialPrompt || '';
+  const initialAutoSend = Boolean(location.state?.autoSend);
   const initialPendingLandingPrompt = location.state?.pendingLandingPrompt || null;
 
   useEffect(() => {
-    if (location.state?.initialPrompt || location.state?.pendingLandingPrompt) {
+    if (location.state?.initialPrompt || location.state?.pendingLandingPrompt || location.state?.autoSend) {
       navigate(location.pathname, { replace: true, state: null });
     }
   }, [location.pathname, location.state, navigate]);
@@ -59,6 +60,7 @@ const AiAssistantPage = () => {
         isOpen
         backTo={appPath('/')}
         initialPrompt={initialPrompt}
+        autoSendInitialPrompt={initialAutoSend}
         initialPendingLandingPrompt={initialPendingLandingPrompt}
       />
     </motion.div>
