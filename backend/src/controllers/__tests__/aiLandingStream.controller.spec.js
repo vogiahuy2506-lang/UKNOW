@@ -43,6 +43,10 @@ const ingestLandingAttachments = jest.fn();
 jest.unstable_mockModule('../../services/landing/landingAsset.service.js', () => ({
   ingestLandingAttachments,
   mergeAndFilterLandingFiles: jest.fn((files) => ({ files: files || [], skipped: [] })),
+  buildLandingAssetUrl: jest.fn((k) => `/lp-assets/${k}`),
+  linkAssetsToLandingPage: jest.fn(),
+  extractAssetIdsFromHtml: jest.fn(() => []),
+  deleteAssetsByLandingPage: jest.fn(),
 }));
 
 const findLandingByIdInScope = jest.fn();
@@ -78,6 +82,7 @@ const promoteAssistantTempFile = jest.fn();
 const promoteChatAttachments = jest.fn(async () => {});
 jest.unstable_mockModule('../../services/chatbot/chatAttachment.service.js', () => ({
   default: { promoteAssistantTempFile, promoteChatAttachments },
+  validateFile: jest.fn(),
 }));
 jest.unstable_mockModule('../../services/ai/businessProfile.service.js', () => ({
   default: {},
@@ -126,6 +131,7 @@ const checkUserResourceLimit = jest.fn(async () => ALLOWED_SLOT);
 jest.unstable_mockModule('../../utils/userResourceLimit.util.js', () => ({
   checkUserResourceLimit,
   enforceResourceLimitTx: jest.fn(),
+  enforceCampaignSlotOnActivationTx: jest.fn(),
   createResourceLimitExceededError: jest.fn(),
   getResourceUsageSnapshot: jest.fn(),
 }));

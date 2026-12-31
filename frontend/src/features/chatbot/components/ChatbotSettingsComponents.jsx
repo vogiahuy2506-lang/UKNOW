@@ -34,7 +34,7 @@ import SystemInstructionAiWriter from './SystemInstructionAiWriter';
 
 export function SectionCard({ icon: Icon, title, subtitle, children, accent = 'slate' }) {
   const colors = {
-    purple: 'bg-purple-50 dark:bg-purple-950/40 text-purple-500 dark:text-purple-400',
+    purple: 'bg-[#FFF4EE] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300',
     blue: 'bg-blue-50 dark:bg-blue-950/40 text-blue-500 dark:text-blue-400',
     green: 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400',
     orange: 'bg-orange-50 dark:bg-orange-950/40 text-orange-500 dark:text-orange-400',
@@ -90,8 +90,8 @@ const RESPONSE_STYLES = [
     emoji: '💬',
     label: 'Thoải mái',
     desc: 'Như trò chuyện với bạn bè',
-    accent: 'from-violet-50 to-fuchsia-50 dark:from-violet-950/40 dark:to-fuchsia-950/30',
-    ring: 'ring-violet-300 dark:ring-violet-500/50',
+    accent: 'from-[#FFF4EE] to-[#FBF8F3] dark:from-orange-950/30 dark:to-dk-surface',
+    ring: 'ring-[#E85A1B]/20 dark:ring-orange-500/20',
     temperature: 0.8,
     max_tokens: 2048,
     welcome: 'Ê chào bạn! Đang cần hỗ trợ gì nè?',
@@ -329,7 +329,7 @@ export function AIConfig({ config = {}, onChange, options = {} }) {
         <div>
           <div className="flex items-center justify-between mb-2">
             <label className={`${compact ? 'text-xs' : 'label mb-0'} font-medium text-slate-700 dark:text-dk-text`}>
-              <HiOutlineSparkles className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-violet-500 dark:text-violet-400" />
+              <HiOutlineSparkles className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-[#E85A1B] dark:text-orange-300" />
               Hướng dẫn AI
             </label>
             <span className="text-[10px] text-slate-400 dark:text-dk-muted">
@@ -485,7 +485,7 @@ export function CopyField({ label, value, tone = 'slate' }) {
 export function ChecklistStep({ index, title, description, children, accent = 'blue', expanded, onToggle }) {
   const accentClass = {
     blue: 'bg-blue-500',
-    indigo: 'bg-indigo-600',
+    indigo: 'bg-[#E85A1B]',
   };
 
   return (
@@ -525,9 +525,9 @@ export function ChannelOverview({ accent = 'blue', icon, title, subtitle, bullet
       dot: 'bg-blue-500',
     },
     indigo: {
-      iconWrap: 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400',
-      badge: 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-100 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300',
-      dot: 'bg-indigo-600',
+      iconWrap: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300',
+      badge: 'bg-[#FFF4EE] dark:bg-orange-950 border-[#F5CBB6] dark:border-orange-800/60 text-[#B84312] dark:text-orange-300',
+      dot: 'bg-[#E85A1B]',
     },
   };
 
@@ -728,7 +728,7 @@ export function FacebookChannelCard({ channel, onConnect, onDisconnect, onOpenGu
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-4">
-        <div className="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl font-bold shrink-0">
+        <div className="w-14 h-14 rounded-2xl bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center text-2xl font-bold shrink-0">
           f
         </div>
         <div className="flex-1 min-w-0">
@@ -752,24 +752,24 @@ export function FacebookChannelCard({ channel, onConnect, onDisconnect, onOpenGu
 
       {isConnected ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 p-4">
+          <div className="rounded-2xl border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE] dark:bg-orange-950 p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-sm font-semibold text-indigo-700 dark:text-indigo-300">Fanpage đã liên kết</span>
+              <span className="text-sm font-semibold text-[#B84312] dark:text-orange-300">Fanpage đã liên kết</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="bg-white/80 dark:bg-dk-surface/80 rounded-xl p-3 border border-indigo-100 dark:border-indigo-800">
+              <div className="bg-white/80 dark:bg-dk-surface/80 rounded-xl p-3 border border-[#F5CBB6] dark:border-orange-800/60">
                 <p className="text-[11px] font-semibold text-slate-400 dark:text-dk-muted uppercase tracking-wide mb-1">Webhook URL</p>
                 <p className="text-xs text-slate-700 dark:text-dk-text font-mono break-all">{channel.webhook_url || webhookUrl}</p>
               </div>
               {channel.config && (
-                <div className="bg-white/80 dark:bg-dk-surface/80 rounded-xl p-3 border border-indigo-100 dark:border-indigo-800">
+                <div className="bg-white/80 dark:bg-dk-surface/80 rounded-xl p-3 border border-[#F5CBB6] dark:border-orange-800/60">
                   <p className="text-[11px] font-semibold text-slate-400 dark:text-dk-muted uppercase tracking-wide mb-1">Page ID</p>
                   <p className="text-xs text-slate-700 dark:text-dk-text font-mono">{channel.config.page_id || '—'}</p>
                 </div>
               )}
             </div>
-            <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-3">
+            <p className="text-xs text-[#E85A1B] dark:text-orange-300 mt-3">
               Các cuộc trò chuyện Messenger mới sẽ được chuyển vào chatbot. Nếu đổi page hoặc token, hãy kết nối lại.
             </p>
           </div>
@@ -786,7 +786,7 @@ export function FacebookChannelCard({ channel, onConnect, onDisconnect, onOpenGu
         <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 dark:border-dk-border bg-slate-50 dark:bg-dk-raised p-4">
             <div className="flex items-start gap-3 mb-3">
-              <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center shrink-0">
                 <HiOutlineLink className="w-4 h-4" />
               </div>
               <div>
@@ -863,7 +863,7 @@ export function FacebookConnectModal({
               required
             />
           </FieldRow>
-          <div className="rounded-xl border border-indigo-100 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-2 text-xs text-indigo-700 dark:text-indigo-300 leading-5">
+          <div className="rounded-xl border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE] dark:bg-orange-950 px-3 py-2 text-xs text-[#B84312] dark:text-orange-300 leading-5">
             Sau khi kết nối thành công, webhook URL sẽ được sinh để bạn cấu hình trên Facebook Developer Console.
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -1074,8 +1074,8 @@ export function ChannelGuideModal({
       title: 'text-blue-600 dark:text-blue-400',
     },
     indigo: {
-      icon: 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400',
-      title: 'text-indigo-600 dark:text-indigo-400',
+      icon: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300',
+      title: 'text-[#E85A1B] dark:text-orange-300',
     },
   };
 
@@ -1564,8 +1564,8 @@ const deployOptionsConfig = [
 const colorClasses = {
   emerald: { bg: 'bg-emerald-100 dark:bg-emerald-950/40', text: 'text-emerald-600 dark:text-emerald-400', border: 'border-emerald-200 dark:border-emerald-800' },
   blue: { bg: 'bg-blue-100 dark:bg-blue-950/40', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-200 dark:border-blue-800' },
-  purple: { bg: 'bg-purple-100 dark:bg-purple-950/40', text: 'text-purple-600 dark:text-purple-400', border: 'border-purple-200 dark:border-purple-800' },
-  indigo: { bg: 'bg-indigo-100 dark:bg-indigo-950/40', text: 'text-indigo-600 dark:text-indigo-400', border: 'border-indigo-200 dark:border-indigo-800' },
+  purple: { bg: 'bg-[#FFE9DC] dark:bg-orange-950', text: 'text-[#E85A1B] dark:text-orange-300', border: 'border-[#F5CBB6] dark:border-orange-800/60' },
+  indigo: { bg: 'bg-[#FFE9DC] dark:bg-orange-950', text: 'text-[#E85A1B] dark:text-orange-300', border: 'border-[#F5CBB6] dark:border-orange-800/60' },
 };
 
 // ── Deploy Script Modal ────────────────────────────────────────────────────────
@@ -1613,7 +1613,7 @@ export function DeployScriptModal({ open, chatbot, form, onClose, onCopy, copied
             Copy đoạn mã bên dưới và dán vào thẻ <code className="bg-slate-100 dark:bg-dk-raised px-1.5 py-0.5 rounded text-xs">&#x3C;head&#x3E;</code> hoặc trước thẻ đóng <code className="bg-slate-100 dark:bg-dk-raised px-1.5 py-0.5 rounded text-xs">&#x3C;/body&#x3E;</code> trên website của bạn.
           </p>
           <div className="relative rounded-xl overflow-hidden">
-            <pre className="bg-slate-900 text-green-400 p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-80">
+            <pre className="bg-[#1E1B18] text-green-400 p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-80">
               {code}
             </pre>
             <button onClick={onCopy}
@@ -1678,7 +1678,7 @@ export function DeployIframeModal({ open, chatbot, onClose, onCopy }) {
             Sử dụng iFrame để nhúng giao diện chat vào một trang cố định trên website của bạn.
           </p>
           <div className="relative rounded-xl overflow-hidden">
-            <pre className="bg-slate-900 text-blue-400 p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-80">
+            <pre className="bg-[#1E1B18] text-blue-400 p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-80">
               {code}
             </pre>
             <button onClick={onCopy}
@@ -1716,7 +1716,7 @@ export function DeployPublicLinkModal({ open, chatbot, form, onClose }) {
       <div className="relative bg-white dark:bg-dk-surface rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[85vh] overflow-hidden flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-dk-border shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center">
               <HiOutlineGlobeAlt className="w-5 h-5" />
             </div>
             <div>
@@ -1796,7 +1796,7 @@ export function FacebookChannelModal({ open, channel, onClose, onConnect, onDisc
       <div className="relative bg-white dark:bg-dk-surface rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[85vh] overflow-hidden flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-dk-border shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300 flex items-center justify-center">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>

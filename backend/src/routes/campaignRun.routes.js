@@ -20,4 +20,10 @@ router.get('/:id', requirePermission('campaigns_view'), campaignRunController.ge
 // POST /api/campaign-runs/:id/stop - Dừng một lượt chạy đang thực thi
 router.post('/:id/stop', requirePermission('campaigns_run'), campaignRunController.stopById.bind(campaignRunController));
 
+// POST /api/campaign-runs/:id/retry-failed - Tạo bản nháp gửi lại nhóm lỗi (cùng kênh hoặc chuyển Email dự phòng)
+router.post('/:id/retry-failed', requirePermission('campaigns_create'), campaignRunController.retryFailed.bind(campaignRunController));
+
+// POST /api/campaign-runs/:id/retarget-non-responders - Tạo bản nháp nhắc nhẹ nhóm chưa phản hồi
+router.post('/:id/retarget-non-responders', requirePermission('campaigns_create'), campaignRunController.retargetNonResponders.bind(campaignRunController));
+
 export default router;

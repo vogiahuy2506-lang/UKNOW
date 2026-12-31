@@ -500,6 +500,7 @@ class CampaignCrudRepository {
     endDate,
     timezone,
     flowJson,
+    stopOnReply,
   }) {
     const updateParams = [
       campaignName,
@@ -511,6 +512,7 @@ class CampaignCrudRepository {
       endDate,
       timezone,
       flowJson != null ? JSON.stringify(flowJson) : null,
+      typeof stopOnReply === 'boolean' ? stopOnReply : null,
       campaignId,
     ];
     let updateQuery = `UPDATE campaigns SET
@@ -523,8 +525,9 @@ class CampaignCrudRepository {
         end_date = COALESCE($7, end_date),
         timezone = COALESCE($8, timezone),
         flow_json = COALESCE($9, flow_json),
+        stop_on_reply = COALESCE($10, stop_on_reply),
         updated_at = CURRENT_TIMESTAMP
-       WHERE id = $10`;
+       WHERE id = $11`;
     if (!isAdmin) {
       updateParams.push(workspaceOwnerId);
       updateQuery += ` AND COALESCE(workspace_owner_id, id_user) = $${updateParams.length}`;

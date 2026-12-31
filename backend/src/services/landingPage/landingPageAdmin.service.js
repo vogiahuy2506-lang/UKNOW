@@ -39,6 +39,11 @@ import {
   invalidateDomainResolverPayload,
   invalidateDomainResolverHost,
 } from '../../middleware/domainResolver.js';
+import {
+  extractPageEnhancements,
+  sanitizePageEnhancements,
+  auditLandingPageCro,
+} from '../../utils/landingPageEnhancements.util.js';
 
 /** Slug dành cho landing React cố định `/l` — không quản lý qua bảng `landing_pages`. */
 const RESERVED_SLUG_FIXED_LANDING = 'l';
@@ -95,6 +100,7 @@ function toAdminLandingDto(row) {
   return {
     ...rest,
     leadFormConfig: toPublicLeadFormConfig(customConfig),
+    pageEnhancements: extractPageEnhancements(customConfig),
   };
 }
 
@@ -496,6 +502,9 @@ class LandingPageAdminService {
       {},
       body?.leadFormConfig
     );
+    if (body?.pageEnhancements && typeof body.pageEnhancements === 'object') {
+      customConfig.pageEnhancements = sanitizePageEnhancements(body.pageEnhancements);
+    }
 
     // PR-5b-2a — chỗ trống Biểu mẫu (không phụ thuộc AI_LANDING_FORM_MODE — người dùng có thể dán
     // tay <div data-founderai-form-slot></div>). Sai dạng / loại lạ / vượt trần kỹ thuật → 400, không lưu gì, không tạo gì.
@@ -660,6 +669,9 @@ class LandingPageAdminService {
       current.customConfig,
       body?.leadFormConfig
     );
+    if (body?.pageEnhancements && typeof body.pageEnhancements === 'object') {
+      nextCustomConfig.pageEnhancements = sanitizePageEnhancements(body.pageEnhancements);
+    }
 
     // PR-5b-2a — chỗ trống Biểu mẫu (không phụ thuộc AI_LANDING_FORM_MODE — người dùng có thể dán
     // tay <div data-founderai-form-slot></div>). Sai dạng / loại lạ / vượt trần kỹ thuật → 400, không lưu gì.
@@ -1384,6 +1396,51 @@ class LandingPageAdminService {
       sheetName,
       hasSecret: Boolean(nextSheetsSync.secret),
     };
+  }
+
+  /**
+   * Nhân bản một Landing Page thành bản nháp mới (tự sinh slug mới không trùng).
+   */
+  async duplicate(id, user) {
+    const scope = getWorkspaceScope(user);
+    const current = await landingPageRepository.findByIdInScope(id, scope);
+    if (!current) {
+      const err = new Error('Không tìm thấy landing page');
+      err.statusCode = 404;
+      throw err;
+    }
+    const suffix = Math.random().toString(36).slice(2, 6);
+    const baseSlug = String(current.slug || 'trang').replace(/-copy-[a-z0-9]{4}$/i, '').slice(0, 80);
+    const newSlug = `${baseSlug}-copy-${suffix}`;
+    const newTitle = `${current.title || current.slug} (Bản sao)`.slice(0, 480);
+
+    return this.create({
+      slug: newSlug,
+      title: newTitle,
+      htmlContent: current.htmlContent || '',
+      isPublished: false,
+      leadFormConfig: toPublicLeadFormConfig(current.customConfig),
+      pageEnhancements: extractPageEnhancements(current.customConfig),
+    }, user);
+  }
+
+  /**
+   * Chấm điểm tối ưu chuyển đổi (CRO Audit) cho Landing Page.
+   */
+  async croAudit(id, user, stats = {}) {
+    const scope = getWorkspaceScope(user);
+    const current = await landingPageRepository.findByIdInScope(id, scope);
+    if (!current) {
+      const err = new Error('Không tìm thấy landing page');
+      err.statusCode = 404;
+      throw err;
+    }
+    return auditLandingPageCro({
+      title: current.title || current.slug,
+      htmlContent: current.htmlContent || '',
+      customConfig: current.customConfig || {},
+      stats,
+    });
   }
 }
 

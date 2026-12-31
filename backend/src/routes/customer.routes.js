@@ -28,6 +28,12 @@ router.use(requirePermission('customers'));
 // Get all
 router.get('/', customerController.getAll.bind(customerController));
 
+// CRM Pipeline (Kanban), Lead Scoring & Smart Segments (đặt TRƯỚC /:id)
+router.get('/pipeline', customerController.getPipelineBoard.bind(customerController));
+router.get('/smart-segments', customerController.getSmartSegments.bind(customerController));
+router.post('/recalculate-scores', customerController.recalculateLeadScores.bind(customerController));
+router.patch('/:id/pipeline', idParamValidator, handleValidationErrors, customerController.updatePipeline.bind(customerController));
+
 // Tag khách hàng — khai báo TRƯỚC mọi `/:id` để 'tags' không bị bắt làm id. Quyền: `customers` (router.use phía trên).
 const tagIdParamValidator = param('tagId').isInt({ min: 1 }).withMessage('ID tag không hợp lệ');
 router.get('/tags', customerTagController.list.bind(customerTagController));
@@ -50,7 +56,8 @@ router.get('/interested-courses', customerController.getInterestedCustomersWithC
 // Data node: khach hang tu Founder AI API
 router.get('/interested-courses-from-api', customerController.getInterestedCustomersFromUknowApi.bind(customerController));
 
-// Journey
+// Journey & 360° Timeline
+router.get('/:id/timeline', idParamValidator, handleValidationErrors, customerController.getTimeline.bind(customerController));
 router.get('/:id/journey', idParamValidator, handleValidationErrors, customerController.getJourney.bind(customerController));
 router.get('/:id/campaign-participations', idParamValidator, handleValidationErrors, customerController.getCampaignParticipations.bind(customerController));
 router.get(

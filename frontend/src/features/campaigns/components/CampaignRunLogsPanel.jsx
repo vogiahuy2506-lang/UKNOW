@@ -1,5 +1,9 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { HiOutlineMail, HiOutlineRefresh, HiOutlineSparkles } from 'react-icons/hi';
 import CampaignExecutionLogWorkspace from '../../../components/campaigns/CampaignExecutionLogWorkspace';
-import { Link } from 'react-router-dom';
+import campaignApiService from '../services/campaignApi.service';
 import { useI18n } from '../../../i18n';
 import { formatCampaignDateTime } from '../utils/campaignDateTime.helpers';
 import { getActiveRunPause, getRunPauseI18nKey } from '../utils/campaignQuotaPause.helpers';
@@ -16,6 +20,8 @@ const CampaignRunLogsPanel = ({
   onViewRunDetail,
 }) => {
   const { t } = useI18n();
+  const navigate = useNavigate();
+  const [smartActionLoading, setSmartActionLoading] = useState(null);
   if (!selectedCampaignForLogs) return null;
   const isContinuousMode = Boolean(selectedRunDetail?.runMetadata?.continuousMode);
   const pollIntervalMs = Number.parseInt(selectedRunDetail?.runMetadata?.pollIntervalMs, 10);
@@ -23,6 +29,28 @@ const CampaignRunLogsPanel = ({
     ? Math.max(1, Math.round(pollIntervalMs / 60000))
     : null;
   const activePause = getActiveRunPause(selectedRunDetail?.runMetadata);
+
+  const handleSmartRunAction = async (actionKey) => {
+    if (!selectedRunDetail?.id) return;
+    try {
+      setSmartActionLoading(actionKey);
+      let res;
+      if (actionKey === 'retry') {
+        res = await campaignApiService.retryFailedRun(selectedRunDetail.id, { mode: 'same_channel' });
+      } else if (actionKey === 'fallback_email') {
+        res = await campaignApiService.retryFailedRun(selectedRunDetail.id, { mode: 'fallback_email' });
+      } else {
+        res = await campaignApiService.retargetNonResponders(selectedRunDetail.id);
+      }
+      const createdId = res.data?.data?.campaign?.id;
+      toast.success(res.data?.message || 'Đã tạo bản nháp thành công!');
+      if (createdId) navigate(`/campaigns/${createdId}`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể thực hiện thao tác này lúc này.');
+    } finally {
+      setSmartActionLoading(null);
+    }
+  };
 
   return (
     <div className="card">
@@ -94,6 +122,42 @@ const CampaignRunLogsPanel = ({
                 <p className="text-xs text-gray-500 mt-1 dark:text-dk-text2">
                   {selectedRunDetail.customerWithOrderCount || 0} khách có đơn
                 </p>
+              </div>
+            </div>
+
+            {/* Phase 2 Smart Follow-up Actions: 1-Click Retry / Email Fallback / Retarget Non-Responders */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ECE6DC] bg-[#FBF8F3] px-4 py-3 dark:border-dk-border dark:bg-dk-inset">
+              <span className="text-xs font-semibold text-[#57514A] dark:text-dk-text2">
+                Hành động nhanh sau lượt chạy:
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={Boolean(smartActionLoading)}
+                  onClick={() => handleSmartRunAction('retry')}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C2825] transition-colors hover:border-[#E85A1B] hover:text-[#E85A1B] disabled:opacity-50 dark:border-dk-border dark:bg-dk-surface dark:text-dk-text"
+                >
+                  <HiOutlineRefresh className="h-3.5 w-3.5" />
+                  <span>{smartActionLoading === 'retry' ? 'Đang tạo...' : 'Gửi lại nhóm lỗi'}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={Boolean(smartActionLoading)}
+                  onClick={() => handleSmartRunAction('fallback_email')}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C2825] transition-colors hover:border-[#E85A1B] hover:text-[#E85A1B] disabled:opacity-50 dark:border-dk-border dark:bg-dk-surface dark:text-dk-text"
+                >
+                  <HiOutlineMail className="h-3.5 w-3.5" />
+                  <span>{smartActionLoading === 'fallback_email' ? 'Đang tạo...' : 'Chuyển gửi Email dự phòng'}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={Boolean(smartActionLoading)}
+                  onClick={() => handleSmartRunAction('retarget')}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F5CBB6] bg-[#FFF4EE] px-3 py-1.5 text-xs font-semibold text-[#E85A1B] transition-colors hover:bg-[#FFE9DC] disabled:opacity-50 dark:border-orange-800/60 dark:bg-orange-950/30 dark:text-orange-300"
+                >
+                  <HiOutlineSparkles className="h-3.5 w-3.5" />
+                  <span>{smartActionLoading === 'retarget' ? 'Đang tạo...' : 'Nhắc nhẹ người chưa trả lời'}</span>
+                </button>
               </div>
             </div>
 

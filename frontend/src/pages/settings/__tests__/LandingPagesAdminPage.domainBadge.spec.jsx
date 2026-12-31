@@ -89,7 +89,7 @@ describe('LandingPagesAdminPage — nhãn tên miền riêng', () => {
     const subRow = await rowOf('Trang tên miền phụ');
     expect(within(subRow).getByText('lp.tenmien.com')).toBeInTheDocument();
     expect(within(subRow).getByText('Sub')).toBeInTheDocument();
-    expect(within(subRow).getByText('lp.tenmien.com').className).toContain('purple');
+    expect(within(subRow).getByText('lp.tenmien.com').className).toContain('orange');
     expect(within(subRow).getByTitle('Mở trong tab mới')).toHaveAttribute('href', 'https://lp.tenmien.com');
 
     const apexRow = await rowOf('Trang tên miền chính');

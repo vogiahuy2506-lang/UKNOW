@@ -58,16 +58,18 @@ function ConversationRow({ conv, selected, onSelect, t, locale }) {
       type="button"
       onClick={() => onSelect?.(conv)}
       className={`w-full text-left px-3 py-2.5 rounded-lg flex items-start gap-2.5 transition-colors ${
-        selected ? 'bg-pink-50 border border-pink-200' : 'hover:bg-gray-50 border border-transparent'
+        selected
+          ? 'bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-800/60'
+          : 'hover:bg-gray-50 dark:hover:bg-dk-raised border border-transparent'
       }`}
       data-testid={`tiktok-conv-row-${conv.id}`}
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-medium text-gray-900 truncate">{visitorName}</p>
-          <span className="text-[10px] text-gray-400 shrink-0 ml-auto">{time}</span>
+          <p className="text-sm font-medium text-gray-900 dark:text-dk-text truncate">{visitorName}</p>
+          <span className="text-[10px] text-gray-400 dark:text-dk-muted shrink-0 ml-auto">{time}</span>
         </div>
-        <p className="text-xs text-gray-500 truncate mt-0.5">{preview || '—'}</p>
+        <p className="text-xs text-gray-500 dark:text-dk-text2 truncate mt-0.5">{preview || '—'}</p>
       </div>
     </button>
   );
@@ -211,10 +213,10 @@ export default function TiktokConversationList({
   }
 
   return (
-    <div className="flex h-full" data-testid="tiktok-inbox-root">
+    <div className="flex flex-col md:flex-row h-full" data-testid="tiktok-inbox-root">
       {/* Sidebar: list tiktok_business_accounts */}
-      <div className="w-64 shrink-0 border-r border-gray-200 p-2 space-y-1.5 overflow-y-auto">
-        <p className="px-2 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+      <div className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-gray-200 dark:border-dk-border p-2 space-y-1.5 overflow-y-auto max-h-48 md:max-h-none">
+        <p className="px-2 py-1.5 text-xs font-semibold text-gray-500 dark:text-dk-muted uppercase tracking-wide">
           {t('tiktokInbox.section', 'Tài khoản TikTok')}
         </p>
         {accounts.map((acc) => (
@@ -236,12 +238,12 @@ export default function TiktokConversationList({
       {/* Panel phải: conversations thuộc account đang chọn */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Header */}
-        <div className="px-4 py-2.5 border-b border-gray-200 flex items-center justify-between gap-2">
+        <div className="px-4 py-2.5 border-b border-gray-200 dark:border-dk-border flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-gray-900 truncate">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-dk-text truncate">
               {selectedAccount?.display_name || selectedAccount?.business_id || t('common.none', 'Không có')}
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-dk-text2">
               {getExternalChannelName('tiktok_business')} ·{' '}
               {visibleConvs.length} {t('tiktokInbox.conversations', 'hội thoại')}
             </p>
@@ -250,7 +252,7 @@ export default function TiktokConversationList({
             <button
               type="button"
               onClick={handleToggleAi}
-              className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+              className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-gray-200 dark:border-dk-border bg-white dark:bg-dk-raised px-2.5 py-1.5 text-xs font-medium text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-strong"
               data-testid="tiktok-inbox-toggle-ai"
             >
               {selectedConv.aiPaused

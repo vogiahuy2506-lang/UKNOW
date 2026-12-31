@@ -13,6 +13,7 @@ import {
 import { useAuthStore } from '../../../stores/authStore';
 import { useI18n } from '../../../i18n';
 import { useMarketplaceModal } from '../../../contexts/useMarketplaceModal';
+import { useUpgradeModalStore } from '../../../stores/upgradeModalStore';
 import AccountProfileModal from '../../../features/auth/components/AccountProfileModal';
 import ChangePasswordModal from '../../../features/auth/components/ChangePasswordModal';
 
@@ -37,11 +38,12 @@ const QuickTaskBar = ({ className = '' }) => {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
+  const openUpgradeModal = useUpgradeModalStore((s) => s.openUpgradeModal);
   const quickItems = [
     { key: 'marketplace', label: 'Marketplace', accent: true, onClick: () => showMarketplace() },
     { key: 'docs', label: t('header.docs'), onClick: () => navigate('/huong-dan') },
     { key: 'home', label: t('header.home'), onClick: () => navigate('/') },
-    { key: 'upgrade', label: t('header.upgrade'), accent: 'primary', onClick: () => navigate('/pricing') },
+    { key: 'upgrade', label: t('header.upgrade'), accent: 'primary', onClick: () => openUpgradeModal() },
     { key: 'contact', label: t('header.contact'), onClick: () => navigate('/contact') },
   ];
 

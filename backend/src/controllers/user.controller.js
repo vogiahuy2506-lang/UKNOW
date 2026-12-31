@@ -353,8 +353,18 @@ class UserController {
 
       const activeBillingPeriod = await findActiveBillingPeriod(billingUserId, billingRow.email);
 
+      let latestConsents = userRow.consents || null;
+      if (!latestConsents) {
+        try {
+          latestConsents = await getUserLatestConsents(userId);
+        } catch (consentErr) {
+          console.warn('[getProfile] Không đọc được user_consents:', consentErr.message);
+        }
+      }
+
       const profileRow = {
         ...userRow,
+        consents: latestConsents,
         ...(employeeCtx ? { subscription_expires_at: billingRow.subscription_expires_at } : {}),
         bot_daily_reply_cap: billingRow.bot_daily_reply_cap ?? userRow.bot_daily_reply_cap ?? null,
         ai_handoff_auto_resume_minutes:

@@ -9,6 +9,8 @@ import customerCampaignJourneyDetailService from '../services/customer/customerC
 import customerEmailTrackingService from '../services/customer/customerEmailTracking.service.js';
 import customerZaloTrackingService from '../services/customer/customerZaloTracking.service.js';
 import customerMutationService from '../services/customer/customerMutation.service.js';
+import customerTimelineService from '../services/customer/customerTimeline.service.js';
+import crmPipelineService from '../services/customer/crmPipeline.service.js';
 import { PLATFORM_STORE_ADMIN_ONLY } from '../services/founderai/platformStoreAccess.service.js';
 import { getWorkspaceContext } from '../utils/workspaceContext.util.js';
 import { getWorkspaceAuditContext } from '../utils/auditContext.util.js';
@@ -623,6 +625,82 @@ class CustomerController {
       return res.status(error.statusCode || 500).json({
         success: false,
         message: error.statusCode ? error.message : 'Lỗi server',
+      });
+    }
+  }
+
+  /**
+   * GET /api/customers/:id/timeline
+   * Hồ sơ 360° tổng hợp lịch sử chiến dịch, biểu mẫu, hộp thư và thẻ của khách hàng.
+   */
+  async getTimeline(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await customerTimelineService.getCustomer360Timeline({
+        workspaceOwnerId,
+        customerId: Number(req.params.id),
+      });
+      return res.json({ success: true, data });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.statusCode ? error.message : 'Không thể tải dòng thời gian khách hàng',
+      });
+    }
+  }
+
+  async getPipelineBoard(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await crmPipelineService.getPipelineBoard(workspaceOwnerId);
+      return res.json({ success: true, data });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.statusCode ? error.message : 'Không thể tải phễu chốt đơn',
+      });
+    }
+  }
+
+  async updatePipeline(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await crmPipelineService.updateCustomerPipeline(
+        workspaceOwnerId,
+        Number(req.params.id),
+        req.body || {}
+      );
+      return res.json({ success: true, data });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.statusCode ? error.message : 'Không thể cập nhật giai đoạn phễu',
+      });
+    }
+  }
+
+  async recalculateLeadScores(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await crmPipelineService.recalculateWorkspaceLeadScores(workspaceOwnerId);
+      return res.json({ success: true, data });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.statusCode ? error.message : 'Không thể tính lại điểm tiềm năng',
+      });
+    }
+  }
+
+  async getSmartSegments(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await crmPipelineService.getSmartSegments(workspaceOwnerId);
+      return res.json({ success: true, data });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.statusCode ? error.message : 'Không thể tải phân khúc thông minh',
       });
     }
   }

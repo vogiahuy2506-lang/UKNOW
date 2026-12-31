@@ -119,7 +119,21 @@ class LandingPagePublicController {
     try {
       // If domain was resolved, req.landingPage contains the resolved payload directly
       if (req.landingPage) {
-        const data = req.landingPage;
+        let data = req.landingPage;
+        const cleanSubPath = String(req.path || '')
+          .trim()
+          .toLowerCase()
+          .replace(/^\/+|\/+$/g, '');
+        if (cleanSubPath && data?.id) {
+          try {
+            const subData = await landingPagePublicService.getPublishedSubpagePayload(data.id, cleanSubPath);
+            if (subData) {
+              data = subData;
+            }
+          } catch (subErr) {
+            console.warn('[LandingPagePublicController.getByDomain] subpage lookup fallback:', subErr?.message);
+          }
+        }
         if (!data?.htmlContent) {
           return res.status(404).json({
             success: false,
@@ -214,6 +228,27 @@ class LandingPagePublicController {
     } catch (error) {
       console.error('[LandingPagePublicController.getPublishedFormConfig]', error);
       return res.status(500).json({ success: false, message: 'Lỗi server' });
+    }
+  }
+
+  /**
+   * GET /api/public/landing-pages/:slug/pages/:subpath
+   */
+  async getPublishedSubpage(req, res) {
+    try {
+      const slug = String(req.params.slug || '').trim().toLowerCase();
+      const subpath = String(req.params.subpath || '').trim().toLowerCase();
+      const data = await landingPagePublicService.getPublishedSubpageBySlug(slug, subpath);
+      if (!data) {
+        return res.status(404).json({
+          success: false,
+          message: 'Không tìm thấy trang con hoặc chưa được công bố',
+        });
+      }
+      return res.json({ success: true, data });
+    } catch (error) {
+      console.error('[LandingPagePublicController.getPublishedSubpage]', error);
+      return res.status(500).json({ success: false, message: 'Không thể tải trang con' });
     }
   }
 }

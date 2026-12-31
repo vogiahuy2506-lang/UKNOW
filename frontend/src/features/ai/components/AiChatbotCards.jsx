@@ -695,7 +695,7 @@ export const ContentPlanActionsCard = ({
               type="button"
               onClick={handleReviseSubmit}
               disabled={busy}
-              className="rounded-xl bg-slate-800 dark:bg-dk-strong px-3 py-2 text-xs font-black text-white transition-all hover:bg-slate-900 dark:hover:bg-dk-border-strong disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-[#2C2825] dark:bg-dk-strong px-3 py-2 text-xs font-black text-white transition-all hover:bg-[#1E1B18] dark:hover:bg-dk-border-strong disabled:cursor-not-allowed disabled:opacity-60"
             >
               {t('aiChatbot.planReviseSubmit') || 'Gửi góp ý chỉnh kế hoạch'}
             </button>
@@ -1636,10 +1636,10 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
   };
 
   return (
-    <div className={`mt-4 bg-[#FBF8F3] dark:bg-indigo-950/30 border border-[#ECE6DC] dark:border-indigo-800 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
+    <div className={`mt-4 bg-[#FBF8F3] dark:bg-orange-950 border border-[#ECE6DC] dark:border-orange-800/60 rounded-2xl p-4 space-y-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
       <div className="flex items-center gap-2">
-        <HiOutlineGlobeAlt className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
-        <span className="font-black text-[10px] uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+        <HiOutlineGlobeAlt className="w-5 h-5 text-[#E85A1B] dark:text-orange-300" />
+        <span className="font-black text-[10px] uppercase tracking-[0.2em] text-[#E85A1B] dark:text-orange-300">
           {t('aiChatbot.designLandingPage')}
         </span>
       </div>
@@ -1658,8 +1658,8 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
                 onClick={() => pick(q.id, opt.value)}
                 className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
                   answers[q.id] === opt.value
-                    ? 'bg-indigo-500 text-white border-indigo-500 shadow-sm'
-                    : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
+                    ? 'bg-[#E85A1B] text-white border-[#E85A1B] shadow-sm'
+                    : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-[#E85A1B]/50 dark:hover:border-orange-500 hover:bg-[#FFF4EE] dark:hover:bg-orange-950'
                 }`}
               >
                 {opt.label}
@@ -1675,7 +1675,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
                   onChange={(e) => setProductName(e.target.value)}
                   placeholder={t('aiChatbot.otherProductNamePlaceholder')}
                   maxLength={160}
-                  className="w-full text-xs rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-dk-inset px-3 py-2 text-slate-700 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
+                  className="w-full text-xs rounded-xl border border-[#F5CBB6] dark:border-orange-800/60 bg-white dark:bg-dk-inset px-3 py-2 text-slate-700 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted focus:outline-none focus:ring-2 focus:ring-[#E85A1B]/20 dark:focus:ring-indigo-700"
                 />
                 {otherNameInvalid && (
                   <p className="text-[10px] text-amber-600 dark:text-amber-400 mt-1">
@@ -1691,7 +1691,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
                 placeholder={t('aiChatbot.otherProductDescPlaceholder')}
                 rows={2}
                 maxLength={2000}
-                className="w-full text-xs rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-dk-inset px-3 py-2 text-slate-700 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted resize-none focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
+                className="w-full text-xs rounded-xl border border-[#F5CBB6] dark:border-orange-800/60 bg-white dark:bg-dk-inset px-3 py-2 text-slate-700 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted resize-none focus:outline-none focus:ring-2 focus:ring-[#E85A1B]/20 dark:focus:ring-indigo-700"
               />
               {otherDescInvalid && (
                 <p className="text-[10px] text-amber-600 dark:text-amber-400">{t('aiChatbot.otherProductDescLength')}</p>
@@ -1702,7 +1702,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
       ))}
 
       {/* Câu hỏi cố định: form fields — luôn hiển thị */}
-      <div className="pt-1 border-t border-indigo-100 dark:border-indigo-800">
+      <div className="pt-1 border-t border-[#F5CBB6] dark:border-orange-800/60">
         <p className="text-xs font-semibold text-slate-600 dark:text-dk-text2 mb-1">{t('aiChatbot.formFieldsLabel')}</p>
         <p className="text-[10px] text-slate-400 dark:text-dk-muted mb-2">{t('aiChatbot.formFieldsDefault')}</p>
         <div className="flex flex-wrap gap-2">
@@ -1710,8 +1710,8 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
             onClick={() => pick('formFields', 'basic')}
             className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
               answers.formFields === 'basic'
-                ? 'bg-indigo-500 text-white border-indigo-500 shadow-sm'
-                : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
+                ? 'bg-[#E85A1B] text-white border-[#E85A1B] shadow-sm'
+                : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-[#E85A1B]/50 dark:hover:border-orange-500 hover:bg-[#FFF4EE] dark:hover:bg-orange-950'
             }`}
           >
             {t('aiChatbot.formFieldsBasic')}
@@ -1720,8 +1720,8 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
             onClick={() => pick('formFields', 'extended')}
             className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
               answers.formFields === 'extended'
-                ? 'bg-indigo-500 text-white border-indigo-500 shadow-sm'
-                : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
+                ? 'bg-[#E85A1B] text-white border-[#E85A1B] shadow-sm'
+                : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-[#E85A1B]/50 dark:hover:border-orange-500 hover:bg-[#FFF4EE] dark:hover:bg-orange-950'
             }`}
           >
             {t('aiChatbot.formFieldsExtended')}
@@ -1730,8 +1730,8 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
             onClick={() => pick('formFields', 'custom')}
             className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
               answers.formFields === 'custom'
-                ? 'bg-indigo-500 text-white border-indigo-500 shadow-sm'
-                : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
+                ? 'bg-[#E85A1B] text-white border-[#E85A1B] shadow-sm'
+                : 'bg-white dark:bg-dk-surface text-slate-600 dark:text-dk-text2 border-slate-200 dark:border-dk-border hover:border-[#E85A1B]/50 dark:hover:border-orange-500 hover:bg-[#FFF4EE] dark:hover:bg-orange-950'
             }`}
           >
             {t('aiChatbot.formFieldsCustom')}
@@ -1744,7 +1744,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
               onChange={e => setCustomFieldsText(e.target.value)}
               placeholder={t('aiChatbot.customFieldsPlaceholder')}
               rows={2}
-              className="w-full text-xs rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-dk-inset px-3 py-2 text-slate-700 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted resize-none focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
+              className="w-full text-xs rounded-xl border border-[#F5CBB6] dark:border-orange-800/60 bg-white dark:bg-dk-inset px-3 py-2 text-slate-700 dark:text-dk-text placeholder-slate-400 dark:placeholder-dk-muted resize-none focus:outline-none focus:ring-2 focus:ring-[#E85A1B]/20 dark:focus:ring-indigo-700"
             />
             <p className="text-[10px] text-slate-400 dark:text-dk-muted mt-1">{t('aiChatbot.customFieldsHint')}</p>
           </div>
@@ -1754,7 +1754,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
       <button
         onClick={handleSubmit}
         disabled={!canSubmit}
-        className="w-full py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-indigo-500 hover:bg-indigo-600 text-white"
+        className="w-full py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-[#E85A1B] hover:bg-[#D14C12] text-white"
       >
         {canSubmit
           ? `✓ ${t('aiChatbot.createLandingWithOptions')}`
@@ -1770,7 +1770,7 @@ export const AskLandingDetailsCard = ({ data, onSubmit, isActive = true, t }) =>
       </button>
 
       {isActive && (
-        <p className="text-[11px] text-indigo-600/80 dark:text-indigo-400 text-center leading-relaxed">
+        <p className="text-[11px] text-[#E85A1B]/80 dark:text-orange-300 text-center leading-relaxed">
           📎 {t('aiChatbot.landingAttachHint')}
         </p>
       )}

@@ -16,6 +16,12 @@ router.use(requireActivePlan);
 router.use(requirePermission('landing_pages'));
 
 router.get('/', landingPageAdminController.list.bind(landingPageAdminController));
+
+// ============ Landing Studio V2 (AI Creative Director + Multi-Page + Image Gen) ============
+router.get('/v2/industries', landingPageAdminController.listV2Industries.bind(landingPageAdminController));
+router.post('/v2/generate', landingPageAdminController.generateV2Site.bind(landingPageAdminController));
+router.post('/v2/rerender', landingPageAdminController.rerenderV2Site.bind(landingPageAdminController));
+router.post('/v2/regenerate-image', landingPageAdminController.regenerateV2Image.bind(landingPageAdminController));
 router.get('/:id/custom-domain', landingPageAdminController.getCustomDomain.bind(landingPageAdminController));
 router.put('/:id/custom-domain', landingPageAdminController.putCustomDomain.bind(landingPageAdminController));
 router.delete('/:id/custom-domain', landingPageAdminController.deleteCustomDomain.bind(landingPageAdminController));
@@ -27,6 +33,15 @@ router.get('/:id/versions/:versionId/preview', landingPageAdminController.previe
 router.delete('/:id/versions/:versionId', landingPageAdminController.deleteVersion.bind(landingPageAdminController));
 router.get('/:id/sheets-sync', landingPageAdminController.getSheetsSync.bind(landingPageAdminController));
 router.put('/:id/sheets-sync', landingPageAdminController.putSheetsSync.bind(landingPageAdminController));
+router.post('/:id/duplicate', landingPageAdminController.duplicate.bind(landingPageAdminController));
+router.post('/:id/cro-audit', landingPageAdminController.croAudit.bind(landingPageAdminController));
+
+// ============ Multi-Page Subpages ============
+router.get('/:id/subpages', landingPageAdminController.listSubpages.bind(landingPageAdminController));
+router.post('/:id/subpages', landingPageAdminController.createSubpage.bind(landingPageAdminController));
+router.put('/:id/subpages/reorder', landingPageAdminController.reorderSubpages.bind(landingPageAdminController));
+router.put('/:id/subpages/:subpageId', landingPageAdminController.updateSubpage.bind(landingPageAdminController));
+router.delete('/:id/subpages/:subpageId', landingPageAdminController.deleteSubpage.bind(landingPageAdminController));
 
 router.post('/assets', landingPageAdminController.uploadAsset.bind(landingPageAdminController));
 

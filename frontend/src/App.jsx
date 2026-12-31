@@ -41,6 +41,7 @@ const EmployeeManagement = lazyWithRetry(() => import('./pages/settings/Employee
 const LandingFeaturedCoursesPage = lazyWithRetry(() => import('./pages/settings/LandingFeaturedCoursesPage'));
 const LandingTestimonialsPage = lazyWithRetry(() => import('./pages/settings/LandingTestimonialsPage'));
 const LandingPagesAdminPage = lazyWithRetry(() => import('./pages/settings/LandingPagesAdminPage'));
+const LandingStudioV2Page = lazyWithRetry(() => import('./features/landing-studio-v2/pages/LandingStudioV2Page.jsx'));
 const LandingCanvasPage = lazyWithRetry(() => import('./features/landing-canvas/pages/LandingCanvasPage.jsx'));
 const BusinessProfilePage = lazyWithRetry(() => import('./pages/settings/BusinessProfilePage'));
 const InboxOutboxPage = lazyWithRetry(() => import('./pages/settings/InboxOutboxPage'));
@@ -138,6 +139,7 @@ const Marketplace = lazyWithRetry(() => import('./pages/marketplace/Marketplace'
 import { MarketplaceModalProvider } from './contexts/MarketplaceModalProvider';
 import { useMarketplaceModal } from './contexts/useMarketplaceModal';
 import MarketplaceModal from './components/marketplace/MarketplaceModal';
+import UpgradePlanModal from './components/billing/UpgradePlanModal';
 const MarketplaceListingRedirect = lazyWithRetry(() => import('./pages/marketplace/MarketplaceListingRedirect'));
 const MarketplaceCreateRedirect = lazyWithRetry(() => import('./pages/marketplace/MarketplaceCreateRedirect'));
 const AdminMarketplace = lazyWithRetry(() => import('./pages/marketplace/AdminMarketplace'));
@@ -161,9 +163,10 @@ const FeatureFlagRoute = ({ flag, children }) => {
   return children;
 };
 
-// Redirect nếu đã đăng nhập: super_admin → /admin, user có gói/employee → /app, user chưa có gói → /
+// Redirect nếu đã đăng nhập: ưu tiên ?redirect=<path nội bộ hợp lệ> (vd /pricing), ngược lại theo role/gói
 const PublicRoute = ({ children }) => {
   const { isAuthenticated, isLoading, user, activeContext } = useAuthStore();
+  const { search } = useLocation();
 
   useEffect(() => {
     if (isLoading) {
@@ -176,10 +179,43 @@ const PublicRoute = ({ children }) => {
 
   if (isLoading) return <LoadingScreen />;
   if (isAuthenticated) {
+    const redirect = new URLSearchParams(search).get('redirect');
+    if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+      return <Navigate to={appPath(redirect)} replace />;
+    }
     return <Navigate to={getPostAuthPath(user, activeContext)} replace />;
   }
 
   return children;
+};
+
+// Trang bảng giá chạy trực tiếp trên App domain (app.founderai.biz / app.localhost) để giữ nguyên
+// phiên đăng nhập & không bị đẩy sang domain marketing làm mất token khi nâng cấp gói.
+const AppPricingRoute = () => {
+  const { isAuthenticated, isLoading } = useAuthStore();
+  const hasStoredToken = (() => {
+    try {
+      return Boolean(localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken'));
+    } catch {
+      return false;
+    }
+  })();
+
+  if (isAuthenticated || (isLoading && hasStoredToken)) {
+    return (
+      <MainLayout>
+        <PricingPage inApp />
+      </MainLayout>
+    );
+  }
+
+  return (
+    <PublicLayoutLite>
+      <LandingHtmlModeGate page="pricing" title="Bảng giá — Founder AI">
+        <PricingPage />
+      </LandingHtmlModeGate>
+    </PublicLayoutLite>
+  );
 };
 
 // Link cũ `/app/campaigns/:id/simple` (tab "Từng bước" đã bỏ) → trang chi tiết.
@@ -210,6 +246,11 @@ const ExternalAppRedirect = () => {
   }, [pathname, search, hash]);
   return <LoadingScreen />;
 };
+
+function MarketingToReportsRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={appPath(`/reports${search || ''}`)} replace />;
+}
 
 // Khi chạy trên App domain (`app.founderai.biz` / `app.localhost`), chuyển thẳng mọi route Marketing (/pricing, /tin-tuc, /contact...) sang Marketing domain.
 const ExternalMarketingRedirect = () => {
@@ -324,6 +365,7 @@ function AppContent() {
       <Route index element={<AiHomePage />} />
       <Route path="assistant" element={<AiAssistantPage />} />
       <Route path="reports" element={<PermissionRoute permission="reports_view"><Dashboard /></PermissionRoute>} />
+      <Route path="marketing" element={<MarketingToReportsRedirect />} />
 
       {/* Campaigns */}
       <Route path="campaigns" element={<PermissionRoute permission="campaigns_view"><Campaigns /></PermissionRoute>} />
@@ -353,8 +395,13 @@ function AppContent() {
       <Route path="settings/audit-logs" element={<OwnerRoute><AuditLogsPage /></OwnerRoute>} />
       <Route path="settings/landing-featured-courses" element={<FeatureFlagRoute flag="VITE_FEATURE_LANDING_CMS"><OwnerRoute><LandingFeaturedCoursesPage /></OwnerRoute></FeatureFlagRoute>} />
       <Route path="settings/landing-testimonials" element={<FeatureFlagRoute flag="VITE_FEATURE_LANDING_CMS"><OwnerRoute><LandingTestimonialsPage /></OwnerRoute></FeatureFlagRoute>} />
-      <Route path="settings/landing-pages" element={<PermissionRoute permission="landing_pages"><LandingPagesAdminPage /></PermissionRoute>} />
-      <Route path="settings/landing-pages/new" element={<PermissionRoute permission="landing_pages"><LandingCanvasPage /></PermissionRoute>} />
+      {/* Landing Page / Website V2 (Sạch mới 100%, không còn giao diện cũ) */}
+      <Route path="landing" element={<PermissionRoute permission="landing_pages"><LandingPagesAdminPage /></PermissionRoute>} />
+      <Route path="landing/new" element={<PermissionRoute permission="landing_pages"><LandingStudioV2Page /></PermissionRoute>} />
+      <Route path="landing/:id" element={<PermissionRoute permission="landing_pages"><LandingStudioV2Page /></PermissionRoute>} />
+      <Route path="landing/:id/edit" element={<PermissionRoute permission="landing_pages"><LandingStudioV2Page /></PermissionRoute>} />
+      <Route path="settings/landing-pages" element={<Navigate to={appPath('/landing')} replace />} />
+      <Route path="settings/landing-pages/new" element={<Navigate to={appPath('/landing/new')} replace />} />
       <Route path="settings/landing-pages/:id/edit" element={<PermissionRoute permission="landing_pages"><LandingCanvasPage /></PermissionRoute>} />
       <Route path="settings/ai-profile" element={<OwnerRoute><BusinessProfilePage /></OwnerRoute>} />
       <Route path="chatbot-studio" element={<PermissionRoute permission="chatbots_manage"><ChatbotStudioPage /></PermissionRoute>} />
@@ -445,10 +492,10 @@ function AppContent() {
           {/* Trial Demo Page — chỉ mở ở Marketing domain */}
           <Route path="/trial-demo" element={isAppHost ? <ExternalMarketingRedirect /> : <TrialDemoPage />} />
 
-          {/* Public pages — khoá cứng ở Marketing domain, truy cập từ App domain tự chuyển về Marketing */}
+          {/* Public pages — trên App domain giữ /pricing nội bộ để nâng cấp không mất phiên đăng nhập */}
           {isAppHost ? (
             <>
-              <Route path="/pricing" element={<ExternalMarketingRedirect />} />
+              <Route path="/pricing" element={<AppPricingRoute />} />
               <Route path="/contact" element={<ExternalMarketingRedirect />} />
               <Route path="/tin-tuc" element={<ExternalMarketingRedirect />} />
               <Route path="/tin-tuc/*" element={<ExternalMarketingRedirect />} />
@@ -675,6 +722,7 @@ function AppContent() {
         </Routes>
           </Suspense>
         <MarketplaceModalRoot />
+        <UpgradePlanModal />
         </Router>
       </MarketplaceModalProvider>
       {createPortal(<div id="modal-root"></div>, document.body)}

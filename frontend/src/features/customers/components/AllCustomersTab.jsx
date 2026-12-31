@@ -40,6 +40,7 @@ import CustomerTagAssignModal from './CustomerTagAssignModal';
 import CustomerTagChip from './CustomerTagChip';
 import CustomerTagFilter from './CustomerTagFilter';
 import CustomerTagManageModal from './CustomerTagManageModal';
+import Customer360Drawer from './Customer360Drawer';
 
 /** Số chip tag hiện tối đa trong một ô; phần dư gom thành "+n". */
 const MAX_VISIBLE_TAGS = 2;
@@ -60,6 +61,7 @@ export default function AllCustomersTab() {
   const [selectedIds, setSelectedIds] = useState([]);
   const [assignMode, setAssignMode] = useState(null); // null | 'assign' | 'unassign'
   const [showManageTags, setShowManageTags] = useState(false);
+  const [timelineCustomer, setTimelineCustomer] = useState(null);
   const [page, setPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
   const [items, setItems] = useState([]);
@@ -460,6 +462,14 @@ export default function AllCustomersTab() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           type="button"
+                          onClick={() => setTimelineCustomer(customer)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-full border border-[#F5CBB6] dark:border-orange-800/60 text-[#E85A1B] dark:text-orange-300 bg-[#FFF4EE] dark:bg-orange-950/30 hover:bg-[#FFE9DC] transition-colors whitespace-nowrap"
+                          data-testid={`customer-360-btn-${customer.id}`}
+                        >
+                          Hồ sơ 360°
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => setFormState({ open: true, customer })}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 dark:border-dk-border text-gray-700 dark:text-dk-text bg-white dark:bg-dk-raised hover:bg-gray-50 dark:hover:bg-dk-strong transition-colors whitespace-nowrap"
                         >
@@ -539,6 +549,11 @@ export default function AllCustomersTab() {
         tags={tags}
         onClose={() => setShowManageTags(false)}
         onChanged={() => { reload(); loadTags(); }}
+      />
+      <Customer360Drawer
+        open={Boolean(timelineCustomer)}
+        customer={timelineCustomer}
+        onClose={() => setTimelineCustomer(null)}
       />
       <ConfirmModal
         isOpen={Boolean(customerToDelete)}

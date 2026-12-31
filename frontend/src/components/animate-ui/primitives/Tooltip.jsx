@@ -20,7 +20,7 @@ export const TooltipContent = forwardRef(function TooltipContent(
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={SPRING_SNAPPY}
           className={cn(
-            'z-50 overflow-hidden rounded-lg bg-slate-900 dark:bg-dk-strong px-2.5 py-1.5 text-xs font-medium text-white dark:text-dk-text shadow-md',
+            'z-50 overflow-hidden rounded-lg bg-[#2C2825] dark:bg-dk-strong px-2.5 py-1.5 text-xs font-medium text-white dark:text-dk-text shadow-md',
             className,
           )}
         >

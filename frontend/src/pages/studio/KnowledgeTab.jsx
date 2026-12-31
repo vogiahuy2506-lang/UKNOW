@@ -446,7 +446,7 @@ export default function KnowledgeTab({ chatbot, onDocumentsChange, initialDocume
       )}
 
       {showUpload && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/40 backdrop-blur-sm p-4">
           <div className="bg-white dark:bg-dk-surface rounded-xl shadow-xl w-full max-w-md border border-transparent dark:border-dk-border">
             <div className="px-5 py-4 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-dk-text">{t('chatbot.studio.kbUploadModalTitle')}</h3>
@@ -520,7 +520,7 @@ export default function KnowledgeTab({ chatbot, onDocumentsChange, initialDocume
       )}
 
       {showText && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/40 backdrop-blur-sm p-4">
           <div className="bg-white dark:bg-dk-surface rounded-xl shadow-xl w-full max-w-md border border-transparent dark:border-dk-border">
             <div className="px-5 py-4 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-dk-text">{t('chatbot.studio.kbAddTextTitle')}</h3>
@@ -571,7 +571,7 @@ export default function KnowledgeTab({ chatbot, onDocumentsChange, initialDocume
       )}
 
       {showUrlScrape && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/40 backdrop-blur-sm p-4">
           <div className="bg-white dark:bg-dk-surface rounded-xl shadow-xl w-full max-w-md border border-transparent dark:border-dk-border">
             <div className="px-5 py-4 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-dk-text">{t('chatbot.studio.kbScrapeTitle')}</h3>
@@ -615,7 +615,7 @@ export default function KnowledgeTab({ chatbot, onDocumentsChange, initialDocume
       )}
 
       {viewingDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/40 backdrop-blur-sm p-4">
           <div className="bg-white dark:bg-dk-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-transparent dark:border-dk-border">
             <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100 dark:border-dk-border shrink-0">
               <div className="flex-1 min-w-0 mr-4">

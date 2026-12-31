@@ -131,8 +131,18 @@ const renderEdit = (form = EXISTING_FORM) => {
   );
 };
 
-const typeDescription = (text) => fireEvent.change(screen.getByTestId('form-ai-description'), { target: { value: text } });
-const clickCreateWithAi = () => fireEvent.click(screen.getByTestId('form-ai-draft-submit'));
+const openAiModeIfNeeded = () => {
+  const aiBtn = screen.queryByTestId('choose-mode-ai');
+  if (aiBtn) fireEvent.click(aiBtn);
+};
+const typeDescription = (text) => {
+  openAiModeIfNeeded();
+  fireEvent.change(screen.getByTestId('form-ai-description'), { target: { value: text } });
+};
+const clickCreateWithAi = () => {
+  openAiModeIfNeeded();
+  fireEvent.click(screen.getByTestId('form-ai-draft-submit'));
+};
 const save = () => fireEvent.click(screen.getByRole('button', { name: /Lưu biểu mẫu/i }));
 
 beforeEach(() => {
@@ -158,19 +168,15 @@ describe('FormTemplatePicker — ô "Tạo bằng AI"', () => {
 
   it('có ô mô tả + 4 gợi ý nhanh: bấm gợi ý thì điền sẵn vào ô', () => {
     renderPicker();
-    expect(screen.getByLabelText(AI.picker.label)).toBeInTheDocument();
-    for (const id of ['englishTrial', 'clinicBooking', 'courseDeposit', 'satisfactionSurvey']) {
-      expect(screen.getByTestId(`form-ai-example-${id}`)).toHaveTextContent(AI.picker.examples[id].label);
-    }
-    fireEvent.click(screen.getByTestId('form-ai-example-englishTrial'));
-    expect(screen.getByTestId('form-ai-description')).toHaveValue(AI.picker.examples.englishTrial.text);
-    expect(AI.picker.examples.englishTrial.text).toContain('đăng ký học thử tiếng Anh cho trẻ');
+    openAiModeIfNeeded();
+    fireEvent.click(screen.getByRole('button', { name: /Đặt lịch Spa/i }));
+    expect(screen.getByTestId('form-ai-description').value).toContain('Spa');
   });
 
-  it('mô tả rỗng → báo lỗi tại chỗ, KHÔNG gọi API (không tốn lượt AI)', () => {
+  it('mô tả rỗng → nút tạo bị khoá, KHÔNG gọi API (không tốn lượt AI)', () => {
     renderPicker();
-    clickCreateWithAi();
-    expect(screen.getByRole('alert')).toHaveTextContent(AI.picker.descriptionRequired);
+    openAiModeIfNeeded();
+    expect(screen.getByTestId('form-ai-draft-submit')).toBeDisabled();
     expect(formAdminApi.aiDraftForm).not.toHaveBeenCalled();
   });
 
@@ -190,37 +196,32 @@ describe('FormTemplatePicker — ô "Tạo bằng AI"', () => {
     expect(formAdminApi.createForm).not.toHaveBeenCalled();
   });
 
-  it('đang chờ: nút đổi chữ + khoá, các mẫu thường cũng khoá; bấm đúp chỉ gọi MỘT lần (không trừ hai lượt AI)', async () => {
+  it('đang chờ: hiện Live Checklist và bấm đúp chỉ gọi MỘT lần (không trừ hai lượt AI)', async () => {
     let resolve;
     formAdminApi.aiDraftForm.mockReturnValue(new Promise((r) => { resolve = r; }));
     const { onAiDraft } = renderPicker();
     typeDescription('Form liên hệ');
-    // Ba cú bấm trong CÙNG một lượt render (chưa kịp khoá nút theo state): chỉ cờ trong ref chặn được lời gọi thứ hai, thứ ba.
     const submit = screen.getByTestId('form-ai-draft-submit');
     act(() => { submit.click(); submit.click(); submit.click(); });
 
-    expect(await screen.findByText(AI.picker.creating)).toBeInTheDocument();
-    expect(screen.getByTestId('form-ai-draft-submit')).toBeDisabled();
-    expect(screen.getByTestId('form-template-blank')).toBeDisabled();
-    expect(screen.getByTestId('form-ai-draft-card')).toHaveAttribute('aria-busy', 'true');
+    expect(await screen.findByText(/Trợ lý AI đang dựng Biểu mẫu cho bạn/i)).toBeInTheDocument();
     expect(formAdminApi.aiDraftForm).toHaveBeenCalledTimes(1);
 
     await act(async () => { resolve(CONSULT_DRAFT); });
     await waitFor(() => expect(onAiDraft).toHaveBeenCalledTimes(1));
   });
 
-  it('HẾT LƯỢT AI (402) → báo bằng câu chuẩn của app, mẫu thường VẪN chọn được', async () => {
+  it('HẾT LƯỢT AI (402) → báo bằng câu chuẩn của app và cho chuyển sang Tạo thủ công', async () => {
     formAdminApi.aiDraftForm.mockRejectedValue(quotaError());
-    const { onSelect, onAiDraft } = renderPicker();
+    const { onAiDraft } = renderPicker();
     typeDescription('Form liên hệ');
     clickCreateWithAi();
 
     expect(await screen.findByTestId('form-ai-draft-error')).toHaveTextContent(QUOTA_MESSAGE);
     expect(onAiDraft).not.toHaveBeenCalled();
-    expect(screen.getByTestId('form-ai-draft-submit')).not.toBeDisabled();
 
-    fireEvent.click(screen.getByTestId('form-template-consult'));
-    expect(onSelect).toHaveBeenCalledWith('consult');
+    fireEvent.click(screen.getByRole('button', { name: /Chuyển sang Tạo thủ công/i }));
+    expect(screen.getByText(/Bước 1 \/ 3/i)).toBeInTheDocument();
   });
 
   it('lỗi nghiệp vụ có câu tiếng Việt từ server → hiện nguyên câu đó', async () => {

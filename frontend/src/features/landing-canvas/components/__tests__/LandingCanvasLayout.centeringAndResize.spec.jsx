@@ -65,18 +65,13 @@ describe('LandingCanvasLayout — Centered Chat & Resizable Panel', () => {
       />
     );
 
-    // Kiểm tra có badge studio và tiêu đề lớn ở giữa
-    expect(screen.getByText('Trợ lý AI Thiết kế Landing Page')).toBeDefined();
-    expect(screen.getByText('Bạn muốn tạo Landing Page gì hôm nay?')).toBeDefined();
-    expect(screen.getByText('Tạo trang')).toBeDefined();
-
-    // Có 6 thẻ gợi ý mẫu
-    expect(screen.getByText('SaaS / Phần mềm')).toBeDefined();
-    expect(screen.getByText('Khóa học online')).toBeDefined();
-
-    // Có 2 nút tùy chọn khác
-    expect(screen.getByText('Dán mã HTML')).toBeDefined();
-    expect(screen.getByText('Thư viện mẫu')).toBeDefined();
+    // Kiểm tra màn hình khởi tạo 30 giây thân thiện cho người low-tech
+    expect(screen.getByText('Tạo trang đẹp trong 30 giây')).toBeDefined();
+    expect(screen.getByText('Bạn muốn tạo trang bán hàng cho sản phẩm nào?')).toBeDefined();
+    expect(screen.getByText('Tạo trang ngay')).toBeDefined();
+    expect(screen.getByText('Bán sản phẩm / dịch vụ')).toBeDefined();
+    expect(screen.getByText('Hoặc chọn từ mẫu có sẵn')).toBeDefined();
+    expect(screen.getByText('Nhập mã HTML có sẵn')).toBeDefined();
   });
 
   it('khi form.htmlContent đã có nội dung → lùi về bên trái, xuất hiện thanh resizer và khu vực preview', () => {
@@ -105,11 +100,12 @@ describe('LandingCanvasLayout — Centered Chat & Resizable Panel', () => {
       />
     );
 
-    // Không còn tiêu đề studio giữa trang
-    expect(screen.queryByText('Bạn muốn tạo Landing Page gì hôm nay?')).toBeNull();
+    // Không còn màn hình khởi tạo giữa trang
+    expect(screen.queryByText('Bạn muốn tạo trang bán hàng cho sản phẩm nào?')).toBeNull();
 
-    // Xuất hiện header chat bên trái
-    expect(screen.getByText('AI Assistant')).toBeDefined();
+    // Xuất hiện 2 tab tinh gọn bên trái: Nội dung & Màu · Nhờ AI sửa
+    expect(screen.getByText('Nội dung & Màu')).toBeDefined();
+    expect(screen.getAllByText('Nhờ AI sửa').length).toBeGreaterThan(0);
 
     // Xuất hiện thanh resizer phân cách
     const resizer = screen.getByRole('separator');
@@ -153,9 +149,9 @@ describe('LandingCanvasLayout — Centered Chat & Resizable Panel', () => {
     const savedWidth = localStorage.getItem('founder_ai_landing_canvas_chat_width');
     expect(savedWidth).toBeDefined();
 
-    // Double click để reset về mặc định 460
+    // Double click để reset về mặc định 320
     fireEvent.doubleClick(resizer);
-    expect(localStorage.getItem('founder_ai_landing_canvas_chat_width')).toBe('460');
+    expect(localStorage.getItem('founder_ai_landing_canvas_chat_width')).toBe('320');
   });
 
   it('khi lùi vào bên trái (form đã có nội dung) → tự động dispatch app:collapse-sidebar', () => {

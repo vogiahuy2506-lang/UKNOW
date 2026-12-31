@@ -22,6 +22,9 @@ import zaloSettingsController from './zaloSettings.controller.js';
 import emailSettingsController from './emailSettings.controller.js';
 import emailSettingsSmtpService from '../services/email/emailSettingsSmtp.service.js';
 import campaignQuickSendService from '../services/campaign/campaignQuickSend.service.js';
+import campaignSmartFeaturesService from '../services/campaign/campaignSmartFeatures.service.js';
+import campaignEventTriggerService from '../services/campaign/campaignEventTrigger.service.js';
+import campaignAbTestService from '../services/campaign/campaignAbTest.service.js';
 import {
   isZaloOutboundResultSuccessful,
   describeZaloOutboundFailure,
@@ -376,6 +379,7 @@ class CampaignController {
         endDate,
         timezone,
         flowJson,
+        stopOnReply,
         nodes,
         connections,
       } = req.body;
@@ -393,6 +397,7 @@ class CampaignController {
         endDate,
         timezone,
         flowJson,
+        stopOnReply,
         nodes,
         connections,
       });
@@ -1438,6 +1443,216 @@ class CampaignController {
         success: false,
         message: error.message || 'Lỗi server khi gửi thử nghiệm',
       });
+    }
+  }
+
+  /**
+   * Gửi thử bước tin nhắn đầu tiên của một chiến dịch đã lưu về chính Zalo/Email của người dùng.
+   * POST /api/campaigns/:id/test-send
+   * Body: { recipient, channel?, message?, subject?, accountId?, sampleName? }
+   */
+  async testSendCampaign(req, res) {
+    try {
+      const workspaceContext = getWorkspaceContext(req.user);
+      const { actorUserId, workspaceOwnerId } = workspaceContext;
+      const campaignId = Number.parseInt(req.params.id, 10);
+      if (!Number.isInteger(campaignId) || campaignId <= 0) {
+        return res.status(400).json({ success: false, message: 'ID chiến dịch không hợp lệ' });
+      }
+
+      const campRes = await db.query(
+        `SELECT id, campaign_name, campaign_type, flow_json
+         FROM campaigns
+         WHERE id = $1 AND id_user = $2
+         LIMIT 1`,
+        [campaignId, workspaceOwnerId]
+      );
+      const camp = campRes.rows[0];
+      if (!camp) {
+        return res.status(404).json({ success: false, message: 'Không tìm thấy chiến dịch' });
+      }
+
+      const nodes = Array.isArray(camp.flow_json?.nodes) ? camp.flow_json.nodes : [];
+      const firstSendNode = nodes.find((n) => {
+        const sub = String(n?.data?.nodeSubtype || n?.data?.subtype || '').toLowerCase();
+        return sub.includes('send_zalo') || sub.includes('send_email');
+      });
+      const nodeData = firstSendNode?.data || {};
+      const inferredChannel = String(
+        req.body?.channel
+        || (String(nodeData.nodeSubtype || camp.campaign_type || '').toLowerCase().includes('zalo') ? 'zalo' : 'email')
+      ).trim().toLowerCase();
+
+      const recipient = String(req.body?.recipient || '').trim();
+      if (!recipient) {
+        return res.status(400).json({
+          success: false,
+          message: inferredChannel === 'zalo'
+            ? 'Vui lòng nhập số điện thoại Zalo nhận tin thử.'
+            : 'Vui lòng nhập địa chỉ Email nhận thư thử.',
+        });
+      }
+
+      const rawMessage = String(
+        req.body?.message
+        || nodeData.zaloMessage
+        || nodeData.message
+        || nodeData.content
+        || nodeData.emailBody
+        || `Tin gửi thử từ chiến dịch "${camp.campaign_name}"`
+      ).trim();
+      const rawSubject = String(
+        req.body?.subject
+        || nodeData.emailSubject
+        || nodeData.subject
+        || `[Gửi thử] ${camp.campaign_name}`
+      ).trim();
+      const sampleName = String(req.body?.sampleName || 'Nguyễn Minh Anh').trim() || 'Nguyễn Minh Anh';
+      const applySampleVars = (text) => String(text || '')
+        .replace(/\{\{\s*(ten_khach|full_name|fullname|name|ten|ho_ten)\s*\}\}/gi, sampleName)
+        .replace(/\{\{\s*(phone|sdt|so_dien_thoai)\s*\}\}/gi, '0912345678')
+        .replace(/\{\{\s*(email)\s*\}\}/gi, 'khachhang@example.com');
+
+      const accountId = req.body?.accountId || nodeData.zaloAccountId || nodeData.fromEmailId || undefined;
+      const result = await campaignQuickSendService.sendQuickTestMessage({
+        actorUserId,
+        workspaceOwnerId,
+        workspaceContext,
+        roleCode: req.user?.role,
+        channel: inferredChannel === 'zalo_group' ? 'zalo' : inferredChannel,
+        recipient,
+        message: applySampleVars(rawMessage),
+        subject: applySampleVars(rawSubject),
+        accountId,
+        attachments: Array.isArray(req.body?.attachments) ? req.body.attachments : [],
+      }, {
+        idempotencyKey: req.headers?.['idempotency-key'] || req.body?.idempotencyKey || null,
+      });
+
+      return res.json({
+        success: true,
+        message: result.message || `Đã gửi thử thành công tới ${recipient}`,
+        data: result.data || result,
+      });
+    } catch (error) {
+      const status = error.statusCode || error.status || 500;
+      return res.status(status).json({
+        success: false,
+        code: error.code,
+        message: error.message || 'Không thể gửi tin thử nghiệm lúc này',
+        data: error.data,
+      });
+    }
+  }
+
+  /**
+   * AI tự tạo 3-5 phiên bản diễn đạt tự nhiên chống trùng lặp khi gửi Zalo cá nhân.
+   * POST /api/campaigns/ai-variations
+   * Body: { message, channel?, count? }
+   */
+  async generateAiVariations(req, res) {
+    try {
+      const { message, channel = 'zalo', count = 4 } = req.body || {};
+      const variations = await campaignSmartFeaturesService.generateAiMessageVariations({
+        message,
+        channel,
+        count,
+      });
+      return res.json({
+        success: true,
+        data: { variations },
+      });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({
+        success: false,
+        message: error.message || 'Không thể tạo biến thể nội dung lúc này.',
+      });
+    }
+  }
+
+  async getEventTriggers(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const campaignId = Number.parseInt(req.params.id, 10);
+      if (!Number.isInteger(campaignId) || campaignId <= 0) {
+        return res.status(400).json({ success: false, message: 'ID chiến dịch không hợp lệ' });
+      }
+      const triggers = await campaignEventTriggerService.listCampaignEventTriggers({ workspaceOwnerId, campaignId });
+      return res.json({ success: true, data: triggers });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({ success: false, message: error.message || 'Lỗi tải cấu hình sự kiện tự động.' });
+    }
+  }
+
+  async saveEventTrigger(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const campaignId = Number.parseInt(req.params.id, 10);
+      if (!Number.isInteger(campaignId) || campaignId <= 0) {
+        return res.status(400).json({ success: false, message: 'ID chiến dịch không hợp lệ' });
+      }
+      const created = await campaignEventTriggerService.saveCampaignEventTrigger({
+        workspaceOwnerId,
+        campaignId,
+        triggerType: req.body?.triggerType,
+        triggerConfig: req.body?.triggerConfig,
+        isActive: req.body?.isActive !== false,
+        cooldownHours: req.body?.cooldownHours,
+      });
+      return res.status(201).json({ success: true, data: created });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({ success: false, message: error.message || 'Không thể lưu cấu hình sự kiện tự động.' });
+    }
+  }
+
+  async deleteEventTrigger(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const campaignId = Number.parseInt(req.params.id, 10);
+      const triggerId = Number.parseInt(req.params.triggerId, 10);
+      const deleted = await campaignEventTriggerService.deleteCampaignEventTrigger({ workspaceOwnerId, campaignId, triggerId });
+      if (!deleted) {
+        return res.status(404).json({ success: false, message: 'Không tìm thấy cấu hình sự kiện.' });
+      }
+      return res.json({ success: true });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({ success: false, message: error.message || 'Không thể xoá cấu hình sự kiện.' });
+    }
+  }
+
+  async getAbTests(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const campaignId = Number.parseInt(req.params.id, 10);
+      if (!Number.isInteger(campaignId) || campaignId <= 0) {
+        return res.status(400).json({ success: false, message: 'ID chiến dịch không hợp lệ' });
+      }
+      const list = await campaignAbTestService.listCampaignAbTests({ workspaceOwnerId, campaignId });
+      return res.json({ success: true, data: list });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({ success: false, message: error.message || 'Lỗi tải dữ liệu A/B Test.' });
+    }
+  }
+
+  async createAbTest(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const campaignId = Number.parseInt(req.params.id, 10);
+      if (!Number.isInteger(campaignId) || campaignId <= 0) {
+        return res.status(400).json({ success: false, message: 'ID chiến dịch không hợp lệ' });
+      }
+      const created = await campaignAbTestService.createCampaignAbTest({
+        workspaceOwnerId,
+        campaignId,
+        variantAContent: req.body?.variantAContent,
+        variantBContent: req.body?.variantBContent,
+        testRatioPercent: req.body?.testRatioPercent,
+        waitHours: req.body?.waitHours,
+        winnerMetric: req.body?.winnerMetric,
+      });
+      return res.status(201).json({ success: true, data: created });
+    } catch (error) {
+      return res.status(error.statusCode || 500).json({ success: false, message: error.message || 'Không thể tạo A/B Test.' });
     }
   }
 

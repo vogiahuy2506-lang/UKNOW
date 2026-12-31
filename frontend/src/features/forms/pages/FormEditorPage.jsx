@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useI18n } from '../../../i18n';
 import { useAuthStore } from '../../../stores/authStore';
@@ -147,8 +147,10 @@ const SERVER_DEFAULT_SUBMIT_TEXT = 'Gửi thông tin';
 export default function FormEditorPage() {
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
   const { id } = useParams();
   const isEditMode = Boolean(id);
+  const formsBasePath = location.pathname.startsWith('/app/') ? '/app/forms' : '/forms';
 
   // Phản biện PR-3b điểm 3: activeContext (self/employee) sống trong authStore (Zustand) —
   // cùng cách đọc `Campaigns.jsx:51`. Nhân viên (kể cả có quyền `forms`) chỉ ĐỌC được khối
@@ -500,6 +502,13 @@ export default function FormEditorPage() {
     setRewriteUndo(null);
     setTitle(String(draft.title || '').slice(0, 200));
     setDescription(String(draft.description || ''));
+    if (draft.theme && typeof draft.theme === 'object') {
+      setTheme((prev) => ({
+        ...prev,
+        ...(draft.theme.primaryColor ? { primaryColor: draft.theme.primaryColor } : {}),
+        ...(draft.theme.backgroundColor ? { backgroundColor: draft.theme.backgroundColor } : {}),
+      }));
+    }
 
     const s = draft.settings || {};
     setSettings((prev) => ({
@@ -1403,8 +1412,9 @@ export default function FormEditorPage() {
         <FormTemplatePicker
           onSelect={handleSelectTemplate}
           onAiDraft={handleAiDraft}
-          onBack={() => navigate('/app/forms')}
+          onBack={() => navigate(formsBasePath)}
           isEmployee={isEmployee}
+          initialPrompt={location.state?.aiPrompt || ''}
         />
       </div>
     );
@@ -1435,10 +1445,10 @@ export default function FormEditorPage() {
             isSaving={isSaving}
             isTogglingPublish={isTogglingPublish}
             settingsOpen={Boolean(settingsTab)}
-            onBack={() => navigate('/app/forms')}
+            onBack={() => navigate(formsBasePath)}
             onOpenSettings={() => openSettingsTab(lastSettingsTab)}
             onShare={() => setIsShareModalOpen(true)}
-            onOpenSubmissions={() => navigate(`/app/forms/${id}/submissions`)}
+            onOpenSubmissions={() => navigate(`${formsBasePath}/${id}/submissions`)}
             onSave={() => handleSave()}
             onTogglePublish={handleTogglePublish}
           />
@@ -1448,6 +1458,75 @@ export default function FormEditorPage() {
         <div className="h-full overflow-y-auto lg:overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-2 lg:h-full">
             <div className="min-w-0 lg:overflow-y-auto">
+              {/* Thanh thao tác thủ công nhanh: 3 công tắc tính năng + thêm nhanh câu hỏi 1 chạm */}
+              <div className="px-3 sm:px-4 pt-3 pb-2 border-b border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3]/70 dark:bg-dk-surface space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#7D756D] dark:text-dk-text2">
+                    Tính năng biểu mẫu
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openSettingsTab('booking')}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                        booking.enabled
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+                          : 'border-[#E5DDD0] bg-white text-[#57514A] hover:border-[#E85A1B]/50 dark:border-dk-border dark:bg-dk-raised dark:text-dk-text2'
+                      }`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${booking.enabled ? 'bg-emerald-500' : 'bg-[#B5ADA3]'}`} />
+                      <span>Đặt lịch hẹn</span>
+                    </button>
+                    {!isEmployee && (
+                      <button
+                        type="button"
+                        onClick={() => openSettingsTab('payment')}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                          payment.enabled
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+                            : 'border-[#E5DDD0] bg-white text-[#57514A] hover:border-[#E85A1B]/50 dark:border-dk-border dark:bg-dk-raised dark:text-dk-text2'
+                        }`}
+                      >
+                        <span className={`w-1.5 h-1.5 rounded-full ${payment.enabled ? 'bg-emerald-500' : 'bg-[#B5ADA3]'}`} />
+                        <span>Thu tiền VietQR</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => openSettingsTab('theme')}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#E5DDD0] bg-white text-[#57514A] hover:border-[#E85A1B]/50 dark:border-dk-border dark:bg-dk-raised dark:text-dk-text2 transition-colors"
+                    >
+                      <span>Giao diện</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-semibold text-[#7D756D] dark:text-dk-text2 mr-0.5">
+                    Thêm nhanh:
+                  </span>
+                  {[
+                    { title: 'Họ và tên', type: 'short_text', role: 'name', required: true },
+                    { title: 'Số điện thoại', type: 'phone', role: 'phone', required: true },
+                    { title: 'Email', type: 'email', role: 'email', required: false },
+                    { title: 'Chọn 1 đáp án', type: 'radio', options: ['Lựa chọn 1', 'Lựa chọn 2'] },
+                    { title: 'Chọn nhiều', type: 'checkbox', options: ['Lựa chọn 1', 'Lựa chọn 2'] },
+                    { title: 'Ghi chú dài', type: 'long_text' },
+                    { title: 'Ngày mong muốn', type: 'date' },
+                    ...(fileUploadsEnabled ? [{ title: 'Tải ảnh / Tệp', type: 'file' }] : []),
+                  ].map((preset) => (
+                    <button
+                      key={preset.title}
+                      type="button"
+                      onClick={() => handleAddQuickField(preset)}
+                      className="inline-flex items-center px-2.5 py-1 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised hover:border-[#E85A1B] hover:text-[#E85A1B] text-[11px] font-medium text-[#2C2825] dark:text-dk-text transition-colors"
+                    >
+                      + {preset.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <FormAiTools
                 title={title}
                 description={description}
@@ -1481,13 +1560,24 @@ export default function FormEditorPage() {
                 onRemoveOption={handleRemoveOption}
               />
             </div>
-            <div className="min-w-0 lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-gray-200 dark:border-dk-border bg-gray-100/70 dark:bg-dk-inset">
+            <div className="min-w-0 lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset">
               <FormPreviewPane
                 form={previewForm}
                 backgroundColor={HEX_COLOR_RE.test(theme.backgroundColor) ? theme.backgroundColor : undefined}
                 backgroundImageUrl={theme.backgroundImageKey ? theme.backgroundImageUrl || undefined : undefined}
                 backgroundImageOverlay={theme.backgroundImageOverlay}
                 device={previewDevice}
+                activeThemePreset={theme.preset || ''}
+                onApplyThemePreset={(preset) =>
+                  setTheme((prev) => ({
+                    ...prev,
+                    preset: preset.id,
+                    primaryColor: preset.primaryColor,
+                    backgroundColor: preset.backgroundColor,
+                    fontFamily: preset.fontFamily,
+                    layout: preset.layout,
+                  }))
+                }
                 onDeviceChange={setPreviewDevice}
               />
             </div>

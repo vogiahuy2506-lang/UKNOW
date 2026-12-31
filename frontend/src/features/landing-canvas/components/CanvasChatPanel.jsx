@@ -98,6 +98,7 @@ const CanvasChatPanelContent = forwardRef(function CanvasChatPanelContent(
                 msg={msg}
                 onUndo={handleUndo}
                 onRelayout={handleRelayout}
+                onQuickRefine={!isStreaming ? (prompt) => handleSend?.({ prompt }) : undefined}
               />
             ))}
           </div>

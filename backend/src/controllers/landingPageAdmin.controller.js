@@ -1,5 +1,13 @@
 import landingPageAdminService from '../services/landingPage/landingPageAdmin.service.js';
 import landingPageDomainService from '../services/landingPage/landingPageDomain.service.js';
+import landingPageSubpageService from '../services/landingPage/landingPageSubpage.service.js';
+import { INDUSTRY_LIST } from '../services/landing/industryDesignRules.js';
+import { generateMultiPageSiteWithAiDirector } from '../services/landing/aiLandingDirector.service.js';
+import {
+  renderCustomAiMultiPageSite,
+  renderIndustryMultiPageSite,
+} from '../services/landing/industryLandingRenderer.service.js';
+import { generateIndustryImage } from '../services/landing/landingImageGenerator.service.js';
 import { logWorkspace, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from '../services/audit.service.js';
 import { getWorkspaceAuditContext } from '../utils/auditContext.util.js';
 import landingPageRepository from '../repositories/landingPage.repository.js';
@@ -469,6 +477,197 @@ class LandingPageAdminController {
         success: false,
         message: error.message || 'Lỗi khi tải ảnh lên',
       });
+    }
+  }
+
+  /**
+   * POST /api/admin/landing-pages/:id/duplicate
+   * Nhân bản nhanh một Landing Page thành bản nháp mới.
+   */
+  async duplicate(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      if (!Number.isFinite(id)) {
+        return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      }
+      const created = await landingPageAdminService.duplicate(id, req.user);
+      return res.status(201).json({ success: true, data: created });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.duplicate]', error);
+      return res.status(status).json({
+        success: false,
+        message: error.message || 'Không thể nhân bản trang lúc này',
+        ...(error.limitReached && { limitReached: true }),
+      });
+    }
+  }
+
+  /**
+   * POST /api/admin/landing-pages/:id/cro-audit
+   * Chấm điểm tối ưu chuyển đổi (CRO) dựa trên HTML và số liệu thực tế của trang.
+   */
+  async croAudit(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      if (!Number.isFinite(id)) {
+        return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      }
+      const audit = await landingPageAdminService.croAudit(id, req.user, req.body?.stats || {});
+      return res.json({ success: true, data: audit });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.croAudit]', error);
+      return res.status(status).json({ success: false, message: error.message || 'Không thể chấm điểm trang lúc này' });
+    }
+  }
+
+  async listSubpages(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      if (!Number.isFinite(id)) return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      const data = await landingPageSubpageService.list(id, req.user);
+      return res.json({ success: true, data });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.listSubpages]', error);
+      return res.status(status).json({ success: false, message: error.message || 'Không thể tải danh sách trang con' });
+    }
+  }
+
+  async createSubpage(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      if (!Number.isFinite(id)) return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      const data = await landingPageSubpageService.create(id, req.body || {}, req.user);
+      return res.status(201).json({ success: true, data });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.createSubpage]', error);
+      return res.status(status).json({ success: false, message: error.message || 'Không thể tạo trang con' });
+    }
+  }
+
+  async updateSubpage(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      const subpageId = parseInt(String(req.params.subpageId), 10);
+      if (!Number.isFinite(id) || !Number.isFinite(subpageId)) {
+        return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      }
+      const data = await landingPageSubpageService.update(id, subpageId, req.body || {}, req.user);
+      return res.json({ success: true, data });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.updateSubpage]', error);
+      return res.status(status).json({ success: false, message: error.message || 'Không thể cập nhật trang con' });
+    }
+  }
+
+  async deleteSubpage(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      const subpageId = parseInt(String(req.params.subpageId), 10);
+      if (!Number.isFinite(id) || !Number.isFinite(subpageId)) {
+        return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      }
+      const data = await landingPageSubpageService.remove(id, subpageId, req.user);
+      return res.json({ success: true, data });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.deleteSubpage]', error);
+      return res.status(status).json({ success: false, message: error.message || 'Không thể xoá trang con' });
+    }
+  }
+
+  async reorderSubpages(req, res) {
+    try {
+      const id = parseInt(String(req.params.id), 10);
+      if (!Number.isFinite(id)) return res.status(400).json({ success: false, message: 'Id không hợp lệ' });
+      const data = await landingPageSubpageService.reorder(id, req.body?.orderedIds || [], req.user);
+      return res.json({ success: true, data });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.reorderSubpages]', error);
+      return res.status(status).json({ success: false, message: error.message || 'Không thể sắp xếp trang con' });
+    }
+  }
+
+  // ============ Landing Studio V2 ============
+
+  async listV2Industries(_req, res) {
+    const data = INDUSTRY_LIST.map((item) => ({
+      key: item.key,
+      label: item.label,
+      shortLabel: item.shortLabel,
+      tagline: item.tagline,
+      servicePage: item.servicePage,
+      swatches: [item.palette.bg, item.palette.accent, item.palette.ink],
+    }));
+    return res.json({ success: true, data });
+  }
+
+  async generateV2Site(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await generateMultiPageSiteWithAiDirector({
+        brief: req.body?.brief || '',
+        industryOverride: req.body?.industry || null,
+        existingPageData: req.body?.existingPageData || null,
+        existingImages: req.body?.existingImages || null,
+        ownerUserId: workspaceOwnerId,
+      });
+      return res.json({ success: true, data });
+    } catch (error) {
+      const status = error.statusCode || 500;
+      if (status >= 500) console.error('[LandingPageAdminController.generateV2Site]', error);
+      return res.status(status).json({
+        success: false,
+        message: error.message || 'Không thể tạo trang lúc này',
+      });
+    }
+  }
+
+  async rerenderV2Site(req, res) {
+    try {
+      const pageData = req.body?.pageData || {};
+      const industryKey = req.body?.industry || 'ecommerce_retail';
+      const images = req.body?.images || {};
+      const hasCustomPages = Array.isArray(pageData.pages) && pageData.pages.length > 0;
+      const rendered = hasCustomPages
+        ? renderCustomAiMultiPageSite({
+            brandName: pageData.brandName || 'Thương hiệu của bạn',
+            siteTitle: pageData.siteTitle || pageData.brandName || '',
+            promoBanner: pageData.promoBanner || '',
+            industryKey,
+            images,
+            customPages: pageData.pages,
+          })
+        : renderIndustryMultiPageSite({
+            pageData,
+            industryKey,
+            images,
+          });
+      return res.json({ success: true, data: rendered });
+    } catch (error) {
+      console.error('[LandingPageAdminController.rerenderV2Site]', error);
+      return res.status(500).json({ success: false, message: 'Không thể đổi phong cách lúc này' });
+    }
+  }
+
+  async regenerateV2Image(req, res) {
+    try {
+      const { workspaceOwnerId } = getWorkspaceContext(req.user);
+      const data = await generateIndustryImage({
+        prompt: req.body?.prompt || '',
+        industryKey: req.body?.industry || 'ecommerce_retail',
+        slot: req.body?.slot === 'story' ? 'story' : 'hero',
+        ownerUserId: workspaceOwnerId,
+      });
+      return res.json({ success: true, data });
+    } catch (error) {
+      console.error('[LandingPageAdminController.regenerateV2Image]', error);
+      return res.status(500).json({ success: false, message: 'Không thể tạo ảnh mới lúc này' });
     }
   }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { HiOutlineSparkles, HiOutlineReply, HiOutlineX } from 'react-icons/hi';
+import { HiOutlinePencilAlt, HiOutlineReply, HiOutlineX } from 'react-icons/hi';
 import { useI18n } from '../../../../i18n';
 import { aiDraftForm } from '../../services/formAdminApi.service';
 import { getAiDraftErrorMessage } from '../../utils/aiDraftError.util';
@@ -9,9 +9,9 @@ import { MAX_FIELDS } from './formEditorConstants';
 const MAX_NOTE_LENGTH = 300;
 
 // Trạng thái nút bật/tắt panel. Tách thành hai hằng, mỗi hằng một dòng: luật giao diện tối (noDarkVariants, Luật 4) cấm nền tối và nền tối khi rê chuột trùng token trên cùng một dòng.
-const TOOL_ACTIVE = 'bg-violet-100 dark:bg-dk-strong border-violet-300 dark:border-violet-700 text-violet-800 dark:text-violet-200';
+const TOOL_ACTIVE = 'bg-[#FFF4EE] dark:bg-dk-strong border-[#E85A1B]/50 dark:border-orange-700 text-[#B84312] dark:text-orange-200';
 const TOOL_IDLE =
-  'bg-white dark:bg-dk-raised border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 hover:bg-violet-100/70 dark:hover:bg-dk-strong';
+  'bg-white dark:bg-dk-raised border-[#E5DDD0] dark:border-dk-border text-[#57514A] dark:text-dk-text2 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong';
 
 /**
  * Hai nút AI của trình soạn biểu mẫu (PR-5, PLAN_BIEU_MAU_TUY_BIEN_AI_LANDING):
@@ -180,10 +180,10 @@ export default function FormAiTools({ title, description, fields, productId = ''
 
   return (
     <div className="px-3 pt-3 sm:px-4 sm:pt-4 min-w-0" data-testid="form-ai-tools">
-      <div className="rounded-2xl border border-violet-200 dark:border-violet-900/50 bg-violet-50/60 dark:bg-violet-950/20 p-3 space-y-3">
+      <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface p-3 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-800 dark:text-violet-300">
-            <HiOutlineSparkles className="w-3.5 h-3.5" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6B645C] dark:text-dk-text2">
+            <HiOutlinePencilAlt className="w-3.5 h-3.5 text-[#E85A1B]" />
             {t('forms.editorPage.ai.tools.title')}
           </span>
           <div className="flex flex-wrap gap-2 sm:ml-auto">
@@ -195,7 +195,6 @@ export default function FormAiTools({ title, description, fields, productId = ''
               onClick={() => togglePanel('suggest')}
               className={`${toolButton} ${panel === 'suggest' ? TOOL_ACTIVE : TOOL_IDLE}`}
             >
-              <HiOutlineSparkles className="w-3.5 h-3.5" />
               {t('forms.editorPage.ai.tools.suggest.toggle')}
             </button>
             <button
@@ -206,7 +205,6 @@ export default function FormAiTools({ title, description, fields, productId = ''
               onClick={() => togglePanel('rewrite')}
               className={`${toolButton} ${panel === 'rewrite' ? TOOL_ACTIVE : TOOL_IDLE}`}
             >
-              <HiOutlineSparkles className="w-3.5 h-3.5" />
               {t('forms.editorPage.ai.tools.rewrite.toggle')}
             </button>
             {canUndo && (
@@ -265,18 +263,18 @@ export default function FormAiTools({ title, description, fields, productId = ''
                     const optionsText = Array.isArray(s.options) && s.options.length > 0 ? s.options.join(' · ') : '';
                     return (
                       <li key={`${s.label}-${i}`}>
-                        <label className="flex items-start gap-2.5 p-2.5 rounded-xl border border-violet-200/80 dark:border-violet-900/50 bg-white dark:bg-dk-surface cursor-pointer min-w-0">
+                        <label className="flex items-start gap-2.5 p-2.5 rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface cursor-pointer min-w-0">
                           <input
                             type="checkbox"
                             checked={selected.has(i)}
                             onChange={() => toggleSelected(i)}
                             aria-label={s.label}
-                            className="mt-0.5 h-4 w-4 rounded border-gray-300 dark:border-dk-border text-violet-600 focus:ring-violet-500 shrink-0"
+                            className="mt-0.5 h-4 w-4 rounded border-gray-300 dark:border-dk-border text-[#E85A1B] focus:ring-[#E85A1B]/25 shrink-0"
                           />
                           <span className="min-w-0 flex-1">
                             <span className="block text-sm font-medium text-gray-900 dark:text-dk-text break-words">{s.label}</span>
                             <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300">
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF4EE] dark:bg-orange-950/50 text-[#B84312] dark:text-orange-300">
                                 {t(`forms.types.${s.type}`)}
                               </span>
                               {s.required && (
@@ -327,7 +325,7 @@ export default function FormAiTools({ title, description, fields, productId = ''
                       data-testid="form-ai-suggest-again"
                       disabled={busy}
                       onClick={runSuggest}
-                      className={`${toolButton} bg-white dark:bg-dk-raised border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 hover:bg-violet-100/70 dark:hover:bg-dk-strong`}
+                      className={`${toolButton} bg-white dark:bg-dk-raised border-[#E5DDD0] dark:border-dk-border text-[#57514A] dark:text-dk-text2 hover:bg-[#FBF8F3] dark:hover:bg-dk-strong`}
                     >
                       {busy ? t('forms.editorPage.ai.tools.suggest.running') : t('forms.editorPage.ai.tools.suggest.again')}
                     </button>
@@ -336,7 +334,7 @@ export default function FormAiTools({ title, description, fields, productId = ''
                       data-testid="form-ai-suggest-add"
                       disabled={busy || addCount === 0}
                       onClick={addSelected}
-                      className={`${toolButton} border-transparent bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:from-violet-700 hover:to-fuchsia-700`}
+                      className={`${toolButton} border-transparent bg-[#E85A1B] text-white hover:bg-[#D14C12]`}
                     >
                       {t('forms.editorPage.ai.tools.suggest.add', { count: addCount })}
                     </button>
@@ -347,7 +345,7 @@ export default function FormAiTools({ title, description, fields, productId = ''
                     data-testid={panel === 'suggest' ? 'form-ai-suggest-run' : 'form-ai-rewrite-run'}
                     disabled={busy}
                     onClick={panel === 'suggest' ? runSuggest : runRewrite}
-                    className={`${toolButton} border-transparent bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:from-violet-700 hover:to-fuchsia-700`}
+                    className={`${toolButton} border-transparent bg-[#E85A1B] text-white hover:bg-[#D14C12]`}
                   >
                     {busy ? (
                       <>

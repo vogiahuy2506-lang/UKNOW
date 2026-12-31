@@ -23,7 +23,7 @@ function AccountStatus({ account }) {
   const { t } = useI18n();
   if (!account.is_active) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] font-medium text-gray-700">
+      <span className="inline-flex items-center gap-1 rounded-full border border-gray-200 dark:border-dk-border bg-gray-50 dark:bg-dk-raised px-2 py-0.5 text-[11px] font-medium text-gray-700 dark:text-dk-text2">
         <span className="h-1.5 w-1.5 rounded-full bg-gray-500" />
         {t('tiktokBusiness.status.disconnected', 'Đã ngắt')}
       </span>
@@ -276,10 +276,10 @@ export default function TiktokBusinessSettings() {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-dk-text">
               {t('tiktokBusiness.title', 'TikTok Business')}
             </h2>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-gray-600 dark:text-dk-text2 mt-1">
               {t('tiktokBusiness.subtitle',
                 'Kết nối tài khoản TikTok Business để chatbot tự động trả lời tin nhắn DM.')}
             </p>
@@ -307,19 +307,19 @@ export default function TiktokBusinessSettings() {
         )}
 
         {/* Region notice (Bẫy 14) */}
-        <div className="rounded-xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-pink-900">
+        <div className="rounded-xl border border-pink-200 dark:border-pink-900/60 bg-pink-50 dark:bg-pink-950/30 px-4 py-3 text-sm text-pink-900 dark:text-pink-200">
           <p className="flex items-center gap-2 font-semibold">
             <HiOutlineGlobeAlt className="h-4 w-4 shrink-0" aria-hidden="true" />
             {t('tiktokBusiness.regions.title', 'Region hỗ trợ')}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-pink-800">
+          <p className="mt-1 text-xs leading-relaxed text-pink-800 dark:text-pink-300">
             {t('tiktokBusiness.regions.hint',
               'TikTok Business Messaging hiện chỉ hỗ trợ APAC, LATAM, METAP, NA. EEA / CH / UK chưa được TikTok mở.')}
           </p>
         </div>
 
         {/* Rate limit notice (Bẫy 3 plan) */}
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-900 dark:text-amber-200">
           <p className="flex items-center gap-2 font-semibold">
             <HiOutlineExclamation className="h-4 w-4 shrink-0" aria-hidden="true" />
             {t('tiktokBusiness.rateLimit.title', 'Giới hạn gửi tự động')}
@@ -332,12 +332,12 @@ export default function TiktokBusinessSettings() {
 
         {/* Accounts list */}
         {loading ? (
-          <div className="rounded-xl border border-gray-200 bg-white p-6 text-center text-sm text-gray-500">
+          <div className="rounded-xl border border-gray-200 dark:border-dk-border bg-white dark:bg-dk-surface p-6 text-center text-sm text-gray-500 dark:text-dk-text2">
             {t('common.loading', 'Đang tải...')}
           </div>
         ) : accounts.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center">
-            <p className="text-sm text-gray-600">
+          <div className="rounded-xl border border-dashed border-gray-300 dark:border-dk-border bg-white dark:bg-dk-surface p-8 text-center">
+            <p className="text-sm text-gray-600 dark:text-dk-text2">
               {t('tiktokBusiness.empty',
                 'Chưa có tài khoản TikTok Business nào. Bấm "Kết nối" để bắt đầu.')}
             </p>
@@ -347,20 +347,20 @@ export default function TiktokBusinessSettings() {
             {accounts.map((acc) => (
               <li
                 key={acc.id}
-                className="rounded-xl border border-gray-200 bg-white p-4 hover:shadow-sm transition-shadow"
+                className="rounded-xl border border-gray-200 dark:border-dk-border bg-white dark:bg-dk-surface p-4 hover:shadow-sm transition-shadow"
               >
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-semibold text-gray-900 truncate">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-dk-text truncate">
                         {acc.display_name || acc.business_id}
                       </h3>
                       <AccountStatus account={acc} />
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5 truncate">
-                      Business ID: <code className="bg-gray-100 px-1.5 py-0.5 rounded">{acc.business_id}</code>
+                    <p className="text-xs text-gray-500 dark:text-dk-text2 mt-0.5 truncate">
+                      Business ID: <code className="bg-gray-100 dark:bg-dk-raised px-1.5 py-0.5 rounded">{acc.business_id}</code>
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-gray-500 dark:text-dk-text2 mt-1">
                       Region: <span className="font-medium">{acc.region || '—'}</span>
                       {' · '}
                       Role: <span className="font-medium">{acc.role || '—'}</span>
@@ -371,7 +371,7 @@ export default function TiktokBusinessSettings() {
                       type="button"
                       onClick={() => handleRefresh(acc.id)}
                       disabled={refreshingId === acc.id || !acc.is_active}
-                      className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-gray-200 dark:border-dk-border bg-white dark:bg-dk-raised px-2.5 py-1.5 text-xs font-medium text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-strong disabled:opacity-50"
                     >
                       <HiOutlineRefresh className="h-3.5 w-3.5" aria-hidden="true" />
                       {refreshingId === acc.id
@@ -382,7 +382,7 @@ export default function TiktokBusinessSettings() {
                       type="button"
                       onClick={() => handleDelete(acc.id)}
                       disabled={deletingId === acc.id}
-                      className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-dk-raised px-2.5 py-1.5 text-xs font-medium text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50"
                     >
                       <HiOutlineTrash className="h-3.5 w-3.5" aria-hidden="true" />
                       {deletingId === acc.id

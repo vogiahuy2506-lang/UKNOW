@@ -995,6 +995,46 @@ const EmployeeManagement = () => {
                 {isPermDirty && (
                   <p className="text-xs text-amber-700 dark:text-amber-400">{t('employee.presetTickedHint')}</p>
                 )}
+                {/* Bộ vai trò dựng sẵn 1 chạm cho chủ doanh nghiệp low-tech */}
+                <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-inset px-3 py-2.5">
+                  <span className="text-[11px] font-semibold text-[#57514A] dark:text-dk-text2 mr-1">
+                    Chọn nhanh theo vai trò:
+                  </span>
+                  {[
+                    {
+                      id: 'cskh',
+                      label: 'CSKH & Hộp thư',
+                      grant: ['customers', 'leads', 'inbox_view', 'inbox_reply', 'inbox_manage'],
+                    },
+                    {
+                      id: 'sales',
+                      label: 'Kinh doanh & Chiến dịch',
+                      grant: ['customers', 'leads', 'campaigns_view', 'campaigns_create', 'email_templates', 'zalo_templates', 'reports_view'],
+                    },
+                    {
+                      id: 'content',
+                      label: 'Nội dung & Trang bán hàng',
+                      grant: ['landing_pages', 'forms', 'courses', 'email_templates', 'zalo_templates', 'media_library_view', 'media_library_manage'],
+                    },
+                  ].map((role) => (
+                    <button
+                      key={role.id}
+                      type="button"
+                      onClick={() => {
+                        const next = {};
+                        for (const f of PERMISSION_FIELDS(t)) {
+                          for (const k of f.keys) next[k] = role.grant.includes(k);
+                        }
+                        setPermState(next);
+                        toast.success(`Đã áp dụng bộ quyền "${role.label}"`);
+                      }}
+                      className="rounded-full border border-[#F5CBB6] dark:border-orange-800/60 bg-white dark:bg-dk-surface px-2.5 py-1 text-[11px] font-semibold text-[#E85A1B] dark:text-orange-300 hover:bg-[#FFF4EE] transition-colors"
+                    >
+                      {role.label}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {PERMISSION_FIELDS(t).map(({ keys, label }) => {
                     const isChecked = keys.some((k) => permState[k] === true);

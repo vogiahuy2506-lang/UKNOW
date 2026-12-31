@@ -1056,12 +1056,12 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
               {/* What is custom domain */}
               <div className="bg-[#FBF8F3] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border rounded-xl p-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-violet-100 dark:bg-violet-900/50 flex items-center justify-center text-violet-600 dark:text-violet-300 flex-shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#FFE9DC] dark:bg-orange-950 flex items-center justify-center text-[#E85A1B] dark:text-orange-300 flex-shrink-0 mt-0.5">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-violet-900 dark:text-violet-200 mb-1">Tên miền riêng là gì?</p>
-                    <p className="text-sm text-violet-700 dark:text-violet-300">Thay vì dùng link mặc định <code className="bg-violet-100 dark:bg-violet-900/50 text-violet-900 dark:text-violet-200 px-1.5 py-0.5 rounded text-xs">app.founderai.biz/chat/&#123;id&#125;</code>, bạn có thể dùng domain riêng như <code className="bg-violet-100 dark:bg-violet-900/50 text-violet-900 dark:text-violet-200 px-1.5 py-0.5 rounded text-xs">senna.founderai.biz</code> để tạo thương hiệu chuyên nghiệp hơn.</p>
+                    <p className="font-semibold text-[#B84312] dark:text-orange-300 mb-1">Tên miền riêng là gì?</p>
+                    <p className="text-sm text-[#B84312] dark:text-orange-300">Thay vì dùng link mặc định <code className="bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300 px-1.5 py-0.5 rounded text-xs">app.founderai.biz/chat/&#123;id&#125;</code>, bạn có thể dùng domain riêng như <code className="bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300 px-1.5 py-0.5 rounded text-xs">senna.founderai.biz</code> để tạo thương hiệu chuyên nghiệp hơn.</p>
                   </div>
                 </div>
               </div>
@@ -1069,7 +1069,7 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
               {/* Steps */}
               <div className="space-y-4">
                 <h4 className="font-semibold text-gray-900 dark:text-dk-text flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-violet-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                  <span className="w-6 h-6 rounded-full bg-[#E85A1B] text-white text-xs flex items-center justify-center font-bold">1</span>
                   Thêm DNS Records
                 </h4>
                 <p className="text-sm text-slate-600 dark:text-dk-text pl-8">Đăng nhập vào dashboard nhà cung cấp domain (GoDaddy, Namecheap, VNPT...) và thêm 2 records sau:</p>
@@ -1154,14 +1154,14 @@ const ZaloSettings = ({ readOnly = false } = {}) => {
 
                 {/* Step 2 */}
                 <h4 className="font-semibold text-gray-900 dark:text-dk-text flex items-center gap-2 pt-2">
-                  <span className="w-6 h-6 rounded-full bg-violet-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                  <span className="w-6 h-6 rounded-full bg-[#E85A1B] text-white text-xs flex items-center justify-center font-bold">2</span>
                   Thêm domain trong hệ thống
                 </h4>
                 <p className="text-sm text-slate-600 dark:text-dk-text pl-8">Sau khi thêm DNS records, vào <strong>Cài đặt &gt; Tên miền</strong> và nhấn <strong>"Thêm tên miền"</strong>. Nhập domain của bạn (vd: <code className="bg-slate-100 dark:bg-dk-raised text-slate-800 dark:text-dk-text px-1.5 py-0.5 rounded text-xs">senna.founderai.biz</code>).</p>
 
                 {/* Step 3 */}
                 <h4 className="font-semibold text-gray-900 dark:text-dk-text flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-violet-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+                  <span className="w-6 h-6 rounded-full bg-[#E85A1B] text-white text-xs flex items-center justify-center font-bold">3</span>
                   Chờ xác minh
                 </h4>
                 <p className="text-sm text-slate-600 dark:text-dk-text pl-8">DNS propagation có thể mất <strong>5-30 phút</strong>. Nhấn <strong>"Xác minh"</strong> để kiểm tra trạng thái. SSL sẽ được cấp tự động sau khi domain được xác nhận.</p>

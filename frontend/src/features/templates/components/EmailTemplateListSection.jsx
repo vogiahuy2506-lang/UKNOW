@@ -13,6 +13,8 @@ import {
   HiOutlinePencil,
   HiOutlineClock,
   HiOutlineX,
+  HiOutlinePaperAirplane,
+  HiOutlineSparkles,
 } from 'react-icons/hi';
 import PageHeader from '../../../components/common/PageHeader';
 import { useState } from 'react';
@@ -35,6 +37,8 @@ const EmailTemplateListSection = ({
   handleDuplicate,
   handleEdit,
   handleDelete,
+  handleTestSend,
+  handleCreateCampaign,
   title,
   description,
   emptyTitle,
@@ -229,6 +233,26 @@ const EmailTemplateListSection = ({
                   >
                     <HiOutlineDuplicate className="w-4 h-4" />
                   </button>
+                  {handleTestSend && (
+                    <button
+                      type="button"
+                      onClick={() => handleTestSend(template)}
+                      className="p-1.5 rounded-md hover:bg-orange-50 dark:hover:bg-orange-950/40 text-gray-500 dark:text-dk-text2 hover:text-[#E85A1B] dark:hover:text-orange-400 transition-colors"
+                      title="Gửi thử mẫu này về máy tôi"
+                    >
+                      <HiOutlinePaperAirplane className="w-4 h-4 rotate-45" />
+                    </button>
+                  )}
+                  {handleCreateCampaign && (
+                    <button
+                      type="button"
+                      onClick={() => handleCreateCampaign(template)}
+                      className="p-1.5 rounded-md hover:bg-orange-50 dark:hover:bg-orange-950/40 text-gray-500 dark:text-dk-text2 hover:text-[#E85A1B] dark:hover:text-orange-400 transition-colors"
+                      title="Dùng mẫu này tạo chiến dịch ngay với AI"
+                    >
+                      <HiOutlineSparkles className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
 

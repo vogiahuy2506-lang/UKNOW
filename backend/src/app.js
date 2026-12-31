@@ -93,6 +93,7 @@ import chatbotPublicRoutes from './routes/chatbotPublic.routes.js';
 import internalRoutes from './routes/internal.routes.js';
 import heroConsultationRoutes from './routes/heroConsultation.routes.js';
 import landingTemplateRoutes from './routes/landingTemplate.routes.js';
+import marketingHubRoutes from './routes/marketingHub.routes.js';
 import landingAssetRoutes from './routes/landingAsset.routes.js';
 import auditRoutes from './routes/audit.routes.js';
 import mediaLibraryRoutes from './routes/mediaLibrary.routes.js';
@@ -239,6 +240,7 @@ export function createApp() {
   app.use('/api/admin/landing-customizer', adminLandingCustomizerRoutes);
   app.use('/api/admin/landing-sections', adminLandingSectionRoutes);
   app.use('/api/leads', leadRoutes);
+  app.use('/api/marketing', marketingHubRoutes);
   app.use('/api/forms', formRoutes);
   app.use('/api/verification', verificationRoutes);
   app.use('/api/payments', paymentRoutes);

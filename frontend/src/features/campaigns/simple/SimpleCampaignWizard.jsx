@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { HiOutlineArrowLeft } from 'react-icons/hi';
 import { useI18n } from '../../../i18n';
 import { useChannelAvailability } from '../../../hooks/queries/useChannelAvailability';
@@ -24,6 +24,8 @@ import { isGroupAudienceType, isScheduleBased } from './simpleCampaign.helpers';
 export default function SimpleCampaignWizard({ wizard }) {
   const { t, locale } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
+  const campaignsListPath = location.pathname.startsWith('/app/') ? '/app/campaigns' : '/campaigns';
   // ignoreQuota: chỗ DỰNG chiến dịch không khoá vì hết lượt kỳ này (backend chặn lúc gửi) — như modal tạo chiến dịch.
   // fetchAdapterChannels: đường dự phòng khi backend cũ chưa trả danh sách kênh adapter (Telegram/WhatsApp) đang bật — như trang Chiến dịch.
   const availability = useChannelAvailability({ ignoreQuota: true, fetchAdapterChannels: () => campaignApiService.getChannels() });
@@ -71,7 +73,7 @@ export default function SimpleCampaignWizard({ wizard }) {
   }
 
   const handleBack = () => {
-    if (!wizard.goBack()) navigate('/app/campaigns');
+    if (!wizard.goBack()) navigate(campaignsListPath);
   };
 
   const needsKey = stepId === 'audience' && isGroupAudienceType(state.audience.type) ? 'audienceGroups' : stepId;

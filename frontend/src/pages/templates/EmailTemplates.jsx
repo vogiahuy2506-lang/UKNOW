@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useI18n } from '../../i18n';
 import EmailTemplateListSection from '../../features/templates/components/EmailTemplateListSection';
+import useCopilotActions from '../../features/ai/hooks/useCopilotActions';
 import EmailTemplateEditorModal from '../../features/templates/components/EmailTemplateEditorModal';
 import EmailTemplatePreviewModal from '../../features/templates/components/EmailTemplatePreviewModal';
 import EmailTemplateAttachmentsModal from '../../features/templates/components/EmailTemplateAttachmentsModal';
@@ -39,6 +40,7 @@ const EmailTemplates = ({
   onChannelChange = null,
 }) => {
   const { t } = useI18n();
+  const { handleQuickTestSend } = useCopilotActions();
   const navigate = useNavigate();
   const { usage: storageQuota } = useStorageQuota();
   const templateApiService = isZaloTemplate ? zaloTemplateApiService : emailTemplateApiService;
@@ -731,6 +733,21 @@ const EmailTemplates = ({
         handleDuplicate={handleDuplicate}
         handleEdit={handleEdit}
         handleDelete={handleDelete}
+        handleTestSend={async (template) => {
+          const detail = await fetchTemplateDetail(template.id).catch(() => template);
+          handleQuickTestSend({
+            channel: isZaloTemplate ? 'zalo' : 'email',
+            message: detail?.bodyText || detail?.bodyHtml || template?.bodyText || template?.subject || template?.templateName,
+            subject: detail?.subject || template?.subject || template?.templateName,
+          });
+        }}
+        handleCreateCampaign={(template) => {
+          navigate('/assistant', {
+            state: {
+              initialPrompt: `Dựng giúp mình 1 chiến dịch ${isZaloTemplate ? 'Zalo' : 'Email'} sử dụng mẫu tin "${template.templateName}" trong Thư viện nội dung nhé!`,
+            },
+          });
+        }}
         title={pageTitle}
         description={pageDescription}
         emptyDescription={emptyDescription}

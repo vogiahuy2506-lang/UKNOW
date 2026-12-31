@@ -22,7 +22,7 @@ describe('isPathExcludedFromPlanLock', () => {
     '/app/billingx',
     '/app/supportx',
     '/app/settings/notificationsx',
-    '/billing',
+    '/billingx',
   ])('%s KHÔNG được loại trừ (ranh giới `/` + đúng tiền tố)', (path) => {
     expect(isPathExcludedFromPlanLock(path)).toBe(false);
   });
@@ -34,11 +34,16 @@ describe('isPathExcludedFromPlanLock', () => {
     expect(isPathExcludedFromPlanLock(42)).toBe(false);
   });
 
-  it('danh sách khớp đúng ba tuyến đã đối chiếu với App.jsx (settings/profile không có route nên không có mặt)', () => {
+  it('danh sách khớp đúng các tuyến loại trừ đã đối chiếu với App.jsx (hỗ trợ cả /app/* lẫn app.* subdomain)', () => {
     expect(PLAN_LOCK_EXCLUDED_PATH_PREFIXES).toEqual([
       '/app/billing',
       '/app/support',
       '/app/settings/notifications',
+      '/billing',
+      '/pricing',
+      '/topup',
+      '/support',
+      '/settings/notifications',
     ]);
   });
 });

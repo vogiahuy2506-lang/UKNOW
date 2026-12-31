@@ -29,6 +29,7 @@ import useCampaignLatestRun from './useCampaignLatestRun';
 import useRunRemainingEstimate from './useRunRemainingEstimate';
 import useSettingsAccountLookups from './useSettingsAccountLookups';
 import SettingsSectionCard, { CARD, MUTED } from './SettingsSectionCard';
+import CampaignSmartControlsCard from './CampaignSmartControlsCard';
 import SenderSectionForm, { SENDER_LOAD_OPTIONS } from './SenderSectionForm';
 import AudienceSectionForm from './AudienceSectionForm';
 import ContentSectionForm from './ContentSectionForm';
@@ -986,26 +987,35 @@ export default function CampaignSettingsPanel({
   return (
     <div className="min-h-0 w-full min-w-0 flex-1 overflow-y-auto bg-gray-50 dark:bg-dk-inset" data-testid="campaign-settings-panel">
       <div className="mx-auto grid w-full max-w-[1800px] grid-cols-1 items-start gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:grid-cols-[minmax(22rem,28rem)_minmax(0,1fr)] lg:gap-6 lg:px-8">
-        <OverviewCard
-          campaignId={campaignId}
-          campaignName={campaignName}
-          campaignType={campaignType}
-          campaignStatus={campaignStatus}
-          isNewCampaign={isNewCampaign}
-          isDirty={isDirty}
-          lastSavedTime={lastSavedTime}
-          hasNodes={hasNodes}
-          runningRunId={runningRunId}
-          latestRunKey={latestRunKey}
-          onOpenDeliveryMonitor={onOpenDeliveryMonitor}
-          onGoToRunLogs={runLogsPanel ? scrollToRunLogs : undefined}
-          schedules={schedules}
-          describeSchedule={describeSchedule}
-          onOpenSchedule={onOpenSchedule}
-          onManageSchedules={onManageSchedules}
-          canEdit={canEdit}
-          t={t}
-        />
+        <div className="order-2 min-w-0 space-y-4 lg:order-none">
+          <OverviewCard
+            campaignId={campaignId}
+            campaignName={campaignName}
+            campaignType={campaignType}
+            campaignStatus={campaignStatus}
+            isNewCampaign={isNewCampaign}
+            isDirty={isDirty}
+            lastSavedTime={lastSavedTime}
+            hasNodes={hasNodes}
+            runningRunId={runningRunId}
+            latestRunKey={latestRunKey}
+            onOpenDeliveryMonitor={onOpenDeliveryMonitor}
+            onGoToRunLogs={runLogsPanel ? scrollToRunLogs : undefined}
+            schedules={schedules}
+            describeSchedule={describeSchedule}
+            onOpenSchedule={onOpenSchedule}
+            onManageSchedules={onManageSchedules}
+            canEdit={canEdit}
+            t={t}
+          />
+          {!isNewCampaign && campaignId && canEdit && (
+            <CampaignSmartControlsCard
+              campaignId={campaignId}
+              campaignName={campaignName}
+              campaignType={campaignType}
+            />
+          )}
+        </div>
 
         {/* <lg: các mục lên TRƯỚC Tổng quan (order); ≥lg: cột phải. */}
         <div className="order-1 min-w-0 space-y-4 lg:order-none">

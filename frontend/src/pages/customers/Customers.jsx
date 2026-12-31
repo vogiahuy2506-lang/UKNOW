@@ -4,9 +4,17 @@ import { useI18n } from '../../i18n';
 import PageContainer from '../../components/common/PageContainer';
 import AllCustomersTab from '../../features/customers/components/AllCustomersTab';
 import CampaignListTab from '../../features/customers/components/CampaignListTab';
+import CrmPipelineBoard from '../../features/customers/components/CrmPipelineBoard';
+import SmartSegmentsPanel from '../../features/customers/components/SmartSegmentsPanel';
 import { appPath } from '../../utils/hostMode';
 
-const TABS = ['all', 'campaigns'];
+const TABS = [
+  { key: 'all', i18nKey: 'customers.tabs.all' },
+  { key: 'pipeline', label: 'Phễu chốt đơn' },
+  { key: 'segments', label: 'Phân khúc thông minh' },
+  { key: 'campaigns', i18nKey: 'customers.tabs.campaigns' },
+];
+const VALID_TAB_KEYS = TABS.map((item) => item.key);
 
 /**
  * `/app/customers` — hai cách xem khách: "Tất cả khách" (mặc định, toàn bộ khách của không gian làm việc)
@@ -16,7 +24,7 @@ const TABS = ['all', 'campaigns'];
 const Customers = () => {
   const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
-  const tab = TABS.includes(searchParams.get('tab')) ? searchParams.get('tab') : 'all';
+  const tab = VALID_TAB_KEYS.includes(searchParams.get('tab')) ? searchParams.get('tab') : 'all';
 
   const selectTab = (key) => {
     setSearchParams(key === 'all' ? {} : { tab: key }, { replace: true });
@@ -39,20 +47,20 @@ const Customers = () => {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised border border-[#ECE6DC] dark:border-dk-border" role="tablist">
-          {TABS.map((key) => (
+          {TABS.map((item) => (
             <button
-              key={key}
+              key={item.key}
               type="button"
               role="tab"
-              aria-selected={tab === key}
-              onClick={() => selectTab(key)}
+              aria-selected={tab === item.key}
+              onClick={() => selectTab(item.key)}
               className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                tab === key
+                tab === item.key
                   ? 'bg-white dark:bg-dk-surface text-[#E85A1B] dark:text-orange-400 border border-[#F5CBB6] dark:border-orange-800/60 shadow-sm'
                   : 'text-[#57514A] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
               }`}
             >
-              {t(`customers.tabs.${key}`)}
+              {item.i18nKey ? t(item.i18nKey) : item.label}
             </button>
           ))}
         </div>
@@ -63,7 +71,10 @@ const Customers = () => {
           Khách từ Biểu mẫu / Landing →
         </Link>
       </div>
-      {tab === 'all' ? <AllCustomersTab /> : <CampaignListTab />}
+      {tab === 'all' && <AllCustomersTab />}
+      {tab === 'pipeline' && <CrmPipelineBoard />}
+      {tab === 'segments' && <SmartSegmentsPanel />}
+      {tab === 'campaigns' && <CampaignListTab />}
     </PageContainer>
   );
 };

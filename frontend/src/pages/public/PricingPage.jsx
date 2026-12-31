@@ -59,7 +59,7 @@ const COMMITMENTS = [
   },
 ];
 
-export default function PricingPage() {
+export default function PricingPage({ inApp = false }) {
   const { t } = useI18n();
   const { getOverride } = usePublicLandingOverrides('pricing');
   const faqs = getFaqs(t);
@@ -70,9 +70,9 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF8F3] dark:bg-dk-bg text-[#141413] dark:text-dk-text transition-colors overflow-x-clip">
+    <div className={`${inApp ? 'rounded-3xl border border-[#ECE6DC] dark:border-dk-border overflow-hidden' : 'min-h-screen'} bg-[#FBF8F3] dark:bg-dk-bg text-[#141413] dark:text-dk-text transition-colors overflow-x-clip`}>
       {/* ── 01. Warm Editorial Sunlit Header ── */}
-      <section className="relative px-4 sm:px-6 pt-24 pb-10 md:pt-28 md:pb-12 overflow-hidden">
+      <section className={`relative px-4 sm:px-6 ${inApp ? 'pt-8 pb-6 md:pt-10 md:pb-8' : 'pt-24 pb-10 md:pt-28 md:pb-12'} overflow-hidden`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-96 opacity-75 dark:opacity-15"
@@ -162,7 +162,7 @@ export default function PricingPage() {
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#FF8A50] mb-3">
                 <HiOutlineShieldCheck className="w-4 h-4" />
-                <span>CAM KẾT RÕ RÀNG CHO CHỦ SHOP</span>
+                <span>CAM KẾT RÕ RÀNG CHO DOANH NGHIỆP</span>
               </div>
               <h2
                 className="font-editorial font-semibold tracking-[-0.02em] text-white"
@@ -173,7 +173,7 @@ export default function PricingPage() {
               </h2>
             </div>
             <p className="text-sm text-stone-400 max-w-sm leading-relaxed">
-              Thiết kế để chủ shop không rành kỹ thuật vẫn tự triển khai chăm sóc khách hàng trong ngày đầu tiên.
+              Thiết kế để người không rành kỹ thuật vẫn tự triển khai chăm sóc khách hàng trong ngày đầu tiên.
             </p>
           </div>
 
@@ -264,37 +264,41 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* ── 05. Final Editorial CTA Band ── */}
-      <section className="px-4 sm:px-6 pb-16 md:pb-20">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-[#0F1115] border border-white/10 px-6 py-10 sm:px-10 sm:py-12 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left max-w-xl">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] mb-2">
-              Sẵn sàng tự động hoá chăm sóc khách hàng?
-            </h2>
-            <p className="text-sm text-stone-400 leading-relaxed">
-              Tạo tài khoản miễn phí ngay hôm nay, kết nối Zalo trong 30 giây và gửi chiến dịch đầu tiên.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <AppLink
-              to="/register"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold transition-colors min-h-[44px]"
-            >
-              <span>Bắt đầu miễn phí</span>
-              <FaArrowRight className="w-3.5 h-3.5" />
-            </AppLink>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium transition-colors min-h-[44px]"
-            >
-              <span>Nhận tư vấn</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── 05. Final Editorial CTA Band (chỉ hiện ở trang public) ── */}
+      {!inApp && (
+        <>
+          <section className="px-4 sm:px-6 pb-16 md:pb-20">
+            <div className="max-w-6xl mx-auto rounded-3xl bg-[#0F1115] border border-white/10 px-6 py-10 sm:px-10 sm:py-12 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="text-center md:text-left max-w-xl">
+                <h2 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] mb-2">
+                  Sẵn sàng tự động hoá chăm sóc khách hàng?
+                </h2>
+                <p className="text-sm text-stone-400 leading-relaxed">
+                  Tạo tài khoản miễn phí ngay hôm nay, kết nối Zalo trong 30 giây và gửi chiến dịch đầu tiên.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                <AppLink
+                  to="/register"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold transition-colors min-h-[44px]"
+                >
+                  <span>Bắt đầu miễn phí</span>
+                  <FaArrowRight className="w-3.5 h-3.5" />
+                </AppLink>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium transition-colors min-h-[44px]"
+                >
+                  <span>Nhận tư vấn</span>
+                </Link>
+              </div>
+            </div>
+          </section>
 
-      <PublicFooter />
-      <HeroChatWidget />
+          <PublicFooter />
+          <HeroChatWidget />
+        </>
+      )}
     </div>
   );
 }

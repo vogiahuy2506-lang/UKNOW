@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   HiOutlineChatAlt2,
-  HiOutlineClock,
+  HiOutlineHome,
   HiOutlineInbox,
   HiOutlinePaperAirplane,
   HiOutlineUsers,
@@ -14,9 +14,9 @@ import { appPath } from '../../utils/hostMode';
 const getNavItems = () => [
   {
     key: 'home',
-    label: 'Trợ lý',
+    label: 'Hôm nay',
     to: appPath('/'),
-    icon: HiOutlineChatAlt2,
+    icon: HiOutlineHome,
     match: (path) => path === '/' || path === '/app' || path === '/app/',
   },
   {
@@ -34,18 +34,18 @@ const getNavItems = () => [
     match: (path) => path.startsWith('/app/campaigns') || path.startsWith('/campaigns'),
   },
   {
-    key: 'monitor',
-    label: 'Giám sát',
-    to: appPath('/delivery-monitor'),
-    icon: HiOutlineClock,
-    match: (path) => path.startsWith('/app/delivery-monitor') || path.startsWith('/delivery-monitor'),
-  },
-  {
     key: 'customers',
     label: 'Khách hàng',
     to: appPath('/customers'),
     icon: HiOutlineUsers,
     match: (path) => path.startsWith('/app/customers') || path.startsWith('/customers'),
+  },
+  {
+    key: 'assistant',
+    label: 'Trợ lý',
+    to: appPath('/assistant'),
+    icon: HiOutlineChatAlt2,
+    match: (path) => path === '/assistant' || path === '/app/assistant',
   },
 ];
 

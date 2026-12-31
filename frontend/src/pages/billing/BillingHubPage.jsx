@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { HiOutlineCurrencyDollar, HiOutlineTag, HiOutlineClipboardList } from 'react-icons/hi';
 import PageHeader from '../../components/common/PageHeader';
-import MarketingLink from '../../components/common/MarketingLink';
 import { appPath } from '../../utils/hostMode';
 import { shouldHideExternalBilling } from '../../utils/nativePlatform';
 import { useI18n } from '../../i18n';
 import { useAuthStore } from '../../stores/authStore';
+import { useUpgradeModalStore } from '../../stores/upgradeModalStore';
 import { getMyProfile } from '../../features/auth/services/authApi.service';
 import PlanSection from '../../features/billing/PlanSection';
 import SavedInvoiceProfileSection from '../../features/billing/SavedInvoiceProfileSection';
@@ -17,6 +17,7 @@ const BillingHubPage = () => {
   const { t } = useI18n();
   const [searchParams] = useSearchParams();
   const syncBillingFromProfile = useAuthStore((s) => s.syncBillingFromProfile);
+  const openUpgradeModal = useUpgradeModalStore((s) => s.openUpgradeModal);
   const user = useAuthStore((s) => s.user);
   const isUserAdmin = user?.role === 'user';
   const [profileData, setProfileData] = useState(null);
@@ -154,13 +155,14 @@ const BillingHubPage = () => {
                   <HiOutlineCurrencyDollar className="h-4 w-4" />
                   {t('billingHub.ctaTopup')}
                 </Link>
-                <MarketingLink
-                  to="/pricing"
+                <button
+                  type="button"
+                  onClick={() => openUpgradeModal()}
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-raised hover:bg-[#FBF8F3] dark:hover:bg-dk-strong px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#2C2825] dark:text-dk-text transition-colors"
                 >
                   <HiOutlineTag className="h-4 w-4 text-[#E85A1B]" />
                   {t('billingHub.ctaUpgrade')}
-                </MarketingLink>
+                </button>
               </div>
             </div>
           )}

@@ -1,6 +1,7 @@
 import { serverError } from '../helpers.js';
 import customerHelperService from '../services/customer/customerHelper.service.js';
 import campaignRunService from '../services/campaign/campaignRun.service.js';
+import campaignSmartFeaturesService from '../services/campaign/campaignSmartFeatures.service.js';
 import campaignRunRepository from '../repositories/campaign/campaignRun.repository.js';
 import sendStats from '../services/stats/sendStats.service.js';
 import { getWorkspaceContext } from '../utils/workspaceContext.util.js';
@@ -283,6 +284,60 @@ class CampaignRunController {
       });
     } catch (error) {
       return serverError(res, 'CampaignRunController.stopById', error);
+    }
+  }
+
+  async retryFailed(req, res) {
+    try {
+      const context = getWorkspaceContext(req.user);
+      const runId = Number.parseInt(req.params.id, 10);
+      if (!Number.isFinite(runId)) {
+        return res.status(400).json({ success: false, message: 'ID lượt chạy không hợp lệ' });
+      }
+      const mode = req.body?.mode === 'fallback_email' ? 'fallback_email' : 'same_channel';
+      const result = await campaignSmartFeaturesService.buildRetryFailedCampaign({
+        workspaceOwnerId: context.workspaceOwnerId,
+        actorUserId: context.actorUserId,
+        runId,
+        mode,
+      });
+      return res.status(201).json({
+        success: true,
+        message: mode === 'fallback_email'
+          ? `Đã tạo chiến dịch Email dự phòng cho ${result.recipientCount} khách lỗi.`
+          : `Đã tạo bản nháp gửi lại cho ${result.recipientCount} khách lỗi.`,
+        data: result,
+      });
+    } catch (error) {
+      if (error.statusCode) {
+        return res.status(error.statusCode).json({ success: false, message: error.message });
+      }
+      return serverError(res, 'CampaignRunController.retryFailed', error);
+    }
+  }
+
+  async retargetNonResponders(req, res) {
+    try {
+      const context = getWorkspaceContext(req.user);
+      const runId = Number.parseInt(req.params.id, 10);
+      if (!Number.isFinite(runId)) {
+        return res.status(400).json({ success: false, message: 'ID lượt chạy không hợp lệ' });
+      }
+      const result = await campaignSmartFeaturesService.buildRetargetNonRespondersDraft({
+        workspaceOwnerId: context.workspaceOwnerId,
+        actorUserId: context.actorUserId,
+        runId,
+      });
+      return res.status(201).json({
+        success: true,
+        message: `Đã tạo bản nháp nhắc nhẹ cho ${result.recipientCount} khách chưa phản hồi.`,
+        data: result,
+      });
+    } catch (error) {
+      if (error.statusCode) {
+        return res.status(error.statusCode).json({ success: false, message: error.message });
+      }
+      return serverError(res, 'CampaignRunController.retargetNonResponders', error);
     }
   }
 }

@@ -13,6 +13,10 @@ router.get('/landing-pages/:slug/form-config', (req, res) =>
   landingPagePublicController.getPublishedFormConfig(req, res)
 );
 
+router.get('/landing-pages/:slug/pages/:subpath', (req, res) =>
+  landingPagePublicController.getPublishedSubpage(req, res)
+);
+
 router.get('/landing-pages/:slug', async (req, res) => {
   try {
     const { slug } = req.params;

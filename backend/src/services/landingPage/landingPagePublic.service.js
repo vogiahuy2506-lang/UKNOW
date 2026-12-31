@@ -1,4 +1,5 @@
 import landingPageRepository from '../../repositories/landingPage.repository.js';
+import landingPageSubpageRepository from '../../repositories/landingPageSubpage.repository.js';
 import landingPageEventRepository from '../../repositories/landingPageEvent.repository.js';
 import {
   hostnameOf,
@@ -7,6 +8,7 @@ import {
 } from '../../utils/landingRedirectTarget.util.js';
 import { resolveFrontendOriginFromEnv } from '../../utils/landingHtmlInjection.util.js';
 import { toPublicLeadFormConfig } from '../../utils/landingLeadFormConfig.util.js';
+import { injectPageEnhancementsIntoHtml } from '../../utils/landingPageEnhancements.util.js';
 import landingPageDomainService from './landingPageDomain.service.js';
 
 /** Tên miền gốc của subdomain landing (`<slug>.<base>`), cùng nguồn với landingPageDomain.service. */
@@ -70,7 +72,7 @@ class LandingPagePublicService {
       };
     }
     /** HTML trong DB đã được chuẩn hóa khi admin Lưu (link tracking + lp-track.js + founderai-capture.js). */
-    const htmlContent = row.htmlContent || '';
+    const htmlContent = injectPageEnhancementsIntoHtml(row.htmlContent || '', row.customConfig);
     return {
       id: row.id,
       slug: row.slug,
@@ -105,8 +107,64 @@ class LandingPagePublicService {
       id: row.id,
       title: row.title || '',
       slug: row.slug,
-      htmlContent: row.htmlContent || '',
+      htmlContent: injectPageEnhancementsIntoHtml(row.htmlContent || '', row.customConfig),
     };
+  }
+
+  /**
+   * Lấy HTML trang con đã xuất bản theo landingPageId + subPath (dùng cho custom domain & subdomain).
+   */
+  async getPublishedSubpagePayload(landingPageId, rawSubPath) {
+    const subPath = String(rawSubPath || '').trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+    if (!subPath) return null;
+    const parent = await landingPageRepository.findById(landingPageId);
+    if (!parent || !parent.isPublished) return null;
+
+    const { resourceIsLocked, pausedLandingHtml } = await import('../../utils/topupLockGate.util.js');
+    if (await resourceIsLocked('landing_pages', parent.id)) {
+      return {
+        id: parent.id,
+        slug: parent.slug,
+        path: subPath,
+        title: parent.title || 'Trang tạm ngừng',
+        htmlContent: pausedLandingHtml(parent.title),
+        isLocked: true,
+      };
+    }
+
+    const subpage = await landingPageSubpageRepository.findPublishedByPath(parent.id, subPath);
+    if (!subpage) return null;
+
+    const mergedConfig = {
+      ...(parent.customConfig && typeof parent.customConfig === 'object' ? parent.customConfig : {}),
+      pageEnhancements: {
+        ...((parent.customConfig && parent.customConfig.pageEnhancements) || {}),
+        seo: {
+          ...((parent.customConfig && parent.customConfig.pageEnhancements && parent.customConfig.pageEnhancements.seo) || {}),
+          ...(subpage.seoMeta?.title ? { title: subpage.seoMeta.title } : { title: subpage.title }),
+          ...(subpage.seoMeta?.description ? { description: subpage.seoMeta.description } : {}),
+          ...(subpage.seoMeta?.ogImage ? { ogImage: subpage.seoMeta.ogImage } : {}),
+        },
+      },
+    };
+
+    return {
+      id: parent.id,
+      subpageId: subpage.id,
+      slug: parent.slug,
+      path: subpage.path,
+      title: subpage.title || parent.title || '',
+      htmlContent: injectPageEnhancementsIntoHtml(subpage.htmlContent || '', mergedConfig),
+    };
+  }
+
+  /**
+   * Lấy HTML trang con theo slug + subPath cho Public SPA API.
+   */
+  async getPublishedSubpageBySlug(slug, rawSubPath) {
+    const parent = await landingPageRepository.findPublishedBySlug(slug);
+    if (!parent) return null;
+    return this.getPublishedSubpagePayload(parent.id, rawSubPath);
   }
 
   /**

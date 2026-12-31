@@ -112,9 +112,9 @@ export default function TodayStatusStrip() {
   return (
     <section
       data-testid="today-status-strip"
-      className="shrink-0 px-4 sm:px-6 pt-3 pb-2 bg-transparent"
+      className="shrink-0 bg-transparent"
     >
-      <div className="max-w-5xl mx-auto">
+      <div className="w-full">
         <div className="flex items-center justify-between gap-2 mb-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] dark:text-dk-text2">
             Tình trạng hôm nay

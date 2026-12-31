@@ -23,9 +23,9 @@ import {
 } from 'react-icons/hi';
 import { useAuthStore } from '../../../stores/authStore';
 import { useI18n } from '../../../i18n';
-import { appPath } from '../../../utils/hostMode';
 import { shouldHideExternalBilling } from '../../../utils/nativePlatform';
 import { useMarketplaceModal } from '../../../contexts/useMarketplaceModal';
+import { useUpgradeModalStore } from '../../../stores/upgradeModalStore';
 import NotificationBell from '../NotificationBell';
 import ThemeToggleButton from '../../common/ThemeToggleButton';
 import { notificationsPagePath } from '../../../features/notifications/utils/notificationPaths';
@@ -38,7 +38,7 @@ import logoIcon from '../../../assets/icons/founderai-logo.png';
 
 const Header = ({ onToggleSidebar }) => {
   const { t, locale, changeLocale } = useI18n();
-  const { user, logout, activeContext, switchContext, refreshCurrentUser, aiCredits } = useAuthStore();
+  const { user, logout, activeContext, switchContext, refreshCurrentUser } = useAuthStore();
   const navigate = useNavigate();
   const { showMarketplace } = useMarketplaceModal();
 
@@ -48,8 +48,6 @@ const Header = ({ onToggleSidebar }) => {
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const isSuperAdmin = user?.role === 'admin';
-  const remainingAiCredits =
-    aiCredits?.limit != null ? Math.max(0, Number(aiCredits.limit) - Number(aiCredits.used || 0)) : null;
   const profileRef = useRef(null);
   const docsRef = useRef(null);
 
@@ -66,9 +64,10 @@ const Header = ({ onToggleSidebar }) => {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
+  const openUpgradeModal = useUpgradeModalStore((s) => s.openUpgradeModal);
   const quickItems = [
     { key: 'docs', label: t('header.docs') },
-    { key: 'upgrade', label: t('header.upgrade'), accent: 'primary', onClick: () => navigate('/pricing') },
+    { key: 'upgrade', label: t('header.upgrade'), accent: 'primary', onClick: () => openUpgradeModal() },
     { key: 'marketplace', label: 'Marketplace', accent: true, onClick: () => showMarketplace() },
   ];
 
@@ -77,7 +76,7 @@ const Header = ({ onToggleSidebar }) => {
 
   return (
     <>
-      <header className={`w-full h-[44px] ${isSuperAdmin ? 'bg-white border-gray-200' : 'bg-[#FBF8F3] border-[#ECE6DC]'} dark:bg-dk-bg flex items-center pl-3 pr-3 border-b dark:border-dk-border/80 transition-colors`}>
+      <header className={`w-full ${isSuperAdmin ? 'h-[50px] bg-transparent border-gray-200' : 'h-[52px] bg-transparent border-[#ECE6DC]'} dark:bg-transparent flex items-center px-3.5 sm:px-5 transition-colors`}>
         {/* Mobile Menu Button */}
         {onToggleSidebar && (
           <button
@@ -90,17 +89,22 @@ const Header = ({ onToggleSidebar }) => {
           </button>
         )}
 
-        {/* Left: Logo + Brand — icon's left edge aligned with sidebar icons */}
-        <Link to={isSuperAdmin ? '/admin' : '/'} className="flex items-center gap-2.5 shrink-0 group">
-          <span className="w-9 h-9 flex items-center justify-center shrink-0">
-            <img src={logoIcon} alt="Founder AI" className="w-9 h-9 object-contain drop-shadow-sm" />
-          </span>
-          <span className="text-[18px] font-extrabold text-gray-900 dark:text-dk-text tracking-tight hidden sm:inline leading-none">
-            Founder AI
-          </span>
-        </Link>
+        {/* Left: Logo + Brand */}
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            to={isSuperAdmin ? '/admin' : '/'}
+            className="flex items-center gap-2 shrink-0 group rounded-xl px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85A1B]/40"
+          >
+            <span className="w-8 h-8 flex items-center justify-center shrink-0">
+              <img src={logoIcon} alt="Founder AI" className="w-8 h-8 object-contain" />
+            </span>
+            <span className="text-[16px] font-extrabold text-[#2C2825] dark:text-dk-text tracking-tight hidden sm:inline leading-none">
+              Founder AI
+            </span>
+          </Link>
+        </div>
         {isSuperAdmin && (
-          <span className="ml-2 hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 shrink-0">
+          <span className="ml-2 hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFF4EE] text-[#B84312] dark:bg-orange-950/60 dark:text-orange-300 border border-[#F5CBB6] dark:border-orange-800/60 shrink-0">
             Admin
           </span>
         )}
@@ -162,37 +166,27 @@ const Header = ({ onToggleSidebar }) => {
           </>
         ) : (
           <>
-            {/* Quick Jump search (Ctrl+K) + AI Credits pill */}
-            <div className="flex-1 flex items-center gap-2 pl-3 min-w-0">
+            {/* Center/Left: 1 ô Tìm nhanh Ctrl+K duy nhất (điều hướng chính đã nằm gọn ở Slim Sidebar trái) */}
+            <div className="flex-1 flex items-center px-3 lg:px-6 min-w-0">
               <button
                 type="button"
                 onClick={() => setCommandOpen(true)}
-                className="hidden md:inline-flex items-center justify-between gap-2 w-48 xl:w-64 h-7 px-3 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface text-xs text-[#6B645C] dark:text-dk-text2 hover:border-[#D5CEC2] dark:hover:border-dk-strong hover:text-[#2C2825] dark:hover:text-dk-text transition-colors"
-                title="Tìm nhanh tính năng (Ctrl+K)"
+                className="hidden lg:inline-flex items-center justify-between gap-3 w-full max-w-xs h-8 px-3 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white/90 dark:bg-dk-surface text-xs text-[#7D756D] dark:text-dk-text2 hover:border-[#D5C9BA] dark:hover:border-dk-strong hover:text-[#2C2825] dark:hover:text-dk-text transition-colors"
+                title="Tìm nhanh trang, khách hàng, chiến dịch (Ctrl+K)"
+                aria-label="Tìm nhanh"
               >
-                <span className="flex items-center gap-1.5 truncate">
+                <span className="flex items-center gap-2 truncate">
                   <HiOutlineSearch className="w-3.5 h-3.5 text-[#8A8177] shrink-0" />
                   <span className="truncate">Tìm nhanh...</span>
                 </span>
-                <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-[#FBF8F3] dark:bg-dk-raised rounded-full border border-[#ECE6DC] dark:border-dk-border shrink-0">
+                <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-[#FBF8F3] dark:bg-dk-raised text-[#7D756D] dark:text-dk-muted rounded border border-[#ECE6DC] dark:border-dk-border shrink-0">
                   Ctrl K
                 </kbd>
               </button>
-
-              {remainingAiCredits != null && activeContext?.type !== 'employee' && !shouldHideExternalBilling() && (
-                <Link
-                  to={appPath('/topup')}
-                  className="hidden xl:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-950/60 transition-colors shrink-0"
-                  title="Số lượt AI còn lại trong kỳ"
-                >
-                  <HiOutlineArrowCircleUp className="w-3.5 h-3.5 text-amber-600" />
-                  <span className="tabular-nums">{remainingAiCredits.toLocaleString('vi-VN')} lượt AI</span>
-                </Link>
-              )}
             </div>
 
-            {/* Center: quick nav (user workspace) */}
-            <nav className="hidden lg:flex items-center gap-1 mr-1">
+            {/* Right utilities: Docs + Upgrade + Marketplace */}
+            <div className="hidden lg:flex items-center gap-1 mr-1">
               {quickItems.map((item) => {
                 if (item.key === 'docs') {
                   return (
@@ -205,7 +199,7 @@ const Header = ({ onToggleSidebar }) => {
                         }}
                         aria-haspopup="menu"
                         aria-expanded={docsOpen}
-                        className="inline-flex items-center h-7 px-2 rounded-md text-[12px] font-medium whitespace-nowrap text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-dk-text dark:hover:text-dk-text dark:hover:bg-dk-raised transition-all"
+                        className="inline-flex items-center h-8 px-2.5 rounded-full text-[12px] font-medium whitespace-nowrap text-[#6B645C] hover:text-[#2C2825] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised transition-colors"
                       >
                         {item.label}
                         <HiOutlineChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform ${docsOpen ? 'rotate-180' : ''}`} />
@@ -214,7 +208,7 @@ const Header = ({ onToggleSidebar }) => {
                       {docsOpen && (
                         <div
                           role="menu"
-                          className="absolute left-0 mt-2 w-52 rounded-xl border border-gray-100 dark:border-dk-border/80 bg-white dark:bg-dk-surface p-1.5 shadow-xl z-50"
+                          className="absolute right-0 mt-2 w-52 rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface p-1.5 shadow-xl z-50"
                         >
                           <button
                             type="button"
@@ -223,9 +217,9 @@ const Header = ({ onToggleSidebar }) => {
                               setDocsOpen(false);
                               navigate('/huong-dan');
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/80 rounded-lg transition-colors"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-[#2C2825] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised/80 rounded-xl transition-colors"
                           >
-                            <HiOutlineDocumentText className="w-4 h-4 text-gray-400" />
+                            <HiOutlineDocumentText className="w-4 h-4 text-[#8A8177]" />
                             {item.label}
                           </button>
                           <a
@@ -234,11 +228,11 @@ const Header = ({ onToggleSidebar }) => {
                             rel="noopener noreferrer"
                             role="menuitem"
                             onClick={() => setDocsOpen(false)}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 dark:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/80 rounded-lg transition-colors"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-[#2C2825] dark:text-dk-text hover:bg-[#FBF8F3] dark:hover:bg-dk-raised/80 rounded-xl transition-colors"
                           >
-                            <HiOutlineAcademicCap className="w-4 h-4 text-gray-400" />
+                            <HiOutlineAcademicCap className="w-4 h-4 text-[#8A8177]" />
                             <span className="flex-1 text-left">{t('header.courses')}</span>
-                            <HiOutlineExternalLink className="w-3.5 h-3.5 text-gray-400" />
+                            <HiOutlineExternalLink className="w-3.5 h-3.5 text-[#8A8177]" />
                           </a>
                         </div>
                       )}
@@ -246,34 +240,75 @@ const Header = ({ onToggleSidebar }) => {
                   );
                 }
 
+                if (item.key === 'upgrade' && (activeContext?.type === 'employee' || shouldHideExternalBilling())) {
+                  return null;
+                }
+
+                if (item.key === 'marketplace') {
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={item.onClick}
+                      title="Marketplace"
+                      aria-label="Marketplace"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#6B645C] hover:text-[#2C2825] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised transition-colors"
+                    >
+                      <HiOutlineShoppingCart className="w-4 h-4" />
+                    </button>
+                  );
+                }
+
                 const accentClass =
                   item.accent === 'primary'
-                    ? 'border border-[#FDE68A] dark:border-orange-800/60 bg-[#FEF3C7]/80 dark:bg-orange-950/40 text-[#451A03] dark:text-orange-300 hover:bg-[#FEF3C7] dark:hover:bg-orange-950/70'
-                    : 'text-[#66625B] hover:text-[#2C2825] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised';
+                    ? 'border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE] dark:bg-orange-950/40 text-[#B84312] dark:text-orange-300 hover:bg-[#FFE9DC] dark:hover:bg-orange-950/70 font-semibold'
+                    : 'text-[#6B645C] hover:text-[#2C2825] hover:bg-[#F3ECE1]/80 dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised';
                 return (
                   <button
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`inline-flex items-center h-7 px-3 rounded-full text-[12px] font-medium whitespace-nowrap transition-colors ${accentClass}`}
+                    className={`inline-flex items-center h-8 px-3 rounded-full text-[12px] font-medium whitespace-nowrap transition-colors ${accentClass}`}
                   >
-                    {item.key === 'marketplace' && <HiOutlineShoppingCart className="w-3.5 h-3.5 mr-1.5 text-[#66625B] dark:text-dk-muted" />}
-                    {item.key === 'upgrade' && <HiOutlineArrowCircleUp className="w-3.5 h-3.5 mr-1.5 text-[#E85A1B]" />}
+                    {item.key === 'upgrade' && <HiOutlineArrowCircleUp className="w-3.5 h-3.5 mr-1 text-[#E85A1B]" />}
                     {item.label}
                   </button>
                 );
               })}
-            </nav>
+            </div>
 
-            {/* Mobile: compact marketplace icon */}
-            <button
-              type="button"
-              onClick={() => showMarketplace()}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F3ECE1] text-[#2C2825] hover:bg-[#E7DFD3] dark:bg-dk-raised dark:text-dk-text transition-colors"
-              aria-label="Marketplace"
-            >
-              <HiOutlineShoppingCart className="w-4 h-4" />
-            </button>
+            {/* Mobile: Tìm nhanh + Nâng cấp + Marketplace gọn gàng, không tràn 360px */}
+            <div className="lg:hidden flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#6B645C] hover:text-[#2C2825] hover:bg-[#F3ECE1] dark:text-dk-text2 dark:hover:text-dk-text dark:hover:bg-dk-raised transition-colors"
+                aria-label="Tìm nhanh"
+                title="Tìm nhanh"
+              >
+                <HiOutlineSearch className="w-4 h-4" />
+              </button>
+              {activeContext?.type !== 'employee' && !shouldHideExternalBilling() && (
+                <button
+                  type="button"
+                  onClick={() => openUpgradeModal({ source: 'header_mobile_upgrade' })}
+                  className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE] dark:bg-orange-950/40 text-[#B84312] dark:text-orange-300 text-[11px] font-semibold whitespace-nowrap transition-colors"
+                  aria-label={t('header.upgrade')}
+                >
+                  <HiOutlineArrowCircleUp className="w-3.5 h-3.5 text-[#E85A1B] dark:text-orange-400 shrink-0" />
+                  <span className="hidden sm:inline">{t('header.upgrade')}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => showMarketplace()}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F3ECE1] text-[#2C2825] hover:bg-[#E7DFD3] dark:bg-dk-raised dark:text-dk-text dark:hover:bg-dk-strong transition-colors"
+                aria-label="Marketplace"
+                title="Marketplace"
+              >
+                <HiOutlineShoppingCart className="w-4 h-4" />
+              </button>
+            </div>
           </>
         )}
 
@@ -302,9 +337,9 @@ const Header = ({ onToggleSidebar }) => {
             >
               <span className="text-white font-semibold text-[11px] leading-none">{avatarInitial}</span>
             </div>
-            <div className="hidden lg:flex flex-col items-start flex-1 min-w-0">
-              <span className="text-[13px] font-semibold text-gray-900 dark:text-dk-text leading-tight truncate">{displayName}</span>
-              <span className="text-[10px] text-gray-400 dark:text-dk-text2 leading-tight capitalize">
+            <div className="hidden 2xl:flex flex-col items-start min-w-0 max-w-[140px]">
+              <span className="text-[13px] font-semibold text-[#2C2825] dark:text-dk-text leading-tight truncate w-full">{displayName}</span>
+              <span className="text-[10px] text-[#7D756D] dark:text-dk-text2 leading-tight capitalize">
                 {isSuperAdmin ? t('sidebar.superAdmin') : activeContext?.type === 'employee' ? t('sidebar.employee') : t('sidebar.owner')}
               </span>
             </div>

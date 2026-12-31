@@ -108,7 +108,7 @@ export const userMenuItems = (t) => [
   { key: 'delivery_monitor', name: t('nav.deliveryMonitor'), defaultCategory: 'campaigns', path: appPath('/delivery-monitor'), icon: HiOutlineServer, permission: ['campaigns_view'] },
   { key: 'customers', name: t('nav.customers'), defaultCategory: 'campaigns', path: appPath('/customers'), icon: HiOutlineUsers, permission: ['customers'] },
   { key: 'lead_list', name: t('nav.leadList'), defaultCategory: 'landing_page', path: appPath('/landing-leads'), icon: HiOutlineUsers, permission: ['leads', 'forms'] },
-  { key: 'html_pages', name: t('nav.htmlPages'), defaultCategory: 'landing_page', path: appPath('/settings/landing-pages'), icon: HiOutlineGlobeAlt, permission: ['landing_pages'] },
+  { key: 'html_pages', name: t('nav.htmlPages'), defaultCategory: 'landing_page', path: appPath('/landing'), icon: HiOutlineGlobeAlt, permission: ['landing_pages'] },
   { key: 'forms', name: t('nav.forms'), defaultCategory: 'landing_page', path: appPath('/forms'), icon: HiOutlineClipboardList, permission: ['forms'] },
   { key: 'billing_overview', name: t('nav.billingOverview'), defaultCategory: 'billing', path: appPath('/billing'), icon: HiOutlineClipboardList, ownerOnly: true },
   { key: 'buy_topup', name: t('nav.buyTopup'), defaultCategory: 'billing', path: appPath('/topup'), icon: HiOutlinePlusCircle, ownerOnly: true },

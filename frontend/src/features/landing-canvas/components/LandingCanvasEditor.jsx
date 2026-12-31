@@ -148,6 +148,7 @@ export default function LandingCanvasEditor({
           htmlContent: form.htmlContent,
           isPublished: form.isPublished,
           leadFormConfig,
+          ...(form.pageEnhancements ? { pageEnhancements: form.pageEnhancements } : {}),
           ...buildLinkedFormsPayload(form.linkedFormsPending),
           // PR-7a: nháp biểu mẫu AI theo chỗ trống (còn khớp chỗ trống có loại trong HTML); không có nháp thì không gửi gì thêm.
           ...buildFormDraftsPayload(form),
@@ -183,6 +184,7 @@ export default function LandingCanvasEditor({
           customDomainHostname: form.customDomainHostname,
           customDomainIsApex: form.customDomainIsApex,
           leadFormConfig,
+          ...(form.pageEnhancements ? { pageEnhancements: form.pageEnhancements } : {}),
           // PR-7a: nháp biểu mẫu AI theo chỗ trống (xem nhánh cập nhật phía trên).
           ...buildFormDraftsPayload(form),
         });

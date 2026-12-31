@@ -66,7 +66,7 @@ export const SheetContent = forwardRef(function SheetContent(
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={EASE_OUT_EXPO}
-              className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-dk-inset/80 backdrop-blur-sm"
+              className="fixed inset-0 z-50 bg-[#1E1B18]/50 dark:bg-dk-inset/80 backdrop-blur-sm"
             />
           </DialogPrimitive.Overlay>
           <DialogPrimitive.Content ref={ref} asChild {...props}>

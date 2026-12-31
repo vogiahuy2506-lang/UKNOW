@@ -209,6 +209,92 @@ export default function WhenStep({ wizard, t }) {
       {schedule?.type === 'scheduled' && <ScheduledPanel schedule={schedule} patchSchedule={patchSchedule} t={t} />}
       {schedule?.type === 'continuous' && <ContinuousPanel schedule={schedule} t={t} />}
       {schedule?.type === 'recurring' && <RecurringPanel schedule={schedule} patchSchedule={patchSchedule} t={t} channel={state.channel} />}
+
+      {/* Auto-Stop on Reply toggle */}
+      <label
+        className="mt-5 flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#ECE6DC] bg-[#FBF8F3]/80 p-4 transition-colors hover:border-[#F5CBB6] dark:border-dk-border dark:bg-dk-inset/60"
+        data-testid="simple-stop-on-reply-toggle"
+      >
+        <div>
+          <p className="text-sm font-semibold text-[#2C2825] dark:text-dk-text">
+            Tự dừng gửi tiếp nếu khách đã trả lời
+          </p>
+          <p className="mt-0.5 text-xs text-[#66625B] dark:text-dk-text2">
+            Khi khách hàng nhắn lại trong Hộp thư, hệ thống tự động dừng các tin chăm sóc kế tiếp cho riêng khách đó để tránh gây phiền.
+          </p>
+        </div>
+        <input
+          type="checkbox"
+          checked={Boolean(schedule?.stopOnReply)}
+          onChange={(e) => patchSchedule({ stopOnReply: e.target.checked })}
+          className="mt-1 h-4 w-4 shrink-0 rounded border-[#D8CEC0] text-[#E85A1B] focus:ring-[#E85A1B]"
+        />
+      </label>
+
+      {/* Phase 3: Event-Driven Auto-Campaign selector */}
+      <div className="mt-4 rounded-2xl border border-[#ECE6DC] bg-[#FBF8F3]/80 p-4 dark:border-dk-border dark:bg-dk-inset/60">
+        <label className="flex cursor-pointer items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-[#2C2825] dark:text-dk-text">
+              Tự động gửi thêm khi có hành vi khách hàng
+            </p>
+            <p className="mt-0.5 text-xs text-[#66625B] dark:text-dk-text2">
+              Cài 1 lần, tự chăm sóc mãi mãi khi khách điền Biểu mẫu, được gắn thẻ, hoặc lâu chưa quay lại.
+            </p>
+          </div>
+          <input
+            type="checkbox"
+            checked={Boolean(schedule?.eventTriggerEnabled)}
+            onChange={(e) =>
+              patchSchedule({
+                eventTriggerEnabled: e.target.checked,
+                eventTriggerType: schedule?.eventTriggerType || 'form_submitted',
+              })
+            }
+            className="mt-1 h-4 w-4 shrink-0 rounded border-[#D8CEC0] text-[#E85A1B] focus:ring-[#E85A1B]"
+            data-testid="simple-event-trigger-toggle"
+          />
+        </label>
+        {schedule?.eventTriggerEnabled && (
+          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#ECE6DC] pt-3 sm:grid-cols-2 dark:border-dk-border">
+            <div>
+              <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text">Khi nào tự động gửi?</label>
+              <select
+                value={schedule?.eventTriggerType || 'form_submitted'}
+                onChange={(e) => patchSchedule({ eventTriggerType: e.target.value })}
+                className={`mt-1.5 ${INPUT_CLASS}`}
+              >
+                <option value="form_submitted">Khi có khách mới điền Biểu mẫu</option>
+                <option value="tag_added">Khi khách được gắn thẻ quan tâm / đã mua</option>
+                <option value="customer_inactivity">Tự nhắc khách sau số ngày chưa tương tác</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#2C2825] dark:text-dk-text">
+                {schedule?.eventTriggerType === 'tag_added'
+                  ? 'Tên thẻ khách hàng'
+                  : schedule?.eventTriggerType === 'customer_inactivity'
+                    ? 'Số ngày chưa tương tác'
+                    : 'Ghi chú / Thời gian chống gửi trùng (giờ)'}
+              </label>
+              <input
+                type={schedule?.eventTriggerType === 'customer_inactivity' ? 'number' : 'text'}
+                min={1}
+                value={schedule?.eventTriggerValue || ''}
+                onChange={(e) => patchSchedule({ eventTriggerValue: e.target.value })}
+                placeholder={
+                  schedule?.eventTriggerType === 'tag_added'
+                    ? 'VD: Quan tâm, Đã mua'
+                    : schedule?.eventTriggerType === 'customer_inactivity'
+                      ? 'VD: 14'
+                      : 'Mặc định 24 giờ'
+                }
+                className={`mt-1.5 ${INPUT_CLASS}`}
+              />
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

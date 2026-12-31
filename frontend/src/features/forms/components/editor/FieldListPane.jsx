@@ -133,13 +133,13 @@ export default function FieldListPane({
       {/* Tiêu đề + đếm + thêm trường trống */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/25 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#E85A1B] to-[#D14C12] text-white shadow-md shadow-sm flex items-center justify-center shrink-0">
             <HiOutlineViewList className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-slate-900 dark:text-dk-text">{t('forms.fields')}</h2>
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-900/60">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF4EE] dark:bg-orange-950 text-[#B84312] dark:text-orange-300 border border-[#F5CBB6] dark:border-orange-800/60">
                 {inputCount}/{MAX_FIELDS}
               </span>
               {blockCount > 0 && (
@@ -305,7 +305,7 @@ export default function FieldListPane({
                     className={`text-[11px] font-semibold px-2 py-0.5 rounded-md border shrink-0 ${
                       isBlock
                         ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-400 border-teal-100 dark:border-teal-900/60'
-                        : 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/60'
+                        : 'bg-[#FFF4EE] dark:bg-orange-950 text-[#B84312] dark:text-orange-300 border-[#F5CBB6] dark:border-orange-800/60'
                     }`}
                   >
                     {typeLabel}

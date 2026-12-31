@@ -12,6 +12,7 @@ import { toast } from 'react-hot-toast';
 import checkoutApiService from '../../../features/checkout/services/checkoutApi.service';
 import { getMyCustomPlan } from '../../../services/customPlan.service';
 import { resolvePlanChange } from '../../../utils/planChange.util';
+import { getHostMode, appUrl } from '../../../utils/hostMode.js';
 import {
   isContactPlan,
   isFreePlan,
@@ -45,7 +46,7 @@ const calcSavings = (monthly, yearly) => {
 
 const EMPTY_PLANS = [];
 
-export default function PricingSection({ embedded = false, compact = false, glass = false }) {
+export default function PricingSection({ embedded = false, compact = false, glass = false, onBeforeNavigate = null }) {
 
   const { t, locale } = useI18n();
   const navigate = useNavigate();
@@ -162,7 +163,14 @@ export default function PricingSection({ embedded = false, compact = false, glas
         const profile = data?.data || data;
         // Gộp chứ không ghi đè: /users/profile không trả `memberships` — updateUser(profile)
         // trần sẽ bị normalizeUser mặc định về [] và xoá mất danh sách workspace nhân viên.
-        if (profile) updateUser({ ...user, ...profile });
+        if (profile) {
+          updateUser({
+            ...user,
+            ...profile,
+            hasConsented: Boolean(user?.hasConsented || profile?.hasConsented),
+            consentVersionOutdated: user?.hasConsented ? false : Boolean(profile?.consentVersionOutdated),
+          });
+        }
       } catch {
         // im lặng — không phải lỗi chặn, trang vẫn dùng dữ liệu store cũ
       }
@@ -237,9 +245,21 @@ export default function PricingSection({ embedded = false, compact = false, glas
     setShowCustomBuilder(false);
   }, []);
 
+  const redirectToAppAuthForPricing = useCallback(() => {
+    const isAppHost = typeof window !== 'undefined' && getHostMode(window.location.hostname) === 'app';
+    if (!isAppHost && typeof window !== 'undefined') {
+      const target = appUrl('/login?redirect=/pricing');
+      if (/^https?:\/\//i.test(target)) {
+        window.location.href = target;
+        return;
+      }
+    }
+    navigate('/login?redirect=/pricing');
+  }, [navigate]);
+
   const openCustomBuilder = async () => {
     if (!isAuthenticated) {
-      navigate('/login');
+      redirectToAppAuthForPricing();
       return;
     }
     if (isEmployee) return;
@@ -263,7 +283,7 @@ export default function PricingSection({ embedded = false, compact = false, glas
       return;
     }
     if (!isAuthenticated) {
-      navigate('/login');
+      redirectToAppAuthForPricing();
       return;
     }
 
@@ -319,6 +339,7 @@ export default function PricingSection({ embedded = false, compact = false, glas
           billingPeriod,
         });
         if (!data?.success) throw new Error(data?.message);
+        onBeforeNavigate?.();
         navigate('/payment-success', {
           replace: true,
           state: { orderCode: data.result.orderCode, fromCheckout: true },
@@ -334,6 +355,7 @@ export default function PricingSection({ embedded = false, compact = false, glas
       }
       return;
     }
+    onBeforeNavigate?.();
     navigate('/checkout', { state: { plan, billingPeriod, resolution } });
   };
 
@@ -445,7 +467,7 @@ export default function PricingSection({ embedded = false, compact = false, glas
                 onClick={() => setBillingPeriod('monthly')}
                 className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
                   billingPeriod === 'monthly'
-                    ? 'bg-[#141413] text-white dark:bg-orange-500'
+                    ? 'bg-[#E85A1B] text-white dark:bg-orange-500'
                     : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
                 }`}
               >
@@ -456,7 +478,7 @@ export default function PricingSection({ embedded = false, compact = false, glas
                 onClick={() => setBillingPeriod('yearly')}
                 className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 ${
                   billingPeriod === 'yearly'
-                    ? 'bg-[#141413] text-white dark:bg-orange-500'
+                    ? 'bg-[#E85A1B] text-white dark:bg-orange-500'
                     : 'text-[#66625B] dark:text-dk-text2 hover:text-[#141413] dark:hover:text-dk-text'
                 }`}
               >

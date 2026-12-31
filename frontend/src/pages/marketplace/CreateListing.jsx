@@ -349,11 +349,11 @@ const CreateListing = ({ open, chatbot, onClose, onSuccess }) => {
         <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-              resourceType === 'chatbot' ? 'bg-purple-100 dark:bg-purple-950/40' :
+              resourceType === 'chatbot' ? 'bg-[#FFE9DC] dark:bg-orange-950' :
               resourceType === 'landing_page' ? 'bg-blue-100 dark:bg-blue-950/40' : 'bg-orange-100 dark:bg-orange-950/40'
             }`}>
               {resourceType === 'chatbot' ? (
-                <HiOutlineChat className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                <HiOutlineChat className="w-5 h-5 text-[#E85A1B] dark:text-orange-300" />
               ) : resourceType === 'landing_page' ? (
                 <HiOutlineGlobe className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               ) : (
@@ -458,7 +458,7 @@ const CreateListing = ({ open, chatbot, onClose, onSuccess }) => {
                     onClick={() => handleResourceTypeChange('chatbot')}
                     className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium transition-all ${
                       resourceType === 'chatbot'
-                        ? 'bg-purple-600 text-white shadow-md'
+                        ? 'bg-[#E85A1B] text-white shadow-md'
                         : 'bg-gray-100 dark:bg-dk-raised text-gray-600 dark:text-dk-text2 hover:bg-gray-200 dark:hover:bg-dk-strong'
                     }`}
                   >
@@ -692,11 +692,11 @@ const CreateListing = ({ open, chatbot, onClose, onSuccess }) => {
               <div className="card p-3 bg-gradient-to-r from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40 border-orange-100 dark:border-orange-800">
                 <div className="flex items-center gap-3">
                   <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                    resourceType === 'chatbot' ? 'bg-purple-100 dark:bg-purple-950/40' :
+                    resourceType === 'chatbot' ? 'bg-[#FFE9DC] dark:bg-orange-950' :
                     resourceType === 'landing_page' ? 'bg-blue-100 dark:bg-blue-950/40' : 'bg-orange-100 dark:bg-orange-950/40'
                   }`}>
                     {resourceType === 'chatbot' ? (
-                      <HiOutlineChat className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                      <HiOutlineChat className="w-4 h-4 text-[#E85A1B] dark:text-orange-300" />
                     ) : resourceType === 'landing_page' ? (
                       <HiOutlineGlobe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     ) : (
@@ -912,13 +912,13 @@ const CreateListing = ({ open, chatbot, onClose, onSuccess }) => {
               <div className="card p-5 space-y-4">
                 {/* Knowledge base option for chatbots */}
                 {resourceType === 'chatbot' && selectedChatbot?.hasKnowledgeBase && (
-                  <div className="flex items-start gap-3 p-3 bg-purple-50 dark:bg-purple-950/40 rounded-lg border border-purple-100 dark:border-purple-800">
+                  <div className="flex items-start gap-3 p-3 bg-[#FFF4EE] dark:bg-orange-950 rounded-lg border border-[#F5CBB6] dark:border-orange-800/60">
                     <input
                       type="checkbox"
                       id="includeKb"
                       checked={includeKnowledgeBase}
                       onChange={(e) => setIncludeKnowledgeBase(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 text-purple-600 dark:text-purple-400 rounded border-purple-300 dark:border-purple-700 focus:ring-purple-500"
+                      className="mt-0.5 w-4 h-4 text-[#E85A1B] dark:text-orange-300 rounded border-[#F5CBB6] dark:border-orange-800/60 focus:ring-[#E85A1B]/20"
                     />
                     <div>
                       <label htmlFor="includeKb" className="text-sm font-medium text-gray-900 dark:text-dk-text cursor-pointer">
@@ -968,7 +968,7 @@ const CreateListing = ({ open, chatbot, onClose, onSuccess }) => {
                   <p className="text-xs uppercase tracking-wider text-gray-400 dark:text-dk-muted mb-3">Tóm tắt</p>
                   <div className="flex items-start gap-3">
                     <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      resourceType === 'chatbot' ? 'bg-purple-500' :
+                      resourceType === 'chatbot' ? 'bg-[#E85A1B]' :
                       resourceType === 'landing_page' ? 'bg-blue-500' : 'bg-orange-500'
                     }`}>
                       {resourceType === 'chatbot' ? (

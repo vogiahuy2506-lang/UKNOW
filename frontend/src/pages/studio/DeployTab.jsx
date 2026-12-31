@@ -451,7 +451,7 @@ function EmbedModal({ kind, chatbot, onClose, onOpenWidgetSettings, canToggleNum
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/40 backdrop-blur-sm p-4">
       <div className="bg-white dark:bg-dk-surface rounded-xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-200 dark:border-dk-border">
         <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100 dark:border-dk-border">
           <div className="min-w-0">
@@ -505,7 +505,7 @@ function EmbedModal({ kind, chatbot, onClose, onOpenWidgetSettings, canToggleNum
               <label className="text-xs font-medium text-slate-700 dark:text-dk-text block mb-1.5">
                 {kind === 'script' ? t('chatbot.studio.scriptCodeLabel') : t('chatbot.studio.iframeCodeLabel')}
               </label>
-              <pre className="bg-slate-900 text-slate-100 rounded-lg p-3 text-[11px] font-mono leading-relaxed overflow-x-auto max-h-48">
+              <pre className="bg-[#1E1B18] text-slate-100 rounded-lg p-3 text-[11px] font-mono leading-relaxed overflow-x-auto max-h-48">
                 {code}
               </pre>
               <button

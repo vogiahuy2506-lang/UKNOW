@@ -391,6 +391,7 @@ class CampaignCrudService {
     endDate,
     timezone,
     flowJson,
+    stopOnReply,
     nodes,
     connections,
   }) {
@@ -456,6 +457,7 @@ class CampaignCrudService {
         endDate,
         timezone,
         flowJson,
+        stopOnReply,
       });
 
       const finalStatus = status !== undefined ? status : existing.status;

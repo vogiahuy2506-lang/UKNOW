@@ -11082,9 +11082,18 @@ export default {
 
   // Error Boundary
   errorBoundary: {
-    title: 'Đã xảy ra lỗi',
-    message: 'Có lỗi không xác định',
-    goHome: 'Quay về trang chủ',
+    badge: 'Tạm gián đoạn hiển thị',
+    title: 'Trang vừa gặp sự cố nhỏ',
+    message: 'Dữ liệu của bạn vẫn an toàn. Bạn chỉ cần tải lại trang hoặc quay về trang chủ để tiếp tục công việc.',
+    updateHint: 'Hệ thống vừa có bản cập nhật mới — bấm Tải lại trang để sử dụng phiên bản mới nhất.',
+    reload: 'Tải lại trang',
+    goHome: 'Về trang chủ',
+    goBack: 'Quay lại trang trước',
+    showDetails: 'Xem chi tiết kỹ thuật (gửi đội hỗ trợ)',
+    hideDetails: 'Ẩn chi tiết kỹ thuật',
+    copyDetails: 'Sao chép lỗi',
+    copied: 'Đã sao chép',
+    unknownError: 'Lỗi hiển thị không xác định',
   },
 
   // Context Switcher

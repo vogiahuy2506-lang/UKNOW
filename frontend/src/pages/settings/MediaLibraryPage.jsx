@@ -335,7 +335,7 @@ export default function MediaLibraryPage() {
               className={tileClass(category === '')}
             >
               <div className="text-xs text-slate-500 dark:text-dk-text2 truncate">
-                <span className="text-[11px] font-medium border px-2 py-0.5 rounded-md bg-slate-900 dark:bg-dk-raised text-white border-slate-900 dark:border-dk-border">
+                <span className="text-[11px] font-medium border px-2 py-0.5 rounded-full bg-[#E85A1B] dark:bg-orange-600 text-white border-[#E85A1B] dark:border-orange-500">
                   {t('mediaLibrary.allFiles')}
                 </span>
               </div>

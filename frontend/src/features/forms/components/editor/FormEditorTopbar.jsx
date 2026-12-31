@@ -45,7 +45,7 @@ export default function FormEditorTopbar({
   return (
     <div
       data-testid="form-editor-topbar"
-      className="min-h-[52px] bg-white dark:bg-dk-surface border-b border-gray-200/90 dark:border-dk-border flex flex-wrap items-center justify-between px-3 sm:px-4 py-2 gap-x-3 gap-y-2 shrink-0 shadow-2xs z-20"
+      className="min-h-[54px] bg-white dark:bg-dk-surface border-b border-[#ECE6DC] dark:border-dk-border flex flex-wrap items-center justify-between px-3 sm:px-4 py-2 gap-x-3 gap-y-2 shrink-0 z-20"
     >
       <div className="flex items-center gap-2 min-w-0 flex-1 basis-60 sm:max-w-md lg:max-w-lg">
         <button

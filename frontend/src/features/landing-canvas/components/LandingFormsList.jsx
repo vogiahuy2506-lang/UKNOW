@@ -33,8 +33,8 @@ function fmt(template, params = {}) {
 const KIND_BADGE_CLASS = {
   consult: 'bg-blue-100 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300',
   booking: 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300',
-  payment: 'bg-purple-100 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300',
-  survey: 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300',
+  payment: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300',
+  survey: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300',
   blank: 'bg-gray-100 dark:bg-dk-raised text-gray-700 dark:text-dk-text2',
 };
 
@@ -145,7 +145,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
   return (
     <section
       data-testid="landing-forms-list"
-      className="rounded-2xl border border-indigo-100 dark:border-indigo-800 bg-gradient-to-br from-indigo-50/80 dark:from-indigo-950/40 via-purple-50/30 dark:via-purple-950/30 to-white dark:to-dk-surface p-4 sm:p-5 shadow-2xs space-y-3"
+      className="rounded-2xl border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE]/70 dark:bg-dk-surface p-4 sm:p-5 shadow-2xs space-y-3"
     >
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0">
@@ -221,7 +221,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
                         {row.draft ? (
                           <span
                             data-testid="form-ai-draft-badge"
-                            className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950/40 text-violet-800 dark:text-violet-300"
+                            className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300"
                           >
                             {t('leadFormConfig.formBadgeAiDraft')}
                           </span>
@@ -359,7 +359,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
                     type="button"
                     onClick={loadForms}
                     disabled={formsLoading}
-                    className="inline-flex items-center gap-1 text-gray-500 dark:text-dk-text2 hover:text-indigo-600 dark:hover:text-indigo-400 transition disabled:opacity-50"
+                    className="inline-flex items-center gap-1 text-gray-500 dark:text-dk-text2 hover:text-[#E85A1B] dark:hover:text-orange- transition disabled:opacity-50"
                   >
                     <HiOutlineRefresh className={`w-3.5 h-3.5 ${formsLoading ? 'animate-spin' : ''}`} />
                     <span>{t('leadFormConfig.pickerRefresh')}</span>
@@ -368,7 +368,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
                     href="/app/forms/new"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold"
+                    className="inline-flex items-center gap-1 text-[#E85A1B] dark:text-orange-300 hover:text-[#E85A1B] dark:hover:text-orange- font-semibold"
                   >
                     <span>{t('leadFormConfig.pickerCreate')}</span>
                     <HiOutlineExternalLink className="w-3 h-3" />
@@ -384,7 +384,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
                     value={pickedId}
                     onChange={(e) => setPickedId(e.target.value)}
                     disabled={(formsLoading && formsList.length === 0) || limitReached}
-                    className="w-full rounded-xl border border-gray-200 dark:border-dk-border bg-white dark:bg-dk-surface px-3 py-2 text-[13px] text-gray-800 dark:text-dk-text focus:border-indigo-400 focus:outline-none focus:ring-1 focus:ring-indigo-300 dark:focus:ring-indigo-700 disabled:bg-gray-50 dark:disabled:bg-dk-raised"
+                    className="w-full rounded-xl border border-gray-200 dark:border-dk-border bg-white dark:bg-dk-surface px-3 py-2 text-[13px] text-gray-800 dark:text-dk-text focus:border-[#E85A1B] focus:outline-none focus:ring-1 focus:ring-[#E85A1B]/20 dark:focus:ring-indigo-700 disabled:bg-gray-50 dark:disabled:bg-dk-raised"
                   >
                     <option value="" disabled>
                       {formsLoading && formsList.length === 0
@@ -410,7 +410,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
                     data-testid="add-existing-button"
                     onClick={handleAddExisting}
                     disabled={!pickedId || limitReached}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed px-4 py-2 text-[13px] font-semibold text-white transition-colors shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#E85A1B] hover:bg-[#D14C12] disabled:opacity-40 disabled:cursor-not-allowed px-4 py-2 text-[13px] font-semibold text-white transition-colors shrink-0"
                   >
                     <HiOutlinePlus className="h-4 w-4" />
                     {t('leadFormConfig.formAddExistingButton')}
@@ -452,7 +452,7 @@ export default function LandingFormsList({ form, setForm, t, editingId = null })
       ) : null}
 
       <p className="text-[12px] leading-relaxed text-gray-500 dark:text-dk-text2">{t('leadFormConfig.formRemoveNote')}</p>
-      <p className="text-xs text-indigo-900/80 dark:text-indigo-300 leading-relaxed">{t('leadFormConfig.linkedWhereNote')}</p>
+      <p className="text-xs text-[#B84312]/80 dark:text-orange-300 leading-relaxed">{t('leadFormConfig.linkedWhereNote')}</p>
     </section>
   );
 }

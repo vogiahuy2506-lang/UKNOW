@@ -32,6 +32,7 @@ import {
   HiOutlineClipboardCopy,
   HiOutlineCheck,
   HiOutlineTrendingUp,
+  HiOutlineSparkles,
 } from 'react-icons/hi';
 
 const MODAL_OVERLAY = 'fixed inset-0 z-[9999] flex items-center justify-center p-4';
@@ -1210,6 +1211,20 @@ export default function Products({ defaultViewMode = 'compact' } = {}) {
                               <span className="hidden xl:inline">
                                 {creatingPageId === product.id ? 'Đang tạo...' : 'Tạo trang bán'}
                               </span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                navigate('/assistant', {
+                                  state: {
+                                    initialPrompt: `Viết giúp mình 1 mẫu tin Zalo giới thiệu sản phẩm "${product.productName}"${product.price ? ` (giá: ${product.price})` : ''} thật tự nhiên rồi lưu luôn vào Thư viện nội dung nhé!`,
+                                  },
+                                })
+                              }
+                              className="p-1.5 text-[#E85A1B] dark:text-orange-400 hover:bg-[#FFF4EE] dark:hover:bg-orange-950/40 rounded-lg transition-colors"
+                              title="Nhờ AI viết tin Zalo giới thiệu sản phẩm này"
+                            >
+                              <HiOutlineSparkles className="w-4 h-4" />
                             </button>
                             {/* Nút Xem chi tiết */}
                             <button

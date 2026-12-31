@@ -110,6 +110,44 @@ export async function deleteLandingPageAdmin(id) {
   await api.delete(`/admin/landing-pages/${id}`);
 }
 
+export async function duplicateLandingPageAdmin(id) {
+  const { data } = await api.post(`/admin/landing-pages/${id}/duplicate`);
+  if (!data?.success || !data?.data) throw new Error(data?.message || 'Không nhân bản được trang');
+  return data.data;
+}
+
+export async function auditLandingPageCroAdmin(id, stats = {}) {
+  const { data } = await api.post(`/admin/landing-pages/${id}/cro-audit`, { stats });
+  if (!data?.success || !data?.data) throw new Error(data?.message || 'Không thể chấm điểm trang');
+  return data.data;
+}
+
+export async function listLandingSubpages(landingPageId) {
+  const { data } = await api.get(`/admin/landing-pages/${landingPageId}/subpages`);
+  return Array.isArray(data?.data) ? data.data : [];
+}
+
+export async function createLandingSubpage(landingPageId, body) {
+  const { data } = await api.post(`/admin/landing-pages/${landingPageId}/subpages`, body);
+  if (!data?.success || !data?.data) throw new Error(data?.message || 'Không thể tạo trang con');
+  return data.data;
+}
+
+export async function updateLandingSubpage(landingPageId, subpageId, body) {
+  const { data } = await api.put(`/admin/landing-pages/${landingPageId}/subpages/${subpageId}`, body);
+  if (!data?.success || !data?.data) throw new Error(data?.message || 'Không thể cập nhật trang con');
+  return data.data;
+}
+
+export async function deleteLandingSubpage(landingPageId, subpageId) {
+  await api.delete(`/admin/landing-pages/${landingPageId}/subpages/${subpageId}`);
+}
+
+export async function reorderLandingSubpages(landingPageId, orderedIds) {
+  const { data } = await api.put(`/admin/landing-pages/${landingPageId}/subpages/reorder`, { orderedIds });
+  return Array.isArray(data?.data) ? data.data : [];
+}
+
 /**
  * Thống kê landing (view / click / submit) — dùng chung API dashboard.
  *

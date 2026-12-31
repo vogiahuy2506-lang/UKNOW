@@ -3,10 +3,12 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../../stores/authStore';
 import { useScrollPersistence } from '../../../hooks/useScrollPersistence';
 import { useI18n } from '../../../i18n';
+import { SlidingActivePill } from '../../motion/MotionPrimitives';
 import {
   HiOutlineCollection,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
+  HiOutlineChevronDown,
   HiOutlineSearch,
   HiOutlineX,
 } from 'react-icons/hi';
@@ -68,8 +70,8 @@ function SubmenuPanel({ item, onClose }) {
   };
 
   return (
-    <div className="fixed left-[44px] w-56 bg-white dark:bg-dk-surface shadow-2xl z-50 flex flex-col rounded-r-2xl border border-gray-200 dark:border-dk-border border-l-0"
-      style={{ top: 44, height: 'calc(100vh - 44px)' }}>
+    <div className="fixed left-[60px] w-56 bg-white dark:bg-dk-surface shadow-2xl z-50 flex flex-col rounded-r-2xl border border-gray-200 dark:border-dk-border border-l-0"
+      style={{ top: 52, height: 'calc(100vh - 52px)' }}>
       <div className="h-12 flex items-center px-4 shrink-0 border-b border-gray-100 dark:border-dk-border">
         <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-dk-raised transition-colors mr-2 -ml-2">
           <HiOutlineChevronRight className="w-4 h-4 text-gray-400 rotate-180" />
@@ -135,14 +137,26 @@ function SubmenuPanel({ item, onClose }) {
 // ── Sidebar Component ───────────────────────────────────────────────────────
 
 const SIDEBAR_SIMPLE_MODE_KEY = 'founder_ai_sidebar_simple_mode';
-const CORE_SIMPLE_MENU_KEYS = new Set([
-  'home',
-  'ai_assistant',
-  'inbox',
-  'campaign_management',
-  'customers',
-  'channel_management',
-]);
+
+// Từ khoá đời thường giúp người dùng low-tech tìm đúng tính năng dù không nhớ tên mục
+const MENU_SYNONYMS = {
+  home: 'trang chu tong quan home',
+  ai_assistant: 'tro ly ai chat hoi tao giup',
+  inbox: 'hop thu tin nhan khach hoi tra loi inbox',
+  customers: 'khach hang danh ba crm the tag',
+  campaign_management: 'chien dich gui tin zalo email lich hen',
+  html_pages: 'trang ban hang landing page web',
+  landing_pages: 'trang ban hang landing page web',
+  forms: 'bieu mau form dat lich dang ky',
+  dashboard: 'bao cao marketing doanh thu thong ke',
+  products: 'san pham khoa hoc gia ban',
+  channel_management: 'kenh ket noi zalo email facebook telegram whatsapp',
+  email_templates: 'thu vien noi dung mau tin email zalo',
+  media_library: 'thu vien anh tep media',
+  employees: 'nhan vien phan quyen doi ngu',
+  billing: 'goi dich vu nap luot thanh toan hoa don',
+  ai_profile: 'ho so doanh nghiep thuong hieu giong van',
+};
 
 const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
   const { t, locale } = useI18n();
@@ -173,6 +187,30 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
   const ctxPermissions = activeContext?.permissions || {};
 
   const [floatingItem, setFloatingItem] = useState(null);
+  const [hoverExpanded, setHoverExpanded] = useState(false);
+  const hoverTimerRef = useRef(null);
+
+  useEffect(() => () => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+  }, []);
+
+  const handleMouseEnterSidebar = () => {
+    if (isMobile || isSuperAdmin || isOpen) return;
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    setHoverExpanded(true);
+  };
+
+  const handleMouseLeaveSidebar = () => {
+    if (isMobile || isSuperAdmin || isOpen) return;
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      setHoverExpanded(false);
+    }, 100);
+  };
+
+  // Trạng thái hiển thị mở rộng: trên Desktop User, mở khi được ghim (isOpen) HOẶC khi đang rê chuột (hoverExpanded)
+  const isVisuallyOpen = isMobile ? isOpen : (isOpen || (!isSuperAdmin && hoverExpanded));
+  const isHoverOverlay = !isSuperAdmin && !isMobile && !isOpen && hoverExpanded;
 
   const filterItem = (item) => {
     if (item.hideInProd && import.meta.env.MODE === 'production') return false;
@@ -286,10 +324,11 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
   const handleNavClose = () => {
     setFloatingItem(null);
+    setHoverExpanded(false);
     if (isMobile && onClose) onClose();
   };
 
-  const isDesktopExpanded = !isMobile && isOpen;
+  const isDesktopExpanded = !isMobile && isVisuallyOpen;
 
   const [simpleMode, setSimpleMode] = useState(() => {
     if (import.meta.env.VITEST) return false;
@@ -324,24 +363,35 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
   const visibleMenuItems = (() => {
     if (isSuperAdmin || !simpleMode) return fullVisibleMenuItems;
-    const flatLeaves = [];
+    const allLeaves = [];
     for (const item of fullVisibleMenuItems) {
       if (item.children) {
-        for (const child of item.children) {
-          const basePath = child.path ? child.path.split('?')[0] : '';
-          const isCurrent = Boolean(basePath) && (
-            location.pathname === basePath
-            || (!child.end && location.pathname.startsWith(`${basePath}/`))
-          );
-          if (CORE_SIMPLE_MENU_KEYS.has(child.key) || isCurrent) {
-            flatLeaves.push(child);
-          }
-        }
-      } else if (CORE_SIMPLE_MENU_KEYS.has(item.key)) {
-        flatLeaves.push(item);
+        for (const child of item.children) allLeaves.push(child);
+      } else {
+        allLeaves.push(item);
       }
     }
-    return flatLeaves.length > 0 ? flatLeaves : fullVisibleMenuItems;
+    const dailyOrder = ['home', 'ai_assistant', 'inbox', 'campaign_management', 'customers'];
+    const toolsOrder = ['html_pages', 'landing_pages', 'forms', 'dashboard'];
+    const dailyItems = dailyOrder
+      .map((k) => allLeaves.find((l) => l.key === k))
+      .filter(Boolean)
+      .map((l, idx) => (idx === 0 ? { ...l, _sectionHeader: 'Hằng ngày' } : l));
+    const toolItems = toolsOrder
+      .map((k) => allLeaves.find((l) => l.key === k))
+      .filter(Boolean)
+      .map((l, idx) => (idx === 0 ? { ...l, _sectionHeader: 'Công cụ' } : l));
+    const pickedKeys = new Set([...dailyItems, ...toolItems].map((i) => i.key));
+    const currentExtras = allLeaves.filter((child) => {
+      if (pickedKeys.has(child.key)) return false;
+      const basePath = child.path ? child.path.split('?')[0] : '';
+      return Boolean(basePath) && (
+        location.pathname === basePath
+        || (!child.end && location.pathname.startsWith(`${basePath}/`))
+      );
+    });
+    const combined = [...dailyItems, ...toolItems, ...currentExtras];
+    return combined.length > 0 ? combined : fullVisibleMenuItems;
   })();
 
   const [expandedGroupKeys, setExpandedGroupKeys] = useState(() => {
@@ -422,7 +472,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         : `w-[calc(100%-18px)] flex items-center gap-2 py-1.5 pl-3 pr-2 text-[13px] ml-[18px] border-l-2 rounded-r-lg transition-colors ${
             isActiveChild
               ? 'border-l-orange-500 text-orange-600 dark:text-orange-400 font-medium bg-orange-50 dark:bg-orange-950/40'
-              : 'border-l-gray-200 dark:border-l-slate-800 text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/40 hover:border-l-gray-300 dark:hover:border-l-slate-700'
+              : 'border-l-gray-200 dark:border-l-dk-border text-gray-600 dark:text-dk-text2 hover:text-gray-900 dark:hover:text-dk-text hover:bg-gray-50 dark:hover:bg-dk-raised/40 hover:border-l-gray-300 dark:hover:border-l-dk-border-strong'
           }`;
 
       if (child.action === 'openCreateCampaignModal') {
@@ -488,21 +538,27 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
     });
   };
 
-  const sidebarWidth = isMobile ? 280 : (isOpen ? (isSuperAdmin ? 236 : 220) : 44);
+  const sidebarWidth = isMobile ? 280 : (isVisuallyOpen ? (isSuperAdmin ? 236 : 228) : 60);
   const mobileHidden = isMobile && !isOpen;
-  const normalizedAdminFilter = isSuperAdmin ? adminFilter.trim().toLowerCase() : '';
-  const displayedMenuItems = normalizedAdminFilter
-    ? visibleMenuItems
+  const normalizedFilter = adminFilter.trim().toLowerCase();
+  const matchesFilterText = (entry) => {
+    if (!normalizedFilter) return true;
+    const name = String(entry?.name || '').toLowerCase();
+    const synonyms = MENU_SYNONYMS[entry?.key] || '';
+    return name.includes(normalizedFilter) || synonyms.includes(normalizedFilter);
+  };
+  // Khi người dùng gõ ô tìm kiếm, tự động tìm trên TOÀN BỘ tính năng (kể cả đang ở chế độ 6 mục chính)
+  const filterBaseItems = normalizedFilter ? fullVisibleMenuItems : visibleMenuItems;
+  const displayedMenuItems = normalizedFilter
+    ? filterBaseItems
         .map((item) => {
           if (!item.children) {
-            return item.name?.toLowerCase().includes(normalizedAdminFilter) ? item : null;
+            return matchesFilterText(item) ? item : null;
           }
-          if (item.name?.toLowerCase().includes(normalizedAdminFilter)) {
+          if (matchesFilterText(item)) {
             return item;
           }
-          const matchedChildren = item.children.filter((c) =>
-            c.name?.toLowerCase().includes(normalizedAdminFilter)
-          );
+          const matchedChildren = item.children.filter((c) => matchesFilterText(c));
           return matchedChildren.length > 0 ? { ...item, children: matchedChildren } : null;
         })
         .filter(Boolean)
@@ -515,13 +571,15 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         <div className="fixed inset-0 z-40" onClick={() => setFloatingItem(null)} />
       )}
 
-      {/* Floating submenu panel (for collapsed sidebar) */}
-      {floatingItem && !isDesktopExpanded && (
+      {/* Floating submenu panel (chỉ dùng cho Super Admin khi thu gọn) */}
+      {floatingItem && isSuperAdmin && !isDesktopExpanded && (
         <SubmenuPanel item={floatingItem} onClose={() => setFloatingItem(null)} />
       )}
 
       <aside
-        className={`fixed left-0 h-full ${isSuperAdmin ? 'bg-white border-gray-200' : 'bg-[#FBF8F3] border-[#ECE6DC]'} dark:bg-dk-bg border-r dark:border-dk-border z-50 flex flex-col transition-all duration-300 ${isMobile ? 'top-0' : ''} ${mobileHidden ? '-translate-x-full' : 'translate-x-0'}`}
+        onMouseEnter={handleMouseEnterSidebar}
+        onMouseLeave={handleMouseLeaveSidebar}
+        className={`fixed left-0 h-full ${isSuperAdmin ? 'bg-white border-gray-200' : 'bg-[#F7F3EC] border-[#ECE6DC]'} dark:bg-dk-bg border-r dark:border-dk-border z-50 flex flex-col transition-all duration-200 ease-out ${isHoverOverlay ? 'shadow-[12px_0_32px_-12px_rgba(0,0,0,0.28)]' : ''} ${isMobile ? 'top-0' : ''} ${mobileHidden ? '-translate-x-full' : 'translate-x-0'}`}
         style={{
           width: sidebarWidth,
           top: isMobile ? 0 : topOffset,
@@ -537,19 +595,18 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
           </div>
         )}
 
-        {/* Navigation */}
-        <TooltipProvider delayDuration={180}>
-        <nav ref={navRef} className={`flex-1 overflow-y-auto py-3 min-h-0 ${isOpen || isMobile ? 'px-3' : 'px-2'}`}>
-          {isSuperAdmin && (isOpen || isMobile) && (
-            <div className="mb-2.5 relative">
-              <HiOutlineSearch className="w-3.5 h-3.5 text-gray-400 dark:text-dk-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        {/* Chỉ hiện ô lọc danh mục cho Super Admin (User đã có Tìm nhanh Ctrl+K duy nhất ở Topbar) */}
+        {isSuperAdmin && (isOpen || isMobile) && (
+          <div className="px-3 pt-3 pb-1 shrink-0">
+            <div className="relative">
+              <HiOutlineSearch className="w-3.5 h-3.5 text-[#8A8177] dark:text-dk-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={adminFilter}
                 onChange={(e) => setAdminFilter(e.target.value)}
                 placeholder={locale === 'en' ? 'Filter menu...' : 'Lọc danh mục...'}
-                aria-label={locale === 'en' ? 'Filter menu' : 'Lọc danh mục'}
-                className="w-full h-8 pl-8 pr-7 text-xs rounded-lg bg-gray-50 dark:bg-dk-inset border border-gray-200/80 dark:border-dk-border text-gray-700 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted focus:outline-none focus:border-primary-400 focus:ring-1 focus:ring-primary-400/30"
+                aria-label={locale === 'en' ? 'Filter menu' : 'Tìm nhanh tính năng'}
+                className="w-full h-8 pl-8 pr-7 text-xs rounded-full bg-white dark:bg-dk-inset border border-[#E5DDD0] dark:border-dk-border text-[#2C2825] dark:text-dk-text placeholder-[#8A8177] dark:placeholder-dk-muted focus:outline-none focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/15"
               />
               {adminFilter && (
                 <button
@@ -562,12 +619,17 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
                 </button>
               )}
             </div>
-          )}
+          </div>
+        )}
+
+        {/* Navigation */}
+        <TooltipProvider delayDuration={180}>
+        <nav ref={navRef} className={`flex-1 overflow-y-auto py-2.5 min-h-0 ${isVisuallyOpen || isMobile ? 'px-3' : 'px-2'}`}>
           <div className="flex flex-col gap-1">
             {displayedMenuItems.map((item) => {
               const itemKey = getMenuItemKey(item);
 
-              if (!isOpen && !isMobile) {
+              if (!isVisuallyOpen && !isMobile) {
                 const isItemActive = item.external
                   ? false
                   : item.children
@@ -616,7 +678,7 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
 
               if (item.children) {
                 const isGroupActive = isParentActive(item);
-                const isExpanded = Boolean(normalizedAdminFilter) || expandedGroupKeys.has(itemKey);
+                const isExpanded = Boolean(normalizedFilter) || expandedGroupKeys.has(itemKey);
 
                 return (
                   <div key={itemKey} className={isSuperAdmin ? 'mb-0.5' : undefined}>
@@ -703,29 +765,44 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
               }
 
               return (
-                <div key={itemKey}>
+                <div key={itemKey} className="relative">
+                  {item._sectionHeader && (isVisuallyOpen || isMobile) && (
+                    <p className={`px-3 text-[10px] font-bold uppercase tracking-[0.08em] text-[#8A8177] dark:text-dk-muted ${item._sectionHeader === 'Công cụ' ? 'mt-4 mb-1.5' : 'mt-1 mb-1.5'}`}>
+                      {item._sectionHeader}
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleParentClick(item)}
                     title={item.name}
                     data-menu-level="item"
                     aria-current={isLeafActive ? 'page' : undefined}
-                    className={`w-full flex items-center rounded-full py-2 px-3 text-[13px] transition-colors ${
+                    className={`relative w-full flex items-center rounded-xl py-2 px-3 text-[13px] transition-colors ${
                       isLeafActive
                         ? isSuperAdmin
-                          ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-medium'
-                          : 'bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text font-semibold border border-[#ECE6DC] dark:border-dk-border shadow-sm'
-                        : 'text-[#57514A] dark:text-dk-text hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F3EFE8] dark:hover:bg-dk-raised/50'
+                          ? 'text-orange-600 dark:text-orange-400 font-semibold'
+                          : 'text-[#2C2825] dark:text-dk-text font-semibold'
+                        : 'text-[#57514A] dark:text-dk-text hover:text-[#2C2825] dark:hover:text-dk-text hover:bg-[#F3EFE8]/80 dark:hover:bg-dk-raised/50'
                     }`}
                   >
-                    <item.icon className={`w-4 h-4 flex-shrink-0 mr-2.5 ${isLeafActive ? 'text-[#E85A1B] dark:text-orange-400' : 'text-[#8A8177] dark:text-dk-muted'}`} />
-                    <span className="flex-1 text-left truncate">{item.name}</span>
+                    {isLeafActive && (
+                      <SlidingActivePill
+                        layoutId={isSuperAdmin ? 'admin-sidebar-active-pill' : 'user-sidebar-active-pill'}
+                        className={
+                          isSuperAdmin
+                            ? 'bg-orange-50 dark:bg-orange-950/40'
+                            : 'bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border shadow-[0_2px_8px_-4px_rgba(44,40,37,0.12)]'
+                        }
+                      />
+                    )}
+                    <item.icon className={`relative z-10 w-4 h-4 flex-shrink-0 mr-2.5 transition-colors ${isLeafActive ? 'text-[#E85A1B] dark:text-orange-400' : 'text-[#8A8177] dark:text-dk-muted'}`} />
+                    <span className="relative z-10 flex-1 text-left truncate">{item.name}</span>
                   </button>
                 </div>
               );
             })}
             {visibleMenuItems.length === 0 && (
-              <div className={`py-8 text-center text-gray-400 dark:text-dk-muted text-xs ${isOpen || isMobile ? 'px-2' : 'hidden'}`}>
+              <div className={`py-8 text-center text-gray-400 dark:text-dk-muted text-xs ${isVisuallyOpen || isMobile ? 'px-2' : 'hidden'}`}>
                 {t('employee.noPermissionsAssigned')}
               </div>
             )}
@@ -734,22 +811,23 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
         </TooltipProvider>
 
         {/* Footer */}
-        <div className="p-2 shrink-0 space-y-1.5">
-          {!isSuperAdmin && (isOpen || isMobile) && fullVisibleMenuItems.length > 0 && (
+        <div className="p-2.5 shrink-0 space-y-1.5">
+          {!isSuperAdmin && (isVisuallyOpen || isMobile) && fullVisibleMenuItems.length > 0 && (
             <button
               type="button"
               onClick={toggleSimpleMode}
               data-testid="sidebar-simple-mode-toggle"
-              className="w-full flex items-center justify-center gap-1.5 rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-raised px-3 py-2 text-xs font-semibold text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-[#ECE6DC] dark:border-dk-border bg-white/80 dark:bg-dk-raised px-3 py-1.5 text-xs font-medium text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50 hover:text-[#E85A1B] transition-colors"
             >
-              {simpleMode ? 'Mở rộng tất cả tính năng' : 'Thu gọn còn 5 mục chính'}
+              <HiOutlineChevronDown className={`w-3.5 h-3.5 transition-transform ${simpleMode ? '' : 'rotate-180'}`} />
+              <span>{simpleMode ? 'Kênh & Cài đặt khác' : 'Thu gọn menu chính'}</span>
             </button>
           )}
           {isMobile ? (
             <NavLink
               to={isSuperAdmin ? '/admin' : '/app/settings/ai-profile'}
               className={({ isActive }) =>
-                `flex items-center rounded-xl py-2 px-3 transition-colors ${isActive ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400' : 'text-gray-400 dark:text-dk-text2 hover:bg-gray-50 dark:hover:bg-dk-raised/50 hover:text-gray-900 dark:hover:text-dk-text'}`
+                `flex items-center rounded-xl py-2 px-3 transition-colors ${isActive ? 'bg-[#FFF4EE] dark:bg-orange-950/40 text-[#E85A1B] dark:text-orange-400' : 'text-gray-400 dark:text-dk-text2 hover:bg-gray-50 dark:hover:bg-dk-raised/50 hover:text-gray-900 dark:hover:text-dk-text'}`
               }
               onClick={handleNavClose}
             >
@@ -763,16 +841,26 @@ const Sidebar = ({ isOpen, isMobile, onClose, onToggle, topOffset = 0 }) => {
             </NavLink>
           ) : (
             <button
-              onClick={onToggle}
-              title={isOpen ? t('sidebar.collapseMenu') : t('sidebar.expandMenu')}
-              className={`w-full flex items-center rounded-xl py-2 text-gray-500 dark:text-dk-text2 hover:bg-gray-100/80 dark:hover:bg-dk-raised/60 hover:text-gray-900 dark:hover:text-dk-text transition-colors ${
-                isOpen ? 'justify-between px-3 border-t border-gray-100 dark:border-dk-border pt-2.5' : 'justify-center'
+              type="button"
+              onClick={() => {
+                setHoverExpanded(false);
+                onToggle?.();
+              }}
+              title={isOpen ? 'Bỏ ghim (rê chuột để mở)' : 'Ghim mở cố định'}
+              className={`w-full flex items-center rounded-xl py-2 text-[#78716C] dark:text-dk-text2 hover:bg-[#EFEAE1] dark:hover:bg-dk-raised/60 hover:text-[#2C2825] dark:hover:text-dk-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85A1B]/40 transition-colors ${
+                isVisuallyOpen ? 'justify-between px-3 border-t border-[#ECE6DC] dark:border-dk-border pt-2.5' : 'justify-center'
               }`}
             >
-              {isOpen ? (
+              {isVisuallyOpen ? (
                 <>
-                  <span className="text-xs font-medium">{t('sidebar.collapseMenu')}</span>
-                  <HiOutlineChevronLeft className="w-4 h-4 shrink-0" />
+                  <span className="text-xs font-medium truncate">
+                    {isOpen ? 'Bỏ ghim sidebar' : 'Ghim mở cố định'}
+                  </span>
+                  {isOpen ? (
+                    <HiOutlineChevronLeft className="w-4 h-4 shrink-0 text-[#E85A1B]" />
+                  ) : (
+                    <HiOutlineChevronRight className="w-4 h-4 shrink-0" />
+                  )}
                 </>
               ) : (
                 <HiOutlineChevronRight className="w-5 h-5" />

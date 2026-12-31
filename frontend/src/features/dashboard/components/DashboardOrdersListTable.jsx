@@ -32,7 +32,7 @@ const ORDER_STATUS_CONFIG = {
 const CHANNEL_CONFIG = {
   email: { cls: 'bg-sky-100 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300', label: 'Email' },
   zalo: { cls: 'bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300', label: 'Zalo' },
-  zalo_group: { cls: 'bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300', label: 'Zalo Group' },
+  zalo_group: { cls: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300', label: 'Zalo Group' },
 };
 
 const getOrderStatusCfg = (group) =>
@@ -109,7 +109,7 @@ const journeyEventColor = (eventType) => {
   const type = String(eventType || '').toLowerCase();
   if (type === 'email_sent' || type === 'zalo_sent') return 'bg-sky-100 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400';
   if (type === 'email_opened') return 'bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400';
-  if (type === 'email_clicked' || type === 'zalo_clicked') return 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400';
+  if (type === 'email_clicked' || type === 'zalo_clicked') return 'bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300';
   if (type === 'attachment_downloaded') return 'bg-yellow-100 dark:bg-yellow-950/40 text-yellow-600 dark:text-yellow-400';
   if (type === 'course_interest' || type === 'order_pending') return 'bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400';
   if (type === 'course_purchase' || type === 'order_completed') return 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400';
@@ -723,7 +723,7 @@ const DashboardOrdersListTable = ({
   const _CHANNEL_CONFIG = {
     email: { cls: 'bg-sky-100 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300', label: t('channel.email') },
     zalo: { cls: 'bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300', label: t('channel.zalo') },
-    zalo_group: { cls: 'bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300', label: t('channel.zaloGroup') },
+    zalo_group: { cls: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300', label: t('channel.zaloGroup') },
   };
 
   const STATUS_TABS = [
@@ -830,7 +830,7 @@ const DashboardOrdersListTable = ({
   const CHANNEL_OPTIONS = [
     { value: 'email', label: t('channel.email'), badge: 'bg-sky-100 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300' },
     { value: 'zalo', label: t('channel.zalo'), badge: 'bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' },
-    { value: 'zalo_group', label: t('channel.zaloGroup'), badge: 'bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300' },
+    { value: 'zalo_group', label: t('channel.zaloGroup'), badge: 'bg-[#FFE9DC] dark:bg-orange-950 text-[#B84312] dark:text-orange-300' },
   ];
   const isChannelFiltered = channelFilters.length > 0;
   const allChannelSelected = channelFilters.length === 0;

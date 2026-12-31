@@ -11067,9 +11067,18 @@ Feel free to ask me anything!`,
 
   // Error Boundary
   errorBoundary: {
-    title: 'An Error Occurred',
-    message: 'An unknown error occurred',
-    goHome: 'Return to Home',
+    badge: 'Temporary display issue',
+    title: 'This page hit a small snag',
+    message: 'Your data is safe. Simply reload the page or return to the homepage to continue.',
+    updateHint: 'A new version was just released — click Reload page to get the latest update.',
+    reload: 'Reload page',
+    goHome: 'Go to homepage',
+    goBack: 'Go back',
+    showDetails: 'Technical details (for support)',
+    hideDetails: 'Hide technical details',
+    copyDetails: 'Copy error',
+    copied: 'Copied',
+    unknownError: 'Unknown display error',
   },
 
   // Context Switcher

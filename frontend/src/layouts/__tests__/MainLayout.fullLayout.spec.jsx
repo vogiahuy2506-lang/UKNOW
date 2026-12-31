@@ -77,7 +77,7 @@ describe('MainLayout — trình dựng chiến dịch là full-screen editor (is
   it('/app/campaigns (danh sách) → trang thường: có padding, có header và banner credit', () => {
     renderAt('/app/campaigns');
 
-    expect(screen.getByRole('main').className.split(' ')).toContain('p-4');
+    expect(screen.getByRole('main').className.split(' ')).toContain('px-6');
     expect(screen.getByTestId('credit-banner')).toBeInTheDocument();
     expect(screen.getByTestId('global-header')).toBeInTheDocument();
   });
@@ -102,13 +102,12 @@ describe('MainLayout — trình soạn Biểu mẫu là trang soạn tràn màn 
   );
 
   it.each(['/app/forms', '/app/forms/12/submissions', '/app/forms/new/extra'])(
-    '%s → trang thường: có đệm, bo góc và banner credit',
+    '%s → trang thường: có đệm và banner credit',
     (path) => {
       renderAt(path);
 
       const classes = screen.getByRole('main').className.split(' ');
-      expect(classes).toContain('p-4');
-      expect(classes).not.toContain('rounded-none');
+      expect(classes).toContain('px-6');
       expect(screen.getByTestId('credit-banner')).toBeInTheDocument();
     }
   );
@@ -158,26 +157,26 @@ describe('MainLayout — khi mở modal soạn template (template-editor:change)
   });
 
   it('sidebar đang MỞ: mở modal thu sidebar, đóng modal mở lại (không đổi hẳn lựa chọn lưu localStorage)', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'true');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'true');
     renderAt('/app/settings/templates');
     const sidebarW = () => document.documentElement.style.getPropertyValue('--sidebar-w');
-    expect(sidebarW()).toBe('220px');
+    expect(sidebarW()).toBe('228px');
 
     act(() => {
       window.dispatchEvent(new CustomEvent('template-editor:change', { detail: { open: true } }));
     });
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
 
     act(() => {
       window.dispatchEvent(new CustomEvent('template-editor:change', { detail: { open: false } }));
     });
-    expect(sidebarW()).toBe('220px');
-    expect(localStorage.getItem('founder_ai_sidebar_open')).toBe('true');
-    localStorage.removeItem('founder_ai_sidebar_open');
+    expect(sidebarW()).toBe('228px');
+    expect(localStorage.getItem('founder_ai_sidebar_pinned_v3')).toBe('true');
+    localStorage.removeItem('founder_ai_sidebar_pinned_v3');
   });
 
   it('sidebar đang THU: đóng modal vẫn giữ thu', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'false');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'false');
     renderAt('/app/settings/templates');
 
     act(() => {
@@ -186,9 +185,9 @@ describe('MainLayout — khi mở modal soạn template (template-editor:change)
     act(() => {
       window.dispatchEvent(new CustomEvent('template-editor:change', { detail: { open: false } }));
     });
-    expect(document.documentElement.style.getPropertyValue('--sidebar-w')).toBe('44px');
-    expect(localStorage.getItem('founder_ai_sidebar_open')).toBe('false');
-    localStorage.removeItem('founder_ai_sidebar_open');
+    expect(document.documentElement.style.getPropertyValue('--sidebar-w')).toBe('60px');
+    expect(localStorage.getItem('founder_ai_sidebar_pinned_v3')).toBe('false');
+    localStorage.removeItem('founder_ai_sidebar_pinned_v3');
   });
 });
 
@@ -199,7 +198,7 @@ describe('MainLayout — khi mở modal soạn template (template-editor:change)
 describe('MainLayout — trang chiến dịch toàn màn hình (wizard, chi tiết, trình dựng)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorage.removeItem('founder_ai_sidebar_open');
+    localStorage.removeItem('founder_ai_sidebar_pinned_v3');
   });
 
   const GoTo = () => {
@@ -232,60 +231,60 @@ describe('MainLayout — trang chiến dịch toàn màn hình (wizard, chi ti�
   );
 
   it.each(['/app/campaigns', '/app/campaigns?tab=drafts'])('%s (danh sách) → trang thường, có header, banner và menu đúng trạng thái', (path) => {
-    localStorage.setItem('founder_ai_sidebar_open', 'true');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'true');
     renderAt(path);
     expect(screen.getByTestId('global-header')).toBeInTheDocument();
     expect(screen.getByTestId('credit-banner')).toBeInTheDocument();
-    expect(screen.getByRole('main').className.split(' ')).toContain('p-4');
-    expect(sidebarW()).toBe('220px');
+    expect(screen.getByRole('main').className.split(' ')).toContain('px-6');
+    expect(sidebarW()).toBe('228px');
   });
 
   it('menu đang MỞ: vào /simple thu menu, về danh sách trả menu mở, localStorage vẫn là true', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'true');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'true');
     renderWithNav('/app/campaigns');
-    expect(sidebarW()).toBe('220px');
+    expect(sidebarW()).toBe('228px');
     go('/app/campaigns/simple');
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
     go('/app/campaigns');
-    expect(sidebarW()).toBe('220px');
-    expect(localStorage.getItem('founder_ai_sidebar_open')).toBe('true');
+    expect(sidebarW()).toBe('228px');
+    expect(localStorage.getItem('founder_ai_sidebar_pinned_v3')).toBe('true');
   });
 
   it('menu đang THU: vào rồi ra vẫn thu', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'false');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'false');
     renderWithNav('/app/campaigns');
     go('/app/campaigns/simple');
     go('/app/campaigns');
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
   });
 
   it('đi giữa hai trang toàn màn hình (wizard → chi tiết → builder) KHÔNG mở lại menu giữa chừng; ra ngoài mới trả', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'true');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'true');
     renderWithNav('/app/campaigns');
     go('/app/campaigns/simple');
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
     go('/app/campaigns/123');
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
     go('/app/campaigns/123/builder');
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
     go('/app/settings/templates');
-    expect(sidebarW()).toBe('220px');
+    expect(sidebarW()).toBe('228px');
   });
 
   it('mở thẳng vào trang toàn màn hình rồi rời đi: trả menu về trạng thái lưu trước đó', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'true');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'true');
     renderWithNav('/app/campaigns/simple');
-    expect(sidebarW()).toBe('44px');
+    expect(sidebarW()).toBe('60px');
     go('/app/campaigns');
-    expect(sidebarW()).toBe('220px');
+    expect(sidebarW()).toBe('228px');
   });
 
   it('người dùng tự bấm mở menu khi đang ở trang toàn màn hình: tôn trọng, không ép thu lại', () => {
-    localStorage.setItem('founder_ai_sidebar_open', 'false');
+    localStorage.setItem('founder_ai_sidebar_pinned_v3', 'false');
     renderWithNav('/app/campaigns/simple');
     fireEvent.click(screen.getByTestId('sidebar-toggle'));
-    expect(sidebarW()).toBe('220px');
+    expect(sidebarW()).toBe('228px');
     go('/app/campaigns/123');
-    expect(sidebarW()).toBe('220px');
+    expect(sidebarW()).toBe('228px');
   });
 });

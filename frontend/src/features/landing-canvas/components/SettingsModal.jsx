@@ -9,6 +9,7 @@ import {
   HiOutlineExternalLink,
   HiOutlineClipboardCopy,
   HiOutlineClipboardList,
+  HiOutlineSparkles,
 } from 'react-icons/hi';
 import toast from 'react-hot-toast';
 import { useI18n } from '../../../i18n';
@@ -21,6 +22,7 @@ import LeadFormConfigPanel from './LeadFormConfigPanel.jsx';
 import CustomDomainPanel from './CustomDomainPanel.jsx';
 import RestoreFreeLinkPanel from './RestoreFreeLinkPanel.jsx';
 import RetryFreeLinkPanel from './RetryFreeLinkPanel.jsx';
+import LandingEnhancementsPanel from './LandingEnhancementsPanel.jsx';
 import useLandingDomainInfo from '../hooks/useLandingDomainInfo.js';
 import { SYSTEM_BASE_DOMAIN, isFreeLinkPending } from '../utils/landingDomain.js';
 import { buildFormRows } from '../utils/landingFormLink.js';
@@ -54,6 +56,7 @@ export default function SettingsModal({ open, onClose, form, setForm, editingId,
   // nhầm khoá mới thay vì cập nhật đúng section.
   const [expandedSections, setExpandedSections] = useState({
     'lead-form': true,
+    enhancements: false,
     images: false,
   });
 
@@ -551,13 +554,31 @@ export default function SettingsModal({ open, onClose, form, setForm, editingId,
               </div>
             </div>
           </SectionCard>
+
+          {/* SEO, Zalo/FB Share Preview, Pixel IDs, Floating CTA & Auto-Followup */}
+          <SectionCard
+            expanded={expandedSections.enhancements}
+            onToggle={() => setExpandedSections((p) => ({ ...p, enhancements: !p.enhancements }))}
+            icon={<HiOutlineSparkles className="w-5 h-5 text-[#E85A1B]" />}
+            title="Chia sẻ Zalo/FB, Pixel & Nút liên hệ nổi"
+            badge="Tăng chuyển đổi"
+            badgeClass="bg-[#FFF4EE] text-[#E85A1B] dark:bg-orange-950/40 dark:text-orange-300"
+          >
+            {expandedSections.enhancements && (
+              <LandingEnhancementsPanel
+                form={form}
+                setForm={setForm}
+                displayDomain={form?.customDomainHostname || (form?.slug ? `${form.slug}.${BASE_DOMAIN}` : BASE_DOMAIN)}
+              />
+            )}
+          </SectionCard>
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 dark:border-dk-border bg-gray-50 dark:bg-dk-raised flex justify-end">
+        <div className="px-6 py-4 border-t border-[#F0EAE0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-gray-900 dark:bg-dk-strong text-white rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-dk-border-strong transition"
+            className="px-6 py-2.5 bg-[#E85A1B] hover:bg-[#D14C12] text-white rounded-full text-sm font-semibold shadow-sm transition"
           >
             Xong
           </button>

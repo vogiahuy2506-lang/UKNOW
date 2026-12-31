@@ -17,7 +17,7 @@ import { SPRING_SNAPPY, SPRING_SMOOTH, EASE_OUT_EXPO } from '../../../lib/motion
 const CHANNEL_TABS = [
   { key: 'email', label: 'Email', icon: HiOutlineMail, accent: 'text-orange-600 dark:text-orange-400' },
   { key: 'zalo', label: 'Zalo cá nhân', icon: HiOutlineChatAlt2, accent: 'text-emerald-600 dark:text-emerald-400' },
-  { key: 'zalo_group', label: 'Zalo nhóm', icon: HiOutlineUserGroup, accent: 'text-violet-600 dark:text-violet-400' },
+  { key: 'zalo_group', label: 'Zalo nhóm', icon: HiOutlineUserGroup, accent: 'text-[#E85A1B] dark:text-orange-' },
   { key: 'telegram', label: 'Telegram', icon: FaTelegramPlane, accent: 'text-sky-600 dark:text-sky-400' },
   { key: 'whatsapp', label: 'WhatsApp', icon: FaWhatsapp, accent: 'text-green-600 dark:text-green-400' },
 ];
@@ -31,10 +31,10 @@ const NODE_TYPE_LABELS = {
 
 const NODE_STYLE = {
   indigo: {
-    topBar: 'bg-indigo-500',
-    badge: 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400',
-    activeBorder: 'border-indigo-500 ring-4 ring-indigo-500/15',
-    port: 'bg-indigo-500',
+    topBar: 'bg-[#E85A1B]',
+    badge: 'bg-[#FFF4EE] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-',
+    activeBorder: 'border-[#E85A1B] ring-4 ring-[#E85A1B]/20',
+    port: 'bg-[#E85A1B]',
   },
   amber: {
     topBar: 'bg-amber-500',
@@ -61,10 +61,10 @@ const NODE_STYLE = {
     port: 'bg-emerald-500',
   },
   violet: {
-    topBar: 'bg-violet-500',
-    badge: 'bg-violet-50 dark:bg-violet-950/50 text-violet-600 dark:text-violet-400',
-    activeBorder: 'border-violet-500 ring-4 ring-violet-500/15',
-    port: 'bg-violet-500',
+    topBar: 'bg-[#E85A1B]',
+    badge: 'bg-[#FFF4EE] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-',
+    activeBorder: 'border-[#E85A1B] ring-4 ring-[#E85A1B]/20',
+    port: 'bg-[#E85A1B]',
   },
 };
 

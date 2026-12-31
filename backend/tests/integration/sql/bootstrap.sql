@@ -4513,3 +4513,121 @@ CREATE TABLE IF NOT EXISTS ai_workspace_memories (
 
 CREATE INDEX IF NOT EXISTS idx_ai_workspace_memories_user
   ON ai_workspace_memories (id_user, updated_at DESC);
+
+-- --- Migration 319: Nang cap thong minh cho Chien dich (stop_on_reply, event_triggers, ab_tests) ---
+ALTER TABLE campaigns
+  ADD COLUMN IF NOT EXISTS stop_on_reply BOOLEAN NOT NULL DEFAULT false;
+
+CREATE TABLE IF NOT EXISTS campaign_event_triggers (
+  id BIGSERIAL PRIMARY KEY,
+  workspace_owner_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  campaign_id BIGINT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+  trigger_type VARCHAR(40) NOT NULL
+    CHECK (trigger_type IN ('form_submitted', 'tag_added', 'customer_inactivity')),
+  trigger_config JSONB NOT NULL DEFAULT '{}'::jsonb,
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  cooldown_hours INTEGER NOT NULL DEFAULT 24,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_campaign_event_triggers_owner_type
+  ON campaign_event_triggers (workspace_owner_id, trigger_type, is_active);
+
+CREATE INDEX IF NOT EXISTS idx_campaign_event_triggers_campaign
+  ON campaign_event_triggers (campaign_id);
+
+CREATE TABLE IF NOT EXISTS campaign_ab_tests (
+  id BIGSERIAL PRIMARY KEY,
+  campaign_id BIGINT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+  run_id BIGINT REFERENCES campaign_runs(id) ON DELETE SET NULL,
+  variant_a_content TEXT NOT NULL,
+  variant_b_content TEXT NOT NULL,
+  test_ratio_percent INTEGER NOT NULL DEFAULT 20,
+  wait_hours INTEGER NOT NULL DEFAULT 2,
+  winner_metric VARCHAR(24) NOT NULL DEFAULT 'reply_rate'
+    CHECK (winner_metric IN ('reply_rate', 'open_rate')),
+  winner_variant VARCHAR(4)
+    CHECK (winner_variant IS NULL OR winner_variant IN ('A', 'B')),
+  status VARCHAR(24) NOT NULL DEFAULT 'draft'
+    CHECK (status IN ('draft', 'testing', 'completed', 'cancelled')),
+  evaluate_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_campaign_ab_tests_campaign
+  ON campaign_ab_tests (campaign_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_campaign_ab_tests_pending_eval
+  ON campaign_ab_tests (status, evaluate_at)
+  WHERE status = 'testing';
+
+
+-- Migration 320: Website / Landing Page đa trang con
+CREATE TABLE IF NOT EXISTS public.landing_page_subpages (
+  id BIGSERIAL PRIMARY KEY,
+  landing_page_id BIGINT NOT NULL REFERENCES public.landing_pages(id) ON DELETE CASCADE,
+  path VARCHAR(120) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  html_content TEXT NOT NULL DEFAULT '',
+  seo_meta JSONB NOT NULL DEFAULT '{}'::jsonb,
+  is_published BOOLEAN NOT NULL DEFAULT true,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_landing_page_subpages_site_path UNIQUE (landing_page_id, path)
+);
+
+CREATE INDEX IF NOT EXISTS idx_landing_page_subpages_site_order
+  ON public.landing_page_subpages (landing_page_id, sort_order ASC, id ASC);
+
+CREATE INDEX IF NOT EXISTS idx_landing_page_subpages_site_published_path
+  ON public.landing_page_subpages (landing_page_id, path)
+  WHERE is_published = true;
+
+
+-- Migration 321: CRM Pipeline (Kanban), Lead Scoring & Smart Segments
+ALTER TABLE public.customers
+  ADD COLUMN IF NOT EXISTS pipeline_stage VARCHAR(32) NOT NULL DEFAULT 'new',
+  ADD COLUMN IF NOT EXISTS deal_value BIGINT NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS lead_score INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS lead_temperature VARCHAR(16) NOT NULL DEFAULT 'cold',
+  ADD COLUMN IF NOT EXISTS last_activity_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS utm_source VARCHAR(120);
+
+CREATE INDEX IF NOT EXISTS idx_customers_owner_pipeline_stage
+  ON public.customers (COALESCE(workspace_owner_id, id_user), pipeline_stage);
+
+CREATE INDEX IF NOT EXISTS idx_customers_owner_lead_score
+  ON public.customers (COALESCE(workspace_owner_id, id_user), lead_score DESC);
+
+
+-- Migration 322: Marketing OS Wave 2-4 — UTM Short Links & Automation Recipes
+CREATE TABLE IF NOT EXISTS public.marketing_utm_links (
+  id BIGSERIAL PRIMARY KEY,
+  workspace_owner_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  code VARCHAR(24) NOT NULL UNIQUE,
+  title VARCHAR(180) NOT NULL,
+  target_url TEXT NOT NULL,
+  utm_source VARCHAR(80) NOT NULL DEFAULT 'direct',
+  utm_medium VARCHAR(80) NOT NULL DEFAULT 'social',
+  utm_campaign VARCHAR(120) NOT NULL DEFAULT '',
+  click_count INTEGER NOT NULL DEFAULT 0,
+  last_clicked_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_marketing_utm_links_owner
+  ON public.marketing_utm_links (workspace_owner_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.marketing_automation_recipes (
+  id BIGSERIAL PRIMARY KEY,
+  workspace_owner_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  recipe_key VARCHAR(48) NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  campaign_id BIGINT REFERENCES public.campaigns(id) ON DELETE SET NULL,
+  activated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_marketing_automation_recipes_owner_key UNIQUE (workspace_owner_id, recipe_key)
+);

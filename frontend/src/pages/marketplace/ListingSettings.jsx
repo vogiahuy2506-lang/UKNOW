@@ -157,7 +157,7 @@ const ListingSettings = ({ id: propId, onClose: propOnClose, onBack: propOnBack 
             <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
               listing.resource_type === 'campaign' 
                 ? 'bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400' 
-                : 'bg-purple-100 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400'
+                : 'bg-[#FFE9DC] dark:bg-orange-950 text-[#E85A1B] dark:text-orange-300'
             }`}>
               <TypeIcon className="w-5 h-5" />
             </div>
@@ -220,7 +220,7 @@ const ListingSettings = ({ id: propId, onClose: propOnClose, onBack: propOnBack 
               type="text"
               value={form.title}
               onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-dk-border dark:bg-dk-inset focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-gray-900 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-dk-border dark:bg-dk-inset focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/20 outline-none transition-all text-gray-900 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted"
               placeholder="Nhập tiêu đề template"
             />
           </div>
@@ -230,7 +230,7 @@ const ListingSettings = ({ id: propId, onClose: propOnClose, onBack: propOnBack 
             <textarea
               value={form.description}
               onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-dk-border dark:bg-dk-inset focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-gray-900 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted resize-none min-h-[100px]"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-dk-border dark:bg-dk-inset focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/20 outline-none transition-all text-gray-900 dark:text-dk-text placeholder-gray-400 dark:placeholder-dk-muted resize-none min-h-[100px]"
               placeholder="Mô tả chi tiết về template của bạn"
             />
           </div>
@@ -243,19 +243,19 @@ const ListingSettings = ({ id: propId, onClose: propOnClose, onBack: propOnBack 
               <button
                 type="button"
                 onClick={() => setForm((prev) => ({ ...prev, priceCredits: Math.max(0, prev.priceCredits - 1) }))}
-                className="w-10 h-10 rounded-lg border border-gray-200 dark:border-dk-border hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-gray-600 dark:text-dk-text2 font-semibold transition-colors"
+                className="w-10 h-10 rounded-lg border border-gray-200 dark:border-dk-border hover:border-[#E85A1B]/50 dark:hover:border-orange-500 hover:bg-[#FFF4EE] dark:hover:bg-orange-950 text-gray-600 dark:text-dk-text2 font-semibold transition-colors"
               >
                 −
               </button>
               <NumberInput
                 value={form.priceCredits}
                 onChange={(v) => setForm((prev) => ({ ...prev, priceCredits: parseInt(v, 10) || 0 }))}
-                className="w-24 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-dk-border dark:bg-dk-inset focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-center text-gray-900 dark:text-dk-text font-medium"
+                className="w-24 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-dk-border dark:bg-dk-inset focus:border-[#E85A1B] focus:ring-2 focus:ring-[#E85A1B]/20 outline-none transition-all text-center text-gray-900 dark:text-dk-text font-medium"
               />
               <button
                 type="button"
                 onClick={() => setForm((prev) => ({ ...prev, priceCredits: prev.priceCredits + 1 }))}
-                className="w-10 h-10 rounded-lg border border-gray-200 dark:border-dk-border hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-gray-600 dark:text-dk-text2 font-semibold transition-colors"
+                className="w-10 h-10 rounded-lg border border-gray-200 dark:border-dk-border hover:border-[#E85A1B]/50 dark:hover:border-orange-500 hover:bg-[#FFF4EE] dark:hover:bg-orange-950 text-gray-600 dark:text-dk-text2 font-semibold transition-colors"
               >
                 +
               </button>
@@ -290,7 +290,7 @@ const ListingSettings = ({ id: propId, onClose: propOnClose, onBack: propOnBack 
           <button
             onClick={handleSave}
             disabled={isSaving}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm shadow-indigo-500/25"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E85A1B] text-white font-medium hover:bg-[#D14C12] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm shadow-sm"
           >
             {isSaving ? (
               <div className="spinner w-4 h-4 border-2 border-white/30 border-t-white" />

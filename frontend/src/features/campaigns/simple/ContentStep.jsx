@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HiOutlineEye, HiOutlinePencilAlt, HiOutlinePlus, HiOutlineTemplate, HiOutlineTrash } from 'react-icons/hi';
+import toast from 'react-hot-toast';
+import { HiOutlineEye, HiOutlinePencilAlt, HiOutlinePlus, HiOutlineSparkles, HiOutlineTemplate, HiOutlineTrash } from 'react-icons/hi';
 import SimpleChoiceCard from './SimpleChoiceCard';
 import AiMessageWriter from '../../ai/AiMessageWriter';
 import IndustryPresetPicker from './IndustryPresetPicker';
@@ -8,6 +9,7 @@ import SimpleMessagePhonePreview from './SimpleMessagePhonePreview';
 import ZaloSafetyMeter from './ZaloSafetyMeter';
 import TemplateSearchSelect from '../components/TemplateSearchSelect';
 import NodeConfigTemplatePreviewModal from '../components/NodeConfigTemplatePreviewModal';
+import campaignApiService from '../services/campaignApi.service';
 import { loadTemplates, serviceFor } from './loadTemplates';
 import useAsyncResource from './useAsyncResource';
 import {
@@ -124,7 +126,7 @@ export function TemplatePanelView({ resource, kind, channel, content, patchConte
     return (
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200" data-testid="simple-templates-empty">
         <p>{t('simpleCampaign.content.noTemplates')}</p>
-        <Link to="/app/settings/templates" className="mt-1 inline-block font-semibold underline">{t('simpleCampaign.content.createTemplate')}</Link>
+        <Link to="/settings/templates" className="mt-1 inline-block font-semibold underline">{t('simpleCampaign.content.createTemplate')}</Link>
       </div>
     );
   }
@@ -190,8 +192,36 @@ const aiWriterChannel = (channel) => {
 /** Tự soạn: Email = Tiêu đề + Nội dung; Zalo/Telegram/WhatsApp = Nội dung (Telegram/WhatsApp có trần ký tự + bộ đếm). */
 export function CustomPanel({ isEmail, channel, content, patchContent, t, idPrefix, bodyMax: bodyMaxOverride, subjectMax = 200 }) {
   const [activePresetId, setActivePresetId] = useState(null);
+  const [loadingVariations, setLoadingVariations] = useState(false);
   const bodyMax = bodyMaxOverride || ADAPTER_MESSAGE_MAX[channel] || 10000;
   const showCounter = isAdapterChannel(channel);
+  const variations = Array.isArray(content.contentVariations) ? content.contentVariations : [];
+
+  const handleGenerateVariations = async () => {
+    if (!String(content.body || '').trim()) {
+      toast.error('Vui lòng nhập nội dung tin nhắn trước khi nhờ AI tạo biến thể.');
+      return;
+    }
+    try {
+      setLoadingVariations(true);
+      const res = await campaignApiService.generateAiVariations({
+        message: content.body,
+        channel: isEmail ? 'email' : 'zalo',
+        count: 3,
+      });
+      const list = res.data?.data?.variations || [];
+      if (list.length === 0) {
+        toast.error('Chưa tạo được biến thể phù hợp, bạn thử lại nhé.');
+        return;
+      }
+      patchContent({ contentVariations: list });
+      toast.success(`AI đã tạo ${list.length} cách diễn đạt tự nhiên giúp chống spam!`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể tạo biến thể lúc này.');
+    } finally {
+      setLoadingVariations(false);
+    }
+  };
 
   const handleSelectPreset = ({ id, subject: presetSubject, body: presetBody }) => {
     setActivePresetId(id);
@@ -290,14 +320,129 @@ export function CustomPanel({ isEmail, channel, content, patchContent, t, idPref
             </p>
           )}
           {!isEmail && (
-            <ZaloSafetyMeter
-              message={content.body}
-              onInsertNameToken={() => {
-                const current = String(content.body || '').trimStart();
-                patchContent({ body: `Chào {{name}}, ${current}`.slice(0, bodyMax) });
-              }}
-            />
+            <>
+              <ZaloSafetyMeter
+                message={content.body}
+                onInsertNameToken={() => {
+                  const current = String(content.body || '').trimStart();
+                  patchContent({ body: `Chào {{name}}, ${current}`.slice(0, bodyMax) });
+                }}
+              />
+              <div className="mt-3 rounded-2xl border border-[#ECE6DC] bg-[#FBF8F3]/80 p-3.5 dark:border-dk-border dark:bg-dk-inset/60">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-[#2C2825] dark:text-dk-text">
+                      AI tự đổi cách diễn đạt cho từng khách (chống khóa Zalo)
+                    </p>
+                    <p className="text-[11px] text-[#66625B] dark:text-dk-text2">
+                      Hệ thống tự xoay vòng nhiều câu văn cùng ý nghĩa để mỗi khách nhận một tin tự nhiên khác nhau.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleGenerateVariations}
+                    disabled={loadingVariations || !String(content.body || '').trim()}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F5CBB6] bg-white px-3 py-1.5 text-xs font-semibold text-[#E85A1B] transition-colors hover:bg-[#FFF4EE] disabled:opacity-50 dark:border-orange-800/60 dark:bg-dk-surface dark:text-orange-400"
+                    data-testid={`${idPrefix}-ai-variations-btn`}
+                  >
+                    <HiOutlineSparkles className="h-3.5 w-3.5" />
+                    <span>{loadingVariations ? 'AI đang viết...' : variations.length > 0 ? 'Tạo lại biến thể' : 'AI tạo 3 biến thể'}</span>
+                  </button>
+                </div>
+                {variations.length > 0 && (
+                  <div className="mt-3 space-y-2">
+                    {variations.map((v, idx) => (
+                      <div key={idx} className="flex items-start gap-2 rounded-xl border border-[#E5DDD0] bg-white p-2.5 dark:border-dk-border dark:bg-dk-surface">
+                        <span className="mt-1 shrink-0 rounded-full bg-[#FFF4EE] px-2 py-0.5 text-[10px] font-bold text-[#E85A1B] dark:bg-orange-950/40 dark:text-orange-300">
+                          Mẫu {idx + 1}
+                        </span>
+                        <textarea
+                          rows={2}
+                          value={v}
+                          onChange={(e) => {
+                            const next = [...variations];
+                            next[idx] = e.target.value;
+                            patchContent({ contentVariations: next });
+                          }}
+                          className="flex-1 resize-y bg-transparent text-xs text-[#2C2825] focus:outline-none dark:text-dk-text"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => patchContent({ contentVariations: variations.filter((_, i) => i !== idx) })}
+                          className="rounded-lg p-1 text-[#8A8177] hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30"
+                          title="Xoá biến thể này"
+                        >
+                          <HiOutlineTrash className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
           )}
+
+          {/* Phase 3: A/B Test đơn giản (So sánh 2 phiên bản nội dung) */}
+          <div className="mt-3 rounded-2xl border border-[#ECE6DC] bg-[#FBF8F3]/70 p-3.5 dark:border-dk-border dark:bg-dk-inset/50">
+            <label className="flex cursor-pointer items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-[#2C2825] dark:text-dk-text">
+                  Thử 2 phiên bản nội dung (A/B Test đơn giản)
+                </p>
+                <p className="text-[11px] text-[#66625B] dark:text-dk-text2">
+                  Gửi thử Bản A & Bản B cho 40% danh sách đầu, tự chọn bản khách phản hồi tốt hơn để gửi nốt cho 60% còn lại.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={Boolean(content.abTestEnabled)}
+                onChange={(e) => patchContent({ abTestEnabled: e.target.checked })}
+                className="h-4 w-4 shrink-0 rounded border-[#D8CEC0] text-[#E85A1B] focus:ring-[#E85A1B]"
+                data-testid={`${idPrefix}-ab-toggle`}
+              />
+            </label>
+            {content.abTestEnabled && (
+              <div className="mt-3 space-y-2 border-t border-[#ECE6DC] pt-3 dark:border-dk-border">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#2C2825] dark:text-dk-text">Nội dung Bản B</span>
+                  <button
+                    type="button"
+                    disabled={loadingVariations || !String(content.body || '').trim()}
+                    onClick={async () => {
+                      try {
+                        setLoadingVariations(true);
+                        const res = await campaignApiService.generateAiVariations({
+                          message: content.body,
+                          channel: isEmail ? 'email' : 'zalo',
+                          count: 3,
+                        });
+                        const first = res.data?.data?.variations?.[0];
+                        if (first) {
+                          patchContent({ variantBBody: first });
+                          toast.success('AI đã viết xong Bản B!');
+                        }
+                      } catch {
+                        toast.error('Không thể viết Bản B lúc này.');
+                      } finally {
+                        setLoadingVariations(false);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#F5CBB6] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#E85A1B] hover:bg-[#FFF4EE] disabled:opacity-50 dark:border-orange-800/60 dark:bg-dk-surface dark:text-orange-400"
+                  >
+                    <HiOutlineSparkles className="h-3 w-3" />
+                    <span>Nhờ AI viết Bản B</span>
+                  </button>
+                </div>
+                <textarea
+                  rows={4}
+                  value={content.variantBBody || ''}
+                  onChange={(e) => patchContent({ variantBBody: e.target.value })}
+                  placeholder="Nhập phiên bản nội dung B để so sánh hiệu quả với Bản A..."
+                  className={`resize-y ${INPUT_CLASS}`}
+                />
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

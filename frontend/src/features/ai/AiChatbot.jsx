@@ -21,6 +21,7 @@ import CopilotActionCard from './components/CopilotActionCard';
 import ScenarioCanvasDrawer from './components/ScenarioCanvasDrawer';
 import CopilotPlaybooks from './components/CopilotPlaybooks';
 import CopilotMemoryModal from './components/CopilotMemoryModal';
+import useCopilotActions from './hooks/useCopilotActions';
 import {
   AiContent, TemplateDraftCard, ContentPlanCard, ContentPlanActionsCard, AskMoreCard, AskCampaignDetailsCard,
   AskLandingDetailsCard, CampaignDraftEditor, ConfirmCreateCard,
@@ -445,6 +446,7 @@ const AiChatbot = ({
   const [latestCopilotScenario, setLatestCopilotScenario] = useState(null);
   const [copilotBusyAction, setCopilotBusyAction] = useState(null);
   const [memoryModalOpen, setMemoryModalOpen] = useState(false);
+  const { handleQuickTestSend, extractRecentImageAttachments } = useCopilotActions();
   const [sessionSearch, setSessionSearch] = useState('');
   const copilotAbortRef = useRef(null);
   const autoSentInitialRef = useRef(false);
@@ -1137,16 +1139,6 @@ const AiChatbot = ({
     userCountRef.current = countUserMessages(messages);
     setWizardContext(resolveWizardContext({ messages, serverGates: serverWizardGates, turnMark: turnGatesMark }));
   }, [messages, serverWizardGates, turnGatesMark]);
-
-  useEffect(() => {
-    setMessages(prev => {
-      if (prev.length === 0) return prev;
-      const newWelcome = isSuperAdmin ? t('aiChatbot.welcomeAdmin') : t('aiChatbot.welcomeUser');
-      if (prev[0].content === newWelcome) return prev;
-      return [{ role: 'assistant', content: newWelcome }, ...prev.slice(1)];
-    });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale]);
 
   const uploadFiles = async (files) => {
     if (!files.length) return;
@@ -4340,27 +4332,83 @@ const AiChatbot = ({
                       card={card}
                       busyAction={copilotBusyAction}
                       onOpenCanvas={(scn) => setActiveCanvasScenario(scn)}
+                      onQuickTestSend={handleQuickTestSend}
+                      onQuickPrompt={(promptText) => handleSend(promptText)}
                       onTriggerLanding={async (landingCard) => {
                         if (!landingCard?.prompt || copilotBusyAction) return;
                         setCopilotBusyAction(`landing:${landingCard.title}`);
                         setIsTyping(true);
-                        const mySid = currentSessionIdRef.current;
-                        const updateFn = makeUpdater(mySid, [...messages]);
                         try {
-                          const resp = await aiApi.generateLandingPage(
-                            landingCard.prompt,
-                            null,
-                            [],
-                            mySid,
-                            '',
-                            null,
-                            { onStage: setLandingStage }
-                          );
-                          if (resp?.success && resp?.data) {
-                            showGeneratedLandingCard(resp.data, { update: updateFn, sessionId: mySid });
+                          const genRes = await api.post('/admin/landing-pages/v2/generate', {
+                            brief: landingCard.prompt,
+                          });
+                          const generated = genRes?.data?.data || genRes?.data;
+                          if (!generated?.htmlContent) {
+                            throw new Error('Không nhận được nội dung website từ Landing Studio V2');
                           }
+                          const createdRes = await api.post('/admin/landing-pages', {
+                            slug: generated.slugSuggestion || null,
+                            title: generated.title || landingCard.title || 'Website mới',
+                            htmlContent: generated.htmlContent,
+                            isPublished: false,
+                            domainType: 'system',
+                            pageEnhancements: {
+                              v2Meta: {
+                                industry: generated.industry,
+                                industryLabel: generated.industryLabel,
+                                pageData: generated.pageData,
+                                images: generated.images,
+                              },
+                            },
+                          });
+                          const saved = createdRes?.data?.data || createdRes?.data;
+                          const savedId = Number(saved?.id);
+                          const savedSubs = [];
+                          if (savedId && Array.isArray(generated.subpages)) {
+                            for (const sp of generated.subpages) {
+                              try {
+                                const subRes = await api.post(`/admin/landing-pages/${savedId}/subpages`, {
+                                  title: sp.title,
+                                  path: sp.path,
+                                  htmlContent: sp.htmlContent,
+                                  isPublished: true,
+                                });
+                                const subData = subRes?.data?.data || subRes?.data;
+                                savedSubs.push({
+                                  id: subData?.id || null,
+                                  path: subData?.path || sp.path,
+                                  title: subData?.title || sp.title,
+                                  htmlContent: sp.htmlContent,
+                                });
+                              } catch { /* ignore duplicate subpage */ }
+                            }
+                          }
+                          const v2Card = {
+                            kind: 'landing_v2_created',
+                            landingPageId: savedId,
+                            title: saved?.title || generated.title || landingCard.title,
+                            slug: saved?.slug || generated.slugSuggestion,
+                            industry: generated.industry,
+                            industryLabel: generated.industryLabel,
+                            isPublished: false,
+                            studioLink: `/landing/${savedId}`,
+                            publicUrl: `/lp/${saved?.slug || generated.slugSuggestion}`,
+                            pages: [
+                              { path: '', title: 'Trang chủ', htmlContent: generated.htmlContent },
+                              ...savedSubs,
+                            ],
+                          };
+                          setMessages((prev) => [
+                            ...prev,
+                            {
+                              role: 'assistant',
+                              content: `Mình đã thiết kế và lưu sẵn Website **${v2Card.title}** (${v2Card.pages.length} trang) đồng bộ với **Landing Studio**. Bạn có thể xem trước từng trang ngay bên dưới hoặc bấm **Mở trong Landing Studio** để chỉnh sửa tiếp nhé!`,
+                              data: { actionCards: [v2Card] },
+                            },
+                          ]);
+                          toast.success('Đã tạo Website đồng bộ với Landing Studio!');
                         } catch (e) {
-                          toast.error(e?.response?.data?.message || 'Không thể dựng trang lúc này.');
+                          toast.error(e?.response?.data?.message || e?.message || 'Không thể dựng trang lúc này.');
                         } finally {
                           setIsTyping(false);
                           setLandingStage(null);

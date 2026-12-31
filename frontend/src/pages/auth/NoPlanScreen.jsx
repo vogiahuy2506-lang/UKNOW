@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   HiOutlineArrowRight,
   HiOutlineHome,
@@ -88,13 +88,13 @@ const NoPlanScreen = () => {
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <MarketingLink
+              <Link
                 to="/pricing"
                 className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white bg-[#E85A1B] hover:bg-[#D14C12] shadow-[0_8px_20px_-8px_rgba(232,90,27,0.5)] transition-colors"
               >
                 <span>{t('noPlan.viewPlans')}</span>
                 <HiOutlineArrowRight className="w-4 h-4" />
-              </MarketingLink>
+              </Link>
               <MarketingLink
                 to="/"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised px-6 py-3.5 text-sm font-semibold text-[#524E47] dark:text-dk-text hover:bg-[#F4EFE6] dark:hover:bg-dk-strong transition-colors"

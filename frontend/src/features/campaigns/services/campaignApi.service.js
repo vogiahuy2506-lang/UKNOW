@@ -102,6 +102,46 @@ export const campaignApiService = {
   createSimpleCampaign(body, options = {}) {
     return api.post('/campaigns/simple', body, options);
   },
+
+  testSendCampaign(campaignId, payload) {
+    return api.post(`/campaigns/${campaignId}/test-send`, payload);
+  },
+
+  testSendQuickMessage(payload) {
+    return api.post('/campaigns/quick-send/test-send', payload);
+  },
+
+  generateAiVariations(payload) {
+    return api.post('/campaigns/ai-variations', payload);
+  },
+
+  retryFailedRun(runId, payload = {}) {
+    return api.post(`/campaign-runs/${runId}/retry-failed`, payload);
+  },
+
+  retargetNonResponders(runId, payload = {}) {
+    return api.post(`/campaign-runs/${runId}/retarget-non-responders`, payload);
+  },
+
+  getEventTriggers(campaignId) {
+    return api.get(`/campaigns/${campaignId}/event-triggers`);
+  },
+
+  saveEventTrigger(campaignId, payload) {
+    return api.post(`/campaigns/${campaignId}/event-triggers`, payload);
+  },
+
+  deleteEventTrigger(campaignId, triggerId) {
+    return api.delete(`/campaigns/${campaignId}/event-triggers/${triggerId}`);
+  },
+
+  createAbTest(campaignId, payload) {
+    return api.post(`/campaigns/${campaignId}/ab-tests`, payload);
+  },
+
+  getAbTests(campaignId) {
+    return api.get(`/campaigns/${campaignId}/ab-tests`);
+  },
 };
 
 export default campaignApiService;

@@ -43,7 +43,7 @@ const FIXED_INBOX_CHANNELS = ['web', 'zalo_personal', 'whatsapp_baileys', 'teleg
 const MAX_TABS = 4;
 
 const ChannelTabs = ({ channels, value, onChange, notConnectedLabel }) => (
-  <div className="flex gap-1 rounded-full bg-[#F3EFE8] dark:bg-dk-raised p-1 border border-[#ECE6DC] dark:border-dk-border">
+  <div className="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full bg-[#F3EFE8] dark:bg-dk-raised p-1 border border-[#ECE6DC] dark:border-dk-border">
     {channels.map((channel) => {
       const active = value === channel.value;
       const Icon = channel.Icon;
@@ -53,20 +53,19 @@ const ChannelTabs = ({ channels, value, onChange, notConnectedLabel }) => (
           type="button"
           onClick={() => onChange(channel.value)}
           title={channel.notConnected ? `${channel.label} — ${notConnectedLabel}` : channel.label}
-          className={`relative flex min-w-0 flex-auto items-center justify-center gap-1 px-2 py-1 text-[11px] font-semibold rounded-full whitespace-nowrap transition-all ${
+          className={`relative flex shrink-0 items-center justify-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-full whitespace-nowrap transition-all ${
             active
               ? 'bg-white dark:bg-dk-surface text-[#2C2825] dark:text-dk-text shadow-sm ring-1 ring-[#E5DDD0] dark:ring-dk-border'
               : 'text-[#66625B] dark:text-dk-text2 hover:bg-white/70 dark:hover:bg-dk-surface/60 hover:text-[#2C2825] dark:hover:text-dk-text'
           }`}
         >
           {Icon && <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#E85A1B] dark:text-orange-400' : ''}`} />}
-          <span className="truncate">{channel.short || channel.label}</span>
-          {/* Chấm xám nhỏ đặt chồng lên góc nút: không đổi kích thước nút, hàng tab không tràn thêm. */}
+          <span>{channel.short || channel.label}</span>
           {channel.notConnected && (
             <span
               role="img"
               aria-label={notConnectedLabel}
-              className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-dk-border-strong"
+              className="h-1.5 w-1.5 rounded-full bg-stone-400 dark:bg-dk-muted shrink-0"
             />
           )}
         </button>

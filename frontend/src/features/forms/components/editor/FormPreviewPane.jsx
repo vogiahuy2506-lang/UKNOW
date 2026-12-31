@@ -1,9 +1,10 @@
-import { HiOutlineDesktopComputer, HiOutlineDeviceMobile } from 'react-icons/hi';
+import { HiOutlineColorSwatch, HiOutlineDesktopComputer, HiOutlineDeviceMobile } from 'react-icons/hi';
 import { useI18n } from '../../../../i18n';
 import { TopbarSegmented } from '../../../../components/editor/AdminEditorShell';
 import FormRenderer from '../FormRenderer';
 import { buildFormPageBackgroundStyle } from '../../utils/formTheme.util';
 import { hasShowIf } from '../../utils/formShowIf.util';
+import { FORM_THEME_PRESETS } from '../../constants/formTheme';
 
 // Bề rộng khung điện thoại (khớp màn hình rộng ~390px cần kiểm tra không tràn ngang).
 const MOBILE_FRAME_WIDTH = 390;
@@ -27,6 +28,8 @@ export default function FormPreviewPane({
   backgroundImageOverlay,
   device,
   onDeviceChange,
+  activeThemePreset,
+  onApplyThemePreset,
 }) {
   const { t } = useI18n();
   const isMobile = device === 'mobile';
@@ -56,9 +59,41 @@ export default function FormPreviewPane({
         />
       </div>
 
+      {onApplyThemePreset && (
+        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-3 py-2">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B645C] dark:text-dk-text2 mr-1">
+            <HiOutlineColorSwatch className="w-3.5 h-3.5 text-[#E85A1B]" />
+            Đổi tông màu (1 giây):
+          </span>
+          {FORM_THEME_PRESETS.map((preset, idx) => {
+            const active = activeThemePreset === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => onApplyThemePreset(preset)}
+                title={t(`forms.editorPage.theme.presets.${preset.id}`)}
+                aria-label={`Màu nhanh ${idx + 1}`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                  active
+                    ? 'border-[#E85A1B] bg-[#FFF4EE] dark:bg-orange-950/40 text-[#E85A1B] dark:text-orange-300'
+                    : 'border-[#E5DDD0] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-raised text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B]/50'
+                }`}
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0"
+                  style={{ backgroundColor: preset.primaryColor }}
+                />
+                <span aria-hidden="true">{t(`forms.editorPage.theme.presets.${preset.id}`)}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div
         data-testid="form-preview-canvas"
-        className="rounded-2xl border border-gray-200 dark:border-dk-border p-3 sm:p-5 overflow-x-hidden box-border bg-gray-50 dark:bg-dk-surface"
+        className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border p-3 sm:p-5 overflow-x-hidden box-border bg-[#FBF8F3] dark:bg-dk-surface"
         style={canvasBackgroundStyle}
       >
         <div

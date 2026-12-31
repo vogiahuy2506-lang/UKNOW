@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
   HiOutlineInbox,
@@ -12,6 +12,8 @@ import {
   HiOutlinePhotograph,
   HiOutlineClipboardList,
   HiOutlineDownload,
+  HiOutlineSearch,
+  HiOutlinePaperAirplane,
 } from 'react-icons/hi';
 import PageContainer from '../../../components/common/PageContainer';
 import { useI18n } from '../../../i18n';
@@ -71,11 +73,15 @@ function formatReportedPaidAt(isoString) {
 export default function FormSubmissionsPage() {
   const { t, locale } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
   const { id } = useParams();
+  const formsBasePath = location.pathname.startsWith('/app/') ? '/app/forms' : '/forms';
   const { exportCsv, isExporting } = useCsvExport();
 
   const [form, setForm] = useState(null);
   const [submissions, setSubmissions] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
   const [pagination, setPagination] = useState({
     page: 1,
     pageSize: 20,
@@ -268,16 +274,65 @@ export default function FormSubmissionsPage() {
     }
   };
 
+  const summaryMetrics = useMemo(() => {
+    const todayStr = vnToday();
+    let todayCount = 0;
+    let pendingPaymentCount = 0;
+    let confirmedCount = 0;
+    for (const s of submissions) {
+      const created = s.createdAt ? new Date(s.createdAt) : null;
+      if (created && !Number.isNaN(created.getTime())) {
+        const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(created);
+        if (ymd === todayStr) todayCount += 1;
+      }
+      const st = getDisplayStatus(s);
+      if (st === 'pending_payment') pendingPaymentCount += 1;
+      if (st === 'confirmed') confirmedCount += 1;
+    }
+    return {
+      total: pagination.total || submissions.length,
+      todayCount,
+      pendingPaymentCount,
+      confirmedCount,
+    };
+  }, [submissions, pagination.total]);
+
+  const displayedSubmissions = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return submissions.filter((s) => {
+      if (statusFilter !== 'all' && getDisplayStatus(s) !== statusFilter) return false;
+      if (q) {
+        const hay = `${s.respondentName || ''} ${s.respondentPhone || ''} ${s.respondentEmail || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [submissions, searchTerm, statusFilter]);
+
   return (
     <PageContainer
       icon={HiOutlineClipboardList}
       title={t('forms.submissionsPage.title', { title: form?.title || '...' })}
       subtitle={t('forms.submissionsPage.subtitle')}
-      onBack={() => navigate('/app/forms')}
+      onBack={() => navigate(formsBasePath)}
       backLabel={t('forms.submissionsPage.backToForms')}
       actions={
         form && (
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                navigate('/assistant', {
+                  state: {
+                    initialPrompt: `Dựng giúp mình 1 chiến dịch chăm sóc nhóm khách hàng vừa điền biểu mẫu "${form.title}" nhé.`,
+                  },
+                })
+              }
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF4EE] dark:bg-orange-950/30 border border-[#F5CBB6] dark:border-orange-800/60 text-xs font-semibold text-[#E85A1B] dark:text-orange-300 hover:bg-[#FFE9DC] transition-colors"
+            >
+              <HiOutlinePaperAirplane className="w-3.5 h-3.5 rotate-45" />
+              <span>Gửi tin chăm sóc</span>
+            </button>
             <button
               type="button"
               onClick={handleExportCsv}
@@ -290,7 +345,8 @@ export default function FormSubmissionsPage() {
               {isExporting ? t('csvExport.exporting') : t('csvExport.button')}
             </button>
             <button
-              onClick={() => navigate(`/app/forms/${form.id}/edit`)}
+              type="button"
+              onClick={() => navigate(`${formsBasePath}/${form.id}/edit`)}
               className="btn btn-secondary text-xs"
             >
               {t('forms.submissionsPage.editFormConfig')}
@@ -299,6 +355,66 @@ export default function FormSubmissionsPage() {
         )
       }
     >
+      {/* 4 Warm Editorial KPI Cards */}
+      {!isLoading && form && (
+        <div className="mb-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3">
+            <p className="text-[11px] font-medium text-[#7D756D] dark:text-dk-text2">Tổng lượt điền</p>
+            <p className="text-xl font-bold text-[#2C2825] dark:text-dk-text tabular-nums mt-0.5">{summaryMetrics.total}</p>
+          </div>
+          <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3">
+            <p className="text-[11px] font-medium text-[#7D756D] dark:text-dk-text2">Điền hôm nay</p>
+            <p className="text-xl font-bold text-[#E85A1B] tabular-nums mt-0.5">{summaryMetrics.todayCount}</p>
+          </div>
+          <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3">
+            <p className="text-[11px] font-medium text-[#7D756D] dark:text-dk-text2">Lượt xác nhận</p>
+            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">{summaryMetrics.confirmedCount}</p>
+          </div>
+          <div className="rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-4 py-3">
+            <p className="text-[11px] font-medium text-[#7D756D] dark:text-dk-text2">Chờ chuyển khoản</p>
+            <p className="text-xl font-bold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5">{summaryMetrics.pendingPaymentCount}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Search & Status Filter Strip */}
+      {!isLoading && submissions.length > 0 && (
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F4EFE6] dark:bg-dk-raised border border-[#E5DDD0] dark:border-dk-border">
+            {[
+              { key: 'all', label: 'Tất cả' },
+              { key: 'submitted', label: 'Mới gửi' },
+              { key: 'confirmed', label: 'Hoàn tất' },
+              { key: 'pending_payment', label: 'Chờ CK' },
+              { key: 'cancelled', label: 'Bị huỷ' },
+            ].map((st) => (
+              <button
+                key={st.key}
+                type="button"
+                onClick={() => setStatusFilter(st.key)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+                  statusFilter === st.key
+                    ? 'bg-[#E85A1B] text-white'
+                    : 'text-[#66625B] dark:text-dk-text2 hover:text-[#2C2825] dark:hover:text-dk-text'
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <HiOutlineSearch className="w-4 h-4 text-[#8A8177] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Tìm tên, SĐT, email..."
+              className="w-full h-9 pl-9 pr-3 rounded-full border border-[#E5DDD0] dark:border-dk-border bg-white dark:bg-dk-surface text-xs text-[#2C2825] dark:text-dk-text placeholder:text-[#9A9288] focus:outline-none focus:border-[#E85A1B]"
+            />
+          </div>
+        </div>
+      )}
 
       {showBookingColumns && (
         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -401,7 +517,7 @@ export default function FormSubmissionsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-dk-border">
-                {submissions.map((sub) => {
+                {displayedSubmissions.map((sub) => {
                   const answersObj = sub.answers || {};
                   // PR-4: khối hiển thị (tiêu đề / đoạn chữ / ngắt trang) không có câu trả lời — không hiện thành dòng "nhãn: —".
                   const answerEntries = Object.entries(answersObj)

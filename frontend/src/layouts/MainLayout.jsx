@@ -26,12 +26,13 @@ import { shouldWarnPlanExpiry } from '../utils/subscriptionStatus.util';
 import { planExpiryDismissKey } from '../utils/billingProfile.util';
 import { isPathExcludedFromPlanLock } from '../utils/planLock.util';
 import { usePlanLockToastGuard } from '../features/auth/hooks/usePlanLockToastGuard';
+import { PageTransition } from '../components/motion/MotionPrimitives';
 
-const SIDEBAR_WIDTH_COLLAPSED = 44; // icon-only desktop width
-const SIDEBAR_WIDTH_EXPANDED = 220; // expanded desktop width
+const SIDEBAR_WIDTH_COLLAPSED = 60; // icon-only desktop width
+const SIDEBAR_WIDTH_EXPANDED = 228; // slim expanded desktop width
 const SUPER_ADMIN_SIDEBAR_WIDTH_EXPANDED = 212; // compact superadmin sidebar width
-const SIDEBAR_GAP = 6; // gap between sidebar and main content
-const HEADER_HEIGHT = 44; // topbar height — matches h-[44px] in Header.jsx
+const SIDEBAR_GAP = 8; // gap between sidebar and main content
+const HEADER_HEIGHT = 52; // Minimal Topbar height — matches h-[52px] in Header.jsx
 
 // Trang con được tải lười (lazy trong App.jsx): chờ ngay trong khung, giữ nguyên sidebar/header.
 const MainContentFallback = () => (
@@ -50,7 +51,8 @@ const MainLayout = ({ children = null }) => {
   const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const { anyGateOpen } = usePostAuthGates();
-  const [sidebarOpen, setSidebarOpen] = useLocalStorageState('founder_ai_sidebar_open', false); // default icon-only
+  // Mặc định thu gọn thành thanh icon 60px (rê chuột tự trượt mở rộng 228px kiểu Arc/Claude; bấm Ghim để giữ mở cố định)
+  const [sidebarOpen, setSidebarOpen] = useLocalStorageState('founder_ai_sidebar_pinned_v3', false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [aiPanelOpen, setAiPanelOpen] = useLocalStorageState('founder_ai_ai_panel_open', false);
   const [aiPanelWidth, setAiPanelWidth] = useLocalStorageState('founder_ai_chatbot_width', 420);
@@ -155,14 +157,16 @@ const MainLayout = ({ children = null }) => {
 
   const isInboxPage = location.pathname.includes('/settings/inbox');
   const isChatbotStudio = location.pathname.includes('/chatbot-studio');
+  const isAssistantPage =
+    location.pathname === '/assistant' ||
+    location.pathname === '/app/assistant';
   const isAiHomePage =
     location.pathname === '/' ||
     location.pathname === '/app' ||
     location.pathname === '/app/' ||
-    location.pathname === '/assistant' ||
-    location.pathname === '/app/assistant';
-  // Gemini Canvas landing-page editor: dashboard chrome vẫn hiện, nhưng AI panel phải ẩn
-  // để nhường chỗ cho chat panel riêng của canvas.
+    isAssistantPage;
+  // Landing Studio V2 (/landing/new, /landing/:id) & Legacy Canvas
+  const isLandingStudioV2 = /^(\/app)?\/landing\/(new|\d+)(\/.*)?$/.test(location.pathname);
   const isLandingCanvas = /^(\/app)?\/settings\/landing-pages\/(new|\d+\/edit)$/.test(
     location.pathname
   );
@@ -334,8 +338,10 @@ const MainLayout = ({ children = null }) => {
     return () => window.removeEventListener('app:collapse-sidebar', handleCollapseSidebar);
   }, [setSidebarOpen]);
 
-  const isBuilderPage = isFullLayout || isLandingCanvas || isFormEditor || isAdminEditor || isHelpArticleEditor || isTemplateEditorOpen;
-  const isSpecialPage = isFullLayout || isInboxPage || isAiHomePage || isChatbotStudio || isLandingCanvas || isAdminEditor || isFormEditor || isHelpArticleEditor || isTemplateEditorOpen;
+  const isBuilderPage = isFullLayout || isLandingCanvas || isLandingStudioV2 || isFormEditor || isAdminEditor || isHelpArticleEditor || isTemplateEditorOpen;
+  // Lưu ý: Trang chủ Editorial (/, /app) là trang cuộn thường trên mobile (cần padding + MobileBottomNav),
+  // chỉ /assistant mới là chat toàn màn hình không cuộn ngoài.
+  const isSpecialPage = isFullLayout || isInboxPage || isAssistantPage || isChatbotStudio || isLandingCanvas || isLandingStudioV2 || isAdminEditor || isFormEditor || isHelpArticleEditor || isTemplateEditorOpen;
 
   // Persist sidebar width for full-screen editors
   const expandedSidebarWidth = user?.role === 'admin' ? SUPER_ADMIN_SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_EXPANDED;
@@ -417,12 +423,13 @@ const MainLayout = ({ children = null }) => {
           isEmployee={activeContext?.type === 'employee'}
         />
 
-        {!isAiHomePage && !isChatbotStudio && !shouldHideHeader && (
+        {!isAiHomePage && !isChatbotStudio && !isLandingStudioV2 && !shouldHideHeader && (
           <AiChatbot isOpen={aiPanelOpen} onToggle={() => setAiPanelOpen(false)} />
         )}
 
         <AnimatePresence>
-          {!aiPanelOpen && !isAiHomePage && !isChatbotStudio && !shouldHideHeader && (
+          {/* Trên mobile khi MobileBottomNav đang hiển thị, người dùng đã có tab "Trợ lý" 1 chạm ngay thanh đáy — ẩn nút nổi tránh đè nội dung */}
+          {!aiPanelOpen && !isAiHomePage && !isChatbotStudio && !isLandingStudioV2 && !shouldHideHeader && (isSpecialPage || location.pathname.startsWith('/admin')) && (
             <motion.button
               type="button"
               initial={{ scale: 0.9, opacity: 0 }}
@@ -431,9 +438,7 @@ const MainLayout = ({ children = null }) => {
               whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
               onClick={() => setAiPanelOpen(true)}
-              className={`fixed ${
-                !isSpecialPage && !location.pathname.startsWith('/admin') ? 'bottom-20' : 'bottom-5'
-              } right-4 inline-flex items-center gap-1.5 rounded-full bg-[#E85A1B] dark:bg-orange-500 text-white px-3.5 py-2.5 text-xs font-semibold shadow-md z-30 border border-white/10`}
+              className="fixed bottom-5 right-4 inline-flex items-center gap-1.5 rounded-full bg-[#E85A1B] dark:bg-orange-500 text-white px-3.5 py-2.5 text-xs font-semibold shadow-md z-30 border border-white/10"
             >
               <HiOutlineChatAlt2 className="w-4 h-4 text-white" aria-hidden="true" />
               <span>Trợ lý</span>
@@ -444,16 +449,19 @@ const MainLayout = ({ children = null }) => {
     );
   }
 
-  // Desktop layout
+  // Desktop layout — Slim Sidebar (228px / 60px) + Minimal Topbar (52px) cho User Workspace
   const isUserWorkspace = user?.role !== 'admin';
+  const showDesktopSidebar = !shouldHideSidebar;
+  const effectiveHeaderHeight = isUserWorkspace ? HEADER_HEIGHT : 50;
+
   return (
     <div className={`h-screen overflow-hidden ${isUserWorkspace ? 'bg-[#FBF8F3]' : 'bg-[#f9fafb]'} dark:bg-dk-inset flex flex-col transition-colors`} style={{ zoom: 1 }}>
-      {/* Topbar: full-width, fixed top (ẩn khi ở Studio Landing Canvas hoặc trang soạn mẫu quản trị để giải phóng không gian dọc) */}
+      {/* Topbar: Minimal Topbar (52px) cho User, Admin Topbar cho Super Admin */}
       {!shouldHideHeader && (
         <div
-          className={`fixed top-0 left-0 right-0 z-40 ${isUserWorkspace ? 'bg-[#FBF8F3] border-[#ECE6DC]' : 'bg-white border-gray-200/80'} dark:bg-dk-bg flex items-center border-b dark:border-dk-border/80 transition-all duration-300`}
+          className={`fixed top-0 left-0 right-0 z-40 ${isUserWorkspace ? 'bg-[#FBF8F3]/95 backdrop-blur-md border-[#ECE6DC]' : 'bg-white/90 backdrop-blur-md border-gray-200/80'} dark:bg-dk-bg/95 flex items-center border-b dark:border-dk-border/80 transition-all duration-300`}
           style={{
-            height: HEADER_HEIGHT,
+            height: effectiveHeaderHeight,
             paddingRight: showAiSidePanel && !isMobile ? aiPanelWidth : 0,
           }}
         >
@@ -461,30 +469,32 @@ const MainLayout = ({ children = null }) => {
         </div>
       )}
 
-      {/* Sidebar: starts below topbar (hoặc top 0 khi ở Landing Canvas / Admin Editor; ẩn khi ở Help Article Editor) */}
-      {!shouldHideSidebar && (
+      {/* Slim Sidebar trái cho cả User Workspace và Super Admin trên Desktop */}
+      {showDesktopSidebar && (
         <Sidebar
           isOpen={sidebarOpen}
           width={sidebarOpen ? expandedSidebarWidth : SIDEBAR_WIDTH_COLLAPSED}
           onToggle={() => setSidebarOpen(!sidebarOpen)}
-          topOffset={shouldHideHeader ? 0 : HEADER_HEIGHT}
+          topOffset={shouldHideHeader ? 0 : effectiveHeaderHeight}
         />
       )}
 
       <div
         className={`flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden${!isPanelResizing ? ' transition-all duration-300' : ''}`}
         style={{
-          marginLeft: shouldHideSidebar
+          marginLeft: !showDesktopSidebar
             ? 0
             : (sidebarOpen ? expandedSidebarWidth : SIDEBAR_WIDTH_COLLAPSED),
           marginRight: showAiSidePanel && !isMobile ? aiPanelWidth : 0,
           padding: shouldHideHeader
             ? 0
             : (isAdminEditor
-                ? `${HEADER_HEIGHT}px 0 0 0`
-                : (shouldHideSidebar
-                    ? `${HEADER_HEIGHT + 6}px 6px 6px 6px`
-                    : `${HEADER_HEIGHT + 6}px 6px 6px ${SIDEBAR_GAP}px`)),
+                ? `${effectiveHeaderHeight}px 0 0 0`
+                : (isUserWorkspace
+                    ? `${effectiveHeaderHeight}px 0 0 0`
+                    : (!showDesktopSidebar
+                        ? `${effectiveHeaderHeight + 6}px 6px 6px 6px`
+                        : `${effectiveHeaderHeight + 6}px 6px 6px ${SIDEBAR_GAP}px`))),
         }}
       >
         {!isBuilderPage && <CreditWarningBanner />}
@@ -496,20 +506,18 @@ const MainLayout = ({ children = null }) => {
         <main
           ref={mainContentRef}
           className={`flex-1 min-w-0 overflow-auto ${isUserWorkspace ? 'bg-[#FBF8F3]' : 'bg-white'} dark:bg-dk-inset ${
-            isFullLayout || isLandingCanvas || isAdminEditor || isFormEditor || isTemplateEditorOpen
+            isFullLayout || isLandingCanvas || isAdminEditor || isFormEditor || isTemplateEditorOpen || isUserWorkspace
               ? 'rounded-none border-0 shadow-none'
-              : isUserWorkspace
-                ? 'rounded-2xl border border-[#ECE6DC] dark:border-dk-border/80 text-[#2C2825] dark:text-dk-text'
-                : 'rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.04)] border border-gray-200/70 dark:border-dk-border/80 text-slate-900 dark:text-dk-text'
-          } relative ${isSpecialPage ? '' : isUserWorkspace ? 'p-4 md:p-6' : 'p-2 md:p-3'}`}
+              : 'rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.04)] border border-gray-200/70 dark:border-dk-border/80 text-slate-900 dark:text-dk-text'
+          } relative ${isSpecialPage ? '' : isUserWorkspace ? 'px-6 sm:px-8 py-6 text-[#2C2825] dark:text-dk-text' : 'p-2 md:p-3'}`}
         >
-          <div className="relative h-full flex flex-col min-h-0">
+          <PageTransition routeKey={location.pathname} className={`relative h-full flex flex-col min-h-0 ${isUserWorkspace && !isSpecialPage ? 'max-w-6xl mx-auto w-full' : ''}`}>
             <Suspense fallback={<MainContentFallback />}>{children ?? <Outlet />}</Suspense>
-          </div>
+          </PageTransition>
         </main>
       </div>
 
-      {/* AI Side Panel */}
+      {/* AI Side Panel (chỉ mở khi được gọi chủ động) */}
       {!isAiHomePage && !shouldHideHeader && (
         <AiChatbot
           isOpen={aiPanelOpen}
@@ -519,19 +527,6 @@ const MainLayout = ({ children = null }) => {
           onResizeStart={() => setIsPanelResizing(true)}
           onResizeEnd={() => { setIsPanelResizing(false); window.dispatchEvent(new Event('resize')); }}
         />
-      )}
-
-      {/* AI Toggle Bar (Desktop) */}
-      {!aiPanelOpen && !isChatbotStudio && !isAiHomePage && !shouldHideHeader && (
-        <div className="fixed top-0 right-0 h-full w-1 z-50 group cursor-pointer"
-          onClick={() => setAiPanelOpen(true)}
-          title={t('mainLayout.openAIAssistant')}
-        >
-          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-8 h-24 bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border border-r-0 rounded-l-2xl shadow-sm flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-dk-muted group-hover:text-[#E85A1B] group-hover:w-10 group-hover:border-[#E85A1B]/40 transition-all overflow-hidden">
-            <HiOutlineChatAlt2 className="w-5 h-5" />
-            <div className="w-1 h-1 bg-[#E85A1B] rounded-full"></div>
-          </div>
-        </div>
       )}
 
       <TrialWelcomeModal

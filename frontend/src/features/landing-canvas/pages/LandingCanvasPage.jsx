@@ -51,6 +51,7 @@ function buildServerForm(full) {
     leadFormConfig: normalizeLeadFormConfig(full.leadFormConfig),
     leadFormPersistedMeta: snapshotLeadFormPersistedMeta(full.leadFormConfig),
     leadFormFieldErrors: {},
+    pageEnhancements: full.pageEnhancements || {},
     // PR-5b-2b mục 7 / PR-6 — CÁC biểu mẫu nhúng trong landing này (bảng chỉ mục landing_page_forms): [{ id, title, publicKey,
     // isPublished, kind, position, needsPaymentSetup }]. Dùng để hiện danh sách biểu mẫu của trang + link "Mở Biểu mẫu" — chỉ-server.
     ...pickLinkedFormFields(full),
@@ -285,17 +286,24 @@ export default function LandingCanvasPage() {
     })();
   }, [buildDefaultForm, editingId, isNew, startSession, tc]);
 
+  const listRoute = location.pathname.startsWith('/app/') ? '/app/settings/landing-pages' : '/landing';
+
   const handleClose = useCallback(
     (nextId) => {
       // Sau khi create → nếu có newId (số/chuỗi, KHÔNG phải sự kiện click) thì chuyển sang edit mode
       const validId = typeof nextId === 'number' || typeof nextId === 'string' ? nextId : null;
       if (validId && !editingId) {
-        navigate(`/app/settings/landing-pages/${validId}/edit`, { replace: true });
+        navigate(
+          location.pathname.startsWith('/app/')
+            ? `/app/settings/landing-pages/${validId}/edit`
+            : `/landing/${validId}`,
+          { replace: true }
+        );
         return;
       }
-      navigate('/app/settings/landing-pages');
+      navigate(listRoute);
     },
-    [editingId, navigate]
+    [editingId, listRoute, location.pathname, navigate]
   );
 
   // PR-7a: HTML đổi (AI thêm chỗ trống, bỏ / đổi chỗ một biểu mẫu trong danh sách, hoàn tác, gõ tay…) làm lệch chỉ số chỗ trống nên nháp biểu mẫu AI
@@ -313,7 +321,7 @@ export default function LandingCanvasPage() {
         title={tc('title')}
         description={error?.response?.data?.message || error?.message || tc('description')}
         actionLabel={tc('backToList')}
-        onAction={() => navigate('/app/settings/landing-pages')}
+        onAction={() => navigate(listRoute)}
       />
     );
   }

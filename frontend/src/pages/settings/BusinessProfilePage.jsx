@@ -5,6 +5,7 @@ import {
   HiOutlineOfficeBuilding, HiOutlineUserGroup, HiOutlineColorSwatch,
   HiOutlineDocumentText, HiOutlinePhotograph, HiOutlineUpload,
   HiOutlineArrowRight,
+  HiOutlineSparkles,
 } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -275,6 +276,19 @@ const BusinessProfilePage = () => {
         icon={HiOutlineOfficeBuilding}
         title={t('businessProfile.title')}
         subtitle={t('businessProfile.description')}
+        actions={
+          <Link
+            to="/assistant"
+            state={{
+              initialPrompt:
+                'Mình muốn cập nhật nhanh Hồ sơ doanh nghiệp. Bạn hỏi mình 3 câu ngắn gọn về tên thương hiệu, sản phẩm chính và giọng văn rồi tự lưu vào Hồ sơ doanh nghiệp giúp mình nhé!',
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE] dark:bg-orange-950/30 px-4 py-2 text-xs sm:text-sm font-semibold text-[#E85A1B] dark:text-orange-300 hover:bg-[#FFE9DC] transition-colors shrink-0"
+          >
+            <HiOutlineSparkles className="w-4 h-4" />
+            <span>Nhờ AI điền nhanh hồ sơ</span>
+          </Link>
+        }
       />
 
       {/* AI Readiness Progress Card — Warm Editorial */}

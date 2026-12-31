@@ -558,7 +558,7 @@ export default function PaymentTab({
                     src={momoPreviewQrDataUrl}
                     alt="QR MoMo Preview"
                     data-testid="momo-preview-qr"
-                    className="w-36 h-36 mx-auto rounded-lg border border-gray-100 dark:border-slate-700 bg-white dark:bg-white p-1" // dark-ngoai-le: khung QR code phải nền trắng cố ý
+                    className="w-36 h-36 mx-auto rounded-lg border border-gray-100 dark:border-dk-border bg-white dark:bg-white p-1" // dark-ngoai-le: khung QR code phải nền trắng cố ý
                   />
                   <p className="text-[11px] text-gray-600 dark:text-dk-text2 leading-relaxed">
                     {t('forms.editorPage.payment.momoPreviewQrInstruction', {

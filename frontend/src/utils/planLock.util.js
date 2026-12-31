@@ -12,6 +12,11 @@ export const PLAN_LOCK_EXCLUDED_PATH_PREFIXES = [
   '/app/billing',
   '/app/support',
   '/app/settings/notifications',
+  '/billing',
+  '/pricing',
+  '/topup',
+  '/support',
+  '/settings/notifications',
 ];
 
 /**

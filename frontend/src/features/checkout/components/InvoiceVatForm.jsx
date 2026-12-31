@@ -190,31 +190,31 @@ export default function InvoiceVatForm({
   const getInputClass = (fieldName) => {
     const hasError = Boolean(touched[fieldName] && errors[fieldName]);
     if (hasError) {
-      return 'w-full rounded-lg border border-red-400 bg-red-50/30 px-3 py-1.5 text-xs text-red-900 placeholder:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-400';
+      return 'w-full rounded-lg border border-red-400 dark:border-red-700 bg-red-50/30 dark:bg-red-950/30 px-3 py-1.5 text-xs text-red-900 dark:text-red-200 placeholder:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-400';
     }
-    return 'w-full rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-300';
+    return 'w-full rounded-lg border border-slate-200 dark:border-dk-border bg-white/90 dark:bg-dk-inset px-3 py-1.5 text-xs text-slate-800 dark:text-dk-text placeholder:text-slate-400 dark:placeholder:text-dk-muted focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-300';
   };
 
   const readonlyClass =
-    'w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-600 cursor-not-allowed';
+    'w-full rounded-lg border border-slate-200 dark:border-dk-border bg-slate-50/80 dark:bg-dk-raised px-3 py-1.5 text-xs text-slate-600 dark:text-dk-text2 cursor-not-allowed';
 
   return (
-    <div className={`rounded-2xl border border-orange-200/70 bg-orange-50/40 p-3.5 ${className}`}>
-      <div className="flex items-center justify-between gap-2 mb-2.5">
+    <div className={`rounded-2xl border border-orange-200/70 dark:border-orange-900/50 bg-orange-50/40 dark:bg-orange-950/20 p-3.5 ${className}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <div>
-          <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('invoiceVat.bannerTitle')}</p>
-          <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
+          <p className="text-xs font-bold text-slate-900 dark:text-dk-text uppercase tracking-wider">{t('invoiceVat.bannerTitle')}</p>
+          <p className="text-[11px] text-slate-500 dark:text-dk-text2 leading-tight mt-0.5">
             {t('invoiceVat.bannerSubtitle')}
           </p>
         </div>
-        <div className="inline-flex rounded-lg bg-orange-100/70 p-0.5 border border-orange-200 shrink-0">
+        <div className="inline-flex rounded-lg bg-orange-100/70 dark:bg-dk-raised p-0.5 border border-orange-200 dark:border-dk-border shrink-0">
           <button
             type="button"
             onClick={() => setBuyerType('consumer')}
             className={`rounded-md px-3 py-1 text-xs font-bold transition-all ${
               buyerType === 'consumer'
-                ? 'bg-white text-orange-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-dk-surface text-orange-600 dark:text-orange-400 shadow-sm'
+                : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text'
             }`}
           >
             Không lấy hoá đơn
@@ -224,8 +224,8 @@ export default function InvoiceVatForm({
             onClick={() => setBuyerType('personal')}
             className={`rounded-md px-3 py-1 text-xs font-bold transition-all ${
               buyerType === 'personal'
-                ? 'bg-white text-orange-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-dk-surface text-orange-600 dark:text-orange-400 shadow-sm'
+                : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text'
             }`}
           >
             {t('invoiceVat.tabPersonal')}
@@ -235,8 +235,8 @@ export default function InvoiceVatForm({
             onClick={() => setBuyerType('company')}
             className={`rounded-md px-3 py-1 text-xs font-bold transition-all ${
               buyerType === 'company'
-                ? 'bg-white text-orange-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-dk-surface text-orange-600 dark:text-orange-400 shadow-sm'
+                : 'text-slate-600 dark:text-dk-text2 hover:text-slate-900 dark:hover:text-dk-text'
             }`}
           >
             {t('invoiceVat.tabCompany')}
@@ -246,7 +246,7 @@ export default function InvoiceVatForm({
 
       <div className="space-y-2">
         {buyerType === 'consumer' ? (
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">
+          <div className="rounded-lg bg-slate-50 dark:bg-dk-surface border border-slate-200 dark:border-dk-border p-3 text-xs text-slate-600 dark:text-dk-text2">
             Chúng tôi vẫn xuất hoá đơn theo quy định, ghi 'Bán cho người tiêu dùng'. Bạn sẽ không nhận email hoá đơn.
           </div>
         ) : buyerType === 'company' ? (

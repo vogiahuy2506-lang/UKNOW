@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Semantic Warm Editorial Design Tokens (KittyGiraudel/sass-guidelines) */
+  --fai-canvas: #fbf8f3;
+  --fai-surface: #ffffff;
+  --fai-surface-alt: #f4efe6;
+  --fai-border: #ece6dc;
+  --fai-border-strong: #d9cfc0;
+  --fai-ink: #2c2825;
+  --fai-muted: #6b645c;
+  --fai-accent: #e85a1b;
+  --fai-accent-hover: #d14c12;
+  --fai-accent-soft: #fff4ee;
+  --fai-radius-card: 1rem;
+  --fai-radius-pill: 9999px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -14,8 +30,8 @@ html {
 
 body {
   font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--fai-canvas);
+  color: var(--fai-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -32,16 +48,17 @@ code, pre, .font-mono {
 html.dark {
   /* Điều khiển gốc của trình duyệt (input range, thanh cuộn, ô date/select, checkbox) theo tối. */
   color-scheme: dark;
-  --dk-inset: 10 16 28;
-  --dk-bg: 12 19 34;
-  --dk-surface: 27 37 55;
-  --dk-raised: 37 50 73;
-  --dk-strong: 48 62 88;
-  --dk-border: 54 68 92;
-  --dk-border-strong: 74 90 117;
-  --dk-text: 226 232 240;
-  --dk-text2: 169 181 199;
-  --dk-muted: 145 158 178;
+  /* Warm Charcoal / Espresso dark palette — đồng bộ hoàn hảo với hệ Warm Editorial (#E85A1B) */
+  --dk-inset: 20 18 16;
+  --dk-bg: 26 24 22;
+  --dk-surface: 35 32 29;
+  --dk-raised: 46 42 38;
+  --dk-strong: 58 53 48;
+  --dk-border: 62 56 50;
+  --dk-border-strong: 82 75 68;
+  --dk-text: 243 239 233;
+  --dk-text2: 184 176 166;
+  --dk-muted: 142 134 125;
 }
 
 .dark body {
@@ -56,16 +73,16 @@ html.dark {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--fai-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--fai-border-strong);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--fai-muted);
 }
 
 .dark ::-webkit-scrollbar-track {
@@ -81,14 +98,16 @@ html.dark {
   background: rgb(var(--dk-border-strong));
 }
 
-/* Custom focus styles */
-*:focus {
-  outline: none;
-}
+@layer base {
+  /* Custom focus styles — đặt trong @layer base để các utility focus-visible:outline-none của Tailwind hoạt động đúng */
+  *:focus {
+    outline: none;
+  }
 
-*:focus-visible {
-  outline: 2px solid #ee7518;
-  outline-offset: 2px;
+  *:focus-visible {
+    outline: 2px solid var(--fai-accent);
+    outline-offset: 2px;
+  }
 }
 
 /* Transition utilities */

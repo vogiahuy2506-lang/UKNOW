@@ -510,10 +510,10 @@ export const ZaloGroupPickerCard = ({ data, onSubmit, onDismiss, isActive = true
   ));
 
   return (
-    <div className={`mt-4 rounded-2xl border border-purple-200 dark:border-dk-border bg-purple-50 dark:bg-dk-raised p-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
+    <div className={`mt-4 rounded-2xl border border-[#F5CBB6] dark:border-dk-border bg-[#FFF4EE] dark:bg-dk-raised p-4 ${isActive ? '' : 'opacity-60 pointer-events-none'}`}>
       <div className="mb-3 flex items-center gap-2">
-        <HiOutlineUserGroup className="h-5 w-5 text-purple-500" />
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-purple-600 dark:text-purple-400">
+        <HiOutlineUserGroup className="h-5 w-5 text-[#E85A1B]" />
+        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#E85A1B] dark:text-orange-300">
           {t('aiChatbot.wizardGroupTitle') || 'Chọn nhóm Zalo'}
         </span>
       </div>
@@ -522,7 +522,7 @@ export const ZaloGroupPickerCard = ({ data, onSubmit, onDismiss, isActive = true
       {error && (
         <div className="rounded-xl bg-white dark:bg-dk-surface p-3 border border-red-200 dark:border-red-900/40">
           <p className="mb-2 text-xs text-red-600 dark:text-red-400">{error}</p>
-          <button type="button" onClick={loadGroups} className="rounded-xl border border-purple-200 dark:border-dk-border bg-white dark:bg-dk-strong px-3 py-2 text-xs font-black text-purple-700 dark:text-purple-300">
+          <button type="button" onClick={loadGroups} className="rounded-xl border border-[#F5CBB6] dark:border-dk-border bg-white dark:bg-dk-strong px-3 py-2 text-xs font-black text-[#B84312] dark:text-orange-300">
             {t('common.retry') || 'Thử lại'}
           </button>
         </div>
@@ -536,14 +536,14 @@ export const ZaloGroupPickerCard = ({ data, onSubmit, onDismiss, isActive = true
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('aiChatbot.wizardGroupSearchPlaceholder') || 'Tìm nhóm...'}
-              className="w-full rounded-xl border border-purple-200 dark:border-dk-border bg-white dark:bg-dk-surface py-2 pl-9 pr-3 text-sm text-slate-700 dark:text-dk-text placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-300"
+              className="w-full rounded-xl border border-[#F5CBB6] dark:border-dk-border bg-white dark:bg-dk-surface py-2 pl-9 pr-3 text-sm text-slate-700 dark:text-dk-text placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E85A1B]/20"
             />
           </div>
           <button
             type="button"
             onClick={toggleAllFiltered}
             disabled={filteredIds.length === 0}
-            className="mb-2 rounded-xl border border-purple-200 dark:border-dk-border bg-white dark:bg-dk-strong px-3 py-2 text-xs font-black text-purple-700 dark:text-purple-300 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mb-2 rounded-xl border border-[#F5CBB6] dark:border-dk-border bg-white dark:bg-dk-strong px-3 py-2 text-xs font-black text-[#B84312] dark:text-orange-300 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {allSelected ? (t('aiChatbot.wizardClearAll') || 'Bỏ chọn tất cả') : (t('aiChatbot.wizardSelectAll') || 'Chọn tất cả')}
           </button>
@@ -570,7 +570,7 @@ export const ZaloGroupPickerCard = ({ data, onSubmit, onDismiss, isActive = true
             type="button"
             disabled={selected.length === 0}
             onClick={() => onSubmit(selected, groups)}
-            className="mt-3 w-full rounded-xl bg-purple-600 px-3 py-2 text-xs font-black text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-3 w-full rounded-xl bg-[#E85A1B] px-3 py-2 text-xs font-black text-white hover:bg-[#D14C12] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t('aiChatbot.wizardUseGroups') || 'Dùng các nhóm đã chọn'}
           </button>

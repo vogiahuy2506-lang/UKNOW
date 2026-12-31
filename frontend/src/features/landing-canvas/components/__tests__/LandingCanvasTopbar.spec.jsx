@@ -74,29 +74,24 @@ describe('LandingCanvasTopbar — link Biểu mẫu gắn landing (PR-5b-2b mụ
     expect(screen.queryByTitle('landingCanvas.topbar.openLinkedForms')).toBeNull();
   });
 
-  it('showPreviewControls=true → render bộ điều khiển Xem trước, Mã HTML, Zoom, và nút Toàn cảnh', () => {
+  it('showPreviewControls=true → render đúng 1 thanh điều khiển tinh gọn: Máy tính, Điện thoại và Hoàn tác/Làm lại', () => {
     render(
       <LandingCanvasTopbar
         form={{ title: 'Landing test' }}
         setForm={vi.fn()}
         showPreviewControls={true}
-        previewMode="view"
-        onPreviewModeChange={vi.fn()}
         viewport="desktop"
         onViewportChange={vi.fn()}
-        zoom={1}
-        onZoomChange={vi.fn()}
-        isFitToScreen={false}
-        onToggleFitToScreen={vi.fn()}
-        isChatCollapsed={false}
-        onToggleChat={vi.fn()}
+        canUndo={true}
+        canRedo={false}
+        onUndo={vi.fn()}
+        onRedo={vi.fn()}
       />
     );
 
-    expect(screen.getByTitle('landingCanvas.canvasPreview.view')).toBeDefined();
-    expect(screen.getByTitle('landingCanvas.canvasPreview.code')).toBeDefined();
-    expect(screen.getByText('Fit')).toBeDefined();
-    expect(screen.getByText('100%')).toBeDefined();
-    expect(screen.getByTitle('landingCanvas.topbar.collapseChatTooltip')).toBeDefined();
+    expect(screen.getByText('Máy tính')).toBeDefined();
+    expect(screen.getByText('Điện thoại')).toBeDefined();
+    expect(screen.getByTitle('Hoàn tác (Ctrl+Z)')).toBeDefined();
+    expect(screen.getByTitle('Làm lại (Ctrl+Shift+Z)')).toBeDefined();
   });
 });

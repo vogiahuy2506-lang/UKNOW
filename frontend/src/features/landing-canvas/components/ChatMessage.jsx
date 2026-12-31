@@ -50,7 +50,14 @@ function SparkleDot({ delay }) {
  * Phase 6: AI tự auto-apply HTML lên form. Không còn nút Áp dụng/Bỏ qua — chỉ còn
  * nút "Hoàn tác" để user khôi phục bản trước khi AI can thiệp.
  */
-export default function ChatMessage({ msg, onUndo, onRelayout }) {
+const QUICK_REFINE_CHIPS = [
+  { label: 'Đổi tông sáng ấm sang trọng', prompt: 'Hãy đổi toàn bộ tông màu trang sang phong cách Sáng ấm Editorial: nền kem #FBF8F3, thẻ trắng viền mảnh #ECE6DC, chữ than ấm #2C2825, nút chính cam đất #E85A1B. Bỏ hết nền đen/tím neon.' },
+  { label: 'Rút gọn chữ cho thoáng', prompt: 'Hãy rút gọn câu chữ toàn trang cho súc tích, dễ đọc hơn trên điện thoại, tăng khoảng trắng giữa các phần.' },
+  { label: 'Thêm mục Bảng giá', prompt: 'Hãy bổ sung thêm 1 mục Bảng giá / Gói dịch vụ rõ ràng với 3 lựa chọn nổi bật gói khuyên dùng.' },
+  { label: 'Tối ưu trên điện thoại', prompt: 'Hãy kiểm tra lại thanh đầu trang (Header) và các nút bấm đảm bảo không bao giờ đè chữ trên điện thoại và máy tính.' },
+];
+
+export default function ChatMessage({ msg, onUndo, onRelayout, onQuickRefine }) {
   const tc = useI18n('landingCanvas.chat');
   const { role, content, status, previousHtml, files, stage } = msg;
   // PR-9 (B-4): chữ tiến độ do server báo trên luồng sinh / sửa landing; stage lạ → giữ "Thinking…".
@@ -117,20 +124,36 @@ export default function ChatMessage({ msg, onUndo, onRelayout }) {
         ) : null}
 
         {status === 'applied' && previousHtml != null ? (
-          <div className="flex items-center gap-2 mt-2.5">
-            <span className="inline-flex items-center gap-1 text-[14px] text-green-600 dark:text-emerald-400 font-semibold">
-              <HiOutlineCheck className="w-4 h-4" />
-              {tc('applied')}
-            </span>
-            <button
-              type="button"
-              onClick={() => onUndo?.(msg.id)}
-              className="inline-flex items-center gap-1 px-3 h-9 rounded-lg bg-white dark:bg-dk-raised text-gray-700 dark:text-dk-text border border-gray-300 dark:border-dk-border text-[14px] font-semibold hover:bg-gray-50 dark:hover:bg-dk-strong hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
-              title={tc('undoTooltip')}
-            >
-              <HiOutlineRefresh className="w-4 h-4" />
-              {tc('undo')}
-            </button>
+          <div className="mt-2.5 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
+                <HiOutlineCheck className="w-4 h-4" />
+                {tc('applied')}
+              </span>
+              <button
+                type="button"
+                onClick={() => onUndo?.(msg.id)}
+                className="inline-flex items-center gap-1 px-3 h-7 rounded-full bg-white dark:bg-dk-raised text-[#57514A] dark:text-dk-text border border-[#E5DDD0] dark:border-dk-border text-xs font-semibold hover:border-[#E85A1B] hover:text-[#E85A1B] transition-colors"
+                title={tc('undoTooltip')}
+              >
+                <HiOutlineRefresh className="w-3.5 h-3.5" />
+                {tc('undo')}
+              </button>
+            </div>
+            {onQuickRefine && (
+              <div className="flex flex-wrap gap-1.5">
+                {QUICK_REFINE_CHIPS.map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => onQuickRefine(chip.prompt)}
+                    className="rounded-full border border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface px-2.5 py-1 text-[11px] font-medium text-[#57514A] dark:text-dk-text2 hover:border-[#E85A1B] hover:text-[#E85A1B] hover:bg-[#FFF4EE] dark:hover:bg-orange-950/30 transition-colors"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : null}
       </div>

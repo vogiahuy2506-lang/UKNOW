@@ -285,7 +285,7 @@ const LandingPageCard = ({
             onClick={() => setViewMode('preview')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-md transition-all ${
               viewMode === 'preview'
-                ? 'bg-slate-800 dark:bg-dk-strong text-white'
+                ? 'bg-[#2C2825] dark:bg-dk-strong text-white'
                 : 'text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text'
             }`}
           >
@@ -296,7 +296,7 @@ const LandingPageCard = ({
             onClick={() => setViewMode('code')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-md transition-all ${
               viewMode === 'code'
-                ? 'bg-slate-800 dark:bg-dk-strong text-white'
+                ? 'bg-[#2C2825] dark:bg-dk-strong text-white'
                 : 'text-slate-500 dark:text-dk-text2 hover:text-slate-700 dark:hover:text-dk-text'
             }`}
           >
@@ -314,7 +314,7 @@ const LandingPageCard = ({
                 onClick={() => setDevice('desktop')}
                 className={`p-1.5 rounded-md transition-all ${
                   device === 'desktop'
-                    ? 'bg-slate-800 dark:bg-dk-strong text-white'
+                    ? 'bg-[#2C2825] dark:bg-dk-strong text-white'
                     : 'bg-slate-100 dark:bg-dk-raised text-slate-500 dark:text-dk-text2 hover:bg-slate-200 dark:hover:bg-dk-strong'
                 }`}
                 title={t('desktop')}
@@ -325,7 +325,7 @@ const LandingPageCard = ({
                 onClick={() => setDevice('mobile')}
                 className={`p-1.5 rounded-md transition-all ${
                   device === 'mobile'
-                    ? 'bg-slate-800 dark:bg-dk-strong text-white'
+                    ? 'bg-[#2C2825] dark:bg-dk-strong text-white'
                     : 'bg-slate-100 dark:bg-dk-raised text-slate-500 dark:text-dk-text2 hover:bg-slate-200 dark:hover:bg-dk-strong'
                 }`}
                 title={t('mobile')}
@@ -355,7 +355,7 @@ const LandingPageCard = ({
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="bg-slate-900 rounded-xl p-4 overflow-auto max-h-64">
+            <div className="bg-[#1E1B18] rounded-xl p-4 overflow-auto max-h-64">
               <pre className="text-xs text-green-400 whitespace-pre-wrap font-mono">
                 {fullHtml.length > 2000
                   ? fullHtml.substring(0, 2000) + '\n\n... (còn tiếp)'
@@ -365,7 +365,7 @@ const LandingPageCard = ({
             <div className="flex gap-2">
               <button
                 onClick={handleCopy}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-slate-800 dark:bg-dk-strong text-white text-xs font-semibold rounded-lg hover:bg-slate-700 dark:hover:bg-dk-border-strong transition"
+                className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-[#2C2825] dark:bg-dk-strong text-white text-xs font-semibold rounded-lg hover:bg-slate-700 dark:hover:bg-dk-border-strong transition"
               >
                 {copied ? <HiOutlineCheck className="w-3.5 h-3.5" /> : <HiOutlineClipboard className="w-3.5 h-3.5" />}
                 {copied ? t('copied') : t('copyCode')}
@@ -482,7 +482,7 @@ const LandingPageCard = ({
               <button
                 type="submit"
                 disabled={saveBusy === 'create'}
-                className="px-4 py-1.5 text-xs font-bold bg-slate-800 dark:bg-dk-strong hover:bg-slate-900 dark:hover:bg-dk-border-strong disabled:opacity-50 text-white rounded-lg transition"
+                className="px-4 py-1.5 text-xs font-bold bg-[#2C2825] dark:bg-dk-strong hover:bg-[#1E1B18] dark:hover:bg-dk-border-strong disabled:opacity-50 text-white rounded-lg transition"
               >
                 {saveBusy === 'create' ? t('save.saving') : t('save.submit')}
               </button>
@@ -589,7 +589,7 @@ const LandingPageCard = ({
         <div className="mt-4 space-y-2">
           <button
             onClick={handlePreview}
-            className="w-full py-2.5 bg-slate-800 dark:bg-dk-strong text-white font-black text-[11px] uppercase tracking-widest rounded-xl hover:bg-slate-900 dark:hover:bg-dk-border-strong flex items-center justify-center gap-2"
+            className="w-full py-2.5 bg-[#2C2825] dark:bg-dk-strong text-white font-black text-[11px] uppercase tracking-widest rounded-xl hover:bg-[#1E1B18] dark:hover:bg-dk-border-strong flex items-center justify-center gap-2"
           >
             <HiOutlineExternalLink className="w-4 h-4 text-orange-400" />
             {t('viewFullscreen')}
@@ -630,7 +630,7 @@ const LandingPageCard = ({
       {showFullscreen && (
         // giữ sáng: lớp xem toàn màn hình luôn nền đen (bg-black/slate-900); khung + iframe là trang của khách (bg-white), không dark:
         <div className="fixed inset-0 bg-black z-50 flex flex-col">
-          <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 bg-slate-900">
+          <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 bg-[#1E1B18]">
             <span className="text-white font-bold text-sm">{page.title || 'Landing Page Preview'}</span>
             <div className="flex items-center gap-2">
               <button
@@ -657,7 +657,7 @@ const LandingPageCard = ({
               </button>
             </div>
           </div>
-          <div className="flex-1 min-h-0 bg-slate-800 overflow-auto">
+          <div className="flex-1 min-h-0 bg-[#2C2825] overflow-auto">
             {device === 'mobile' ? (
               <div className="flex items-center justify-center p-4 min-h-full">
                 <div className="w-[375px] h-[667px] flex-shrink-0 bg-white rounded-xl overflow-hidden shadow-2xl">

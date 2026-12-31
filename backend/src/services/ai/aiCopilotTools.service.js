@@ -3,6 +3,14 @@ import aiCampaignDraftRepository from '../../repositories/ai/aiCampaignDraft.rep
 import businessProfileService from './businessProfile.service.js';
 import { resolveActorZaloAccessibleIds } from '../campaign/campaignZaloAccess.service.js';
 import { isChannelBlockedByPlan } from '../campaign/campaignChannelFlags.util.js';
+import campaignQuickSendService from '../campaign/campaignQuickSend.service.js';
+import campaignSmartFeaturesService from '../campaign/campaignSmartFeatures.service.js';
+import campaignEventTriggerService from '../campaign/campaignEventTrigger.service.js';
+import { auditLandingPageCro } from '../../utils/landingPageEnhancements.util.js';
+import { generateMultiPageSiteWithAiDirector } from '../landing/aiLandingDirector.service.js';
+import landingPageAdminService from '../landingPage/landingPageAdmin.service.js';
+import landingPageSubpageService from '../landingPage/landingPageSubpage.service.js';
+import landingPageRepository from '../../repositories/landingPage.repository.js';
 
 /**
  * Bộ công cụ (Native Function Calling) cho Founder AI Copilot.
@@ -30,7 +38,11 @@ export const TOOL_LABELS_VI = {
   toggle_campaign_status: 'Đang cập nhật trạng thái chuỗi gửi tin…',
   draft_inbox_replies: 'Đang đọc các tin nhắn khách chưa phản hồi…',
   update_business_profile: 'Đang lưu Hồ sơ doanh nghiệp…',
-  start_landing_page_generation: 'Đang chuẩn bị dựng trang bán hàng…',
+  start_landing_page_generation: 'Đang thiết kế website đa trang bằng Landing Studio AI…',
+  send_test_message: 'Đang gửi thử tin nhắn về máy của bạn…',
+  get_daily_business_briefing: 'Đang tổng hợp báo cáo kinh doanh hôm nay…',
+  manage_campaign_smart_action: 'Đang thực hiện thao tác thông minh cho chiến dịch…',
+  audit_or_duplicate_landing_page: 'Đang phân tích & xử lý trang bán hàng…',
 };
 
 export const COPILOT_TOOL_DECLARATIONS = [
@@ -64,13 +76,17 @@ export const COPILOT_TOOL_DECLARATIONS = [
   {
     name: 'get_campaign_performance',
     description:
-      'Xem kết quả các chuỗi gửi tin / chiến dịch gần đây (tên, kênh gửi, trạng thái, số tin đã gửi thành công và lỗi).',
+      'Xem kết quả các chuỗi gửi tin / chiến dịch gần đây hoặc phân tích chi tiết một chiến dịch cụ thể theo ID (tên, kênh gửi, trạng thái, số tin thành công/lỗi, top lý do lỗi, khung giờ gửi).',
     parameters: {
       type: 'OBJECT',
       properties: {
+        campaignId: {
+          type: 'INTEGER',
+          description: 'ID chiến dịch cụ thể cần phân tích sâu (tuỳ chọn). Nếu có sẽ trả về thêm chi tiết top lý do lỗi và khung giờ gửi.',
+        },
         limit: {
           type: 'INTEGER',
-          description: 'Số chiến dịch gần nhất muốn xem (mặc định 5, tối đa 10).',
+          description: 'Số chiến dịch gần nhất muốn xem khi không truyền campaignId (mặc định 5, tối đa 10).',
         },
       },
     },
@@ -258,6 +274,7 @@ export const COPILOT_TOOL_DECLARATIONS = [
         phone: { type: 'STRING', description: 'Số điện thoại khách hàng (tuỳ chọn).' },
         email: { type: 'STRING', description: 'Email khách hàng (tuỳ chọn).' },
         notes: { type: 'STRING', description: 'Ghi chú về khách hàng hoặc nhóm quan tâm (tuỳ chọn).' },
+        tagName: { type: 'STRING', description: 'Tên thẻ/nhóm cần gắn cho khách hàng (vd: "VIP", "Quan tâm", "Đã mua").' },
       },
       required: ['fullName'],
     },
@@ -305,14 +322,79 @@ export const COPILOT_TOOL_DECLARATIONS = [
   {
     name: 'start_landing_page_generation',
     description:
-      'Kích hoạt bộ dựng Trang bán hàng / Trang giới thiệu sản phẩm (Landing Page) có xem trước trực quan và nút xuất bản ngay trong khung chat. Gọi hàm này ngay khi người dùng nhờ làm trang bán hàng / trang giới thiệu / trang nhận đăng ký.',
+      'Trực tiếp thiết kế & lưu trọn bộ Website / Landing Page đa trang bằng công cụ Landing Studio V2 (tự chọn phong cách đúng ngành, tạo ảnh thật bằng AI, dựng đủ các trang con phù hợp yêu cầu kèm biểu mẫu thu khách). Mở được ngay trong Landing Studio để chỉnh sửa hoặc xuất bản 1 chạm. Gọi hàm này ngay khi người dùng nhờ làm landing page / website / trang bán hàng / trang giới thiệu.',
     parameters: {
       type: 'OBJECT',
       properties: {
         title: { type: 'STRING', description: 'Tiêu đề ngắn gọn của trang cần tạo.' },
-        prompt: { type: 'STRING', description: 'Mô tả đầy đủ yêu cầu về sản phẩm, ưu đãi, điểm nổi bật để bộ dựng trang thiết kế đẹp nhất.' },
+        prompt: { type: 'STRING', description: 'Mô tả đầy đủ yêu cầu của khách hàng về sản phẩm/dịch vụ, thương hiệu, ưu đãi, các mục hoặc trang con cần có.' },
+        industry: {
+          type: 'STRING',
+          description: 'Tùy chọn mã ngành nếu rõ (spa_wellness, fnb_restaurant, education_course, ecommerce_retail, saas_b2b, real_estate_interior, healthcare_clinic, event_workshop). Bỏ trống để AI tự nhận diện.',
+        },
+        publish: {
+          type: 'BOOLEAN',
+          description: 'Đặt true chỉ khi người dùng yêu cầu rõ "xuất bản luôn / công khai luôn"; mặc định false (lưu sẵn nháp để xem trước và xuất bản 1 chạm).',
+        },
       },
       required: ['title', 'prompt'],
+    },
+  },
+  {
+    name: 'send_test_message',
+    description:
+      'Gửi thử 1 tin nhắn Zalo hoặc Email về chính số điện thoại / email của chủ tài khoản để kiểm tra hiển thị thực tế trước khi gửi cho khách hàng.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        channel: { type: 'STRING', description: '"zalo" hoặc "email".' },
+        recipient: { type: 'STRING', description: 'Số điện thoại Zalo hoặc địa chỉ Email nhận tin thử.' },
+        message: { type: 'STRING', description: 'Nội dung tin nhắn cần gửi thử.' },
+        subject: { type: 'STRING', description: 'Tiêu đề email (chỉ cần khi channel là "email").' },
+      },
+      required: ['channel', 'recipient', 'message'],
+    },
+  },
+  {
+    name: 'get_daily_business_briefing',
+    description:
+      'Tổng hợp nhanh báo cáo kinh doanh trong 1 lượt: khách mới hôm nay & 7 ngày, liên hệ hộp thư chưa xử lý, số chiến dịch đang chạy/lỗi, số trang bán hàng đang xuất bản. Gọi ngay khi người dùng hỏi "hôm nay tình hình thế nào", "báo cáo buổi sáng", "tổng kết công việc".',
+    parameters: {
+      type: 'OBJECT',
+      properties: {},
+    },
+  },
+  {
+    name: 'manage_campaign_smart_action',
+    description:
+      'Thực hiện hành động thông minh cho một chiến dịch đã có: gửi lại cho nhóm lỗi ("retry_failed"), chuyển gửi Email dự phòng ("fallback_email"), tạo bản nháp nhắc nhẹ người chưa trả lời ("retarget_non_responders"), bật tự dừng khi khách trả lời ("enable_stop_on_reply"), hoặc gắn sự kiện tự chạy ("add_event_trigger").',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        action: {
+          type: 'STRING',
+          description: '"retry_failed" | "fallback_email" | "retarget_non_responders" | "enable_stop_on_reply" | "add_event_trigger"',
+        },
+        campaignId: { type: 'INTEGER', description: 'ID chiến dịch (nếu biết).' },
+        campaignName: { type: 'STRING', description: 'Tên chiến dịch để tìm nếu chưa biết ID.' },
+        triggerType: { type: 'STRING', description: 'Loại sự kiện khi action là add_event_trigger: "form_submitted" | "tag_added" | "customer_inactivity".' },
+        triggerValue: { type: 'STRING', description: 'Tên thẻ hoặc số ngày cho sự kiện tự động.' },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: 'audit_or_duplicate_landing_page',
+    description:
+      'Chấm điểm tối ưu chuyển đổi (CRO Audit) cho một trang bán hàng đang có hoặc nhân bản trang đó thành bản sao mới ngay trong khung chat.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        action: { type: 'STRING', description: '"audit" (chấm điểm tối ưu) hoặc "duplicate" (nhân bản trang).' },
+        landingPageId: { type: 'INTEGER', description: 'ID trang bán hàng (tuỳ chọn).' },
+        titleQuery: { type: 'STRING', description: 'Tên hoặc slug trang bán hàng cần tìm (tuỳ chọn).' },
+      },
+      required: ['action'],
     },
   },
 ];
@@ -601,6 +683,75 @@ export async function executeCopilotTool(name, args = {}, ctx = {}) {
     case 'get_campaign_performance': {
       if (!hasPermission(ctx, 'campaigns_view')) {
         return { result: { error: 'Bạn chưa có quyền xem danh sách chiến dịch.' } };
+      }
+      const campaignId = Number(args.campaignId) || null;
+      if (campaignId) {
+        const campRes = await db.query(
+          `SELECT c.id, c.campaign_name, c.campaign_type, c.status, c.flow_json, c.updated_at,
+                  (SELECT COUNT(*)::int FROM campaign_runs r WHERE r.id_campaign = c.id) AS total_runs
+           FROM campaigns c
+           WHERE c.id = $1 AND c.id_user = $2
+           LIMIT 1`,
+          [campaignId, ownerUserId]
+        );
+        const camp = campRes.rows[0];
+        if (!camp) {
+          return { result: { error: `Không tìm thấy chiến dịch #${campaignId}.` } };
+        }
+        const [runsRes, failReasonsRes] = await Promise.all([
+          db.query(
+            `SELECT id, status, total_recipients, successful_sends, failed_sends, started_at, completed_at
+             FROM campaign_runs
+             WHERE id_campaign = $1
+             ORDER BY started_at DESC NULLS LAST, id DESC
+             LIMIT 3`,
+            [campaignId]
+          ).catch(() => ({ rows: [] })),
+          db.query(
+            `SELECT COALESCE(NULLIF(TRIM(error_message), ''), 'Lỗi không xác định') AS reason,
+                    COUNT(*)::int AS count
+             FROM campaign_executions
+             WHERE id_campaign = $1 AND status IN ('failed', 'error')
+             GROUP BY 1
+             ORDER BY count DESC
+             LIMIT 5`,
+            [campaignId]
+          ).catch(() => ({ rows: [] })),
+        ]);
+        const latestRun = runsRes.rows[0] || null;
+        const lastSent = Number(latestRun?.successful_sends) || 0;
+        const lastFailed = Number(latestRun?.failed_sends) || 0;
+        const totalAttempted = lastSent + lastFailed;
+        const successRatePct = totalAttempted > 0 ? Math.round((lastSent / totalAttempted) * 100) : null;
+        const startedHourVn = latestRun?.started_at
+          ? new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh', hour12: false }).format(new Date(latestRun.started_at))
+          : null;
+        return {
+          result: {
+            campaign: {
+              id: Number(camp.id),
+              name: camp.campaign_name,
+              channel: camp.campaign_type,
+              status: camp.status,
+              totalRuns: camp.total_runs || 0,
+              latestRun: latestRun
+                ? {
+                    runId: Number(latestRun.id),
+                    status: latestRun.status,
+                    totalRecipients: Number(latestRun.total_recipients) || 0,
+                    sent: lastSent,
+                    failed: lastFailed,
+                    successRatePct,
+                    startedAtVn: startedHourVn,
+                  }
+                : null,
+              topFailureReasons: failReasonsRes.rows.map((r) => ({
+                reason: String(r.reason).slice(0, 140),
+                count: Number(r.count) || 0,
+              })),
+            },
+          },
+        };
       }
       const limit = Math.min(10, Math.max(1, Number(args.limit) || 5));
       const { rows } = await db.query(
@@ -974,40 +1125,105 @@ export async function executeCopilotTool(name, args = {}, ctx = {}) {
 
     case 'add_or_tag_customer': {
       if (!hasPermission(ctx, 'customers') && !hasPermission(ctx, 'customers_view')) {
-        return { result: { error: 'Tài khoản chưa có quyền thêm khách hàng.' } };
+        return { result: { error: 'Tài khoản chưa có quyền thêm hoặc gắn thẻ khách hàng.' } };
       }
       const fullName = String(args.fullName || '').trim().slice(0, 150);
       if (!fullName) return { result: { error: 'Cần có họ tên khách hàng.' } };
       const phone = String(args.phone || '').trim().slice(0, 32) || null;
-      const email = String(args.email || '').trim().slice(0, 180) || null;
+      const email = String(args.email || '').trim().toLowerCase().slice(0, 180) || null;
       const notes = String(args.notes || '').trim().slice(0, 500) || null;
+      const tagName = String(args.tagName || '').trim().slice(0, 60) || null;
 
-      const { rows } = await db.query(
-        `INSERT INTO customers (
-           id_user, workspace_owner_id, created_by, full_name, phone, email, customer_source, notes, created_at, updated_at
-         )
-         VALUES ($1, $1, $2, $3, $4, $5, 'copilot_chat', $6, NOW(), NOW())
-         RETURNING id, full_name, phone, email`,
-        [ownerUserId, ctx.actorUserId || ownerUserId, fullName, phone, email, notes]
-      );
-      const customer = rows[0];
+      // Tìm khách đã tồn tại theo SĐT / Email / Tên để tránh tạo trùng
+      let customer = null;
+      let isUpdated = false;
+      if (phone || email) {
+        const existingRes = await db.query(
+          `SELECT id, full_name, phone, email, notes
+           FROM customers
+           WHERE id_user = $1
+             AND (($2::text IS NOT NULL AND phone = $2) OR ($3::text IS NOT NULL AND LOWER(email) = $3))
+           ORDER BY id DESC
+           LIMIT 1`,
+          [ownerUserId, phone, email]
+        ).catch(() => ({ rows: [] }));
+        customer = existingRes.rows[0] || null;
+      }
+
+      if (customer?.id) {
+        isUpdated = true;
+        if (notes) {
+          const mergedNotes = customer.notes ? `${customer.notes}\n${notes}`.slice(0, 1000) : notes;
+          await db.query(
+            `UPDATE customers SET notes = $1, updated_at = NOW() WHERE id = $2 AND id_user = $3`,
+            [mergedNotes, customer.id, ownerUserId]
+          ).catch(() => {});
+        }
+      } else {
+        const { rows } = await db.query(
+          `INSERT INTO customers (
+             id_user, workspace_owner_id, created_by, full_name, phone, email, customer_source, notes, created_at, updated_at
+           )
+           VALUES ($1, $1, $2, $3, $4, $5, 'copilot_chat', $6, NOW(), NOW())
+           RETURNING id, full_name, phone, email`,
+          [ownerUserId, ctx.actorUserId || ownerUserId, fullName, phone, email, notes]
+        );
+        customer = rows[0];
+      }
+
+      // Gắn thẻ thật vào customer_tags nếu có tagName
+      let attachedTag = null;
+      if (customer?.id && tagName) {
+        try {
+          const tagRes = await db.query(
+            `SELECT id, name FROM customer_tags WHERE workspace_owner_id = $1 AND LOWER(name) = LOWER($2) LIMIT 1`,
+            [ownerUserId, tagName]
+          );
+          let tagId = tagRes.rows[0]?.id || null;
+          if (!tagId) {
+            const insTag = await db.query(
+              `INSERT INTO customer_tags (workspace_owner_id, name, color, created_at, updated_at)
+               VALUES ($1, $2, '#E85A1B', NOW(), NOW())
+               RETURNING id, name`,
+              [ownerUserId, tagName]
+            );
+            tagId = insTag.rows[0]?.id || null;
+          }
+          if (tagId) {
+            await db.query(
+              `INSERT INTO customer_tag_assignments (customer_id, tag_id, assigned_at)
+               VALUES ($1, $2, NOW())
+               ON CONFLICT DO NOTHING`,
+              [customer.id, tagId]
+            );
+            attachedTag = tagName;
+          }
+        } catch {
+          attachedTag = null;
+        }
+      }
+
       return {
         result: {
           saved: Boolean(customer?.id),
+          updatedExisting: isUpdated,
           customerId: Number(customer?.id) || null,
-          fullName,
-          phone,
-          email,
+          fullName: customer?.full_name || fullName,
+          phone: customer?.phone || phone,
+          email: customer?.email || email,
+          tagName: attachedTag,
           link: '/customers',
         },
         actionCard: customer?.id
           ? {
               kind: 'customer_saved',
               customerId: Number(customer.id),
-              fullName,
-              phone,
-              email,
+              fullName: customer.full_name || fullName,
+              phone: customer.phone || phone,
+              email: customer.email || email,
               notes,
+              tagName: attachedTag,
+              updatedExisting: isUpdated,
               link: '/customers',
             }
           : null,
@@ -1125,17 +1341,380 @@ export async function executeCopilotTool(name, args = {}, ctx = {}) {
       if (!hasPermission(ctx, 'landing_pages')) {
         return { result: { error: 'Tài khoản chưa có quyền tạo trang bán hàng.' } };
       }
-      const title = String(args.title || 'Trang bán hàng mới').trim().slice(0, 140);
+      const title = String(args.title || 'Trang web mới').trim().slice(0, 140);
       const prompt = String(args.prompt || title).trim().slice(0, 2000);
+      const shouldPublish = Boolean(args.publish);
+
+      const generated = await generateMultiPageSiteWithAiDirector({
+        brief: prompt,
+        industryOverride: args.industry ? String(args.industry).trim() : null,
+        ownerUserId,
+      });
+
+      const baseSlug = String(generated.slugSuggestion || `trang-${Date.now().toString().slice(-5)}`)
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || `trang-${Date.now().toString().slice(-5)}`;
+
+      let finalSlug = baseSlug;
+      try {
+        const existingSlug = await landingPageRepository.findBySlugAny(finalSlug);
+        if (existingSlug) {
+          const suffix = Math.random().toString(36).slice(2, 6);
+          finalSlug = `${baseSlug.slice(0, 42)}-${suffix}`;
+        }
+      } catch {
+        // Bỏ qua nếu kiểm tra trùng slug lỗi, landingPageAdminService sẽ tự xử lý
+      }
+
+      const authUser = {
+        id: ctx.actorUserId || ownerUserId,
+        role: ctx.roleCode || ctx.role || 'user',
+        workspaceOwnerId: ownerUserId,
+        activeContext: ctx.contextType === 'employee'
+          ? {
+              type: 'employee',
+              ownerId: ownerUserId,
+              membershipId: ctx.membershipId || null,
+              permissions: ctx.permissions || {},
+            }
+          : { type: 'self' },
+      };
+
+      const savedSite = await landingPageAdminService.create(
+        {
+          slug: finalSlug,
+          title: generated.title || title,
+          htmlContent: generated.htmlContent,
+          isPublished: shouldPublish,
+          domainType: 'system',
+          pageEnhancements: {
+            v2Meta: {
+              industry: generated.industry,
+              industryLabel: generated.industryLabel,
+              pageData: generated.pageData,
+              images: generated.images,
+            },
+          },
+        },
+        authUser
+      );
+
+      const savedId = Number(savedSite?.id);
+      const savedSlug = savedSite?.slug || finalSlug;
+      const savedTitle = savedSite?.title || generated.title || title;
+
+      const savedSubpages = [];
+      if (savedId && Array.isArray(generated.subpages) && generated.subpages.length > 0) {
+        for (const sp of generated.subpages) {
+          try {
+            const createdSub = await landingPageSubpageService.create(
+              savedId,
+              {
+                title: sp.title,
+                path: sp.path,
+                htmlContent: sp.htmlContent,
+                isPublished: true,
+              },
+              authUser
+            );
+            savedSubpages.push({
+              id: createdSub?.id || null,
+              path: createdSub?.path || sp.path,
+              title: createdSub?.title || sp.title,
+              htmlContent: sp.htmlContent,
+            });
+          } catch {
+            // Giữ trải nghiệm mượt nếu 1 trang con có path trùng
+          }
+        }
+      }
+
+      const pagesForCard = [
+        { path: '', title: 'Trang chủ', htmlContent: generated.htmlContent },
+        ...savedSubpages,
+      ];
+
       return {
         result: {
-          triggered: true,
-          title,
+          created: true,
+          landingPageId: savedId,
+          title: savedTitle,
+          slug: savedSlug,
+          industry: generated.industry,
+          industryLabel: generated.industryLabel,
+          isPublished: shouldPublish,
+          totalPages: pagesForCard.length,
+          pages: pagesForCard.map((p) => ({ path: p.path || '/', title: p.title })),
+          studioLink: `/landing/${savedId}`,
+          publicUrl: `/lp/${savedSlug}`,
         },
         actionCard: {
-          kind: 'landing_trigger',
-          title,
-          prompt,
+          kind: 'landing_v2_created',
+          landingPageId: savedId,
+          title: savedTitle,
+          slug: savedSlug,
+          industry: generated.industry,
+          industryLabel: generated.industryLabel,
+          isPublished: shouldPublish,
+          studioLink: `/landing/${savedId}`,
+          publicUrl: `/lp/${savedSlug}`,
+          pages: pagesForCard,
+        },
+      };
+    }
+
+    case 'send_test_message': {
+      if (!hasPermission(ctx, 'campaigns_create')) {
+        return { result: { error: 'Bạn chưa có quyền gửi thử tin nhắn.' } };
+      }
+      const channel = String(args.channel || 'zalo').toLowerCase() === 'email' ? 'email' : 'zalo';
+      const recipient = String(args.recipient || '').trim();
+      const rawMessage = String(args.message || '').trim();
+      const subject = String(args.subject || '[Gửi thử từ Trợ lý AI]').trim();
+      if (!recipient || !rawMessage) {
+        return { result: { error: 'Cần có người nhận và nội dung tin nhắn để gửi thử.' } };
+      }
+      const renderedMessage = rawMessage
+        .replace(/\{\{\s*(ten_khach|full_name|name)\s*\}\}/gi, 'Nguyễn Minh Anh')
+        .replace(/\{\{\s*(phone|sdt)\s*\}\}/gi, '0912345678');
+      try {
+        await campaignQuickSendService.sendQuickTestMessage({
+          actorUserId: ctx.actorUserId || ownerUserId,
+          workspaceOwnerId: ownerUserId,
+          workspaceContext: ctx,
+          roleCode: ctx.roleCode || 'user',
+          channel,
+          recipient,
+          message: renderedMessage,
+          subject,
+        });
+        return {
+          result: { sent: true, channel, recipient },
+          actionCard: {
+            kind: 'test_message_sent',
+            channel,
+            recipient,
+            preview: renderedMessage.slice(0, 240),
+          },
+        };
+      } catch (err) {
+        return { result: { sent: false, error: err?.message || 'Không thể gửi tin thử lúc này.' } };
+      }
+    }
+
+    case 'get_daily_business_briefing': {
+      const [custRes, inboxRes, campRes, lpRes] = await Promise.all([
+        db.query(
+          `SELECT COUNT(*)::int AS total,
+                  COUNT(*) FILTER (WHERE created_at >= CURRENT_DATE)::int AS today_count,
+                  COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '7 days')::int AS week_count
+           FROM customers WHERE id_user = $1`,
+          [ownerUserId]
+        ).catch(() => ({ rows: [{ total: 0, today_count: 0, week_count: 0 }] })),
+        db.query(
+          `SELECT COUNT(*)::int AS unhandled
+           FROM chatbot_contact_alerts WHERE id_user = $1 AND handled_at IS NULL`,
+          [ownerUserId]
+        ).catch(() => ({ rows: [{ unhandled: 0 }] })),
+        db.query(
+          `SELECT COUNT(*) FILTER (WHERE status = 'active')::int AS active_count,
+                  COUNT(*)::int AS total_count
+           FROM campaigns WHERE id_user = $1`,
+          [ownerUserId]
+        ).catch(() => ({ rows: [{ active_count: 0, total_count: 0 }] })),
+        db.query(
+          `SELECT COUNT(*) FILTER (WHERE is_published = true)::int AS published_count,
+                  COUNT(*)::int AS total_count
+           FROM landing_pages WHERE id_user = $1`,
+          [ownerUserId]
+        ).catch(() => ({ rows: [{ published_count: 0, total_count: 0 }] })),
+      ]);
+
+      const briefing = {
+        customersTotal: custRes.rows[0]?.total || 0,
+        newCustomersToday: custRes.rows[0]?.today_count || 0,
+        newCustomers7d: custRes.rows[0]?.week_count || 0,
+        unhandledContacts: inboxRes.rows[0]?.unhandled || 0,
+        activeCampaigns: campRes.rows[0]?.active_count || 0,
+        totalCampaigns: campRes.rows[0]?.total_count || 0,
+        publishedLandingPages: lpRes.rows[0]?.published_count || 0,
+        totalLandingPages: lpRes.rows[0]?.total_count || 0,
+      };
+      return {
+        result: briefing,
+        actionCard: {
+          kind: 'daily_briefing_card',
+          ...briefing,
+        },
+      };
+    }
+
+    case 'manage_campaign_smart_action': {
+      if (!hasPermission(ctx, 'campaigns_create')) {
+        return { result: { error: 'Bạn chưa có quyền thao tác cấu hình chiến dịch.' } };
+      }
+      const action = String(args.action || '').trim();
+      let camp = null;
+      if (Number(args.campaignId) > 0) {
+        const res = await db.query(
+          `SELECT id, campaign_name FROM campaigns WHERE id = $1 AND id_user = $2 LIMIT 1`,
+          [Number(args.campaignId), ownerUserId]
+        );
+        camp = res.rows[0] || null;
+      } else if (args.campaignName) {
+        const res = await db.query(
+          `SELECT id, campaign_name FROM campaigns WHERE id_user = $1 AND campaign_name ILIKE $2 ORDER BY updated_at DESC LIMIT 1`,
+          [ownerUserId, `%${String(args.campaignName).trim()}%`]
+        );
+        camp = res.rows[0] || null;
+      }
+      if (!camp) return { result: { error: 'Không tìm thấy chiến dịch phù hợp.' } };
+
+      if (action === 'enable_stop_on_reply') {
+        await db.query(`UPDATE campaigns SET stop_on_reply = true, updated_at = NOW() WHERE id = $1 AND id_user = $2`, [camp.id, ownerUserId]);
+        return {
+          result: { updated: true, campaignId: Number(camp.id), campaignName: camp.campaign_name, stopOnReply: true },
+          actionCard: { kind: 'campaign_status_updated', campaignId: Number(camp.id), campaignName: `${camp.campaign_name} (Đã bật tự dừng khi khách trả lời)`, status: 'active', link: `/campaigns/${camp.id}` },
+        };
+      }
+      if (action === 'add_event_trigger') {
+        const tType = String(args.triggerType || 'form_submitted');
+        const val = String(args.triggerValue || '').trim();
+        const triggerConfig = tType === 'tag_added' ? { tagName: val } : tType === 'customer_inactivity' ? { inactiveDays: Math.max(1, Number(val) || 14) } : {};
+        const created = await campaignEventTriggerService.saveCampaignEventTrigger({
+          workspaceOwnerId: ownerUserId,
+          campaignId: Number(camp.id),
+          triggerType: tType,
+          triggerConfig,
+          isActive: true,
+        });
+        return { result: { created: true, triggerId: created.id, campaignId: Number(camp.id) } };
+      }
+
+      // Các hành động sau lượt chạy cần latest runId
+      const runRes = await db.query(
+        `SELECT id FROM campaign_runs WHERE id_campaign = $1 ORDER BY started_at DESC NULLS LAST, id DESC LIMIT 1`,
+        [camp.id]
+      );
+      const latestRunId = runRes.rows[0]?.id;
+      if (!latestRunId) return { result: { error: `Chiến dịch "${camp.campaign_name}" chưa có lượt chạy nào.` } };
+
+      try {
+        if (action === 'retry_failed' || action === 'fallback_email') {
+          const out = await campaignSmartFeaturesService.buildRetryFailedCampaign({
+            workspaceOwnerId: ownerUserId,
+            actorUserId: ctx.actorUserId || ownerUserId,
+            runId: latestRunId,
+            mode: action === 'fallback_email' ? 'fallback_email' : 'same_channel',
+          });
+          return {
+            result: { created: true, newCampaignId: out.campaign.id, recipientCount: out.recipientCount },
+            actionCard: { kind: 'campaign_status_updated', campaignId: out.campaign.id, campaignName: out.campaign.campaign_name, status: 'active', link: `/campaigns/${out.campaign.id}` },
+          };
+        }
+        if (action === 'retarget_non_responders') {
+          const out = await campaignSmartFeaturesService.buildRetargetNonRespondersDraft({
+            workspaceOwnerId: ownerUserId,
+            actorUserId: ctx.actorUserId || ownerUserId,
+            runId: latestRunId,
+          });
+          return {
+            result: { created: true, newCampaignId: out.campaign.id, recipientCount: out.recipientCount },
+            actionCard: { kind: 'campaign_status_updated', campaignId: out.campaign.id, campaignName: out.campaign.campaign_name, status: 'active', link: `/campaigns/${out.campaign.id}` },
+          };
+        }
+      } catch (err) {
+        return { result: { error: err?.message || 'Không thể thực hiện hành động cho lượt chạy này.' } };
+      }
+      return { result: { error: `Hành động không hỗ trợ: ${action}` } };
+    }
+
+    case 'audit_or_duplicate_landing_page': {
+      if (!hasPermission(ctx, 'landing_pages')) {
+        return { result: { error: 'Bạn chưa có quyền xem hoặc chỉnh sửa trang bán hàng.' } };
+      }
+      const action = String(args.action || 'audit').toLowerCase();
+      let lp = null;
+      if (Number(args.landingPageId) > 0) {
+        const res = await db.query(
+          `SELECT id, slug, title, html_content, custom_config FROM landing_pages WHERE id = $1 AND id_user = $2 LIMIT 1`,
+          [Number(args.landingPageId), ownerUserId]
+        );
+        lp = res.rows[0] || null;
+      } else if (args.titleQuery) {
+        const q = `%${String(args.titleQuery).trim()}%`;
+        const res = await db.query(
+          `SELECT id, slug, title, html_content, custom_config FROM landing_pages WHERE id_user = $1 AND (title ILIKE $2 OR slug ILIKE $2) ORDER BY updated_at DESC LIMIT 1`,
+          [ownerUserId, q]
+        );
+        lp = res.rows[0] || null;
+      } else {
+        const res = await db.query(
+          `SELECT id, slug, title, html_content, custom_config FROM landing_pages WHERE id_user = $1 ORDER BY updated_at DESC LIMIT 1`,
+          [ownerUserId]
+        );
+        lp = res.rows[0] || null;
+      }
+      if (!lp) return { result: { error: 'Chưa tìm thấy trang bán hàng phù hợp.' } };
+
+      if (action === 'duplicate') {
+        const suffix = Math.random().toString(36).slice(2, 6);
+        const newSlug = `${String(lp.slug || 'trang').slice(0, 80)}-copy-${suffix}`;
+        const newTitle = `${lp.title || lp.slug} (Bản sao)`.slice(0, 480);
+        const ins = await db.query(
+          `INSERT INTO landing_pages (id_user, workspace_owner_id, created_by, slug, title, html_content, is_published, custom_config, created_at, updated_at)
+           VALUES ($1, $1, $2, $3, $4, $5, false, $6::jsonb, NOW(), NOW())
+           RETURNING id, slug, title`,
+          [ownerUserId, ctx.actorUserId || ownerUserId, newSlug, newTitle, lp.html_content || '', JSON.stringify(lp.custom_config || {})]
+        );
+        const dup = ins.rows[0];
+        // Sao chép luôn các trang con (subpages) của Landing Studio V2 nếu có
+        try {
+          await db.query(
+            `INSERT INTO landing_page_subpages (landing_page_id, path, title, html_content, seo_meta, is_published, sort_order, created_at, updated_at)
+             SELECT $1, path, title, html_content, seo_meta, is_published, sort_order, NOW(), NOW()
+             FROM landing_page_subpages
+             WHERE landing_page_id = $2`,
+            [dup.id, lp.id]
+          );
+        } catch {
+          // Bỏ qua nếu không có subpages
+        }
+        return {
+          result: { duplicated: true, landingPageId: Number(dup.id), title: dup.title, editLink: `/landing/${dup.id}` },
+          actionCard: {
+            kind: 'landing_v2_created',
+            landingPageId: Number(dup.id),
+            title: dup.title,
+            slug: dup.slug,
+            industryLabel: lp.custom_config?.pageEnhancements?.v2Meta?.industryLabel || 'Bản sao Website',
+            isPublished: false,
+            studioLink: `/landing/${dup.id}`,
+            publicUrl: `/lp/${dup.slug}`,
+            pages: [{ path: '', title: 'Trang chủ', htmlContent: lp.html_content || '' }],
+          },
+        };
+      }
+
+      const audit = auditLandingPageCro({
+        title: lp.title || lp.slug,
+        htmlContent: lp.html_content || '',
+        customConfig: lp.custom_config || {},
+      });
+      return {
+        result: { landingPageId: Number(lp.id), title: lp.title || lp.slug, ...audit },
+        actionCard: {
+          kind: 'landing_cro_audit',
+          landingPageId: Number(lp.id),
+          title: lp.title || lp.slug,
+          score: audit.score,
+          strengths: audit.strengths,
+          improvements: audit.improvements,
+          suggestedPrompt: audit.suggestedPrompt,
+          editLink: `/landing/${lp.id}`,
         },
       };
     }

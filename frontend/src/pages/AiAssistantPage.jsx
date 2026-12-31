@@ -22,15 +22,16 @@ const AiAssistantPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const initialPrompt = location.state?.initialPrompt || '';
-  const initialAutoSend = Boolean(location.state?.autoSend);
+  const urlPrompt = new URLSearchParams(location.search).get('prompt') || '';
+  const initialPrompt = location.state?.initialPrompt || urlPrompt;
+  const initialAutoSend = Boolean(location.state?.autoSend || initialPrompt);
   const initialPendingLandingPrompt = location.state?.pendingLandingPrompt || null;
 
   useEffect(() => {
-    if (location.state?.initialPrompt || location.state?.pendingLandingPrompt || location.state?.autoSend) {
+    if (location.state?.initialPrompt || location.state?.pendingLandingPrompt || location.state?.autoSend || urlPrompt) {
       navigate(location.pathname, { replace: true, state: null });
     }
-  }, [location.pathname, location.state, navigate]);
+  }, [location.pathname, location.state, urlPrompt, navigate]);
 
   if (isEmployeeWithoutPermissions(activeContext)) {
     return (

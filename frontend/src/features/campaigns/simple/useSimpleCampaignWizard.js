@@ -263,6 +263,51 @@ export default function useSimpleCampaignWizard() {
       setDraftCampaignId(campaignId);
       const campaignName = String(created?.campaignName || snapshot.campaignName || '').trim();
 
+      // Lưu đồng bộ các cấu hình thông minh (Phase 2 & 3) nếu người dùng có bật trong trình từng bước
+      const smartSaves = [];
+      if (snapshot.schedule?.stopOnReply && typeof campaignApiService.updateCampaign === 'function') {
+        smartSaves.push(
+          Promise.resolve(campaignApiService.updateCampaign(campaignId, { stopOnReply: true })).catch(() => {})
+        );
+      }
+      if (snapshot.schedule?.eventTriggerEnabled && typeof campaignApiService.saveEventTrigger === 'function') {
+        const tType = snapshot.schedule.eventTriggerType || 'form_submitted';
+        const rawVal = String(snapshot.schedule.eventTriggerValue || '').trim();
+        const triggerConfig =
+          tType === 'tag_added'
+            ? { tagName: rawVal }
+            : tType === 'customer_inactivity'
+              ? { inactiveDays: Math.max(1, Number(rawVal) || 14) }
+              : {};
+        smartSaves.push(
+          Promise.resolve(
+            campaignApiService.saveEventTrigger(campaignId, {
+              triggerType: tType,
+              triggerConfig,
+              isActive: true,
+              cooldownHours: tType === 'form_submitted' ? Math.max(1, Number(rawVal) || 24) : 24,
+            })
+          ).catch(() => {})
+        );
+      }
+      if (
+        snapshot.content?.abTestEnabled &&
+        String(snapshot.content?.variantBBody || '').trim() &&
+        typeof campaignApiService.createAbTest === 'function'
+      ) {
+        smartSaves.push(
+          Promise.resolve(
+            campaignApiService.createAbTest(campaignId, {
+              variantAContent: String(snapshot.content.body || '').trim(),
+              variantBContent: String(snapshot.content.variantBBody || '').trim(),
+            })
+          ).catch(() => {})
+        );
+      }
+      if (smartSaves.length > 0) {
+        await Promise.all(smartSaves);
+      }
+
       const runName = snapshot.campaignName.trim() || campaignName;
 
       // Hẹn giờ / lặp lại: không chạy ngay mà đặt LỊCH (cron giờ Việt Nam). Lỗi → giữ nháp để lần bấm sau xoá nháp này trước.

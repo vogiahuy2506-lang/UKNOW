@@ -20,6 +20,15 @@ export default function CanvasPreviewArea({
   onOpenImportHtml,
   onOpenTemplateGallery,
   onFocusChat,
+  onSendAiPrompt,
+  activePagePath = '/',
+  canUndo = false,
+  canRedo = false,
+  onUndo,
+  onRedo,
+  inspectorOpen = false,
+  onToggleInspector,
+  onSelectElement,
   isChatCollapsed = false,
   onToggleChat,
   // Props điều khiển từ ngoài (Topbar)
@@ -197,6 +206,19 @@ export default function CanvasPreviewArea({
               }
               zoom={effectiveZoom}
               publicUrl={publicUrl}
+              rawHtml={html}
+              activePagePath={activePagePath}
+              canUndo={canUndo}
+              canRedo={canRedo}
+              onUndo={onUndo}
+              onRedo={onRedo}
+              inspectorOpen={inspectorOpen}
+              onToggleInspector={onToggleInspector}
+              onSelectElement={onSelectElement}
+              onInlineHtmlChange={handleCodeChange}
+              onAskAiForSection={onSendAiPrompt}
+              onViewportChange={setViewport}
+              onModeChange={setMode}
             />
           ) : (
             <EmptyPreviewCard

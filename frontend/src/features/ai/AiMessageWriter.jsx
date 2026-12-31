@@ -262,7 +262,7 @@ export default function AiMessageWriter({
                     data-testid={`${testId}-quick-${id}`}
                     onClick={() => setQuickAction((current) => (current === id ? null : id))}
                     disabled={busy}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium ${quickAction === id ? 'border-violet-500 bg-violet-50 text-violet-700 dark:border-violet-400 dark:bg-violet-950/40 dark:text-violet-300' : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-dk-border dark:text-dk-text dark:hover:bg-dk-raised'}`}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium ${quickAction === id ? 'border-[#E85A1B] bg-[#FFF4EE] text-[#B84312] dark:border-orange-500 dark:bg-orange-950/40 dark:text-orange-300' : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-dk-border dark:text-dk-text dark:hover:bg-dk-raised'}`}
                   >
                     {t(`aiMessageWriter.${key}`)}
                   </button>
@@ -329,7 +329,7 @@ export default function AiMessageWriter({
                   onClick={() => { setMode('create'); setQuickAction(null); setNotice(null); }}
                   disabled={busy}
                   data-testid={`${testId}-rewrite`}
-                  className="text-xs font-medium text-violet-600 underline dark:text-violet-400"
+                  className="text-xs font-medium text-[#E85A1B] underline dark:text-orange-300"
                 >
                   {t('aiMessageWriter.rewriteFromScratch')}
                 </button>
@@ -340,7 +340,7 @@ export default function AiMessageWriter({
                     type="button"
                     onClick={() => { setMode('edit'); setNotice(null); }}
                     disabled={busy}
-                    className="text-xs font-medium text-violet-600 underline dark:text-violet-400"
+                    className="text-xs font-medium text-[#E85A1B] underline dark:text-orange-300"
                   >
                     {t('aiMessageWriter.backToEdit')}
                   </button>
@@ -439,7 +439,7 @@ export default function AiMessageWriter({
         aria-expanded={open}
         title={t('aiMessageWriter.buttonTitle')}
         data-testid={`${testId}-button`}
-        className="flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-sm font-medium text-violet-700 transition-all hover:bg-violet-100 dark:border-violet-800/50 dark:bg-violet-950/30 dark:text-violet-300 dark:hover:bg-violet-900/40"
+        className="flex items-center gap-1.5 rounded-lg border border-[#F5CBB6] bg-[#FFF4EE] px-3 py-1.5 text-sm font-medium text-[#B84312] transition-all hover:bg-[#FFE9DC] dark:border-orange-800/60 dark:bg-orange-950/40 dark:text-orange-300 dark:hover:bg-dk-strong"
       >
         <HiOutlinePencilAlt className="h-4 w-4" aria-hidden="true" />
         {t('aiMessageWriter.button')}

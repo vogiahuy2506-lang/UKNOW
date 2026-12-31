@@ -77,6 +77,9 @@ router.post('/quick-send/:channel', requirePermission('campaigns_create'), campa
 router.post('/simple/preview', requirePermission('campaigns_create'), channelEntitlementContext, campaignSimpleController.preview.bind(campaignSimpleController));
 router.post('/simple', requirePermission('campaigns_create'), channelEntitlementContext, campaignSimpleController.create.bind(campaignSimpleController));
 
+// AI tự tạo 3-5 biến thể câu chữ chống spam Zalo (đặt trước `/:id`)
+router.post('/ai-variations', requirePermission('campaigns_create'), campaignController.generateAiVariations.bind(campaignController));
+
 // Ước tính thời gian gửi xong (PLAN_UOC_TINH_THOI_GIAN 3.3) — hai đoạn đường dẫn nên `/:id` không nuốt được; vẫn đặt trước cho rõ.
 router.get('/:id/estimate', requirePermission('campaigns_view'), campaignController.getEstimate.bind(campaignController));
 
@@ -116,6 +119,16 @@ router.post('/:id/pause', requirePermission('campaigns_run'), campaignController
 
 // Run campaign — cần quyền chạy; rate limit sau auth (key theo user)
 router.post('/:id/run', campaignRunLimiter, requirePermission('campaigns_run'), campaignController.run.bind(campaignController));
+
+// Gửi thử chiến dịch về máy của chính người dùng trước khi chạy thật (rate limit 5 lần/giờ)
+router.post('/:id/test-send', quickSendTestLimiter, requirePermission('campaigns_create'), campaignController.testSendCampaign.bind(campaignController));
+
+// Phase 3: Sự kiện tự động (Form / Thẻ khách / Tái mua) & A/B Test đơn giản
+router.get('/:id/event-triggers', requirePermission('campaigns_view'), campaignController.getEventTriggers.bind(campaignController));
+router.post('/:id/event-triggers', requirePermission('campaigns_create'), campaignController.saveEventTrigger.bind(campaignController));
+router.delete('/:id/event-triggers/:triggerId', requirePermission('campaigns_create'), campaignController.deleteEventTrigger.bind(campaignController));
+router.get('/:id/ab-tests', requirePermission('campaigns_view'), campaignController.getAbTests.bind(campaignController));
+router.post('/:id/ab-tests', requirePermission('campaigns_create'), campaignController.createAbTest.bind(campaignController));
 
 // Approve campaign (owner-only)
 router.post('/:id/approve', requireSelfContext, requirePermission('campaigns_run'), campaignController.approve.bind(campaignController));

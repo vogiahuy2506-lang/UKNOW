@@ -71,6 +71,7 @@ jest.unstable_mockModule('../campaign.controller.js', () => ({ default: {} }));
 jest.unstable_mockModule('../../utils/userResourceLimit.util.js', () => ({
   checkUserResourceLimit: jest.fn(async () => ({ allowed: true, limit: null, currentCount: 0, message: null })),
   enforceResourceLimitTx: jest.fn(),
+  enforceCampaignSlotOnActivationTx: jest.fn(),
   createResourceLimitExceededError: jest.fn(),
   getResourceUsageSnapshot: jest.fn(),
 }));

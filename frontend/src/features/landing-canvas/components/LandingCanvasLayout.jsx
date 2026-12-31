@@ -1,13 +1,32 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { HiOutlineSparkles } from 'react-icons/hi';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import toast from 'react-hot-toast';
+import {
+  HiOutlineCollection,
+  HiOutlineSparkles,
+} from 'react-icons/hi';
 import LandingCanvasTopbar from './LandingCanvasTopbar.jsx';
 import CanvasPreviewArea from './CanvasPreviewArea.jsx';
 import CanvasChatPanel from './CanvasChatPanel.jsx';
+import StudioPagesPanel from './StudioPagesPanel.jsx';
+import StudioLayersPanel from './StudioLayersPanel.jsx';
+import StudioInspectorPanel from './StudioInspectorPanel.jsx';
+import LandingQuickStartView from './LandingQuickStartView.jsx';
 import useCanvasConversation from '../hooks/useCanvasConversation.js';
+import {
+  createLandingSubpage,
+  deleteLandingSubpage,
+  listLandingSubpages,
+  updateLandingSubpage,
+} from '../../landing-pages/services/landingPagesAdminApi.service.js';
+import { applyInspectorPatchToHtml } from '../utils/canvasInspectorBridge.js';
+import {
+  buildSubpagePresetHtml,
+  syncGlobalHeaderFooter,
+} from '../utils/siteStudioPresets.util.js';
 
-const DEFAULT_CHAT_WIDTH = 460;
-const MIN_CHAT_WIDTH = 340;
-const MAX_CHAT_WIDTH_RATIO = 0.65;
+const DEFAULT_CHAT_WIDTH = 320;
+const MIN_CHAT_WIDTH = 280;
+const MAX_CHAT_WIDTH_RATIO = 0.5;
 
 /**
  * Layout 2-panel bên trong main area của MainLayout:
@@ -34,9 +53,7 @@ export default function LandingCanvasLayout({
   activeModalTab,
   onOpenSettingTab,
   onOpenTemplateGallery,
-  onOpenVisualEditor,
   onOpenVersionHistory,
-  onOpenSaveTemplate,
   onOpenImportHtml,
   previewResetKey,
   chatPanel,
@@ -47,6 +64,15 @@ export default function LandingCanvasLayout({
   banner = null,
 }) {
   const [chatCollapsed, setChatCollapsed] = useState(false);
+  const [leftTab, setLeftTab] = useState('layers'); // 'layers' (Nội dung & Màu) | 'ai' (Nhờ AI sửa) | 'pages' (Trang con)
+  const [selectedElement, setSelectedElement] = useState(null);
+  const [checkedMobile, setCheckedMobile] = useState(false);
+  const [subpages, setSubpages] = useState([]);
+  const [activePageId, setActivePageId] = useState('home'); // 'home' | number
+  const [syncingGlobal, setSyncingGlobal] = useState(false);
+  const [undoStack, setUndoStack] = useState([]);
+  const [redoStack, setRedoStack] = useState([]);
+  const subpageSaveTimerRef = useRef(null);
   const chatPanelRef = useRef(null);
   const containerRef = useRef(null);
 
@@ -55,7 +81,228 @@ export default function LandingCanvasLayout({
   const [viewport, setViewport] = useState('desktop'); // 'desktop' | 'tablet' | 'mobile'
   const [zoom, setZoom] = useState(1);
   const [isFitToScreen, setIsFitToScreen] = useState(false);
-  const [fitPercent, setFitPercent] = useState(null);
+  const [, setFitPercent] = useState(null);
+
+  const handleViewportChange = useCallback((nextVp) => {
+    setViewport(nextVp);
+    if (nextVp === 'mobile') setCheckedMobile(true);
+  }, []);
+
+  // Tải danh sách trang con (Multi-Page Site) khi mở trang đã lưu
+  useEffect(() => {
+    if (!editingId) {
+      setSubpages([]);
+      setActivePageId('home');
+      return;
+    }
+    let cancelled = false;
+    Promise.resolve(listLandingSubpages(editingId))
+      .then((rows) => {
+        if (!cancelled && Array.isArray(rows)) setSubpages(rows);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [editingId]);
+
+  const activeSubpage = useMemo(
+    () => (activePageId === 'home' ? null : subpages.find((p) => p.id === activePageId) || null),
+    [activePageId, subpages]
+  );
+
+  const activePagePath = activeSubpage ? `/${activeSubpage.path}` : '/';
+  const activeHtml = activeSubpage ? activeSubpage.htmlContent || '' : form?.htmlContent || '';
+
+  const activeForm = useMemo(() => {
+    if (!activeSubpage) return form;
+    return {
+      ...form,
+      title: activeSubpage.title || form?.title || '',
+      htmlContent: activeSubpage.htmlContent || '',
+    };
+  }, [activeSubpage, form]);
+
+  const commitActiveHtml = useCallback(
+    (nextHtml, { recordHistory = true } = {}) => {
+      const prevHtml = activeHtml;
+      if (recordHistory && prevHtml !== nextHtml) {
+        setUndoStack((prev) => [...prev.slice(-29), prevHtml]);
+        setRedoStack([]);
+      }
+      if (!activeSubpage) {
+        setForm((prev) => ({ ...prev, htmlContent: nextHtml }));
+      } else {
+        const subId = activeSubpage.id;
+        setSubpages((prev) =>
+          prev.map((sp) => (sp.id === subId ? { ...sp, htmlContent: nextHtml } : sp))
+        );
+        if (editingId) {
+          clearTimeout(subpageSaveTimerRef.current);
+          subpageSaveTimerRef.current = setTimeout(() => {
+            updateLandingSubpage(editingId, subId, { htmlContent: nextHtml }).catch(() => {});
+          }, 500);
+        }
+      }
+    },
+    [activeHtml, activeSubpage, editingId, setForm]
+  );
+
+  const handleActiveSetForm = useCallback(
+    (updater) => {
+      if (!activeSubpage) {
+        setForm(updater);
+        return;
+      }
+      const nextForm = typeof updater === 'function' ? updater(activeForm) : updater;
+      if (nextForm?.htmlContent !== undefined && nextForm.htmlContent !== activeSubpage.htmlContent) {
+        commitActiveHtml(nextForm.htmlContent);
+      }
+    },
+    [activeForm, activeSubpage, commitActiveHtml, setForm]
+  );
+
+  const handleUndoHtml = useCallback(() => {
+    setUndoStack((prev) => {
+      if (prev.length === 0) return prev;
+      const last = prev[prev.length - 1];
+      setRedoStack((r) => [...r.slice(-29), activeHtml]);
+      commitActiveHtml(last, { recordHistory: false });
+      return prev.slice(0, -1);
+    });
+  }, [activeHtml, commitActiveHtml]);
+
+  const handleRedoHtml = useCallback(() => {
+    setRedoStack((prev) => {
+      if (prev.length === 0) return prev;
+      const next = prev[prev.length - 1];
+      setUndoStack((u) => [...u.slice(-29), activeHtml]);
+      commitActiveHtml(next, { recordHistory: false });
+      return prev.slice(0, -1);
+    });
+  }, [activeHtml, commitActiveHtml]);
+
+  // Phím tắt Ctrl+Z / Ctrl+Shift+Z
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) handleRedoHtml();
+        else handleUndoHtml();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleRedoHtml, handleUndoHtml]);
+
+  const handleSelectPage = useCallback((pageId) => {
+    setActivePageId(pageId);
+    setSelectedElement(null);
+    setUndoStack([]);
+    setRedoStack([]);
+  }, []);
+
+  const handleCreateSubpage = useCallback(
+    async (payload) => {
+      if (!editingId) return null;
+      try {
+        const created = await createLandingSubpage(editingId, payload);
+        setSubpages((prev) => [...prev, created]);
+        handleSelectPage(created.id);
+        toast.success(`Đã tạo trang con "/${created.path}"`);
+        return created;
+      } catch (err) {
+        toast.error(err?.response?.data?.message || err?.message || 'Không thể tạo trang con');
+        return null;
+      }
+    },
+    [editingId, handleSelectPage]
+  );
+
+  const handleDeleteSubpage = useCallback(
+    async (sp) => {
+      if (!editingId || !sp?.id) return;
+      try {
+        await deleteLandingSubpage(editingId, sp.id);
+        setSubpages((prev) => prev.filter((item) => item.id !== sp.id));
+        if (activePageId === sp.id) handleSelectPage('home');
+        toast.success(`Đã xoá trang "/${sp.path}"`);
+      } catch {
+        toast.error('Không thể xoá trang con lúc này');
+      }
+    },
+    [activePageId, editingId, handleSelectPage]
+  );
+
+  const handleSyncHeaderFooterAll = useCallback(async () => {
+    setSyncingGlobal(true);
+    try {
+      const brand = form?.title || 'Thương hiệu của bạn';
+      const syncedHome = syncGlobalHeaderFooter(form?.htmlContent || '', brand, subpages);
+      setForm((prev) => ({ ...prev, htmlContent: syncedHome }));
+      if (editingId && subpages.length > 0) {
+        const updatedList = await Promise.all(
+          subpages.map(async (sp) => {
+            const nextSpHtml = syncGlobalHeaderFooter(sp.htmlContent || '', brand, subpages);
+            try {
+              await updateLandingSubpage(editingId, sp.id, { htmlContent: nextSpHtml });
+            } catch {}
+            return { ...sp, htmlContent: nextSpHtml };
+          })
+        );
+        setSubpages(updatedList);
+      }
+      toast.success('Đã đồng bộ Menu & Chân trang cho toàn bộ Website!');
+    } finally {
+      setSyncingGlobal(false);
+    }
+  }, [editingId, form?.htmlContent, form?.title, setForm, subpages]);
+
+  const handleApplyElementPatch = useCallback(
+    (patch) => {
+      if (!selectedElement) return;
+      const nextHtml = applyInspectorPatchToHtml(activeHtml, selectedElement, patch);
+      if (nextHtml !== activeHtml) {
+        commitActiveHtml(nextHtml);
+        setSelectedElement((prev) => (prev ? { ...prev, ...patch } : prev));
+      }
+    },
+    [activeHtml, commitActiveHtml, selectedElement]
+  );
+
+  const handleApplyBrandProfile = useCallback(
+    ({ brandName, phone }) => {
+      setForm((prev) => {
+        const nextTitle = brandName || prev.title;
+        const nextHtml = brandName
+          ? syncGlobalHeaderFooter(prev.htmlContent || '', brandName, subpages)
+          : prev.htmlContent;
+        const prevEnh = prev.pageEnhancements || {};
+        const prevCta = prevEnh.floatingCta || {};
+        return {
+          ...prev,
+          title: nextTitle,
+          htmlContent: nextHtml,
+          ...(phone
+            ? {
+                pageEnhancements: {
+                  ...prevEnh,
+                  floatingCta: {
+                    ...prevCta,
+                    enabled: true,
+                    zaloPhone: prevCta.zaloPhone || phone,
+                    hotline: prevCta.hotline || phone,
+                  },
+                },
+              }
+            : {}),
+        };
+      });
+    },
+    [setForm, subpages]
+  );
 
   // Kích thước khung chat (lưu localStorage, mặc định 460px)
   const [chatWidth, setChatWidth] = useState(() => {
@@ -97,8 +344,8 @@ export default function LandingCanvasLayout({
   // Khởi tạo conversation ở Layout để state không bị reset khi chuyển từ centered sang docked
   const hasExistingHtml = Boolean(String(form?.htmlContent || '').trim());
   const conversation = useCanvasConversation({
-    form,
-    setForm,
+    form: activeForm,
+    setForm: handleActiveSetForm,
     hasExistingHtml,
     openTab,
     editingId,
@@ -176,23 +423,22 @@ export default function LandingCanvasLayout({
         activeModalTab={activeModalTab}
         onOpenSettingTab={onOpenSettingTab}
         onOpenTemplateGallery={onOpenTemplateGallery}
-        onOpenVisualEditor={onOpenVisualEditor}
         onOpenVersionHistory={onOpenVersionHistory}
-        onOpenSaveTemplate={onOpenSaveTemplate}
         onOpenImportHtml={onOpenImportHtml}
-        // Gộp cụm điều khiển Preview lên Topbar khi ở chế độ 2 cột
+        // Đúng 1 Topbar duy nhất tinh gọn
         showPreviewControls={!isCentered}
-        previewMode={previewMode}
-        onPreviewModeChange={setPreviewMode}
         viewport={viewport}
-        onViewportChange={setViewport}
-        zoom={zoom}
-        onZoomChange={setZoom}
-        isFitToScreen={isFitToScreen}
-        onToggleFitToScreen={() => setIsFitToScreen((prev) => !prev)}
-        fitPercent={fitPercent}
-        isChatCollapsed={chatCollapsed}
-        onToggleChat={handleToggleChat}
+        onViewportChange={handleViewportChange}
+        canUndo={undoStack.length > 0}
+        canRedo={redoStack.length > 0}
+        onUndo={handleUndoHtml}
+        onRedo={handleRedoHtml}
+        activePagePath={activePagePath}
+        subpagesCount={subpages.length}
+        onOpenPagesTab={() => {
+          setChatCollapsed(false);
+          setLeftTab('pages');
+        }}
       />
 
       {banner}
@@ -204,24 +450,22 @@ export default function LandingCanvasLayout({
         }`}
       >
         {isCentered ? (
-          /* Giao diện Studio AI ở giữa trang khi chưa có nội dung / tương tác */
-          <div className="flex-1 min-h-0 overflow-y-auto bg-gradient-to-b from-gray-50/70 via-white to-orange-50/20 dark:from-dk-bg dark:via-dk-surface dark:to-dk-bg flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
-            <div className="w-full max-w-3xl my-auto py-6">
-              {chatPanel ?? (
-                <CanvasChatPanel
-                  ref={chatPanelRef}
-                  conversation={conversation}
-                  form={form}
-                  setForm={setForm}
-                  openTab={openTab}
-                  collapsed={false}
-                  editingId={editingId}
-                  isCentered={true}
-                  onOpenImportHtml={onOpenImportHtml}
-                  onOpenTemplateGallery={onOpenTemplateGallery}
-                />
-              )}
-            </div>
+          /* Màn hình khởi tạo 30 giây thân thiện cho người low-tech (/landing/new) */
+          <div className="flex-1 min-h-0 overflow-y-auto bg-[#FBF8F3] dark:bg-dk-bg flex flex-col items-center justify-center p-4 sm:p-8">
+            {chatPanel ?? (
+              <LandingQuickStartView
+                disabled={conversation?.isStreaming}
+                onStartGenerate={({ title, prompt }) => {
+                  if (title && !form?.title?.trim()) {
+                    setForm((prev) => ({ ...prev, title }));
+                  }
+                  setLeftTab('ai');
+                  conversation.handleSend?.({ prompt });
+                }}
+                onOpenTemplateGallery={onOpenTemplateGallery}
+                onOpenImportHtml={onOpenImportHtml}
+              />
+            )}
           </div>
         ) : (
           /* Giao diện 2 cột chuẩn: Chat bên trái + Preview bên phải kèm thanh kéo thay đổi kích thước */
@@ -239,28 +483,91 @@ export default function LandingCanvasLayout({
               </button>
             )}
 
-            {/* Chat Panel (left, resizable) */}
+            {/* Left Studio Rail (AI · Trang · Khối, resizable) */}
             <aside
               style={{ width: chatCollapsed ? 0 : `${chatWidth}px` }}
-              className={`shrink-0 border-r border-gray-200 dark:border-dk-border bg-white dark:bg-dk-surface flex flex-col min-h-0 transition-[width] ${
+              className={`shrink-0 border-r border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface flex flex-col min-h-0 transition-[width] ${
                 isResizing ? 'transition-none select-none' : 'duration-150'
               } ${chatCollapsed ? 'border-r-0 overflow-hidden' : ''}`}
             >
-              {chatPanel ?? (
-                <CanvasChatPanel
-                  ref={chatPanelRef}
-                  conversation={conversation}
-                  form={form}
-                  setForm={setForm}
-                  openTab={openTab}
-                  collapsed={chatCollapsed}
-                  onToggleCollapsed={handleToggleChat}
-                  editingId={editingId}
-                  isCentered={false}
-                  onOpenImportHtml={onOpenImportHtml}
-                  onOpenTemplateGallery={onOpenTemplateGallery}
-                />
+              {!chatCollapsed && !chatPanel && (
+                <div className="px-2.5 pt-2 pb-1.5 border-b border-[#ECE6DC] dark:border-dk-border bg-white dark:bg-dk-surface shrink-0">
+                  <div className="grid grid-cols-2 gap-1 rounded-full bg-[#FBF8F3] dark:bg-dk-inset p-1 border border-[#ECE6DC] dark:border-dk-border">
+                    <button
+                      type="button"
+                      onClick={() => setLeftTab('layers')}
+                      className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-xs font-semibold transition-colors ${
+                        leftTab === 'layers' || leftTab === 'pages'
+                          ? 'bg-[#E85A1B] text-white shadow-2xs'
+                          : 'text-[#66625B] hover:text-[#2C2825] dark:text-dk-text2'
+                      }`}
+                    >
+                      <HiOutlineCollection className="w-3.5 h-3.5" />
+                      <span>Nội dung &amp; Màu</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLeftTab('ai')}
+                      className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-xs font-semibold transition-colors ${
+                        leftTab === 'ai'
+                          ? 'bg-[#E85A1B] text-white shadow-2xs'
+                          : 'text-[#66625B] hover:text-[#2C2825] dark:text-dk-text2'
+                      }`}
+                    >
+                      <HiOutlineSparkles className="w-3.5 h-3.5" />
+                      <span>Nhờ AI sửa</span>
+                    </button>
+                  </div>
+                </div>
               )}
+
+              <div className="flex-1 min-h-0 flex flex-col">
+                {chatPanel ??
+                  (leftTab === 'pages' ? (
+                    <StudioPagesPanel
+                      editingId={editingId}
+                      siteTitle={form?.title || 'Trang chủ'}
+                      siteSlug={form?.slug || ''}
+                      subpages={subpages}
+                      activePageId={activePageId}
+                      onSelectPage={handleSelectPage}
+                      onCreateSubpage={handleCreateSubpage}
+                      onDeleteSubpage={handleDeleteSubpage}
+                      onSyncHeaderFooterAll={handleSyncHeaderFooterAll}
+                      syncingGlobal={syncingGlobal}
+                      onAskAiCreateSubpage={(sp) => {
+                        setLeftTab('ai');
+                        conversation.handleSend?.({
+                          prompt: `Hãy thiết kế nội dung đầy đủ cho trang con "${sp.title}" (đường dẫn /${sp.path}) đồng bộ hoàn toàn màu sắc, phong cách và thương hiệu "${form?.title || ''}" với Trang chủ.`,
+                        });
+                      }}
+                    />
+                  ) : leftTab === 'layers' ? (
+                    <StudioLayersPanel
+                      html={activeHtml}
+                      onChangeHtml={(next) => commitActiveHtml(next)}
+                      onApplyBrandProfile={handleApplyBrandProfile}
+                      onAskAiForSection={(prompt) => {
+                        setLeftTab('ai');
+                        conversation.handleSend?.({ prompt });
+                      }}
+                    />
+                  ) : (
+                    <CanvasChatPanel
+                      ref={chatPanelRef}
+                      conversation={conversation}
+                      form={activeForm}
+                      setForm={handleActiveSetForm}
+                      openTab={openTab}
+                      collapsed={chatCollapsed}
+                      onToggleCollapsed={handleToggleChat}
+                      editingId={editingId}
+                      isCentered={false}
+                      onOpenImportHtml={onOpenImportHtml}
+                      onOpenTemplateGallery={onOpenTemplateGallery}
+                    />
+                  ))}
+              </div>
             </aside>
 
             {/* Thanh kéo phân cách thay đổi kích thước (Resizer Handle) */}
@@ -292,18 +599,29 @@ export default function LandingCanvasLayout({
             >
               {previewPanel ?? (
                 <CanvasPreviewArea
-                  key={previewResetKey}
-                  form={form}
-                  setForm={setForm}
+                  key={`${previewResetKey}-${activePageId}`}
+                  form={activeForm}
+                  setForm={handleActiveSetForm}
                   onOpenImportHtml={onOpenImportHtml}
                   onOpenTemplateGallery={onOpenTemplateGallery}
                   onFocusChat={handleFocusChat}
+                  onSendAiPrompt={(prompt) => {
+                    setChatCollapsed(false);
+                    setLeftTab('ai');
+                    conversation.handleSend?.({ prompt });
+                  }}
+                  activePagePath={activePagePath}
+                  canUndo={undoStack.length > 0}
+                  canRedo={redoStack.length > 0}
+                  onUndo={handleUndoHtml}
+                  onRedo={handleRedoHtml}
+                  onSelectElement={(el) => setSelectedElement(el)}
                   isChatCollapsed={chatCollapsed}
                   onToggleChat={handleToggleChat}
                   mode={previewMode}
                   onModeChange={setPreviewMode}
                   viewport={viewport}
-                  onViewportChange={setViewport}
+                  onViewportChange={handleViewportChange}
                   zoom={zoom}
                   onZoomChange={setZoom}
                   isFitToScreen={isFitToScreen}
@@ -312,6 +630,42 @@ export default function LandingCanvasLayout({
                 />
               )}
             </section>
+
+            {/* Cột chỉnh chi tiết CHỈ trượt ra khi người dùng bấm chọn 1 phần tử trên trang */}
+            {selectedElement && !previewPanel && (
+              <StudioInspectorPanel
+                html={activeHtml}
+                form={form}
+                subpages={subpages}
+                checkedMobile={checkedMobile}
+                selectedElement={selectedElement}
+                onClearSelection={() => setSelectedElement(null)}
+                onApplyElementPatch={handleApplyElementPatch}
+                onChangeHtml={(next) => commitActiveHtml(next)}
+                onAskAiPrompt={(prompt) => {
+                  setChatCollapsed(false);
+                  setLeftTab('ai');
+                  conversation.handleSend?.({ prompt });
+                }}
+                onSyncHeaderFooterAll={handleSyncHeaderFooterAll}
+                onOpenSettings={(tab) => onOpenSettingTab?.(tab)}
+                onSwitchToMobile={() => handleViewportChange('mobile')}
+                onCreateThankYouSubpage={() => {
+                  if (!editingId) {
+                    toast('Hãy bấm Lưu Trang chủ trước khi tạo trang con /cam-on nhé!', { icon: '💡' });
+                    return;
+                  }
+                  const html = buildSubpagePresetHtml('cam-on', form?.title || 'Thương hiệu của bạn', subpages);
+                  handleCreateSubpage({
+                    path: 'cam-on',
+                    title: 'Cảm ơn bạn đã đăng ký',
+                    htmlContent: html,
+                    isPublished: true,
+                  });
+                }}
+                onClose={() => setSelectedElement(null)}
+              />
+            )}
           </>
         )}
       </div>

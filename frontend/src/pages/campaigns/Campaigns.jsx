@@ -30,6 +30,8 @@ import {
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
   HiOutlineCalendar,
+  HiOutlineSparkles,
+  HiOutlinePaperAirplane,
 } from 'react-icons/hi';
 import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 import { getCampaignTypeMeta } from '../../utils/campaignTypeDisplay';
@@ -55,6 +57,7 @@ import CampaignRunLogsPanel from '../../features/campaigns/components/CampaignRu
 import CampaignRunModals from '../../features/campaigns/components/CampaignRunModals';
 import CampaignSchedulesTable from '../../features/campaigns/components/CampaignSchedulesTable';
 import CreateMethodModal from '../../features/campaigns/simple/CreateMethodModal';
+import CampaignTestSendModal from '../../features/campaigns/components/CampaignTestSendModal';
 
 /**
  * Xác định chiến dịch có đang chạy hay không dựa trên số lượt chạy đang thực thi.
@@ -109,6 +112,7 @@ const Campaigns = () => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   // Hộp chọn cách tạo (Từng bước / Sơ đồ khối) mở từ nút "Tạo"; modal chọn loại ở trên chỉ còn là nhánh "Sơ đồ khối".
   const [showCreateMethodModal, setShowCreateMethodModal] = useState(false);
+  const [testSendModal, setTestSendModal] = useState({ show: false, campaign: null });
   const [isCreatingCampaign, setIsCreatingCampaign] = useState(false);
   const [showShareModal, setShowShareModal] = useState({ show: false, campaign: null });
   const [approveModal, setApproveModal] = useState({ show: false, campaign: null });
@@ -381,9 +385,30 @@ const Campaigns = () => {
   const openCreateMethodModal = () => setShowCreateMethodModal(true);
   const closeCreateMethodModal = () => setShowCreateMethodModal(false);
 
+  const campaignBasePath = location.pathname.startsWith('/app/') ? '/app/campaigns' : '/campaigns';
+
+  const handleAskAiCreateCampaign = () => {
+    setShowCreateMethodModal(false);
+    navigate('/assistant', {
+      state: {
+        initialPrompt:
+          'Giúp mình dựng 1 chiến dịch gửi tin chăm sóc khách hàng hiệu quả. Hỏi nhanh mục tiêu và tệp khách rồi lên sẵn kịch bản để mình duyệt nhé.',
+      },
+    });
+  };
+
+  const handleAskAiAnalyzeCampaign = (campaign) => {
+    setActiveMenu(null);
+    navigate('/assistant', {
+      state: {
+        initialPrompt: `Phân tích giúp mình kết quả chiến dịch "${campaign.campaignName}" (ID: ${campaign.id}). Chỉ rõ lý do tin lỗi nếu có, khung giờ gửi phù hợp và viết lại giúp mình 1 phiên bản nội dung thu hút hơn.`,
+      },
+    });
+  };
+
   const handleCreateStepByStep = () => {
     setShowCreateMethodModal(false);
-    navigate('/app/campaigns/simple');
+    navigate(`${campaignBasePath}/simple`);
   };
 
   const handleCreateWithBlocks = () => {
@@ -444,16 +469,64 @@ const Campaigns = () => {
         }
         actions={
           activeTab === 'campaigns' && originTab === 'self_created' && (
-            <button
-              onClick={openCreateMethodModal}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold transition-colors shrink-0"
-            >
-              <HiOutlinePlus className="w-4 h-4" />
-              <span>{t('campaigns.create')}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleAskAiCreateCampaign}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-[#F5CBB6] dark:border-orange-800/60 bg-[#FFF4EE] dark:bg-orange-950/30 hover:bg-[#FFE9DC] dark:hover:bg-orange-950/50 text-[#E85A1B] dark:text-orange-300 text-sm font-semibold transition-colors"
+                data-testid="campaigns-ask-ai-create"
+              >
+                <HiOutlineSparkles className="w-4 h-4" />
+                <span>Nhờ AI tạo trong 30 giây</span>
+              </button>
+              <button
+                onClick={openCreateMethodModal}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#E85A1B] hover:bg-[#D14C12] text-white text-sm font-semibold transition-colors shrink-0"
+              >
+                <HiOutlinePlus className="w-4 h-4" />
+                <span>{t('campaigns.create')}</span>
+              </button>
+            </div>
           )
         }
       />
+
+      {/* Live Health Strip — tóm tắt tình trạng vận hành & lối tắt Theo dõi gửi tin */}
+      {(() => {
+        const runningTotal = campaigns.filter(
+          (c) => runController.isCampaignRunningById(c.id) || isCampaignCurrentlyRunning(c)
+        ).length;
+        const activeSchedulesTotal = Array.isArray(runController.schedules)
+          ? runController.schedules.filter((s) => s.isEnabled !== false && s.status !== 'paused').length
+          : 0;
+        const failedCampaignsTotal = campaigns.filter((c) => Number(c.failedCount || 0) > 0).length;
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ECE6DC] dark:border-dk-border bg-[#FBF8F3] dark:bg-dk-surface px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[#57514A] dark:text-dk-text2">
+              <span className="inline-flex items-center gap-2 font-medium">
+                <span className={`h-2 w-2 rounded-full ${runningTotal > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-[#C9BFB2] dark:bg-dk-strong'}`} />
+                Đang chạy: <strong className="text-[#2C2825] dark:text-dk-text">{runningTotal}</strong>
+              </span>
+              <span className="inline-flex items-center gap-2 font-medium">
+                <HiOutlineClock className="h-3.5 w-3.5 text-[#E85A1B]" />
+                Lịch hẹn đang bật: <strong className="text-[#2C2825] dark:text-dk-text">{activeSchedulesTotal}</strong>
+              </span>
+              {failedCampaignsTotal > 0 && (
+                <span className="inline-flex items-center gap-1.5 font-medium text-rose-600 dark:text-rose-400">
+                  <span className="h-2 w-2 rounded-full bg-rose-500" />
+                  Cần xem lại lỗi: <strong>{failedCampaignsTotal}</strong>
+                </span>
+              )}
+            </div>
+            <Link
+              to="/delivery-monitor"
+              className="inline-flex items-center gap-1 font-semibold text-[#E85A1B] hover:text-[#D14C12] dark:text-orange-400 dark:hover:text-orange-300 transition-colors"
+            >
+              <span>Mở bảng theo dõi gửi tin →</span>
+            </Link>
+          </div>
+        );
+      })()}
 
       {/* Main Tabs: Chiến dịch (?tab=campaigns) vs Lịch chạy (?tab=schedules) */}
       <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#FBF8F3] dark:bg-dk-inset border border-[#ECE6DC] dark:border-dk-border w-fit">
@@ -762,7 +835,7 @@ const Campaigns = () => {
                               >
                                 <span className="min-w-0 line-clamp-2 break-words group-hover:underline">{campaign.campaignName}</span>
                                 {campaign.origin === 'marketplace_purchased' && (
-                                  <span className="inline-flex shrink-0 items-center whitespace-nowrap px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">
+                                  <span className="inline-flex shrink-0 items-center whitespace-nowrap px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFF4EE] dark:bg-orange-950 text-[#B84312] dark:text-orange-300 border border-[#F5CBB6] dark:border-orange-800/60">
                                     {t('campaigns.marketplace') || 'Marketplace'}
                                   </span>
                                 )}
@@ -953,20 +1026,31 @@ const Campaigns = () => {
                               )}
 
                               {hasRuns && (
-                                <button
-                                  type="button"
-                                  onClick={() => runController.toggleCampaignLogs(campaign)}
-                                  className={`${ROW_ICON_BUTTON_BASE_CLASS} ${
-                                    isShowingLogs
-                                      ? 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
-                                      : ROW_ICON_BUTTON_IDLE_CLASS
-                                  }`}
-                                  title={isShowingLogs ? t('campaignRun.hideLog') : t('campaignRun.viewLog')}
-                                  aria-label={t('campaigns.logs')}
-                                  aria-pressed={isShowingLogs}
-                                >
-                                  <HiOutlineEye className="w-4 h-4" />
-                                </button>
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => runController.toggleCampaignLogs(campaign)}
+                                    className={`${ROW_ICON_BUTTON_BASE_CLASS} ${
+                                      isShowingLogs
+                                        ? 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
+                                        : ROW_ICON_BUTTON_IDLE_CLASS
+                                    }`}
+                                    title={isShowingLogs ? t('campaignRun.hideLog') : t('campaignRun.viewLog')}
+                                    aria-label={t('campaigns.logs')}
+                                    aria-pressed={isShowingLogs}
+                                  >
+                                    <HiOutlineEye className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleAskAiAnalyzeCampaign(campaign)}
+                                    className={ROW_ICON_BUTTON_CLASS}
+                                    title="Nhờ Trợ lý AI phân tích kết quả chiến dịch này"
+                                    aria-label="Nhờ AI phân tích"
+                                  >
+                                    <HiOutlineSparkles className="w-4 h-4 text-[#E85A1B]" />
+                                  </button>
+                                </>
                               )}
 
                               {campaign.status === 'pending_owner_approval' && isOwner && (
@@ -1047,12 +1131,33 @@ const Campaigns = () => {
                                         </>
                                       )}
                                       <button
-                                        onClick={() => navigate(`/app/campaigns/${campaign.id}`)}
+                                        onClick={() => navigate(`${campaignBasePath}/${campaign.id}`)}
                                         className="w-full flex items-center px-4 py-2 text-sm text-gray-700 dark:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised"
                                       >
                                         <HiOutlinePencil className="w-4 h-4 mr-3" />
                                         {t('common.edit')}
                                       </button>
+                                      {(typeKey === 'email' || typeKey === 'zalo' || typeKey === 'mixed') && (
+                                        <button
+                                          onClick={() => {
+                                            setActiveMenu(null);
+                                            setTestSendModal({ show: true, campaign });
+                                          }}
+                                          className="w-full flex items-center px-4 py-2 text-sm text-[#E85A1B] dark:text-orange-400 hover:bg-[#FFF4EE] dark:hover:bg-orange-950/30"
+                                        >
+                                          <HiOutlinePaperAirplane className="w-4 h-4 mr-3 rotate-45" />
+                                          Gửi thử cho tôi
+                                        </button>
+                                      )}
+                                      {hasRuns && (
+                                        <button
+                                          onClick={() => handleAskAiAnalyzeCampaign(campaign)}
+                                          className="w-full flex items-center px-4 py-2 text-sm text-[#E85A1B] dark:text-orange-400 hover:bg-[#FFF4EE] dark:hover:bg-orange-950/30"
+                                        >
+                                          <HiOutlineSparkles className="w-4 h-4 mr-3" />
+                                          Nhờ AI phân tích
+                                        </button>
+                                      )}
                                       {campaign.status === 'active' && (
                                         <button
                                           onClick={() => handlePause(campaign.id)}
@@ -1088,7 +1193,7 @@ const Campaigns = () => {
                                             setActiveMenu(null);
                                             setMarketplaceModal({ show: true, campaign });
                                           }}
-                                          className="w-full flex items-center px-4 py-2 text-sm text-violet-600 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-950/30"
+                                          className="w-full flex items-center px-4 py-2 text-sm text-[#E85A1B] dark:text-orange-300 hover:bg-[#FFF4EE] dark:hover:bg-orange-950"
                                         >
                                           <HiOutlineShoppingBag className="w-4 h-4 mr-3" />
                                           Đăng Marketplace
@@ -1181,8 +1286,15 @@ const Campaigns = () => {
       <CreateMethodModal
         open={showCreateMethodModal}
         onClose={closeCreateMethodModal}
+        onAskAi={handleAskAiCreateCampaign}
         onStepByStep={handleCreateStepByStep}
         onBlocks={handleCreateWithBlocks}
+      />
+
+      <CampaignTestSendModal
+        open={testSendModal.show}
+        campaign={testSendModal.campaign}
+        onClose={() => setTestSendModal({ show: false, campaign: null })}
       />
 
       {showCreateModal && createPortal(

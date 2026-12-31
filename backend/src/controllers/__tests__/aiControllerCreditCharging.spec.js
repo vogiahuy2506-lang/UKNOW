@@ -42,6 +42,10 @@ const ingestLandingAttachments = jest.fn();
 jest.unstable_mockModule('../../services/landing/landingAsset.service.js', () => ({
   ingestLandingAttachments,
   mergeAndFilterLandingFiles: jest.fn((files) => ({ files: files || [], skipped: [] })),
+  buildLandingAssetUrl: jest.fn((k) => `/lp-assets/${k}`),
+  linkAssetsToLandingPage: jest.fn(),
+  extractAssetIdsFromHtml: jest.fn(() => []),
+  deleteAssetsByLandingPage: jest.fn(),
 }));
 
 const findLandingByIdInScope = jest.fn();

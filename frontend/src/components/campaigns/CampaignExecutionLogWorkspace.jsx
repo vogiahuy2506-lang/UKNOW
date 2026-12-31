@@ -240,7 +240,7 @@ const CampaignExecutionLogWorkspace = ({
       onClick={() => setActiveTab(id)}
       className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
         activeTab === id
-          ? 'bg-gray-900 text-white dark:bg-slate-200 dark:text-slate-900' // dark-ngoai-le: tab active sáng cố ý trên nền tối
+          ? 'bg-[#E85A1B] text-white dark:bg-orange-500'
           : 'text-gray-700 dark:text-dk-text hover:bg-gray-100 dark:hover:bg-dk-raised'
       }`}
     >

@@ -1,9 +1,9 @@
 import {
   HiOutlineChartBar,
   HiOutlineChatAlt2,
-  HiOutlineCalendar,
+  HiOutlineGlobeAlt,
   HiOutlineBookmarkAlt,
-  HiOutlineRefresh,
+  HiOutlineInboxIn,
   HiOutlineSparkles,
 } from 'react-icons/hi';
 
@@ -12,48 +12,48 @@ const PLAYBOOKS = [
     id: 'today-overview',
     icon: HiOutlineChartBar,
     title: 'Báo cáo tình hình hôm nay',
-    desc: 'Xem nhanh kênh đang bật, khách mới, hộp thư & kết quả gửi tin',
-    prompt: 'Cho mình xem báo cáo nhanh tình hình hôm nay: kênh nào đang kết nối, có bao nhiêu khách, hộp thư và các chuỗi gửi tin gần đây ra sao?',
+    desc: 'Xem nhanh khách mới, liên hệ chờ xử lý, chiến dịch & trang bán hàng',
+    prompt: 'Cho mình xem báo cáo nhanh tình hình kinh doanh hôm nay và gợi ý 1 việc nên làm ngay nhé.',
   },
   {
     id: 'after-purchase',
     icon: HiOutlineChatAlt2,
-    title: 'Chăm khách sau mua (3 ngày)',
-    desc: 'Dựng sẵn chuỗi 3 tin Zalo cảm ơn, hướng dẫn & mời mua lại',
-    prompt: 'Dựng giúp mình kịch bản 3 tin Zalo chăm sóc khách sau khi mua hàng: ngày 1 cảm ơn, ngày 3 hỏi thăm trải nghiệm, ngày 7 tặng ưu đãi mua lại.',
+    title: 'Chăm khách sau mua (3 bước)',
+    desc: 'Dựng sẵn chuỗi 3 tin Zalo cảm ơn, hỏi thăm & ưu đãi quay lại',
+    prompt: 'Dựng giúp mình kịch bản 3 tin Zalo chăm sóc khách sau khi mua: ngày 1 cảm ơn, ngày 3 hỏi thăm trải nghiệm, ngày 7 tặng ưu đãi quay lại.',
   },
   {
-    id: 'appointment-remind',
-    icon: HiOutlineCalendar,
-    title: 'Nhắc lịch hẹn ngày mai',
-    desc: 'Soạn tin nhắc lịch ngắn gọn, lịch sự cho khách đã đăng ký',
-    prompt: 'Dựng giúp mình tin Zalo nhắc lịch hẹn gửi lúc 09:00 sáng mai cho khách đã đăng ký biểu mẫu, giọng thân thiện ngắn gọn.',
+    id: 'create-landing',
+    icon: HiOutlineGlobeAlt,
+    title: 'Thiết kế trang bán hàng',
+    desc: 'AI dựng trang giới thiệu sản phẩm/dịch vụ kèm form nhận khách',
+    prompt: 'Giúp mình thiết kế một trang bán hàng đẹp mắt, có phần lợi ích, đánh giá khách hàng và biểu mẫu đăng ký nhận tư vấn nhé.',
   },
   {
     id: 'save-promo-template',
     icon: HiOutlineBookmarkAlt,
-    title: 'Viết & lưu mẫu tin ưu đãi',
-    desc: 'AI viết xong tự lưu luôn vào Thư viện nội dung cho bạn',
+    title: 'Viết & gửi thử mẫu tin ưu đãi',
+    desc: 'AI viết tự nhiên, lưu Thư viện nội dung & gửi thử về máy kiểm tra',
     prompt: 'Viết giúp mình 1 mẫu tin Zalo thông báo ưu đãi cuối tuần thật tự nhiên rồi lưu luôn vào Thư viện nội dung giúp mình nhé.',
   },
   {
-    id: 'winback-old',
-    icon: HiOutlineRefresh,
-    title: 'Kéo lại khách cũ lâu chưa mua',
-    desc: 'Chuỗi 2 tin hỏi thăm nhẹ nhàng + mã giảm giá quay lại',
-    prompt: 'Lập giúp mình chuỗi 2 tin nhắn kéo lại khách cũ lâu chưa quay lại mua, giọng gần gũi không bị cảm giác spam.',
+    id: 'inbox-replies',
+    icon: HiOutlineInboxIn,
+    title: 'Kiểm tra liên hệ & gợi ý trả lời',
+    desc: 'Đọc các khách mới để lại thông tin và soạn sẵn câu trả lời lịch sự',
+    prompt: 'Kiểm tra giúp mình các liên hệ khách để lại chưa xử lý gần đây và gợi ý câu trả lời ngắn gọn, tự nhiên cho từng khách nhé.',
   },
   {
-    id: 'remember-tone',
+    id: 'audit-landing',
     icon: HiOutlineSparkles,
-    title: 'Dạy AI giọng văn thương hiệu',
-    desc: 'Dặn cách xưng hô, khung giờ hay gửi để AI nhớ cho mọi lần sau',
-    prompt: 'Từ giờ trở đi mỗi khi viết tin nhắn cho khách, hãy xưng là "bên em" và gọi khách là "anh/chị", viết ngắn gọn dưới 4 dòng và hạn chế emoji nhé.',
+    title: 'Chấm điểm & tối ưu trang bán hàng',
+    desc: 'AI đọc trang bán hàng gần nhất, chấm điểm chuyển đổi & chỉ cách sửa',
+    prompt: 'Chấm điểm tối ưu chuyển đổi cho trang bán hàng gần nhất của mình và chỉ ra 3 điểm nên sửa để tăng khách đăng ký nhé.',
   },
 ];
 
 /**
- * 6 Playbook 1 chạm dành cho người low-tech: bấm 1 phát AI tự tra dữ liệu shop,
+ * 6 Playbook 1 chạm dành cho người low-tech: bấm 1 phát AI tự tra dữ liệu doanh nghiệp,
  * tự làm xong rồi báo kết quả ngay trong khung chat.
  */
 export default function CopilotPlaybooks({ onSelectPrompt, disabled = false }) {

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import CampaignRunLogsPanel from '../CampaignRunLogsPanel';
 import viTranslations from '../../../../i18n/vi';
 
@@ -44,11 +45,13 @@ describe('CampaignRunLogsPanel — Việt hoá trạng thái lượt chạy (4 t
     ['stopped', 'Đã dừng'],
   ])('ô "Trạng thái" của lượt đang chọn: status=%s → nhãn "%s" (không phải chuỗi status gốc)', (status, expectedLabel) => {
     render(
-      <CampaignRunLogsPanel
-        {...baseProps}
-        selectedRunDetail={{ id: 10, campaignName: 'Chiến dịch A', status }}
-        campaignRunHistory={[]}
-      />
+      <MemoryRouter>
+        <CampaignRunLogsPanel
+          {...baseProps}
+          selectedRunDetail={{ id: 10, campaignName: 'Chiến dịch A', status }}
+          campaignRunHistory={[]}
+        />
+      </MemoryRouter>
     );
 
     expect(screen.getByText(expectedLabel)).toBeInTheDocument();
@@ -57,16 +60,18 @@ describe('CampaignRunLogsPanel — Việt hoá trạng thái lượt chạy (4 t
 
   it('bảng lịch sử lượt chạy: mỗi dòng in nhãn Việt hoá, đủ cả 4 trạng thái cùng lúc', () => {
     render(
-      <CampaignRunLogsPanel
-        {...baseProps}
-        selectedRunDetail={{ id: 10, campaignName: 'Chiến dịch A', status: 'running' }}
-        campaignRunHistory={[
-          { id: 1, campaignName: 'A', status: 'running', startedAt: '2026-09-27T00:00:00Z' },
-          { id: 2, campaignName: 'A', status: 'completed', startedAt: '2026-09-27T00:00:00Z' },
-          { id: 3, campaignName: 'A', status: 'failed', startedAt: '2026-09-27T00:00:00Z' },
-          { id: 4, campaignName: 'A', status: 'stopped', startedAt: '2026-09-27T00:00:00Z' },
-        ]}
-      />
+      <MemoryRouter>
+        <CampaignRunLogsPanel
+          {...baseProps}
+          selectedRunDetail={{ id: 10, campaignName: 'Chiến dịch A', status: 'running' }}
+          campaignRunHistory={[
+            { id: 1, campaignName: 'A', status: 'running', startedAt: '2026-09-27T00:00:00Z' },
+            { id: 2, campaignName: 'A', status: 'completed', startedAt: '2026-09-27T00:00:00Z' },
+            { id: 3, campaignName: 'A', status: 'failed', startedAt: '2026-09-27T00:00:00Z' },
+            { id: 4, campaignName: 'A', status: 'stopped', startedAt: '2026-09-27T00:00:00Z' },
+          ]}
+        />
+      </MemoryRouter>
     );
 
     expect(screen.getAllByText('Đang chạy').length).toBeGreaterThanOrEqual(1);
@@ -81,11 +86,13 @@ describe('CampaignRunLogsPanel — Việt hoá trạng thái lượt chạy (4 t
 
   it('status lạ (chưa biết) → in thô nguyên status, không in tên khoá i18n', () => {
     render(
-      <CampaignRunLogsPanel
-        {...baseProps}
-        selectedRunDetail={{ id: 10, campaignName: 'Chiến dịch A', status: 'queued' }}
-        campaignRunHistory={[]}
-      />
+      <MemoryRouter>
+        <CampaignRunLogsPanel
+          {...baseProps}
+          selectedRunDetail={{ id: 10, campaignName: 'Chiến dịch A', status: 'queued' }}
+          campaignRunHistory={[]}
+        />
+      </MemoryRouter>
     );
 
     expect(screen.getByText('queued')).toBeInTheDocument();
