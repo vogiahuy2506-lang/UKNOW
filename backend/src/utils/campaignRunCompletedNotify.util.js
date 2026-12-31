@@ -95,7 +95,7 @@ export async function notifyCampaignRunCompleted({
     titleEn: `Campaign ${labelEn} has finished running`,
     message: `Đã gửi thành công ${ok}, lỗi ${failed}${skipped > 0 ? `, bỏ qua ${skipped}` : ''}.`,
     messageEn: `${ok} sent successfully, ${failed} failed${skipped > 0 ? `, ${skipped} skipped` : ''}.`,
-    link: '/delivery-monitor',
+    link: '/app/delivery-monitor',
     severity: failed > 0 ? 'warning' : 'success',
     metadata: {
       runId,

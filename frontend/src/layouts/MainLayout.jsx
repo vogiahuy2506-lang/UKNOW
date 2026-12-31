@@ -9,7 +9,6 @@ import { HiOutlineChatAlt2 } from 'react-icons/hi';
 import MobileBottomNav from '../components/layout/MobileBottomNav';
 import useIsMobile from '../hooks/useIsMobile';
 import AiChatbot from '../features/ai/AiChatbot';
-import { useI18n } from '../i18n';
 import { useAuthStore } from '../stores/authStore';
 import CreditWarningBanner from '../components/layout/CreditWarningBanner';
 import TopupExpiringBanner from '../components/layout/TopupExpiringBanner';
@@ -48,7 +47,6 @@ const MainContentFallback = () => (
  *   `HelpDocsRoute.jsx`). Bỏ trống thì hoạt động như cũ: render route con qua `<Outlet />`.
  */
 const MainLayout = ({ children = null }) => {
-  const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const { anyGateOpen } = usePostAuthGates();
   // Mặc định thu gọn thành thanh icon 60px (rê chuột tự trượt mở rộng 228px kiểu Arc/Claude; bấm Ghim để giữ mở cố định)

@@ -64,7 +64,7 @@ describe('notifyCampaignRunCompleted', () => {
     expect(call.eventType).toBe('campaign_run_completed');
     expect(call.userIds).toEqual([10, 77]);
     expect(call.dedupeKey).toBe('run:321:completed');
-    expect(call.link).toBe('/delivery-monitor');
+    expect(call.link).toBe('/app/delivery-monitor');
     expect(call.title).toBe('Chiến dịch «Khuyến mãi tháng 10» đã chạy xong');
     expect(call.message).toBe('Đã gửi thành công 8, lỗi 2.');
     expect(call.messageEn).toBe('8 sent successfully, 2 failed.');
