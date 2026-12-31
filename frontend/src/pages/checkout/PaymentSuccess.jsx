@@ -164,9 +164,9 @@ const PaymentSuccessPage = () => {
 
     if (needsLogin && !verified) {
         return (
-            <div className="min-h-screen flex items-center justify-center px-4 bg-[#FBF8F3] dark:bg-dk-inset">
-                <div className="bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border rounded-3xl shadow-xl p-6 md:p-8 max-w-md w-full text-center">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400 mb-4">
+            <div className="min-h-screen flex items-center justify-center px-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-50 via-slate-50 to-slate-100">
+                <div className="bg-white/80 border border-white/90 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-200/50 p-6 md:p-8 max-w-md w-full text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-600 mb-4">
                         Founder AI
                     </p>
                     <div className="flex justify-center mb-5">
@@ -174,14 +174,14 @@ const PaymentSuccessPage = () => {
                             <HiOutlineShieldCheck className="text-3xl text-amber-500" />
                         </div>
                     </div>
-                    <h1 className="text-xl font-black text-slate-900 dark:text-dk-text mb-2">
+                    <h1 className="text-xl font-black text-slate-900 mb-2">
                         {t('paymentSuccess.confirmTitle')}
                     </h1>
-                    <p className="text-sm text-slate-600 dark:text-dk-text2 mb-4">
+                    <p className="text-sm text-slate-600 mb-4">
                         {t('paymentSuccess.confirmLoginHint')}
                     </p>
                     {orderCode && (
-                        <p className="font-mono text-sm text-slate-500 dark:text-dk-muted mb-6">#{orderCode}</p>
+                        <p className="font-mono text-sm text-slate-500 mb-6">#{orderCode}</p>
                     )}
                     <Link
                         to={`/login?redirect=${encodeURIComponent(`/payment-success?orderCode=${orderCode || ''}`)}`}
@@ -210,30 +210,30 @@ const PaymentSuccessPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#FBF8F3] dark:bg-dk-inset py-6 md:py-10 px-4 flex flex-col justify-center">
+        <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-50 via-slate-50 to-slate-100 py-6 md:py-10 px-4 flex flex-col justify-center">
             <div className="max-w-2xl mx-auto w-full">
 
                 {/* Top header navigation */}
                 <div className="flex items-center justify-between mb-3 px-1">
                     <Link
                         to="/pricing"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-dk-text2 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"
                     >
                         <HiOutlineClipboardList className="w-4 h-4" />
                         {t('paymentSuccess.backToHome')}
                     </Link>
                     <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-dk-text2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                             {t('paymentSuccess.pageTitle')}
                         </span>
                     </div>
                 </div>
 
                 {/* Hero */}
-                <div className="bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border rounded-3xl shadow-sm p-5 md:p-8 mb-4">
+                <div className="bg-white/80 border border-white/90 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-200/50 p-5 md:p-8 mb-4">
                     <div className="text-center mb-5">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400 mb-3">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-600 mb-3">
                             Founder AI
                         </p>
                         <div className="flex justify-center mb-4">
@@ -241,10 +241,10 @@ const PaymentSuccessPage = () => {
                                 <HiOutlineCheckCircle className="text-4xl text-emerald-500" />
                             </div>
                         </div>
-                        <h1 className="font-black text-slate-900 dark:text-dk-text mb-2" style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
+                        <h1 className="font-black text-slate-900 mb-2" style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
                             {t('paymentSuccess.pageTitle')}
                         </h1>
-                        <p className="text-sm text-slate-600 dark:text-dk-text2 max-w-md mx-auto">
+                        <p className="text-sm text-slate-600 max-w-md mx-auto">
                             {t('paymentSuccess.pageSubtitle')}
                         </p>
                     </div>
@@ -252,20 +252,20 @@ const PaymentSuccessPage = () => {
                     {/* Order code + amount */}
                     <div className="space-y-2.5">
                         {orderCode && (
-                            <div className="bg-slate-50 dark:bg-dk-raised border border-slate-200 dark:border-dk-border rounded-xl p-3 flex items-center justify-between">
+                            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-dk-muted">
+                                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                                         {t('paymentSuccess.orderCode')}
                                     </span>
-                                    <p className="text-sm font-mono font-bold text-slate-800 dark:text-dk-text">#{orderCode}</p>
-                                    <p className="text-[10px] text-slate-400 dark:text-dk-muted mt-0.5">
+                                    <p className="text-sm font-mono font-bold text-slate-800">#{orderCode}</p>
+                                    <p className="text-[10px] text-slate-400 mt-0.5">
                                         {t('paymentSuccess.orderCodeHint')}
                                     </p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={handleCopyOrderCode}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 px-3 py-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-950/70 border border-orange-200/60 dark:border-orange-800/60 transition-colors"
+                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200/60 transition-colors"
                                 >
                                     <HiOutlineDuplicate className="w-4 h-4" />
                                     <span>{t('checkout.copy')}</span>
@@ -274,23 +274,23 @@ const PaymentSuccessPage = () => {
                         )}
 
                         {/* Unlocked features */}
-                        <div className="bg-emerald-50/50 dark:bg-emerald-950/25 border border-emerald-200/60 dark:border-emerald-900/50 rounded-2xl p-3.5 space-y-2">
-                            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300">
-                                <div className="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center shrink-0">
-                                    <HiOutlineCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        <div className="bg-emerald-50/50 border border-emerald-200/60 rounded-2xl p-3.5 space-y-2">
+                            <div className="flex items-center gap-2 text-xs text-emerald-700">
+                                <div className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                                    <HiOutlineCheck className="w-3 h-3 text-emerald-600" />
                                 </div>
                                 <span className="font-medium">{t('paymentSuccess.feature1')}</span>
                             </div>
-                            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300">
-                                <div className="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center shrink-0">
-                                    <HiOutlineCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                            <div className="flex items-center gap-2 text-xs text-emerald-700">
+                                <div className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                                    <HiOutlineCheck className="w-3 h-3 text-emerald-600" />
                                 </div>
                                 <span className="font-medium">{t('paymentSuccess.feature2')}</span>
                             </div>
                             {invoiceNoteKey && (
-                                <div className="flex items-start gap-2 text-xs text-slate-600 dark:text-dk-text2">
-                                    <div className="w-4 h-4 mt-0.5 rounded-full bg-orange-100 dark:bg-orange-950/50 flex items-center justify-center shrink-0">
-                                        <HiOutlineDocumentText className="w-3 h-3 text-orange-600 dark:text-orange-400" />
+                                <div className="flex items-start gap-2 text-xs text-slate-600">
+                                    <div className="w-4 h-4 mt-0.5 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
+                                        <HiOutlineDocumentText className="w-3 h-3 text-orange-600" />
                                     </div>
                                     <span>{t(invoiceNoteKey)}</span>
                                 </div>
@@ -298,7 +298,7 @@ const PaymentSuccessPage = () => {
                             {invoiceDelivery === 'login' && (
                                 <Link
                                     to={`/login?redirect=${encodeURIComponent(`/payment-success?orderCode=${orderCode || ''}`)}`}
-                                    className="inline-flex text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline ml-6"
+                                    className="inline-flex text-xs font-semibold text-orange-600 hover:underline ml-6"
                                 >
                                     {t('paymentSuccess.loginToViewInvoice')}
                                 </Link>
@@ -308,13 +308,13 @@ const PaymentSuccessPage = () => {
                 </div>
 
                 {/* Next steps */}
-                <div className="bg-white dark:bg-dk-surface border border-[#ECE6DC] dark:border-dk-border rounded-3xl shadow-sm p-4 md:p-5 mb-4">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-dk-muted mb-2.5">
+                <div className="bg-white/80 border border-white/90 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-200/50 p-4 md:p-5 mb-4">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2.5">
                         {t('paymentSuccess.nextStepsTitle')}
                     </p>
                     <div className="space-y-2">
                         {[t('paymentSuccess.nextStep1'), t('paymentSuccess.nextStep2'), t('paymentSuccess.nextStep3')].map((step, i) => (
-                            <div key={i} className="flex items-center gap-3 text-xs text-slate-700 dark:text-dk-text bg-slate-50/70 dark:bg-dk-raised p-2.5 rounded-xl border border-slate-100 dark:border-dk-border">
+                            <div key={i} className="flex items-center gap-3 text-xs text-slate-700 bg-slate-50/70 p-2.5 rounded-xl border border-slate-100">
                                 <span className="shrink-0 w-5 h-5 rounded-full bg-[#E85A1B] text-white text-[10px] font-bold flex items-center justify-center">
                                     {i + 1}
                                 </span>

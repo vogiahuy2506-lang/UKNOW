@@ -23,7 +23,8 @@ const PUBLIC_SURFACE_PATTERNS = [
 ];
 
 function isPublicSurface(relPath) {
-  return PUBLIC_SURFACE_PATTERNS.some((pattern) => pattern.test(relPath));
+  const normalized = relPath.replace(/\\/g, '/');
+  return PUBLIC_SURFACE_PATTERNS.some((pattern) => pattern.test(normalized));
 }
 
 function listFiles(dir) {
